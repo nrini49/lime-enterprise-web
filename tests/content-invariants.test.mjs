@@ -1299,7 +1299,24 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
   assert.ok(howText.includes(NO_ADD), 'How Rosie Works states the no-added-shares rule');
   assert.match(norm(how('#protection').text()), /same on Schwab and on Interactive Brokers/);
   assert.match(norm(how('#evidence').text()), /on both Schwab and Interactive Brokers/);
-  assert.match(howText, /2% risk per trade/);
+  assert.match(howText, /Risk per trade follows the season: Conservative 1\.5%, Normal 2\.5%, Aggressive 3\.5%/);
+  assert.match(howText, /daily stop is 2\.5%, 3\.5%, and 5%/);
+  assert.match(howText, /Total open risk is 4\.5%, 7\.5%, and 10\.5%/);
+  assert.equal(how('[data-risk-modes]').length, 2, 'protection and evidence each have the seasonal table');
+  how('[data-risk-modes]').each((_, table) => {
+    const rows = how(table).find('tbody tr').toArray().map((tr) =>
+      how(tr).find('th, td').toArray().map((cell) => norm(how(cell).text())),
+    );
+    assert.deepEqual(rows, [
+      ['Conservative', '1.5%', '2.5%', '4.5%'],
+      ['Normal', '2.5%', '3.5%', '7.5%'],
+      ['Aggressive', '3.5%', '5%', '10.5%'],
+    ]);
+  });
+  assert.match(howText, /SPY is below its 200-day average, or VIX is above 25/);
+  assert.doesNotMatch(howText, /2% risk per trade|no more than 2% of the account|6% of the account|pass 6%|falls 3%/);
+  assert.match(howText, /3% below the entry price/);
+  assert.match(howText, /never more than 7\.5%/);
   assert.doesNotMatch(`${norm(home('main').text())} ${howText}`, /first target|sell half|averaging down/i);
   // Every Home rule also appears, word for word, in the full list.
   const fullText = norm(how('section#rules').text());
@@ -1310,7 +1327,7 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
   assert.equal(who.find('.rules-who__col').length, 3, 'three groups: yours, set at install, built in');
   assert.match(norm(who.text()), /never more than 7\.5%/);
   for (const l of lines) {
-    if (/^Orders go only|^Real-money orders only begin|^No new buys|^If your account falls/.test(l)) {
+    if (/^Orders go only|^Real-money orders only begin|^No new buys|^My daily stop follows/.test(l)) {
       assert.ok(fullText.includes(l), `full list carries: "${l}"`);
     }
   }

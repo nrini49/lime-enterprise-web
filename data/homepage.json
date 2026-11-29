@@ -152,8 +152,8 @@
         },
         {
           "label": "Risk limits",
-          "title": "2% risk per trade · 6% total open-risk cap",
-          "text": "An order that would go over is refused, politely and absolutely.",
+          "title": "Risk per trade follows the season",
+          "text": "Rosie sizes each trade by season, from 1.5% in Conservative mode to 3.5% in Aggressive, and moves to Conservative on her own when markets turn rough.",
           "href": "#evidence"
         },
         {
@@ -374,7 +374,7 @@
     "includes": [
       "Rosie, the trading operator, installed on your computer.",
       "A broker-held protective stop on every position.",
-      "Built-in risk limits: Conservative, Normal and Aggressive per-buy caps (2 shares / $500, 5 / $1,250, 10 / $2,500), automatic buys at the Conservative cap, 2% per trade, 6% total open risk, and a daily loss limit. Every buy is an even number of shares, at least 2, and I don't add shares of a symbol while that position is open.",
+      "Built-in risk limits: Conservative, Normal and Aggressive per-buy caps (2 shares / $500, 5 / $1,250, 10 / $2,500), automatic buys at the Conservative cap. Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. Daily stop: 2.5%, 3.5%, and 5%. Total open risk: 4.5%, 7.5%, and 10.5%. Every buy is an even number of shares, at least 2, and I don't add shares of a symbol while that position is open.",
       "The daily market situation report.",
       "Guided setup and support."
     ],
