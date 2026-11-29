@@ -913,17 +913,12 @@ test('dom: no unsupported commercial, security or superiority claim', () => {
   for (const phrase of FORBIDDEN_COMMERCIAL) {
     assert.ok(!haystack.includes(phrase), `unsupported or transactional copy: "${phrase}"`);
   }
-  // SOC 2 may be named only inside the security-standards notice, and only alongside the
-  // plain statement that no SOC 2 audit has been completed.
-  const socMentions = $('body *')
-    .filter((_, el) => $(el).children().length === 0 && /soc 2/i.test($(el).text()));
-  socMentions.each((_, el) => {
-    const notice = $(el).closest('[data-security-standards]');
-    assert.equal(notice.length, 1, 'SOC 2 is mentioned only in the security-standards notice');
-    assert.ok(/has not yet completed a soc 2 audit/i.test(norm(notice.text())),
-      'the notice states plainly that no SOC 2 audit has been completed');
-  });
-  assert.ok(!/soc 2 (compliant|certified|certification)/i.test(haystack), 'no SOC 2 compliance claim');
+  // SOC 2 status is a private business detail and is not named on the public pages.
+  assert.doesNotMatch(haystack, /soc 2/i, 'no SOC 2 mention, including an unfinished-audit line');
+  const standards = $('[data-security-standards]');
+  assert.equal(standards.length, 1, 'partners still have a short security note');
+  assert.match(norm(standards.text()), /written policies/i);
+  assert.doesNotMatch(norm(standards.text()), /audit|certif/i);
 
   // Production readiness is never claimed.
   assert.equal([...visibleText().matchAll(/production[- ]ready/gi)].length, 0, 'no production-ready claim');
@@ -1344,6 +1339,9 @@ const CANON_BANNED = [
   [/pending confirmation/i, 'pending confirmation'],
   [/not a promise/i, 'not a promise'],
   [/no promise/i, 'no promise'],
+  [/\bpromise\b/i, 'promise'],
+  [/not advice/i, 'not advice'],
+  [/not investment advice/i, 'not investment advice'],
   [/cryptocurrency/i, 'cryptocurrency'],
   [/options and futures/i, 'options and futures'],
   [/trade my funds effectively/i, 'trade my funds effectively'],

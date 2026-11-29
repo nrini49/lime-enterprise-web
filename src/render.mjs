@@ -348,7 +348,7 @@ const renderPageHead = (pg, videos) => `
 export const COMMENT_RULES =
   'Comment rules: be kind, stay on topic, no ads, and never post account numbers, keys or passwords. Comments are public, and the site owner may hide or remove any comment.';
 export const COMMENT_NOTICE =
-  "Comments are readers' own experiences and views. They are not advice from Lime Signalworks, which provides educational tools, not personalized investment advice.";
+  'General market education from Lime Signalworks, shared for learning. Your own plan and choices are always yours.';
 function renderComments(p) {
   return `<section class="comments" aria-labelledby="${esc(p.id)}-comments-title" data-comments="${esc(p.id)}">
                   <h4 id="${esc(p.id)}-comments-title" class="comments__title">Comments</h4>

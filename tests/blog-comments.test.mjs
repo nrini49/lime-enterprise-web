@@ -29,7 +29,10 @@ test('comments: every full post has a comments section with rules and the not-ad
     assert.equal(norm(sec.find('h4').text()), 'Comments');
     assert.match(norm(sec.find('[data-comment-rules]').text()), /^Comment rules: be kind, stay on topic, no ads/);
     assert.match(norm(sec.find('[data-comment-rules]').text()), /never post account numbers, keys or passwords/);
-    assert.match(norm(sec.find('[data-comment-notice]').text()), /not personalized investment advice/);
+    assert.equal(
+      norm(sec.find('[data-comment-notice]').text()),
+      'General market education from Lime Signalworks, shared for learning. Your own plan and choices are always yours.',
+    );
     assert.equal(sec.find('[data-comments-app]').length, 1);
   }
   // The repeated footer disclaimer is gone. The comment notice still says comments are not the company's advice.

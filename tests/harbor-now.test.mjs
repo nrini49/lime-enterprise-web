@@ -449,18 +449,16 @@ test('voice: a reviewed "descriptive" entry cannot let advice wording through, a
 
 /* ---------- voice: Rosie's own first person (2026-10-28) ---------- */
 
-// Owner decision: "I" = Rosie throughout. The rewrites say "I", "my seat", "to me"; only the
-// legal notice keeps the company "we", and it stays word for word.
-// 2026-11-22 (owner, t1974u): "past conditions do not predict future results" was removed; the
-// site's one statement about results now sits beside the telephone number on the main pages.
-test('voice: the educational-not-advice notice is unchanged legal text', () => {
+// Owner decision: "I" = Rosie throughout. The rewrites say "I", "my seat", "to me".
+// The shared notice is one gentle education line, the same on every Harbor page.
+test('voice: the Harbor notice is the shared education line', () => {
   assert.equal(
     HARBOR_NOTICE,
-    'Educational market commentary, not investment advice. We do not know your situation.',
+    'General market education from Lime Signalworks, shared for learning. Your own plan and choices are always yours.',
   );
 });
 
-test('voice: no "we", "our" or "us" renders outside the legal notice; Rosie says "I"', () => {
+test('voice: no "we", "our" or "us" renders on Harbor pages; Rosie says "I"', () => {
   for (const rel of pages) {
     const c = load(rel);
     c('details.hn-canon').remove(); // the canon reference is third-person rules text
