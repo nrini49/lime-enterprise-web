@@ -17,7 +17,7 @@ import path from 'node:path';
 import * as harborCalendar from './harbor-calendar.mjs';
 
 export const HARBOR_NOTICE =
-  'Educational market commentary, not investment advice. We do not know your situation.';
+  'General market education from Lime Signalworks, shared for learning. Your own plan and choices are always yours.';
 
 /**
  * Fields in the source JSON that are deliberately NOT rendered on the public pages.
@@ -80,7 +80,7 @@ export function publicClusterLine(line) {
  * Editions were written with stance lines ("Protect first, wait for…", "no chase", "a day to
  * hold discipline"). The public pages describe the day instead: what it looked and felt like
  * from Rosie's seat, in her own first person ("I", "my seat", "to me"; 2026-10-28 owner
- * decision). Only the legal notice (HARBOR_NOTICE) keeps the company "we". Source JSON is never edited; rewrites live in
+ * decision). The shared Harbor notice is general education, with no company "we". Source JSON is never edited; rewrites live in
  * data/harbor-voice/<date>.json:
  *
  *   { "rewrites":    { "<exact source text>": "<rendered text>" },
@@ -215,8 +215,8 @@ const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 export const HARBOR_GUIDE = {
   heading: 'How to use Harbor Now well',
   intro:
-    'Harbor Now is my dated, after-the-close read of the market. It describes conditions; it ' +
-    'recommends nothing. It is a lighthouse, not a steering wheel. These six habits make it read best.',
+    'Harbor Now is my dated, after-the-close read of the market. It describes conditions. ' +
+    'It is a lighthouse, not a steering wheel. These six habits make it read best.',
   habits: [
     ['The date comes first.',
       'Every edition is stamped with the close it describes. Last Tuesday\'s report is history, not ' +
@@ -234,8 +234,7 @@ export const HARBOR_GUIDE = {
       'or jitters are building.'],
     ['Context for the rules, never a signal.',
       'Harbor Now sits beside the written rules and my Operator Workstation as background. It is ' +
-      'never a signal to trade, never a recommendation and never personal advice. The decisions ' +
-      'belong to the person who owns the account.'],
+      'never a signal to trade. The decisions belong to the person who owns the account.'],
   ],
   close:
     'Read that way, Harbor Now is good company: a clear, honest, dated picture of the day, and ' +
@@ -663,17 +662,12 @@ ${after}
           <p class="label">Lime Signalworks LLC · LIME Enterprise</p>
           <p class="foot__note">Harbor Now is the daily market report from Lime Signalworks: a dated, plain-language summary written after the close.</p>
           <p class="foot__harbor"><a class="anchor-link hn-foot-link" href="/">Back to the home page</a></p>
-          <!-- 2026-11-22 (owner, t1974u): the site's one statement about results sits beside the
-               telephone number in the main pages' contact block. Harbor pages carry no phone number
-               (they must show no digit runs), so they link to that block instead. -->
+          <!-- Harbor pages carry no phone number (they must show no digit runs), so they link
+               to the contact block on the home page. The one results note is the About results
+               link in the legal nav, not a repeated disclaimer here. -->
           <p class="foot__phone"><a class="anchor-link" href="/#contact">Call or email Lime Signalworks</a></p>
           <p class="foot__copyright">${esc(canonical.copyright)}</p>
           ${legalNav()}
-        </div>
-        <div>
-          <p class="label">Disclaimer</p>
-          <p class="foot__disclaimer">${esc(HARBOR_NOTICE)}</p>
-          <p class="foot__disclaimer">${esc(canonical.securitiesDisclaimer)}</p>
         </div>
       </div>
     </footer>

@@ -44,7 +44,7 @@ export function blogStrip(posts) {
         )
         .join('')}
             </ul>`
-    : `<p class="blog-strip__empty" data-blog-strip-empty>No posts yet. The first ones are coming soon.</p>`;
+    : `<p class="blog-strip__empty" data-blog-strip-empty>No posts yet.</p>`;
   return `      <section class="section blog-strip" aria-labelledby="blog-strip-title" data-blog-strip>
         <div class="shell">
           <p class="label rule-after">Lime Signalworks · Blog</p>
@@ -55,11 +55,12 @@ export function blogStrip(posts) {
       </section>`;
 }
 
-/** Footer links to the Privacy Policy and Terms of Use. Same window; not in the main menu. */
+/** Footer links to Privacy, Terms, and the one results note. Same window; not in the main menu. */
 export function legalNav() {
   return `<nav class="foot__legal" aria-label="Legal">
             <a href="/privacy/">Privacy Policy</a>
             <a href="/terms/">Terms of Use</a>
+            <a href="/terms/#about-results">About results</a>
           </nav>`;
 }
 

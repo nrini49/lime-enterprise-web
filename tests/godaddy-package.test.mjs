@@ -70,11 +70,12 @@ test('404: branded page, dark default, noindex, no forms, no promises', () => {
   ]) {
     assert.ok(!body.includes(phrase), `404 must not say "${phrase}"`);
   }
-  assert.equal($('[data-securities-disclaimer]').length, 1);
-  assert.ok($('[data-risk-disclosure]').length === 1);
+  assert.equal($('[data-securities-disclaimer]').length, 0);
+  assert.equal($('[data-risk-disclosure]').length, 0);
+  assert.equal($('footer a[href="/terms/#about-results"]').text().trim(), 'About results');
   assert.ok($('[data-contact-phone]').length === 1);
   $('a[href^="/"]').each((_, el) => {
-    const href = $(el).attr('href');
+    const href = $(el).attr('href').split('#')[0];
     const file = path.join(root, href.endsWith('/') ? `${href}index.html` : href);
     assert.ok(existsSync(file), `404 link ${href} has a file behind it`);
   });

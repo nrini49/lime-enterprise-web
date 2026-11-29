@@ -96,7 +96,7 @@ test('blog: an honest empty state until a real post exists, and no comment box i
   assert.equal(norm($('h1').text()), 'Blog');
   if (blog.posts.length === 0) {
     assert.equal($('[data-blog-empty]').length, 1, 'the coming-soon note shows');
-    assert.match(norm($('[data-blog-empty]').text()), /Posts are coming soon\./);
+    assert.match(norm($('[data-blog-empty]').text()), /No posts yet\./);
     assert.equal($('[data-blog-posts] li').length, 0, 'no invented posts');
   } else {
     assert.equal($('[data-blog-posts] li').length, blog.posts.length);

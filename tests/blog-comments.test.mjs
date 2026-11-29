@@ -29,11 +29,15 @@ test('comments: every full post has a comments section with rules and the not-ad
     assert.equal(norm(sec.find('h4').text()), 'Comments');
     assert.match(norm(sec.find('[data-comment-rules]').text()), /^Comment rules: be kind, stay on topic, no ads/);
     assert.match(norm(sec.find('[data-comment-rules]').text()), /never post account numbers, keys or passwords/);
-    assert.match(norm(sec.find('[data-comment-notice]').text()), /not personalized investment advice/);
+    assert.equal(
+      norm(sec.find('[data-comment-notice]').text()),
+      'General market education from Lime Signalworks, shared for learning. Your own plan and choices are always yours.',
+    );
     assert.equal(sec.find('[data-comments-app]').length, 1);
   }
-  // The educational, not-advice footer notice is still on the page.
-  assert.match(norm($('[data-securities-disclaimer]').text()), /educational tools and analysis, not personalized investment advice/);
+  // The repeated footer disclaimer is gone. The comment notice still says comments are not the company's advice.
+  assert.equal($('[data-securities-disclaimer], [data-risk-disclosure]').length, 0);
+  assert.equal(norm($('footer a[href="/terms/#about-results"]').text()), 'About results');
   // The served markup has no box: the script builds it only where the PHP endpoint answers.
   assert.equal($('form, input, textarea, select, button').length, 0);
   assert.equal($('script[src="/assets/js/comments.js"]').length, 1, 'the comments script loads');

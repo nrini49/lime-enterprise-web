@@ -821,7 +821,7 @@ test('rendered: the page is complete and usable with JavaScript disabled', async
       '[data-contact]',
       '[data-contact-email]',
       '[data-contact-phone]',
-      '[data-securities-disclaimer]',
+      'footer a[href="/terms/#about-results"]',
       '#pricing',
       '#how-to-begin',
       '[data-pricing-table]',
@@ -839,7 +839,7 @@ test('rendered: the page is complete and usable with JavaScript disabled', async
     assert.equal(await page.locator('button').count(), 0, 'no inert control without JS');
     assert.equal(
       await page.locator('[data-demo-disclosure]').innerText(),
-      'Sample data in a paper (practice) account. No broker connection, no real orders, and nothing here is advice.',
+      'Demo with sample data. Buttons are display only; nothing connects to a broker.',
       'the disclosure wording is served, not scripted',
     );
     // The toggle is the only scripted control; with script off it must still be labelled.

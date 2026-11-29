@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-24",
+  "updated": "2026-11-29",
   "pages": [
     {
       "id": "privacy",
@@ -70,7 +70,7 @@
         {
           "heading": "What Rosie is",
           "paragraphs": [
-            "Rosie is an educational tool. She is not personalized investment advice. She is not a promise of results. Trading can lose money. You are responsible for your trades and your results."
+            "Rosie is an educational tool. She is not personalized investment advice. You are responsible for your trades and your results."
           ]
         },
         {
@@ -84,6 +84,13 @@
           "heading": "This website",
           "paragraphs": [
             "This site is for information. Nothing here is an offer to sell, or a solicitation to buy, any security."
+          ]
+        },
+        {
+          "id": "about-results",
+          "heading": "About results",
+          "paragraphs": [
+            "Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; Lime Signalworks offers general education and tools, not personal advice on what to buy."
           ]
         },
         {

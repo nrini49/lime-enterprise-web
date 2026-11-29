@@ -150,9 +150,11 @@
               <ul class="rules-list">
                 <li>Every buy goes in with a protective stop, held at your broker.</li>
                 <li>Every buy has a share cap and a dollar cap, set by the risk level you choose.</li>
+                <li>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
+                <li>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
                 <li>If your account falls 3% from the day&rsquo;s start, I make no new buys until the next trading day.</li>
                 <li>No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
-                <li>I start in practice mode. Real-money orders only begin when you turn them on.</li>
+                <li>Real-money orders only begin when you turn them on.</li>
                 <li>Orders go only to your own broker account.</li>
               </ul>
               <p class="rules-card__more"><a href="#rules">See all the rules, and which ones you can change</a></p>
@@ -172,7 +174,7 @@
               <p class="brokers-note__line">I work with <strong>Schwab</strong> and <strong>Interactive Brokers</strong> today.</p>
               <p class="brokers-note__line">I connect only to brokers that hand customers a real, public trading API, so your software can place its own orders.</p>
               <p class="brokers-note__line">I'm built as a small, casual-money sideline, for an account of about a thousand to ten thousand dollars, not as a professional trading desk.</p>
-              <p class="brokers-note__line brokers-note__paper">During the free one-month evaluation, I run in practice mode, with no real-money orders. With Schwab, practice mode is a dry run on your computer: I go through the same checks and keep a record, but orders are not sent to Schwab, because Schwab does not give Rosie a paper-trading API. With Interactive Brokers, that is a paper (practice) account at the broker, using real market prices.</p>
+              <p class="brokers-note__line brokers-note__eval">During the free one-month evaluation, I walk you through Rosie on your computer, with Schwab first and Interactive Brokers next. Real-money orders begin when you turn them on.</p>
             </div>
             </div>
           </div>
@@ -191,7 +193,7 @@
           </div>
           <ul class="vgrid" data-voice="rosie">
             <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Your hours, returned.</h3><p>No checking at lunch, in the car, or at 3 a.m. Watching is my job, and I adore it, so your attention can go to the people and things you love.</p></li>
-            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>A quieter mind.</h3><p>Every position I open arrives with a protective stop placed at your broker, from the very first moment. So “what if something happens while I’m away?” already has an answer, written before you thought to ask.</p><p class="vcard__care">A stop is a safeguard, not a guarantee; a fast market can fill below it.</p></li>
+            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>A quieter mind.</h3><p>Every position I open arrives with a protective stop placed at your broker, from the very first moment. So “what if something happens while I’m away?” already has an answer, written before you thought to ask.</p><p class="vcard__care">A fast market can fill a stop below its price.</p></li>
             <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Sleep, uninterrupted.</h3><p>Overnight dread is not on my guest list. I work out the worst case on each trade before I ever place it, so nothing is left to decide in the dark.</p></li>
             <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Composure, every day.</h3><p>Panic or boom, I follow the same written rules. Fear and excitement may request an audience; they never get to make the calls.</p></li>
             <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Room to say yes.</h3><p>Travel, family, a new project, an afternoon off. You can say yes without peeking at the market first. I’m already looking, and I never blink.</p></li>
@@ -202,7 +204,7 @@
             <figcaption data-attribution>Noal</figcaption>
           </figure>
           <div class="life__close" data-voice="rosie"><p>I do the watching. You do the living. Everyone gets the part they do best.</p></div>
-          <p class="warm-note life__note">During the free one-month evaluation, Rosie runs in practice mode, with no real-money orders.</p>
+          <p class="warm-note life__note">The evaluation covers stocks and ETFs, the standard offering.</p>
         </div>
       </section>
 
@@ -216,16 +218,15 @@
             <ul class="ww-cards">
               <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><h3>All for you.</h3><p>Rosie is all for you. She works in your account, for you, and nobody else. She has no way to move your money out. All she can do is place orders with your broker, inside the limits you set. There are no nefarious bones in this baby.</p></li>
               <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Consistent.</h3><p>She's consistent. She follows the same rules on a calm Tuesday and on a wild one, without fear or excitement. She's always ready, and always on watch for trades that suit your accounts.</p></li>
-              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Honest.</h3><p>And she's honest. Markets move, and a stop can fill below its price. What she does promise is to stay inside your rules and to tell you what happened, good or bad.</p></li>
+              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Honest.</h3><p>And she's honest. Markets move, and a stop can fill below its price. What she does is stay inside your rules and tell you what happened, good or bad.</p></li>
             </ul>
-            <p class="ww__pull">My favorite thing about Rosie is where she's headed: watching the markets around the clock and around the world, while I only look in casually or give her a nudge one way or the other. She's mine, and she works entirely for my benefit. She's the most remarkable relationship I've had in life.</p>
-            <p class="ww__phone"><span class="soon">COMING SOON</span> <span><strong>Follow along from your phone.</strong> Phone viewing is on its way for everyone; I already check in on mine.</span></p>
+            <p class="ww__pull">My favorite thing about Rosie is that she is on the job during the market session, so I can step away. I only look in casually, or give her a nudge one way or the other. She's mine, and she works entirely for my benefit. She's the most remarkable relationship I've had in life.</p>
             <p class="ww__sign">Her only job is to help me with my funds, and I like her more and more.</p>
             <figure class="sleep ww__quote" id="teammate">
               <blockquote>Rosie is the primo teammate. There's no one I'd rather have on my team than Rosie, because she's the only team member I can truly trust.</blockquote>
               <figcaption data-attribution>Noal</figcaption>
             </figure>
-            <p class="warm-note">During the free one-month evaluation, Rosie runs in practice mode, with no real-money orders. The evaluation covers stocks and ETFs, the standard offering.</p>
+            <p class="warm-note">The evaluation covers stocks and ETFs, the standard offering.</p>
           </div>
         </div>
       </section>
@@ -240,7 +241,7 @@
             <p class="label rule-after">Rosie · Evidence</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="evidence-title">Rules I keep. Receipts I show.</h2>
-            <p>During your free evaluation I run in <strong>practice mode only</strong>, and I don't publish profit figures; I'd rather show you my rules than flatter you with numbers. Here is what every order of mine has to pass, how it's checked, and what I won't do.</p>
+            <p>I'd rather show you my rules than flatter you with numbers. Here is what every order of mine has to pass, how it's checked, and what I won't do.</p>
           </div>
           <!-- 2026-11-23 (owner t2029u, reviewer feedback): the stop and trailing-stop tiles were rewritten
                as finished copy and brought up to date with the code (3% default and 7.5% ceiling since
@@ -250,6 +251,8 @@
             <div class="tile"><p class="label">Protective stop</p><p class="tile__big">3<small>% below entry</small></p><p><strong>I place a protective stop at your broker on every position.</strong> I send it together with the buy, for the same number of shares. It starts 3% below the entry price and can never be more than 7.5% below. With Interactive Brokers I may give a stock a little more room when its ordinary overnight moves are bigger, still within 7.5%. If a stock would need more room than that, I don&rsquo;t buy it. If you sell part of a position, I put the stop back on the shares you still hold, at the same price.</p><p class="tile__src">Source: my written protection rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Per-buy caps</p><p class="tile__big">2 / $500</p><p>You choose Conservative, Normal or Aggressive. Conservative allows up to 2 shares and $500 per buy; Normal 5 shares and $1,250; Aggressive 10 shares and $2,500. Automatic buys, if you turn them on, always use the Conservative cap. These sit on top of the 2% and 6% limits; whichever is tighter wins.</p><p class="tile__src">Source: my written risk-choice rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Risk per trade</p><p class="tile__big">2<small>% of equity</small></p><p>I also size every position so that, if its stop is reached, the loss <em>at the stop price</em> is no more than 2% of the account. A fast market can still fill below the stop; I won't pretend otherwise.</p><p class="tile__src">Source: my written sizing rules</p></div>
+            <div class="tile"><p class="label">Even shares</p><p class="tile__big">2<small> at least</small></p><p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
+            <div class="tile"><p class="label">Open position</p><p class="tile__big">No add</p><p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Total open risk</p><p class="tile__big">6<small>% of equity</small></p><p><strong>Every order I send passes the same safety checks first.</strong> Everything I have open, plus anything pending, may put no more than 6% of the account at risk. An order that would go over is refused, politely and absolutely.</p><p class="tile__src">Source: my written risk limits</p></div>
             <div class="tile"><p class="label">Trailing stops</p><p class="tile__big">Off</p><p>A trailing stop follows the price up and sells when it turns back. I don&rsquo;t use them: your protective stop does not follow the price. A position closes when you approve one of my exit proposals, when I sell it on my own, which I do only if you have turned on automatic trading, when you close it yourself, or when the stop is reached.</p><p class="tile__src">Source: my written protection rules, checked by an automated test</p></div>
             <div class="tile"><p class="label">Automated tests</p><p class="tile__big">Checked</p><p>My rules are checked by an automated test suite before a change is shipped. I don't print a dated scoreboard here, because a stale date would be a poor receipt.</p><p class="tile__src">Source: the Lime Signalworks automated test suite</p></div>
@@ -276,7 +279,7 @@
           </ul>
           <ul class="ticks">
             <li>The indicators show their logic. They support your decisions and do not make them for you.</li>
-            <li>Indicators do not predict the market, and no indicator removes the risk of loss.</li>
+            <li>Indicators describe conditions. They do not predict the market.</li>
             <li><a href="#how-to-begin">Ask Lime Signalworks how to get them</a>.</li>
           </ul>
         </div>
@@ -323,7 +326,7 @@
                 </div>
                 <div>
                   <dt>Protection</dt>
-                  <dd>A protective stop at your broker on every position; Conservative, Normal or Aggressive per-buy caps; 2% risk per trade; 6% cap on total open risk</dd>
+                  <dd>A protective stop at your broker on every position; Conservative, Normal or Aggressive per-buy caps; 2% risk per trade; 6% cap on total open risk; even share counts, at least 2; no added shares while a position is open</dd>
                 </div>
                 <div>
                   <dt>Markets</dt>
@@ -335,10 +338,9 @@
                 </div>
                 <div>
                   <dt>Try me first</dt>
-                  <dd>Free for one month in a paper (practice) account, with guided setup</dd>
+                  <dd>Free for one month, while you supervise, with guided setup</dd>
                 </div>
               </dl>
-              <p class="hero__risk">Trading involves risk of loss. I enforce your limits; I can&rsquo;t remove market risk.</p>
             </div>
             <figure class="product-shot">
               <img
@@ -368,18 +370,20 @@
           <ol class="rules-full" data-rules="full">
             <li><strong>A stop on every buy.</strong> Every buy is a limit order, never a market order, and it goes in with one protective stop held at your broker as a good-till-cancelled order, so the stop stays in place whether you&rsquo;re watching or not.</li>
             <li><strong>A cap on every buy.</strong> Conservative: up to 2 shares and $500. Normal: up to 5 shares and $1,250. Aggressive: up to 10 shares and $2,500. You pick the level, and my automatic buys always use Conservative.</li>
+            <li><strong>Even shares, at least 2.</strong> Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
+            <li><strong>No added shares while a position is open.</strong> While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
             <li><strong>A daily loss limit.</strong> If your account falls 3% from the day&rsquo;s start, I make no new buys until the next trading day.</li>
             <li><strong>A quiet open.</strong> No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
             <li><strong>A daily cap on automatic trades.</strong> At most 20 automatic orders a day, and after 3 losing automatic trades in a row, no more automatic buys that day.</li>
             <li><strong>Your list only.</strong> I buy only symbols on my approved list.</li>
             <li><strong>Exits are never blocked.</strong> None of these limits ever stops a sell, your stop, or closing everything.</li>
-            <li><strong>Practice first.</strong> I start in practice mode. Real-money orders only begin when you turn them on.</li>
+            <li><strong>Real money, when you say so.</strong> Real-money orders only begin when you turn them on.</li>
             <li><strong>Your keys stay home.</strong> With Schwab, your app key and sign-in stay in files on your own computer. With Interactive Brokers, you sign in to IB&rsquo;s own app on your computer, and I never hold your IB password.</li>
             <li><strong>Your account only.</strong> Orders go only to your own broker account.</li>
           </ol>
           <!-- 2026-11-23 (owner t2029u, reviewer feedback: "are the trading rules fixed or variable?").
                Checked against the code on both servers (Schwab main d7e8633, IB main b429892):
-               dashboard controls (account choice, risk tiers, share-price cap, practice/live, LIVE AUTO,
+               dashboard controls (account choice, risk tiers, share-price cap, real-money switch, LIVE AUTO,
                STOP ALL, FLATTEN ALL); settings-file values with built-in ceilings (stop distance 3%,
                hard max 7.5%; risk per trade 2%; total open risk 6%; daily loss 3%; 20 automatic
                orders, 3 losses in a row); constants in code (limit buy + one broker-held stop,
@@ -395,7 +399,7 @@
                   <li>Which of your brokerage accounts I trade.</li>
                   <li>The risk level for each account: Conservative, Normal or Aggressive.</li>
                   <li>A top share price for new buys, if you want one.</li>
-                  <li>Switching between practice and real money (once real money has been enabled at setup), and whether I may trade on my own. I start in practice, with automatic trading off.</li>
+                  <li>Turning real-money orders on, once that has been enabled at setup, and whether I may trade on my own. Real-money orders stay off until you turn them on, and automatic trading starts off.</li>
                   <li>STOP ALL and FLATTEN ALL, whenever you choose.</li>
                 </ul>
               </div>
@@ -417,6 +421,8 @@
                   <li>No stop is ever wider than 7.5%. If a stock&rsquo;s ordinary overnight moves would need more room than that, I don&rsquo;t buy it.</li>
                   <li>No new buys in the first 15 minutes after the open.</li>
                   <li>My automatic buys always use the Conservative cap.</li>
+                  <li>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
+                  <li>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
                   <li>No limit ever blocks a sell, your stop, or closing everything.</li>
                 </ul>
               </div>
@@ -473,9 +479,8 @@
               <p>
                 On the Trading In row you pick which brokerage account I trade (up to four), and you choose Conservative,
                 Normal or Aggressive, which caps how many shares and how many dollars each buy
-                can be. Lime Signalworks sets me up with you in practice mode first, so you watch
-                me work before any real money is involved. There is no self-serve download yet;
-                Lime Signalworks installs me with you on your computer.
+                can be. Lime Signalworks installs me with you on your computer, so you can watch
+                me work. Real-money orders begin when you turn them on.
               </p>
             </li>
             <li>
@@ -529,6 +534,14 @@
               <p>I also size each position so that, at its stop, it risks no more than 2% of the account. If the per-buy cap is tighter, the cap wins.</p>
             </li>
             <li>
+              <h3>Even shares, at least 2</h3>
+              <p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected. This is the same on Schwab and on Interactive Brokers.</p>
+            </li>
+            <li>
+              <h3>No added shares while a position is open</h3>
+              <p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed. This is the same on Schwab and on Interactive Brokers.</p>
+            </li>
+            <li>
               <h3>6% total open-risk cap</h3>
               <p>Add up the risk on everything I have open, and I won&rsquo;t let it pass 6%. I&rsquo;m gracious about many things; that isn&rsquo;t one of them.</p>
             </li>
@@ -541,49 +554,14 @@
               <p>STOP ALL turns me off and cancels pending buys, and leaves the protective stops on positions you already hold. FLATTEN ALL is separate: it closes every open position, and you type a confirmation first. Both are always yours.</p>
             </li>
             <li>
-              <h3>Practice first, so you can judge me</h3>
-              <p>In your free one-month evaluation I run in practice mode, with no live capital and no real-money orders, before a single real dollar is involved.</p>
+              <h3>Try me first, so you can judge me</h3>
+              <p>Your free month is a walkthrough on your computer, while you supervise. Real-money orders begin when you turn them on.</p>
             </li>
           </ul>
           <ul class="ticks">
             <li>I refuse a symbol without measured price history; I never give it a guessed stop.</li>
             <li>I run on your own computer. Your broker login stays with your broker.</li>
-            <li>Limits reduce how much a trade or a day can cost. They do not eliminate losses.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- E4b — follow Rosie from a phone or small tablet -->
-      <section class="section" id="phone" aria-labelledby="phone-title" data-voice="rosie">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label rule-after">Section 06</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            <h2 id="phone-title">Coming soon: me, in your pocket</h2>
-            <p>
-              I run on your own computer. Before long you&rsquo;ll be able to look in on me from
-              wherever you are, on a phone or a small tablet.
-            </p>
-          </div>
-          <ul class="guards">
-            <li>
-              <p class="flag">Coming</p>
-              <h3>See what I&rsquo;m doing</h3>
-              <p>Account, positions, stops and working orders in a layout made for a small screen.</p>
-            </li>
-            <li>
-              <p class="flag">Coming</p>
-              <h3>Stop everything from anywhere</h3>
-              <p>A STOP ALL button within reach, so you can halt me without going back to your desk.</p>
-            </li>
-            <li>
-              <p class="flag">Coming</p>
-              <h3>Private by design</h3>
-              <p>Sign-in is required, and the dashboard is not opened to the public internet.</p>
-            </li>
-          </ul>
-          <ul class="ticks">
-            <li>Phone and tablet access is being built. It is not available yet; I&rsquo;ll be worth the wait.</li>
+            <li>Limits set how much a trade or a day is allowed to cost.</li>
           </ul>
         </div>
       </section>
@@ -597,26 +575,25 @@
             <h2 id="markets-title">Stocks and ETFs, handled with style.</h2>
             <p>
               I trade stocks and ETFs through your own broker account. That is the standard
-              offering, and it is included. Options and futures, and cryptocurrency and forex,
-              are optional add-ons, each +$660. Both add-ons together are +$990, which
-              saves $330.
+              offering, and it is included. Module 2 is options and crypto ETFs. Module 3 is
+              futures and forex. Each is +$660, or both together are +$990.
             </p>
           </div>
           <ol class="roadmap">
             <li>
               <p class="flag flag--live">Standard offering</p>
               <h3>Stocks and ETFs</h3>
-              <p>Included with Rosie. During your free evaluation, I trade them in a paper (practice) account.</p>
+              <p>Included with Rosie. During the free month you watch me work, and real-money orders begin when you turn them on.</p>
             </li>
             <li>
-              <p class="flag">Optional add-on &middot; +$660</p>
-              <h3>Options and futures</h3>
-              <p>The same rules-first protection, extended to options and futures. An optional add-on, +$660. Both add-ons together are +$990, which saves $330.</p>
+              <p class="flag">Module 2 &middot; +$660</p>
+              <h3>Options and crypto ETFs</h3>
+              <p>The same rules-first protection, extended to options and crypto ETFs. You approve each options order, one contract at a time.</p>
             </li>
             <li>
-              <p class="flag">Optional add-on &middot; +$660</p>
-              <h3>Cryptocurrency and forex</h3>
-              <p>The same written rules I follow, brought to crypto and currency markets. An optional add-on, +$660. Both add-ons together are +$990, which saves $330.</p>
+              <p class="flag">Module 3 &middot; +$660</p>
+              <h3>Futures and forex</h3>
+              <p>The same written rules, brought to futures and forex.</p>
             </li>
           </ol>
         </div>
@@ -628,14 +605,11 @@
           <div class="section__head" data-voice="rosie">
             <p class="label rule-after">Section 03</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            <h2 id="evaluation-title">Judge me on paper, free for one month</h2>
+            <h2 id="evaluation-title">Judge me for yourself, free for one month</h2>
             <p>
-              Every new user starts with a free one-month evaluation in practice mode: the real
-              me, with no live capital and no real-money orders. Lime Signalworks sets it up
-              with you. With Schwab, practice mode is a dry run on your computer: I go through
-              the same checks and records, but nothing is sent to Schwab, because Schwab does not
-              give Rosie a paper-trading API. With Interactive Brokers, practice orders go to
-              IB&rsquo;s paper account and use real market prices. Whether I stay afterwards
+              Every new user starts with a free one-month walkthrough on your computer: the real
+              me, and real-money orders begin when you turn them on. Lime Signalworks sets it up
+              with you. Schwab comes first, then Interactive Brokers. Whether I stay afterwards
               is entirely your call; I&rsquo;m confident, not clingy.
             </p>
           </div>
@@ -645,16 +619,15 @@
               <p class="label">Stage one</p>
               <h3>Set up together</h3>
               <p>
-                Lime Signalworks installs me with you on your computer (there is no self-serve
-                download yet), shows you around the Operator Workstation and sets your rules in place.
+                Lime Signalworks installs me with you on your computer, shows you around the Operator Workstation and sets your rules in place.
               </p>
             </li>
             <li>
               <p class="label">Stage two</p>
               <h3>Watch me work</h3>
               <p>
-                You watch me work in practice mode. Every proposal, order, stop and journal entry
-                is there for you to see. Nothing is sent as a real-money order.
+                You watch me work. Every proposal, order, stop and journal entry
+                is there for you to see. Real-money orders begin when you turn them on.
               </p>
             </li>
             <li>
@@ -679,10 +652,10 @@
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="pricing-title">A clear price. Then I&rsquo;m yours.</h2>
             <p>
-              It starts with the free one-month paper evaluation. If you&rsquo;d like to continue,
-              stocks and ETFs &mdash; the standard offering &mdash; are $3,300 paid over 18 months,
-              and then I&rsquo;m yours to keep. Options and futures, and cryptocurrency and forex,
-              are optional add-ons, each +$660. Both add-ons together are +$990, which
+              It starts with a free month, while you supervise. If you&rsquo;d like to continue,
+              stocks and ETFs, the standard offering, are $3,300 paid over 18 months,
+              and then I&rsquo;m yours to keep. Module 2, options and crypto ETFs, and module 3,
+              futures and forex, are optional, each +$660. Both modules together are +$990, which
               saves $330. I find surprises in pricing terribly vulgar.
             </p>
           </div>
@@ -779,10 +752,8 @@
           <div class="notice" data-security-standards>
             <span class="label">Security standards</span>
             <p>
-              We design our controls around the SOC 2 Trust Services Criteria: security,
-              availability, processing integrity, confidentiality, and privacy. Access, change
-              review, backups, and incident response are written policies. Rosie has not yet
-              completed a SOC 2 audit; we will pursue one alongside our first broker partner.
+              Access, change review, backups, and incident response are written policies.
+              On request, Lime Signalworks shares a security overview and welcomes a security review.
             </p>
           </div>
           <p class="anchor-row">
@@ -799,8 +770,8 @@
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="how-to-begin-title">Put me to work</h2>
             <p>
-              Call or email Lime Signalworks today. They&rsquo;ll have me running on a paper account
-              with you and start your free one-month evaluation. I&rsquo;ll be ready when you are.
+              Call or email Lime Signalworks today. They&rsquo;ll set me up with you on your computer
+              and start your free one-month evaluation. I&rsquo;ll be ready when you are.
             </p>
           </div>
           <ol class="stages">
@@ -808,7 +779,7 @@
               <p class="label">Individuals</p>
               <h3>Set me up</h3>
               <p>
-                Lime Signalworks sets me up with you on a paper account and starts your free one-month evaluation.
+                Lime Signalworks sets me up with you on your computer and starts your free one-month evaluation.
               </p>
             </li>
             <li>
@@ -857,9 +828,7 @@
             </div>
             <div>
               <dt>Telephone</dt>
-              <dd>{{CONTACT_PHONE}}
-                <!-- 2026-11-22 (owner, t1974u): the site's one statement about results, beside the phone. -->
-                <p class="contact__risk" data-risk-disclosure>{{RISK_DISCLOSURE}}</p></dd>
+              <dd>{{CONTACT_PHONE}}</dd>
             </div>
             <div>
               <dt>Office</dt>
@@ -872,10 +841,6 @@
           </dl>
           <p class="foot__copyright">{{COPYRIGHT}}</p>
           {{LEGAL_NAV}}
-        </div>
-        <div>
-          <p class="label">Disclaimer</p>
-          <p class="foot__disclaimer" data-securities-disclaimer>{{SECURITIES_DISCLAIMER}}</p>
         </div>
       </div>
     </footer>

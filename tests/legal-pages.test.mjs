@@ -85,6 +85,7 @@ test('legal: footer links appear on every built page, including Harbor editions 
       [
         ['Privacy Policy', '/privacy/', null],
         ['Terms of Use', '/terms/', null],
+        ['About results', '/terms/#about-results', null],
       ],
       `${file} footer legal links`,
     );
@@ -116,9 +117,15 @@ test('legal: truthful product facts, no people, no profit promises, Schwab befor
 
   assert.match(terms, /educational tool/i);
   assert.match(terms, /not personalized investment advice/i);
-  assert.match(terms, /not a promise of results/i);
-  assert.match(terms, /Trading can lose money/);
+  assert.doesNotMatch(terms, /not a promise of results/i);
+  assert.doesNotMatch(terms, /Trading can lose money/);
   assert.match(terms, /You are responsible for your trades/);
+  const about = load('terms/index.html')('#about-results');
+  assert.equal(norm(about.text()), 'About results');
+  assert.equal(
+    norm(about.next('p').text()),
+    'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; Lime Signalworks offers general education and tools, not personal advice on what to buy.',
+  );
   assert.match(terms, /confirm click/);
   assert.match(terms, /Auto mode is optional/);
   assert.match(terms, /Only you can turn it on/);

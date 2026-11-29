@@ -1347,7 +1347,7 @@ html {
 
 @media (min-width: 48rem) {
   .foot__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 42rem);
     gap: var(--space-16);
   }
 }

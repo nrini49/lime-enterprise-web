@@ -20,7 +20,8 @@ const text = $('body').text().replace(/\s+/g, ' ');
 test('schwab demo: sample-data banner is the first thing in the body', () => {
   const banner = $('#demo-banner');
   assert.equal(banner.length, 1);
-  assert.ok(banner.text().includes('Demo with sample data. Paper (practice) account. Not real positions, not advice.'));
+  assert.ok(banner.text().includes('Demo with sample data. Buttons are display only; nothing connects to a broker.'));
+  assert.doesNotMatch(banner.text(), /paper|not advice/i);
   assert.equal($('body').children().first().attr('id'), 'demo-banner');
 });
 
@@ -50,7 +51,8 @@ test('schwab demo: it is the Schwab board, with sample data and no operator tool
   assert.ok(text.includes('SCHWAB · SAMPLE FEED'), 'the Schwab status chip says sample feed');
   assert.ok(!/SCHWAB CONNECTED|Schwab Live Feed/i.test(text), 'never claims a live Schwab connection');
   assert.ok(!/\bIBKR\b|Rosie IB|Interactive Brokers/.test(text), 'no IB wording on the Schwab demo');
-  assert.ok(text.includes('SAMPLE-PAPER'), 'account is labelled sample');
+  assert.ok($('.ov-value').toArray().some((el) => $(el).text().trim() === 'SAMPLE'), 'account is labelled sample');
+  assert.doesNotMatch(text, /\bpaper\b/i);
   assert.ok(!/\d{8,}/.test(text), 'no account-number-like digit runs');
   assert.ok(!/log ?out|log ?in\b|sign in/i.test(text), 'no operator login controls');
   assert.ok(!/\.env\b|token|secret|127\.0\.0\.1|localhost|github|Rechtman/i.test(html), 'no internals');
