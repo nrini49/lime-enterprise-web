@@ -150,6 +150,8 @@
               <ul class="rules-list">
                 <li>Every buy goes in with a protective stop, held at your broker.</li>
                 <li>Every buy has a share cap and a dollar cap, set by the risk level you choose.</li>
+                <li>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
+                <li>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
                 <li>If your account falls 3% from the day&rsquo;s start, I make no new buys until the next trading day.</li>
                 <li>No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
                 <li>Real-money orders only begin when you turn them on.</li>
@@ -249,6 +251,8 @@
             <div class="tile"><p class="label">Protective stop</p><p class="tile__big">3<small>% below entry</small></p><p><strong>I place a protective stop at your broker on every position.</strong> I send it together with the buy, for the same number of shares. It starts 3% below the entry price and can never be more than 7.5% below. With Interactive Brokers I may give a stock a little more room when its ordinary overnight moves are bigger, still within 7.5%. If a stock would need more room than that, I don&rsquo;t buy it. If you sell part of a position, I put the stop back on the shares you still hold, at the same price.</p><p class="tile__src">Source: my written protection rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Per-buy caps</p><p class="tile__big">2 / $500</p><p>You choose Conservative, Normal or Aggressive. Conservative allows up to 2 shares and $500 per buy; Normal 5 shares and $1,250; Aggressive 10 shares and $2,500. Automatic buys, if you turn them on, always use the Conservative cap. These sit on top of the 2% and 6% limits; whichever is tighter wins.</p><p class="tile__src">Source: my written risk-choice rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Risk per trade</p><p class="tile__big">2<small>% of equity</small></p><p>I also size every position so that, if its stop is reached, the loss <em>at the stop price</em> is no more than 2% of the account. A fast market can still fill below the stop; I won't pretend otherwise.</p><p class="tile__src">Source: my written sizing rules</p></div>
+            <div class="tile"><p class="label">Even shares</p><p class="tile__big">2<small> at least</small></p><p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
+            <div class="tile"><p class="label">Open position</p><p class="tile__big">No add</p><p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Total open risk</p><p class="tile__big">6<small>% of equity</small></p><p><strong>Every order I send passes the same safety checks first.</strong> Everything I have open, plus anything pending, may put no more than 6% of the account at risk. An order that would go over is refused, politely and absolutely.</p><p class="tile__src">Source: my written risk limits</p></div>
             <div class="tile"><p class="label">Trailing stops</p><p class="tile__big">Off</p><p>A trailing stop follows the price up and sells when it turns back. I don&rsquo;t use them: your protective stop does not follow the price. A position closes when you approve one of my exit proposals, when I sell it on my own, which I do only if you have turned on automatic trading, when you close it yourself, or when the stop is reached.</p><p class="tile__src">Source: my written protection rules, checked by an automated test</p></div>
             <div class="tile"><p class="label">Automated tests</p><p class="tile__big">Checked</p><p>My rules are checked by an automated test suite before a change is shipped. I don't print a dated scoreboard here, because a stale date would be a poor receipt.</p><p class="tile__src">Source: the Lime Signalworks automated test suite</p></div>
@@ -322,7 +326,7 @@
                 </div>
                 <div>
                   <dt>Protection</dt>
-                  <dd>A protective stop at your broker on every position; Conservative, Normal or Aggressive per-buy caps; 2% risk per trade; 6% cap on total open risk</dd>
+                  <dd>A protective stop at your broker on every position; Conservative, Normal or Aggressive per-buy caps; 2% risk per trade; 6% cap on total open risk; even share counts, at least 2; no added shares while a position is open</dd>
                 </div>
                 <div>
                   <dt>Markets</dt>
@@ -366,6 +370,8 @@
           <ol class="rules-full" data-rules="full">
             <li><strong>A stop on every buy.</strong> Every buy is a limit order, never a market order, and it goes in with one protective stop held at your broker as a good-till-cancelled order, so the stop stays in place whether you&rsquo;re watching or not.</li>
             <li><strong>A cap on every buy.</strong> Conservative: up to 2 shares and $500. Normal: up to 5 shares and $1,250. Aggressive: up to 10 shares and $2,500. You pick the level, and my automatic buys always use Conservative.</li>
+            <li><strong>Even shares, at least 2.</strong> Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
+            <li><strong>No added shares while a position is open.</strong> While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
             <li><strong>A daily loss limit.</strong> If your account falls 3% from the day&rsquo;s start, I make no new buys until the next trading day.</li>
             <li><strong>A quiet open.</strong> No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
             <li><strong>A daily cap on automatic trades.</strong> At most 20 automatic orders a day, and after 3 losing automatic trades in a row, no more automatic buys that day.</li>
@@ -415,6 +421,8 @@
                   <li>No stop is ever wider than 7.5%. If a stock&rsquo;s ordinary overnight moves would need more room than that, I don&rsquo;t buy it.</li>
                   <li>No new buys in the first 15 minutes after the open.</li>
                   <li>My automatic buys always use the Conservative cap.</li>
+                  <li>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
+                  <li>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
                   <li>No limit ever blocks a sell, your stop, or closing everything.</li>
                 </ul>
               </div>
@@ -524,6 +532,14 @@
             <li>
               <h3>2% risk per trade</h3>
               <p>I also size each position so that, at its stop, it risks no more than 2% of the account. If the per-buy cap is tighter, the cap wins.</p>
+            </li>
+            <li>
+              <h3>Even shares, at least 2</h3>
+              <p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected. This is the same on Schwab and on Interactive Brokers.</p>
+            </li>
+            <li>
+              <h3>No added shares while a position is open</h3>
+              <p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed. This is the same on Schwab and on Interactive Brokers.</p>
             </li>
             <li>
               <h3>6% total open-risk cap</h3>

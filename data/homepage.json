@@ -374,7 +374,7 @@
     "includes": [
       "Rosie, the trading operator, installed on your computer.",
       "A broker-held protective stop on every position.",
-      "Built-in risk limits: Conservative, Normal and Aggressive per-buy caps (2 shares / $500, 5 / $1,250, 10 / $2,500), automatic buys at the Conservative cap, 2% per trade, 6% total open risk, and a daily loss limit.",
+      "Built-in risk limits: Conservative, Normal and Aggressive per-buy caps (2 shares / $500, 5 / $1,250, 10 / $2,500), automatic buys at the Conservative cap, 2% per trade, 6% total open risk, and a daily loss limit. Every buy is an even number of shares, at least 2, and I don't add shares of a symbol while that position is open.",
       "The daily market situation report.",
       "Guided setup and support."
     ],

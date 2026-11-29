@@ -1267,15 +1267,25 @@ test('wording: "rule-based" appears exactly once on the whole site, in Rosie\'s 
 // 2026-11-22 (owner, t1985u/t1986u): a short "Rosie's rules" list on Home, right after her
 // intro, linking to the full list on How Rosie Works. Every line was checked against the
 // code on both servers (Schwab main d7e8633, IB main b429892); guardrails only.
-test('rules: Home shows 5-6 one-line rules right after the intro, linking to the full list', () => {
+const EVEN_SHARES =
+  "Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.";
+const NO_ADD =
+  "While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.";
+
+test('rules: Home shows the short rules plus even shares and no added shares, linking to the full list', () => {
   const home = cheerio.load(readPage('index.html'));
   const intro = home('#opening [data-rosie-intro]');
   const card = intro.next();
   assert.equal(card.attr('data-rules'), 'home', 'the rules card comes right after Rosie\'s intro');
   assert.equal(card.attr('data-voice'), 'rosie');
   const lines = card.find('.rules-list > li').map((_, el) => norm(home(el).text())).get();
-  assert.ok(lines.length >= 5 && lines.length <= 6, `5 or 6 rules on Home, got ${lines.length}`);
-  for (const l of lines) assert.ok(l.split(/\s+/).length <= 20, `one short line each: "${l}"`);
+  assert.equal(lines.length, 8, `8 rules on Home, got ${lines.length}`);
+  assert.ok(lines.includes(EVEN_SHARES), 'home lists the even-share rule');
+  assert.ok(lines.includes(NO_ADD), 'home lists the no-added-shares rule');
+  for (const l of lines) {
+    if (l === EVEN_SHARES || l === NO_ADD) continue;
+    assert.ok(l.split(/\s+/).length <= 20, `one short line each: "${l}"`);
+  }
   const more = card.find('a[href="/how-rosie-works/#rules"]');
   assert.equal(more.length, 1, 'a "See all the rules" link to How Rosie Works');
   // 2026-11-23 (owner t2029u): the link also says the full list shows which rules you can change.
@@ -1283,7 +1293,14 @@ test('rules: Home shows 5-6 one-line rules right after the intro, linking to the
   assert.equal(more.attr('target'), undefined, 'a link between the site\'s own pages opens in the same window');
   const how = cheerio.load(readPage('how-rosie-works/index.html'));
   const full = how('section#rules [data-rules="full"] > li');
-  assert.ok(full.length >= 8 && full.length <= 10, `8 to 10 rules on How Rosie Works, got ${full.length}`);
+  assert.equal(full.length, 12, `12 rules on How Rosie Works, got ${full.length}`);
+  const howText = norm(how('main').text());
+  assert.ok(howText.includes(EVEN_SHARES), 'How Rosie Works states the even-share rule');
+  assert.ok(howText.includes(NO_ADD), 'How Rosie Works states the no-added-shares rule');
+  assert.match(norm(how('#protection').text()), /same on Schwab and on Interactive Brokers/);
+  assert.match(norm(how('#evidence').text()), /on both Schwab and Interactive Brokers/);
+  assert.match(howText, /2% risk per trade/);
+  assert.doesNotMatch(`${norm(home('main').text())} ${howText}`, /first target|sell half|averaging down/i);
   // Every Home rule also appears, word for word, in the full list.
   const fullText = norm(how('section#rules').text());
   // 2026-11-23 (owner t2029u): the full list says which rules the operator sets, which are set
