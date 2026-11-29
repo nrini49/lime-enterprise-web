@@ -102,7 +102,7 @@
           <ul class="hooks" data-hooks>
             <li><a class="hook" href="#how-it-works"><span class="hook__n">01 · Three steps</span><strong class="hook__title">You set the rules. I watch, and I propose. You supervise.</strong></a></li>
             <li><a class="hook" href="#protection"><span class="hook__n">02 · Protection</span><strong class="hook__title">A protective stop on every position</strong><span class="hook__text">It lives at your broker, so it keeps working even with your computer switched off.</span></a></li>
-            <li><a class="hook" href="#evidence"><span class="hook__n">03 · Risk limits</span><strong class="hook__title">2% risk per trade · 6% total open-risk cap</strong><span class="hook__text">An order that would go over is refused, politely and absolutely.</span></a></li>
+            <li><a class="hook" href="#evidence"><span class="hook__n">03 · Risk limits</span><strong class="hook__title">Risk per trade follows the season</strong><span class="hook__text">Rosie sizes each trade by season, from 1.5% in Conservative mode to 3.5% in Aggressive, and moves to Conservative on her own when markets turn rough.</span></a></li>
             <li><a class="hook" href="#protection"><span class="hook__n">04 · Always yours</span><strong class="hook__title">STOP ALL and FLATTEN ALL</strong><span class="hook__text">STOP ALL halts me and cancels pending buys, and leaves the protective stops in place.</span></a></li>
             <li><a class="hook" href="#indicators"><span class="hook__n">05 · Indicators</span><strong class="hook__title">Five TradingView indicators</strong><span class="hook__text">They work on their own, on your TradingView chart, no Rosie required.</span></a></li>
             <li><a class="hook" href="/#evaluation"><span class="hook__n">06 · Try me first</span><strong class="hook__title">Try me first, so you can judge me</strong><span class="hook__text">Free for one month, while you supervise.</span></a></li>
@@ -171,7 +171,7 @@
             <li><strong>A cap on every buy.</strong> Conservative: up to 2 shares and $500. Normal: up to 5 shares and $1,250. Aggressive: up to 10 shares and $2,500. You pick the level, and my automatic buys always use Conservative.</li>
             <li><strong>Even shares, at least 2.</strong> Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
             <li><strong>No added shares while a position is open.</strong> While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
-            <li><strong>A daily loss limit.</strong> If your account falls 3% from the day&rsquo;s start, I make no new buys until the next trading day.</li>
+            <li><strong>A daily stop.</strong> My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive. When it is reached, I make no new buys until the next trading day.</li>
             <li><strong>A quiet open.</strong> No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
             <li><strong>A daily cap on automatic trades.</strong> At most 20 automatic orders a day, and after 3 losing automatic trades in a row, no more automatic buys that day.</li>
             <li><strong>Your list only.</strong> I buy only symbols on my approved list.</li>
@@ -184,7 +184,7 @@
                Checked against the code on both servers (Schwab main d7e8633, IB main b429892):
                dashboard controls (account choice, risk tiers, share-price cap, real-money switch, LIVE AUTO,
                STOP ALL, FLATTEN ALL); settings-file values with built-in ceilings (stop distance 3%,
-               hard max 7.5%; risk per trade 2%; total open risk 6%; daily loss 3%; 20 automatic
+               hard max 7.5%; seasonal risk per trade 1.5% / 2.5% / 3.5%; total open risk 4.5% / 7.5% / 10.5%; daily stop 2.5% / 3.5% / 5%; 20 automatic
                orders, 3 losses in a row); constants in code (limit buy + one broker-held stop,
                7.5% ceiling and refusal, 15-minute open skip, Conservative cap for automatic buys,
                exits never blocked). Citations are in PR #30. -->
@@ -196,7 +196,7 @@
                 <h4>You set these on my Workstation, any time</h4>
                 <ul>
                   <li>Which of your brokerage accounts I trade.</li>
-                  <li>The risk level for each account: Conservative, Normal or Aggressive.</li>
+                  <li>The risk level for each account: Conservative, Normal, or Aggressive. Risk per trade follows the season: 1.5%, 2.5%, and 3.5%. The daily stop is 2.5%, 3.5%, and 5%. Total open risk is 4.5%, 7.5%, and 10.5%.</li>
                   <li>A top share price for new buys, if you want one.</li>
                   <li>Turning real-money orders on, once that has been enabled at setup, and whether I may trade on my own. Real-money orders stay off until you turn them on, and automatic trading starts off.</li>
                   <li>STOP ALL and FLATTEN ALL, whenever you choose.</li>
@@ -207,9 +207,6 @@
                 <p>These live in a settings file on your computer, not on the dashboard. Each one has a starting value and a built-in limit, and changing one means editing that file and restarting me.</p>
                 <ul>
                   <li>How far below the buy price your protective stop sits: 3% to start, and never more than 7.5%.</li>
-                  <li>Risk per trade: 2% of the account to start.</li>
-                  <li>Total open risk: 6% of the account to start.</li>
-                  <li>Daily loss limit: 3% to start.</li>
                   <li>Automatic trades: at most 20 a day and a pause after 3 losses in a row, to start.</li>
                 </ul>
               </div>
@@ -219,6 +216,7 @@
                   <li>Every buy is a limit order with one protective stop held at your broker.</li>
                   <li>No stop is ever wider than 7.5%. If a stock&rsquo;s ordinary overnight moves would need more room than that, I don&rsquo;t buy it.</li>
                   <li>No new buys in the first 15 minutes after the open.</li>
+                  <li>When SPY is below its 200-day average, or VIX is above 25, I move to Conservative on my own. You can always choose the mode yourself.</li>
                   <li>My automatic buys always use the Conservative cap.</li>
                   <li>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
                   <li>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
@@ -348,7 +346,7 @@
                 </div>
                 <div>
                   <dt>Protection</dt>
-                  <dd>A protective stop at your broker on every position; Conservative, Normal or Aggressive per-buy caps; 2% risk per trade; 6% cap on total open risk; even share counts, at least 2; no added shares while a position is open</dd>
+                  <dd>A protective stop at your broker on every position; Conservative, Normal or Aggressive per-buy caps; risk per trade of 1.5%, 2.5%, or 3.5% by season; daily stop of 2.5%, 3.5%, or 5%; total open risk of 4.5%, 7.5%, or 10.5%; even share counts, at least 2; no added shares while a position is open</dd>
                 </div>
                 <div>
                   <dt>Markets</dt>
@@ -450,8 +448,42 @@
               <p>Each buy is capped by the choice you set: Conservative 2 shares and $500, Normal 5 shares and $1,250, Aggressive 10 shares and $2,500. Automatic buys always use the Conservative cap.</p>
             </li>
             <li>
-              <h3>2% risk per trade</h3>
-              <p>I also size each position so that, at its stop, it risks no more than 2% of the account. If the per-buy cap is tighter, the cap wins.</p>
+              <h3>Risk per trade follows the season</h3>
+              <p>Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. The daily stop is 2.5%, 3.5%, and 5%. Total open risk is 4.5%, 7.5%, and 10.5%. If the per-buy cap is tighter, the cap wins.</p>
+              <div class="table-wrap">
+                <table class="data-table" data-risk-modes>
+                  <caption class="sr-only">Seasonal risk limits</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Mode</th>
+                      <th scope="col">Risk per trade</th>
+                      <th scope="col">Daily stop</th>
+                      <th scope="col">Total open risk</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Conservative</th>
+                      <td>1.5%</td>
+                      <td>2.5%</td>
+                      <td>4.5%</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Normal</th>
+                      <td>2.5%</td>
+                      <td>3.5%</td>
+                      <td>7.5%</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Aggressive</th>
+                      <td>3.5%</td>
+                      <td>5%</td>
+                      <td>10.5%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>When SPY is below its 200-day average, or VIX is above 25, I move to Conservative on my own. You can always choose the mode yourself.</p>
             </li>
             <li>
               <h3>Even shares, at least 2</h3>
@@ -462,12 +494,8 @@
               <p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed. This is the same on Schwab and on Interactive Brokers.</p>
             </li>
             <li>
-              <h3>6% total open-risk cap</h3>
-              <p>Add up the risk on everything I have open, and I won&rsquo;t let it pass 6%. I&rsquo;m gracious about many things; that isn&rsquo;t one of them.</p>
-            </li>
-            <li>
-              <h3>Daily loss limit and kill switch</h3>
-              <p>When the day’s loss limit is reached, I stop opening new trades for the day. No chasing.</p>
+              <h3>Daily stop</h3>
+              <p>My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive. When it is reached, I stop opening new trades for the day. No chasing.</p>
             </li>
             <li>
               <h3>STOP ALL and FLATTEN ALL</h3>
@@ -553,14 +581,48 @@
           <h3 class="evidence__sub">A beauty in digits: the rules every order has to pass</h3>
           <div class="tiles">
             <div class="tile"><p class="label">Protective stop</p><p class="tile__big">3<small>% below entry</small></p><p><strong>I place a protective stop at your broker on every position.</strong> I send it together with the buy, for the same number of shares. It starts 3% below the entry price and can never be more than 7.5% below. With Interactive Brokers I may give a stock a little more room when its ordinary overnight moves are bigger, still within 7.5%. If a stock would need more room than that, I don&rsquo;t buy it. If you sell part of a position, I put the stop back on the shares you still hold, at the same price.</p><p class="tile__src">Source: my written protection rules, on both Schwab and Interactive Brokers</p></div>
-            <div class="tile"><p class="label">Per-buy caps</p><p class="tile__big">2 / $500</p><p>You choose Conservative, Normal or Aggressive. Conservative allows up to 2 shares and $500 per buy; Normal 5 shares and $1,250; Aggressive 10 shares and $2,500. Automatic buys, if you turn them on, always use the Conservative cap. These sit on top of the 2% and 6% limits; whichever is tighter wins.</p><p class="tile__src">Source: my written risk-choice rules, on both Schwab and Interactive Brokers</p></div>
-            <div class="tile"><p class="label">Risk per trade</p><p class="tile__big">2<small>% of equity</small></p><p>I also size every position so that, if its stop is reached, the loss <em>at the stop price</em> is no more than 2% of the account. A fast market can still fill below the stop; I won't pretend otherwise.</p><p class="tile__src">Source: my written sizing rules</p></div>
+            <div class="tile"><p class="label">Per-buy caps</p><p class="tile__big">2 / $500</p><p>You choose Conservative, Normal or Aggressive. Conservative allows up to 2 shares and $500 per buy; Normal 5 shares and $1,250; Aggressive 10 shares and $2,500. Automatic buys, if you turn them on, always use the Conservative cap. These sit on top of the seasonal risk limits; whichever is tighter wins.</p><p class="tile__src">Source: my written risk-choice rules, on both Schwab and Interactive Brokers</p></div>
+            <div class="tile"><p class="label">Risk per trade</p><p class="tile__big">1.5–3.5<small>% of equity</small></p><p>Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. If the per-buy cap is tighter, the cap wins.</p><p class="tile__src">Source: my written sizing rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Even shares</p><p class="tile__big">2<small> at least</small></p><p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Open position</p><p class="tile__big">No add</p><p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
-            <div class="tile"><p class="label">Total open risk</p><p class="tile__big">6<small>% of equity</small></p><p><strong>Every order I send passes the same safety checks first.</strong> Everything I have open, plus anything pending, may put no more than 6% of the account at risk. An order that would go over is refused, politely and absolutely.</p><p class="tile__src">Source: my written risk limits</p></div>
+            <div class="tile"><p class="label">Total open risk</p><p class="tile__big">4.5–10.5<small>% of equity</small></p><p><strong>Every order I send passes the same safety checks first.</strong> Total open risk follows the season: Conservative 4.5%, Normal 7.5%, Aggressive 10.5%. An order that would go over is refused, politely and absolutely.</p><p class="tile__src">Source: my written risk limits, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Trailing stops</p><p class="tile__big">Off</p><p>A trailing stop follows the price up and sells when it turns back. I don&rsquo;t use them: your protective stop does not follow the price. A position closes when you approve one of my exit proposals, when I sell it on my own, which I do only if you have turned on automatic trading, when you close it yourself, or when the stop is reached.</p><p class="tile__src">Source: my written protection rules, checked by an automated test</p></div>
             <div class="tile"><p class="label">Automated tests</p><p class="tile__big">Checked</p><p>My rules are checked by an automated test suite before a change is shipped. I don't print a dated scoreboard here, because a stale date would be a poor receipt.</p><p class="tile__src">Source: the Lime Signalworks automated test suite</p></div>
           </div>
+          <div class="table-wrap">
+            <table class="data-table" data-risk-modes>
+              <caption class="sr-only">Seasonal risk limits</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mode</th>
+                  <th scope="col">Risk per trade</th>
+                  <th scope="col">Daily stop</th>
+                  <th scope="col">Total open risk</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Conservative</th>
+                  <td>1.5%</td>
+                  <td>2.5%</td>
+                  <td>4.5%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Normal</th>
+                  <td>2.5%</td>
+                  <td>3.5%</td>
+                  <td>7.5%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Aggressive</th>
+                  <td>3.5%</td>
+                  <td>5%</td>
+                  <td>10.5%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>When SPY is below its 200-day average, or VIX is above 25, I move to Conservative on my own. You can always choose the mode yourself.</p>
         </div>
       </section>
 
