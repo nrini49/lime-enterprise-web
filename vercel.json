@@ -119,6 +119,11 @@
       "permanent": true
     },
     {
+      "source": "/harbor",
+      "destination": "/harbor-now/",
+      "permanent": true
+    },
+    {
       "source": "/data/harbor/:path*",
       "destination": "/harbor-now/",
       "permanent": false

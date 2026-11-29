@@ -291,6 +291,12 @@ test('vercel: /harbor-now is served here, /daily-alerts still redirects, raw dat
   const v = JSON.parse(readFileSync(path.join(root, 'vercel.json'), 'utf8'));
   const sources = v.redirects.map((r) => r.source);
   assert.ok(!sources.some((s) => s.startsWith('/harbor-now')), 'no /harbor-now redirect');
+  const short = v.redirects.find((r) => r.source === '/harbor');
+  assert.deepEqual(
+    short && { destination: short.destination, permanent: short.permanent },
+    { destination: '/harbor-now/', permanent: true },
+    '/harbor and /harbor/ redirect to Harbor Now',
+  );
   assert.ok(sources.includes('/daily-alerts'), '/daily-alerts behaviour unchanged');
   const data = v.redirects.find((r) => r.source === '/data/harbor/:path*');
   assert.ok(data, 'the unfiltered source JSON is not served from this site');
