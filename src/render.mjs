@@ -391,7 +391,7 @@ function renderBlog(posts) {
     ? `<ul class="blog-list" data-blog-posts>${ordered.map(item).join('')}
           </ul>`
     : `<div class="blog-empty" data-blog-empty>
-            <p class="blog-empty__lead">Posts are coming soon.</p>
+            <p class="blog-empty__lead">No posts yet.</p>
             <p>Experiences, Tech Tips and comments will appear here as they are written.
               Until then, you can <a href="#contact">call or email Lime Signalworks</a>.</p>
           </div>`;
@@ -429,7 +429,7 @@ function renderLegal(page, updated) {
   const sections = page.sections
     .map(
       (s) => `
-            <h2>${esc(s.heading)}</h2>
+            <h2${s.id ? ` id="${esc(s.id)}"` : ''}>${esc(s.heading)}</h2>
             ${s.paragraphs.map((para) => `<p>${esc(para)}</p>`).join('\n            ')}`,
     )
     .join('');
@@ -535,8 +535,6 @@ async function main() {
     .replaceAll('{{START_CARDS}}', renderCards(startCards))
     .replaceAll('{{PROS}}', renderPros(pros, sectionOrder))
     .replaceAll('{{INDICATORS}}', renderIndicators(indicators))
-    .replaceAll('{{SECURITIES_DISCLAIMER}}', esc(canonical.securitiesDisclaimer))
-    .replaceAll('{{RISK_DISCLOSURE}}', esc(canonical.riskDisclosure))
     .replaceAll('{{COPYRIGHT}}', esc(canonical.copyright))
     .replaceAll('{{LEGAL_NAV}}', legalNav());
 

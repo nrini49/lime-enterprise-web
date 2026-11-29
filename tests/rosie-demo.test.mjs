@@ -20,7 +20,7 @@ test('demo: sample-data banner is the first thing in the body', () => {
   const banner = $('#demo-banner');
   assert.equal(banner.length, 1);
   assert.ok(
-    banner.text().includes('Demo with sample data. Paper (practice) account. Not real positions, not advice.'),
+    banner.text().includes('Demo with sample data. Buttons are display only; nothing connects to a broker.'),
   );
   assert.equal($('body').children().first().attr('id'), 'demo-banner');
 });
@@ -49,7 +49,8 @@ test('demo: every control is inert', () => {
 
 test('demo: no real account data and no operator login', () => {
   assert.ok(!/DUO\d+|U\d{6,}/.test(html), 'no IB account number');
-  assert.ok(text.includes('SAMPLE-PAPER'), 'account is labelled sample');
+  assert.ok(text.includes('SAMPLE'), 'account is labelled sample');
+  assert.doesNotMatch(text, /\bpaper\b/i);
   assert.ok(!/log ?out|log ?in|password/i.test(text), 'no operator login controls');
   assert.ok(!/\.env\b|token|secret|127\.0\.0\.1|localhost|github/i.test(html), 'no internals');
 });

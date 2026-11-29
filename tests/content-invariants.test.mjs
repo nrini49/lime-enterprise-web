@@ -45,17 +45,17 @@ const LEADERSHIP_URL = 'https://signals.limesignalworks.com';
 const LIBRARY_URL = 'https://leadership.limesignalworks.com';
 const DEMO_LABEL = 'Open the Rosie demo';
 const DEMO_DISCLOSURE =
-  'Sample data in a paper (practice) account. No broker connection, no real orders, and nothing here is advice.';
+  'Demo with sample data. Buttons are display only; nothing connects to a broker.';
 const DEMO_ASK =
   "If you'd like the full demo, just ask. We'll set you up with the whole thing, for free, no strings attached.";
 const CONTACT_EMAIL = 'contact@limesignalworks.com';
 const CONTACT_TEL_HREF = 'tel:+13802000288';
 const CONTACT_PHONE_DISPLAY = '+1 380-200-0288';
 const CONTACT_ADDRESS = '2722 Erie Ave, Suite 219, Cincinnati, OH 45208';
-const SECURITIES_DISCLAIMER =
-  'Lime Signalworks provides educational tools and analysis, not personalized investment ' +
-  'advice. Securities trading involves risk of loss. Your decisions and results are your own. ' +
-  'Nothing here is an offer to sell or a solicitation to buy any security.';
+const HOME_DESCRIPTION =
+  'Rosie Keelwise is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every position, while you supervise. Try her free for one month.';
+const ABOUT_RESULTS =
+  'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; Lime Signalworks offers general education and tools, not personal advice on what to buy.';
 
 /**
  * Terms that must never appear in rendered output or metadata. The first block is the
@@ -264,8 +264,10 @@ test('data: canonical strings are the exact approved wording', () => {
   for (const retired of ['leadershipUrl', 'leadershipLabel', 'libraryUrl', 'libraryLabel']) {
     assert.equal(canonical[retired], undefined, `${retired} is retired: the sister-site buttons are gone`);
   }
-  assert.equal(canonical.securitiesDisclaimer, SECURITIES_DISCLAIMER);
+  assert.equal(canonical.securitiesDisclaimer, undefined, 'the footer disclaimer block is retired');
+  assert.equal(canonical.riskDisclosure, undefined, 'the repeated results line is retired');
   assert.equal(canonical.evaluationTerm, "one month");
+  assert.equal(data.pages.find((p) => p.id === 'home').description, HOME_DESCRIPTION);
 });
 
 test('data: the section order and the page each section sits on', () => {
@@ -286,7 +288,6 @@ test('data: the section order and the page each section sits on', () => {
       ['how-rosie-works', 'how-it-works'],
       ['how-rosie-works', 'demo'],
       ['how-rosie-works', 'markets'],
-      ['how-rosie-works', 'phone'],
       ['how-rosie-works', 'pros'],
       ['how-rosie-works', 'protection'],
       ['how-rosie-works', 'commitments'],
@@ -316,9 +317,9 @@ test('data: prices are the locked figures (2026-11-26)', () => {
       ['Rosie, paid over 18 months', '$3,300'],
       ['Monthly payment, months 1 to 18', '$183.33'],
       ['Maintenance from month 19', '$330/year'],
-      ['Options and futures add-on', '+$660'],
-      ['Cryptocurrency and forex add-on', '+$660'],
-      ['Both add-ons together (save $330)', '+$990'],
+      ['Module 2, options and crypto ETFs', '+$660'],
+      ['Module 3, futures and forex', '+$660'],
+      ['Both modules together (save $330)', '+$990'],
     ],
   );
 });
@@ -491,26 +492,25 @@ test('dom: the demo is never presented as open, anonymous, or guaranteed to work
   for (const claim of FORBIDDEN_ACCESS_CLAIMS) {
     assert.ok(!haystack.includes(claim), `false access claim about the demo: "${claim}"`);
   }
-  // The demo stays labelled: sample data, a paper account, no real orders, not advice.
+  // The demo stays labelled: sample data, display-only buttons, no broker connection.
   for (const fact of [
-    'sample data',
-    'paper (practice) account',
-    'no broker connection',
-    'no real orders',
-    'nothing here is advice',
+    'demo with sample data',
+    'buttons are display only',
+    'nothing connects to a broker',
   ]) {
     assert.ok(haystack.includes(fact), `disclosure fact lost: "${fact}"`);
   }
+  assert.doesNotMatch(haystack, /paper|not advice|practice account/i);
 });
 
 /* ---------- evaluation, pricing, SPY boundary, signup ---------- */
 
-test('dom: the evaluation is stated as one month, paper only, no live capital', () => {
+test('dom: the evaluation is a free one-month walkthrough, with real-money orders when you turn them on', () => {
   const text = visibleText();
-  assert.ok(/free one-month evaluation/i.test(text), 'the one-month term is stated plainly');
-  assert.ok(/paper account/i.test(text), 'the evaluation runs on a paper account');
-  assert.ok(/no live capital/i.test(text), 'the no-live-capital boundary is stated');
-  assert.ok(/no real-money orders|no real orders/i.test(text), 'no real-money orders is stated');
+  assert.ok(/free one-month/i.test(text), 'the one-month term is stated plainly');
+  assert.ok(/walkthrough on your computer/i.test(text), 'the evaluation is a walkthrough on the customer computer');
+  assert.ok(/real-money orders begin when you turn them on/i.test(text), 'real-money orders begin when the customer turns them on');
+  assert.doesNotMatch(text, /paper|practice mode|dry run|paper-trading api|no live capital/i);
 });
 
 test('dom: prices carry no online purchase path or purchase control', () => {
@@ -672,20 +672,22 @@ test('dom: the tour button is in the opening and the demo, from the one video co
   assert.equal($('a[data-video="harbor-how-to"]').length, 0);
 });
 
-test('dom: the opening names the two brokers in Rosie\'s voice, paper during the evaluation', () => {
+test('dom: the opening names the two brokers in Rosie\'s voice, Schwab first, then a supervised walkthrough', () => {
   const note = $('#opening [data-brokers]');
   assert.equal(note.length, 1);
   assert.equal(note.attr('data-voice'), 'rosie');
   const text = norm(note.text());
   assert.match(text, /Interactive Brokers/);
   assert.match(text, /Schwab/);
+  assert.ok(text.toLowerCase().indexOf('schwab') < text.toLowerCase().indexOf('interactive brokers'), 'Schwab is named first');
   assert.ok(
     text.includes(
       'I connect only to brokers that hand customers a real, public trading API, so your software can place its own orders.',
     ),
   );
-  assert.match(text, /paper \(practice\) account/);
-  for (const other of [/tastytrade/i, /tradestation/i, /webull/i, /alpaca/i, /next on my list/i, /\bbeta\b/i, /coming soon/i]) {
+  assert.match(text, /walk you through Rosie on your computer, with Schwab first and Interactive Brokers next/);
+  assert.match(text, /Real-money orders begin when you turn them on/);
+  for (const other of [/tastytrade/i, /tradestation/i, /webull/i, /alpaca/i, /next on my list/i, /\bbeta\b/i, /coming soon/i, /paper/i, /practice mode/i, /dry run/i]) {
     assert.doesNotMatch(text, other);
   }
   assert.doesNotMatch(visibleText() + ' ' + metadataText(), /tastytrade|tradestation|webull|alpaca/i);
@@ -712,9 +714,8 @@ test('dom: the header carries the lighthouse logo left and Rosie\'s portrait rig
 const ROSIE_INTRO =
   "Hi, I'm Rosie Keelwise, a rule-based trading assistant. I help you place trades under the risk rules you set, and I attach one " +
   'broker-held stop to every buy. This guide walks you through your first days with me, in plain ' +
-  'language. Nothing here is a recommendation to buy or sell anything.';
-// 2026-11-22 (owner, t1974u): ", and I never promise a result" was dropped from the intro; the
-// site's one statement about results sits beside the telephone number in the footer.
+  'language.';
+// The introduction ends at "in plain language." The one results note lives on Terms.
 
 test('naming: "Rosie Keelwise" introduces her once up top; "Rosie" after that', () => {
   assert.match($('title').text(), /Rosie Keelwise/);
@@ -749,39 +750,26 @@ test('dom: the Signals and LIME Leadership sister-site buttons are gone, with no
 
 /* ---------- footer ---------- */
 
-test('dom: the footer carries the exact securities disclaimer', () => {
-  const disclaimer = $('[data-securities-disclaimer]');
-  assert.equal(disclaimer.length, 1);
-  assert.equal(norm(disclaimer.text()), SECURITIES_DISCLAIMER);
-  assert.equal(disclaimer.closest('footer').length, 1, 'the disclaimer sits in the footer');
-});
-
-/* ---------- risk disclosure and roadmap honesty (2026-10-26 rewrite) ---------- */
-
-// 2026-11-22 (owner, t1974u): ONE statement about results, beside the telephone number. Every
-// other no-promise / no-guarantee line was removed because repeating it broadcasts doubt.
-const RISK_DISCLOSURE =
-  'Rosie is a tool for disciplined trading, not a promise of results. Trading involves risk, ' +
-  'including loss of money.';
-
-test('dom: the footer carries the plain risk disclosure', () => {
-  assert.equal(canonical.riskDisclosure, RISK_DISCLOSURE);
-  const el = $('[data-risk-disclosure]');
-  assert.equal(el.length, 1);
-  assert.equal(norm(el.text()), RISK_DISCLOSURE);
-  assert.equal(el.closest('footer').length, 1, 'the risk disclosure sits in the footer');
-  assert.equal(el.closest('dd').find('[data-contact-phone]').length, 1, 'it sits beside the telephone number');
-  const text = visibleText().replace(RISK_DISCLOSURE, '');
-  for (const re of [/promise of (results|profit)/i, /never promise/i, /can't promise/i, /guarantee (profits|future)/i, /do not predict future/i]) {
-    assert.doesNotMatch(text, re, 'no other no-promise or no-guarantee line repeats it');
+test('dom: the footer links quietly to About results and drops the disclaimer blocks', () => {
+  assert.equal($('[data-securities-disclaimer]').length, 0);
+  assert.equal($('[data-risk-disclosure]').length, 0);
+  assert.equal($('.contact__risk').length, 0);
+  assert.equal($('footer .label').filter((_, el) => norm($(el).text()) === 'Disclaimer').length, 0);
+  const link = $('footer .foot__legal a[href="/terms/#about-results"]');
+  assert.equal(link.length, 1);
+  assert.equal(norm(link.text()), 'About results');
+  const text = visibleText();
+  for (const re of [/not a promise/i, /no promise/i, /promise of (results|profit)/i, /never promise/i, /can't promise/i, /guarantee (profits|future)/i, /risk of loss/i]) {
+    assert.doesNotMatch(text, re, 'marketing pages leave results to the About results note');
   }
 });
 
-// 2026-11-26 (owner t2476u–t2479u): stocks and ETFs are the standard offering, included;
-// options and futures, and cryptocurrency and forex, are optional add-ons at +$660 each;
-// both add-ons together are +$990, which saves $330.
-// Do not label those modules "Coming" or "Not live yet" (no "in development" wording either).
-test('dom: stocks and ETFs are the standard offering; other modules are optional add-ons at +$660', () => {
+/* ---------- module wording (2026-11-29) ---------- */
+
+// Stocks and ETFs are the standard offering and already trade live.
+// Module 2 (options and crypto ETFs) and module 3 (futures and forex) are described
+// by what they do, at the confirmed prices, with no status talk and no "trades now" claim.
+test('dom: stocks and ETFs are the standard offering; modules 2 and 3 are priced by what they do', () => {
   const items = $('section#markets .roadmap li');
   assert.equal(items.length, 3);
   const byTitle = Object.fromEntries(
@@ -789,24 +777,28 @@ test('dom: stocks and ETFs are the standard offering; other modules are optional
   );
   assert.match(byTitle['Stocks and ETFs'], /standard offering/i);
   const live = norm(items.first().text());
-  assert.match(live, /included/i, 'stocks and ETFs are included');
-  assert.ok(/paper \(practice\) account/i.test(live), 'the evaluation paper status is stated');
-  assert.doesNotMatch(live, /schwab/i, 'the paper line does not tie the paper account to Schwab');
-  for (const later of ['Options and futures', 'Cryptocurrency and forex']) {
-    assert.match(byTitle[later], /optional add-on/i, `${later} must be labelled an optional add-on`);
-    assert.match(byTitle[later], /\+\$660/, `${later} flag shows +$660`);
-    assert.doesNotMatch(byTitle[later], /coming|available today|not live/i, `${later} must not read as coming or not live`);
-    const item = items.filter((_, el) => norm($(el).find('h3').text()) === later);
-    const text = norm(item.text());
-    assert.match(text, /optional add-on/i, `${later} body names the optional add-on`);
-    assert.match(text, /\+\$660/, `${later} body shows +$660`);
-    assert.match(text, /both add-ons together are \+\$990, which saves \$330/i, `${later} names the bundle and the $330 save`);
-    assert.doesNotMatch(text, /not live/i, `${later} must not say not live yet`);
-  }
+  assert.match(live, /included with Rosie/i);
+  assert.match(live, /real-money orders begin when you turn them on/i);
+  assert.doesNotMatch(live, /paper|practice|coming|not live/i);
+  assert.equal(byTitle['Options and crypto ETFs'], 'Module 2 · +$660');
+  assert.equal(byTitle['Futures and forex'], 'Module 3 · +$660');
+  const module2 = norm(items.eq(1).text());
+  assert.match(module2, /extended to options and crypto ETFs/i);
+  assert.match(module2, /one contract at a time/i);
+  assert.doesNotMatch(module2, /coming|not live|handles options|trades options/i);
+  const module3 = norm(items.eq(2).text());
+  assert.match(module3, /brought to futures and forex/i);
+  assert.doesNotMatch(module3, /coming|not live|date/i);
   const intro = norm($('section#markets .section__head').text());
   assert.match(intro, /standard offering/i);
-  assert.match(intro, /optional add-ons, each \+\$660/);
-  assert.match(intro, /both add-ons together are \+\$990, which saves \$330/i);
+  assert.match(intro, /Module 2 is options and crypto ETFs/);
+  assert.match(intro, /Module 3 is futures and forex/);
+  assert.match(intro, /Each is \+\$660, or both together are \+\$990/);
+  assert.doesNotMatch(intro, /cryptocurrency|options and futures|coming|not live/i);
+  const status = norm($('[data-pricing-status]').text());
+  assert.match(status, /Module 2, options and crypto ETFs, and module 3, futures and forex, are optional, each \+\$660/);
+  assert.match(status, /Both modules together are \+\$990, which saves \$330/);
+  assert.doesNotMatch(status, /pending|cryptocurrency|options and futures/i);
 });
 
 test('voice: no beta or in-development wording for the brokers, and a clean hero', () => {
@@ -860,7 +852,7 @@ test('dom: the pros block is the approved copy, on How Rosie Works, naming no on
   const sec = $('section#pros');
   assert.equal(sec.length, 1);
   // 2026-11-22: on How Rosie Works, between the light sections and the rules.
-  assert.equal(sec.prev('section').attr('id'), 'phone', 'it follows Coming soon: me, in your pocket');
+  assert.equal(sec.prev('section').attr('id'), 'markets', 'it follows the markets panels');
   assert.equal(sec.next('section').attr('id'), 'protection', 'it comes before I count the cost');
   assert.equal(norm(sec.find('h2').text()), 'Trading the way the pros do.');
   assert.equal(norm(sec.find('.section__head > p:not(.label)').text()), data.pros.body);
@@ -939,10 +931,10 @@ test('dom: no unsupported commercial, security or superiority claim', () => {
 
 test('dom: the limits of the offer are stated, not softened', () => {
   const text = visibleText();
-  // 2026-11-22 (owner, t1974u): the one statement about results sits beside the phone number.
-  assert.ok(/not a promise of results/i.test(text), 'the one no-promise statement is present');
-  assert.ok(/involves risk, including loss of money/i.test(text), 'the risk statement is present');
+  assert.doesNotMatch(text, /not a promise|no promise|risk of loss/i, 'results stay on the Terms About results note');
   assert.ok(/decisions/i.test(text) && /yours/i.test(text), 'decision ownership is stated');
+  assert.match(text, /Her only job is to help me with my funds, and I like her more and more/);
+  assert.doesNotMatch(text, /trade my funds effectively/i);
 });
 
 /* ---------- no inert controls ---------- */
@@ -1255,8 +1247,9 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.doesNotMatch(text, /27 October 2026|27 Oct 2026/);
   assert.match(text, /casual-money sideline/i);
   assert.match(text, /a thousand to ten thousand dollars/);
-  assert.match(text, /does not give Rosie a paper-trading API/i);
-  assert.match(text, /no self-serve download/i);
+  assert.match(text, /installs me with you on your computer/i);
+  assert.match(text, /real-money orders begin when you turn them on/i);
+  assert.doesNotMatch(text, /paper-trading API|no self-serve download|practice mode|dry run/i);
 });
 
 // 2026-11-22 (owner, t1983u): "use the phrase rule-based once, and that's it. Less is more."
@@ -1305,8 +1298,8 @@ test('rules: Home shows 5-6 one-line rules right after the intro, linking to the
   assert.equal(who.find('.rules-who__col').length, 3, 'three groups: yours, set at install, built in');
   assert.match(norm(who.text()), /never more than 7\.5%/);
   for (const l of lines) {
-    if (/^Orders go only|^I start in practice|^No new buys|^If your account falls/.test(l)) {
-      assert.ok(fullText.includes(l.replace(/^I start in practice mode\. /, '')), `full list carries: "${l}"`);
+    if (/^Orders go only|^Real-money orders only begin|^No new buys|^If your account falls/.test(l)) {
+      assert.ok(fullText.includes(l), `full list carries: "${l}"`);
     }
   }
 });
@@ -1332,4 +1325,88 @@ test('videos: one card beside the rules, two beside the story', () => {
   assert.ok(titles.includes('Reality Is Code: 15 Principles You Were Not Taught'));
   for (const t of titles) assert.ok(!/safety/i.test(t), `no "Safety" wording on a card: ${t}`);
   home('a.video-card').each((_, el) => assert.equal(home(el).attr('target'), '_blank', 'YouTube opens in a new window'));
+});
+
+// 2026-11-29: customer-facing pages keep one results note, on Terms, and fail if
+// canon-breaking status or disclaimer phrases come back.
+const CANON_BANNED = [
+  [/\bpaper\b/i, 'paper'],
+  [/\bpractice\b/i, 'practice'],
+  [/\bdry run\b/i, 'dry run'],
+  [/paper-trading/i, 'paper-trading'],
+  [/in development/i, 'in development'],
+  [/\bcoming soon\b/i, 'coming soon'],
+  [/\bcoming next\b/i, 'coming next'],
+  [/\bcoming after\b/i, 'coming after'],
+  [/not yet available/i, 'not yet available'],
+  [/not live/i, 'not live'],
+  [/judge me on paper/i, 'Judge me on paper'],
+  [/pending confirmation/i, 'pending confirmation'],
+  [/not a promise/i, 'not a promise'],
+  [/no promise/i, 'no promise'],
+  [/cryptocurrency/i, 'cryptocurrency'],
+  [/options and futures/i, 'options and futures'],
+  [/trade my funds effectively/i, 'trade my funds effectively'],
+  [/\bbeta\b/i, 'beta'],
+  [/\btesting\b/i, 'testing'],
+  [/risk of loss/i, 'risk of loss'],
+];
+
+function customerFacingFiles() {
+  const files = [
+    'index.html',
+    'how-rosie-works/index.html',
+    'blog/index.html',
+    'blog/moderate/index.html',
+    'privacy/index.html',
+    'terms/index.html',
+    '404.html',
+    'harbor-now/index.html',
+    'rosie-demo/index.html',
+    'rosie-demo-schwab/index.html',
+  ];
+  const harborDir = path.join(root, 'harbor-now');
+  for (const d of readdirSync(harborDir)) {
+    if (existsSync(path.join(harborDir, d, 'index.html'))) files.push(`harbor-now/${d}/index.html`);
+  }
+  return files;
+}
+
+function customerText(file, html) {
+  // Harbor edition bodies stay as written. The scan covers shared chrome: footer,
+  // the how-to-read key, and the page notice. Daily commentary is left out.
+  let working = html;
+  if (file.startsWith('harbor-now/')) {
+    const $h = cheerio.load(html);
+    $h('.hn-panel, [data-harbor-cluster], .hn-canon, [data-harbor-archive]').remove();
+    working = $h.html();
+  }
+  const meta = [...working.matchAll(/<meta\b[^>]*name="description"[^>]*>/gi)]
+    .map((m) => m[0].match(/content="([^"]*)"/i)?.[1] || '')
+    .join(' ');
+  const body = working
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  return `${meta} ${body}`.replace(/\s+/g, ' ').trim();
+}
+
+test('wording: customer-facing pages keep the canon and one About results note', () => {
+  const terms = cheerio.load(readPage('terms/index.html'));
+  assert.equal(norm(terms('#about-results').next('p').text()), ABOUT_RESULTS);
+  assert.equal(terms('#about-results').length, 1);
+  let copies = 0;
+  for (const file of customerFacingFiles()) {
+    const text = customerText(file, readPage(file));
+    if (text.includes(ABOUT_RESULTS)) copies += 1;
+    for (const [re, label] of CANON_BANNED) {
+      assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
+    }
+    assert.doesNotMatch(text, /Options and futures add-on|Cryptocurrency and forex/i, `${file} keeps an old module grouping`);
+  }
+  assert.equal(copies, 1, 'the About results statement appears only on Terms');
+  const home = cheerio.load(readPage('index.html'));
+  assert.equal(home('meta[name="description"]').attr('content'), HOME_DESCRIPTION);
+  assert.match(norm(home('main').text()), /Her only job is to help me with my funds, and I like her more and more/);
 });

@@ -663,17 +663,12 @@ ${after}
           <p class="label">Lime Signalworks LLC · LIME Enterprise</p>
           <p class="foot__note">Harbor Now is the daily market report from Lime Signalworks: a dated, plain-language summary written after the close.</p>
           <p class="foot__harbor"><a class="anchor-link hn-foot-link" href="/">Back to the home page</a></p>
-          <!-- 2026-11-22 (owner, t1974u): the site's one statement about results sits beside the
-               telephone number in the main pages' contact block. Harbor pages carry no phone number
-               (they must show no digit runs), so they link to that block instead. -->
+          <!-- Harbor pages carry no phone number (they must show no digit runs), so they link
+               to the contact block on the home page. The one results note is the About results
+               link in the legal nav, not a repeated disclaimer here. -->
           <p class="foot__phone"><a class="anchor-link" href="/#contact">Call or email Lime Signalworks</a></p>
           <p class="foot__copyright">${esc(canonical.copyright)}</p>
           ${legalNav()}
-        </div>
-        <div>
-          <p class="label">Disclaimer</p>
-          <p class="foot__disclaimer">${esc(HARBOR_NOTICE)}</p>
-          <p class="foot__disclaimer">${esc(canonical.securitiesDisclaimer)}</p>
         </div>
       </div>
     </footer>
