@@ -1229,10 +1229,13 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.match(text, /Conservative/i);
   assert.match(text, /Normal/i);
   assert.match(text, /Aggressive/i);
-  assert.match(text, /2 shares and \$500/);
-  assert.match(text, /5 shares and \$1,250/);
-  assert.match(text, /10 shares and \$2,500/);
-  assert.match(text, /Conservative cap/i);
+  assert.match(text, /20% of the cash on hand/);
+  assert.match(text, /35% in Normal/);
+  assert.match(text, /50% in Aggressive/);
+  assert.match(text, /Cash only/);
+  assert.match(text, /Three manual buys a day/);
+  assert.match(text, /a reason, a target and an exit/i);
+  assert.doesNotMatch(text, /2 shares and \$500/);
   assert.match(text, /Trading In row/i);
   assert.match(text, /APPROVE/i);
   assert.match(text, /LIVE AUTO/);
@@ -1268,7 +1271,7 @@ test('wording: "rule-based" appears exactly once on the whole site, in Rosie\'s 
 // intro, linking to the full list on How Rosie Works. Every line was checked against the
 // code on both servers (Schwab main d7e8633, IB main b429892); guardrails only.
 const EVEN_SHARES =
-  "Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even 2 shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.";
+  "Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.";
 const NO_ADD =
   "While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.";
 
@@ -1293,7 +1296,7 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
   assert.equal(more.attr('target'), undefined, 'a link between the site\'s own pages opens in the same window');
   const how = cheerio.load(readPage('how-rosie-works/index.html'));
   const full = how('section#rules [data-rules="full"] > li');
-  assert.equal(full.length, 12, `12 rules on How Rosie Works, got ${full.length}`);
+  assert.equal(full.length, 16, `16 rules on How Rosie Works, got ${full.length}`);
   const howText = norm(how('main').text());
   assert.ok(howText.includes(EVEN_SHARES), 'How Rosie Works states the even-share rule');
   assert.ok(howText.includes(NO_ADD), 'How Rosie Works states the no-added-shares rule');

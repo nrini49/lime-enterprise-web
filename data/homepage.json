@@ -164,7 +164,7 @@
         },
         {
           "label": "Indicators",
-          "title": "Five TradingView indicators",
+          "title": "Four TradingView indicators",
           "text": "They work on their own, on your TradingView chart, no Rosie required.",
           "href": "#indicators"
         },
@@ -374,7 +374,7 @@
     "includes": [
       "Rosie, the trading operator, installed on your computer.",
       "A broker-held protective stop on every position.",
-      "Built-in risk limits: Conservative, Normal and Aggressive per-buy caps (2 shares / $500, 5 / $1,250, 10 / $2,500), automatic buys at the Conservative cap. Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. Daily stop: 2.5%, 3.5%, and 5%. Total open risk: 4.5%, 7.5%, and 10.5%. Every buy is an even number of shares, at least 2, and I don't add shares of a symbol while that position is open.",
+      "Built-in risk limits: cash only, no margin. Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. Daily stop: 2.5%, 3.5%, and 5%. Total open risk: 4.5%, 7.5%, and 10.5%. Each buy is capped at 20%, 35% or 50% of cash. Every buy is an even number of shares, at least 2, and I don't add shares of a symbol while that position is open. At most 3 manual buys a day, each with a reason, a target and an exit.",
       "The daily market situation report.",
       "Guided setup and support."
     ],
@@ -386,13 +386,6 @@
   "startCards": [],
   "indicators": [
     {
-      "name": "Lime Color Weather",
-      "art": "weather",
-      "problem": "You trade the same way whether the market is friendly or stormy, and only find out which it was afterwards.",
-      "answer": "Shows the market’s current “weather” as colour bands, so you can see whether conditions favour buying, holding or staying small.",
-      "technical": "Conditions are drawn as colour bands with readings such as “bull cooling” or “strong bull rising”. The same read appears in more than one pane, and the middle pane shows whether a tiring move is forming with or against the larger trend."
-    },
-    {
       "name": "Lime Notify",
       "art": "notify",
       "problem": "There are so many signals on your screen that you can’t tell what you’re actually supposed to do.",
@@ -400,7 +393,7 @@
       "technical": "The published reading is Alignment + Momentum − Exhaustion − Risk: Buy when it is strong, Trim when it softens, Exit when it breaks down. Tiredness and risk count against a Buy."
     },
     {
-      "name": "Lime Exhaustion",
+      "name": "LIME 4 Exhaustion™",
       "art": "exhaustion",
       "problem": "You keep getting in too late, buying right as the move runs out of steam.",
       "answer": "Shows whether a move is fresh, mid-journey or worn out, so you can avoid buying the last gasp of a move.",
