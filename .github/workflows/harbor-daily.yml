@@ -29,7 +29,8 @@ name: Harbor Now daily edition
 on:
   schedule:
     # 5:30 PM New York time on weekdays. Two crons cover EST and EDT; the script skips
-    # the early one (before 5:15 PM ET) and the late one when the edition already exists.
+    # the early one (before 5:15 PM ET). If the edition is already committed, the later
+    # cron still uploads newer harbor-now/ files.
     - cron: '30 21 * * 1-5'
     - cron: '30 22 * * 1-5'
   workflow_dispatch:
@@ -69,9 +70,9 @@ jobs:
       TIINGO_API_TOKEN: ${{ secrets.TIINGO_API_TOKEN }}
       TZ: America/New_York
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -121,7 +122,7 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Upload harbor-now/ to the website (FTPS)
-        if: steps.gen.outputs.status == 'written'
+        if: steps.gen.outputs.status == 'written' || steps.gen.outputs.status == 'upload'
         env:
           FTP_HOST: ${{ secrets.HARBOR_FTP_HOST }}
           FTP_USER: ${{ secrets.HARBOR_FTP_USER }}

@@ -43,6 +43,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^lime-shop/?$ / [R=301,L]
   RewriteRule ^terms-of-use/?$ /terms/ [R=301,L]
   RewriteRule ^m(/.*)?$ / [R=301,L]
+  RewriteRule ^harbor/?$ /harbor-now/ [R=301,L]
   RewriteRule ^data/harbor(/.*)?$ /harbor-now/ [R=302,L]
 
   # If the whole repo is uploaded by mistake, do not serve source or internals.

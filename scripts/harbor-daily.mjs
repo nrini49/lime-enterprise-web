@@ -9,8 +9,9 @@
  *   --dry-run     write the edition to dist/harbor-dry-run/ (or --out), never to
  *                 data/harbor/. Also on when HARBOR_DRY_RUN is not "false".
  *   --scheduled   a cron run: skip quietly before 5:15 PM New York time (the
- *                 workflow has one cron for EST and one for EDT) and when the
- *                 edition already exists.
+ *                 workflow has one cron for EST and one for EDT). When the
+ *                 edition already exists, leave the commentary and report
+ *                 status "upload" so the later cron can still send newer files.
  *   --data-level  override data/harbor-config.json for this run.
  *
  * It skips (exit 0) on weekends and NYSE holidays (data/market-calendar.json),
@@ -90,8 +91,8 @@ async function main() {
     return;
   }
   if (!dry && !args.force && (await exists(target))) {
-    console.log(`skip: data/harbor/${date}.data.json already exists`);
-    await output({ status: 'skipped', date, reason: 'edition exists' });
+    console.log(`edition exists: data/harbor/${date}.data.json — commentary stays; newer Harbor files can still upload`);
+    await output({ status: 'upload', date, reason: 'edition exists' });
     return;
   }
 

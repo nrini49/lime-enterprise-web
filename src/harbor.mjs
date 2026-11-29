@@ -188,8 +188,12 @@ export function checkKey(g, k = HARBOR_KEY) {
 function renderKey(g, k = HARBOR_KEY) {
   const lights = k.lights.map(([t, b]) => `
               <li><strong>${esc(t)}</strong> ${esc(b)}</li>`).join('');
+  const termHtml = (e) =>
+    e.id === 'harbor'
+      ? `<a href="/how-rosie-works/#evidence">${esc(e.term)}</a>`
+      : esc(e.term);
   const entries = g.entries.map((e) => `
-              <div><dt>${esc(cap1(e.image))} <span class="hn-key__term">${esc(e.term)}</span></dt><dd>${esc(e.meaning)}</dd></div>`).join('');
+              <div><dt>${esc(cap1(e.image))} <span class="hn-key__term">${termHtml(e)}</span></dt><dd>${esc(e.meaning)}</dd></div>`).join('');
   return `<div class="hn-guide hn-key" id="how-to-read" data-harbor-key>
             <h2 class="hn-h">${esc(k.heading)}</h2>
             <p>${esc(k.intro)}</p>
@@ -426,7 +430,12 @@ const CANON = [
     'These tools define the safe strike zone and pullback structure, not a blind trigger.',
   ]],
   ['Risk Rules', [
-    'Rosie remains approval-based first, even if fuller automation becomes available later.',
+    'Rosie remains approval-based first.',
+    'Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%.',
+    'The daily stop follows the season: Conservative 2.5%, Normal 3.5%, Aggressive 5%.',
+    'Total open risk follows the season: Conservative 4.5%, Normal 7.5%, Aggressive 10.5%.',
+    'A market safety switch moves Rosie to Conservative when SPY is below its 200-day average or VIX is above 25.',
+    'The operator can always choose the mode.',
     'No trade is sent unless the route is intentionally armed by the operator.',
     'After each entry, Rosie creates or requires protective stop logic immediately, not as an afterthought.',
     'Stop placement respects structure and the last qualified support area, not an arbitrary fixed percent.',

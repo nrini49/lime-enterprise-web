@@ -89,7 +89,7 @@ function renderMarketTable(report) {
   return `<div class="table-wrap">
             <table class="data-table">
               <caption class="sr-only">
-                Example market situation report figures, ${esc(report.asOfLabel)}
+                ${esc(report.asOfLabel)}
               </caption>
               <thead>
                 <tr>

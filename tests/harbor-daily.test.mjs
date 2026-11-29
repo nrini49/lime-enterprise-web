@@ -271,11 +271,29 @@ test('render: a words edition shows no price columns; a pct edition shows only t
     assert.equal($('#how-to-read[data-harbor-key]').length, 1);
     assert.equal($('[data-harbor-glossary] dt').length, glossary.entries.length);
     for (const e of glossary.entries) assert.ok($('[data-harbor-glossary]').text().includes(e.meaning), `key shows ${e.id}`);
+    const rules = $('[data-harbor-glossary] a[href="/how-rosie-works/#evidence"]');
+    assert.equal(rules.length, 1);
+    assert.equal(rules.text().replace(/\s+/g, ' ').trim(), 'Trading plan and risk rules');
+    assert.equal(rules.attr('target'), undefined, 'a link to this site stays in the same window');
     if (lvl === 'words') assert.doesNotMatch($('.hn-panel').text() + $('[data-harbor-cluster]').text(), /\d{1,3}\.\d/);
     // The archive's own pages are unchanged in shape: still four columns.
     const old = cheerio.load(readFileSync(path.join(tmp, 'harbor-now', '2026-09-29', 'index.html'), 'utf8'));
     assert.equal(old('[data-harbor-table] thead th').length, 4);
   }
+});
+
+test('publisher: an existing edition stays put and is marked for a later upload', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'harbor-exists-'));
+  const out = path.join(dir, 'github-output');
+  const r = spawnSync(
+    process.execPath,
+    [path.join(root, 'scripts/harbor-daily.mjs'), '--date=2026-11-27', '--scheduled'],
+    { encoding: 'utf8', env: { ...process.env, HARBOR_DRY_RUN: 'false', GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: '' } },
+  );
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /edition exists/);
+  assert.match(readFileSync(out, 'utf8'), /status=upload/);
+  assert.doesNotMatch(r.stdout, /wrote /);
 });
 
 test('publisher: skips weekends and NYSE holidays without touching the network', () => {
@@ -294,6 +312,9 @@ test('workflow: weekday 5:30 PM ET crons, manual trigger, dry run by default, FT
   assert.match(wf, /dry_run:[\s\S]*?default: true/);
   assert.match(wf, /vars\.HARBOR_DRY_RUN == 'false' && 'false' \|\| 'true'/, 'scheduled runs are dry unless the variable says "false"');
   assert.match(wf, /if: steps\.gen\.outputs\.status == 'written'[\s\S]*Commit the edition/);
+  assert.match(wf, /actions\/checkout@v7/);
+  assert.match(wf, /actions\/setup-node@v7/);
+  assert.match(wf, /status == 'written' \|\| steps\.gen\.outputs\.status == 'upload'/);
   assert.match(wf, /Upload skipped/);
   for (const s of ['HARBOR_FTP_HOST', 'HARBOR_FTP_USER', 'HARBOR_FTP_PASSWORD', 'HARBOR_FTP_DIR']) assert.match(wf, new RegExp(`secrets\\.${s}\\b`));
   assert.match(wf, /mirror --reverse --only-newer --verbose harbor-now /);
