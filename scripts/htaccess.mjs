@@ -18,19 +18,29 @@ function escapeRegex(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/**
+ * A fragment in the destination must be quoted, or Apache reads `#` as a comment
+ * and drops the flags. NE keeps `#` a fragment instead of encoding it as `%23`.
+ */
+function apacheDestination(dest) {
+  if (!dest.includes('#')) return { target: dest, flags: '' };
+  return { target: `"${dest}"`, flags: ',NE' };
+}
+
 /** Turn one vercel.json redirect into a mod_rewrite rule. */
 export function redirectRule(r) {
   const code = r.permanent ? 301 : 302;
+  const { target, flags } = apacheDestination(r.destination);
   if (r.source.includes(':path*')) {
     const prefix = escapeRegex(r.source.replace(/\/:path\*$/, '').replace(/^\//, ''));
-    return `  RewriteRule ^${prefix}(/.*)?$ ${r.destination} [R=${code},L]`;
+    return `  RewriteRule ^${prefix}(/.*)?$ ${target} [R=${code}${flags},L]`;
   }
-  const page = escapeRegex(r.source.replace(/^\//, ''));
-  return `  RewriteRule ^${page}/?$ ${r.destination} [R=${code},L]`;
+  const page = escapeRegex(r.source.replace(/^\//, '').replace(/\/$/, ''));
+  return `  RewriteRule ^${page}/?$ ${target} [R=${code}${flags},L]`;
 }
 
 export function htaccessText(redirects) {
-  const rules = redirects.map(redirectRule).join('\n');
+  const rules = [...new Set(redirects.map(redirectRule))].join('\n');
   return `# Lime Signalworks — Apache rules for GoDaddy cPanel (Web Hosting Deluxe).
 # Path redirects are generated from vercel.json. Do not hand-edit the rule list;
 # change vercel.json and run \`npm run build\` (or node scripts/write-htaccess.mjs).

@@ -127,6 +127,30 @@
       "source": "/data/harbor/:path*",
       "destination": "/harbor-now/",
       "permanent": false
+    },
+    {
+      "source": "/get-rosie",
+      "destination": "/#evaluation",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/get-rosie/",
+      "destination": "/#evaluation",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/buy-rosie",
+      "destination": "/#evaluation",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/buy-rosie/",
+      "destination": "/#evaluation",
+      "permanent": true,
+      "statusCode": 301
     }
   ]
 }

@@ -34,6 +34,17 @@ test('htaccess: committed file matches vercel.json plus the GoDaddy rules', () =
   for (const r of redirects) {
     assert.ok(text.includes(redirectRule(r)), `missing rule for ${r.source} → ${r.destination}`);
   }
+  const enroll = redirects.filter((r) => r.destination === '/#evaluation');
+  assert.deepEqual(
+    enroll.map((r) => r.source),
+    ['/get-rosie', '/get-rosie/', '/buy-rosie', '/buy-rosie/'],
+  );
+  for (const r of enroll) {
+    assert.equal(r.permanent, true, `${r.source} is a permanent redirect`);
+    assert.equal(r.statusCode, 301, `${r.source} is a 301`);
+  }
+  assert.match(text, /RewriteRule \^get-rosie\/\?\$ "\/#evaluation" \[R=301,NE,L\]/);
+  assert.match(text, /RewriteRule \^buy-rosie\/\?\$ "\/#evaluation" \[R=301,NE,L\]/);
   const harborIdx = text.indexOf('RewriteRule ^data/harbor(/.*)?$ /harbor-now/ [R=302,L]');
   const blockIdx = text.indexOf('RewriteRule ^(data|src|tests|scripts|node_modules)');
   assert.ok(harborIdx !== -1 && blockIdx !== -1 && harborIdx < blockIdx, '/data/harbor redirect sits above the /data/ block');
