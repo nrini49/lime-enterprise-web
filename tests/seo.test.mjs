@@ -96,7 +96,7 @@ test('seo: Rosie and indicator pages carry SoftwareApplication; Home includes th
 
   const ind = JSON.parse(load('indicators/index.html')('script[type="application/ld+json"]').text());
   const pack = ind['@graph'].find((n) => n['@type'] === 'SoftwareApplication');
-  assert.equal(pack.name, 'LIME indicator pack');
+  assert.equal(pack.name, 'Sniper Pack');
   const prices = pack.offers.map((o) => o.price).sort();
   assert.deepEqual(prices, ['559.00', '69.00']);
 });

@@ -2,10 +2,10 @@
   "_comment": "Public copy for /indicators/, from section 3 of the offer package, corrected with Chocolate's TradingView fact-check (tv-listing-factcheck.md). showGift must stay false until gift checkout actually works; gift fields stay in this file and are not rendered while it is false.",
   "showGift": false,
   "title": "LIME Indicators — Lime Signalworks",
-  "description": "The LIME indicator bundle for TradingView: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, sold separately from Rosie.",
+  "description": "The Sniper Pack for TradingView: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, sold separately from Rosie.",
   "eyebrow": "Lime Signalworks · Indicators",
   "heading": "The chart should feel alive.",
-  "lede": "The LIME indicator bundle is for traders who want LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™ on their own charts. It is sold separately from Rosie.",
+  "lede": "The Sniper Pack is for traders who want LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™ on their own charts. It is sold separately from Rosie.",
   "opening": "These tools help you read a chart. They mark and alert; they do not place trades.",
   "ctas": [
     {
@@ -19,7 +19,7 @@
       "kind": "ghost"
     }
   ],
-  "bundleIntro": "One membership. Access to all three invite-only TradingView scripts together: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.",
+  "bundleIntro": "The Sniper Pack is one membership. Access to all three invite-only TradingView scripts together: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.",
   "tools": [
     {
       "name": "LIME Sniper",
@@ -49,7 +49,7 @@
       "label": "Monthly",
       "price": "$69",
       "period": "a month",
-      "note": "The full LIME indicator bundle, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+      "note": "The Sniper Pack, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
       "button": "Pay $69 a month",
       "checkoutKey": "monthly"
     },
@@ -58,21 +58,22 @@
       "label": "Yearly",
       "price": "$559",
       "period": "a year",
-      "note": "The same full bundle for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+      "note": "The same Sniper Pack for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
       "button": "Pay $559 for a year",
       "checkoutKey": "yearly"
     }
   ],
-  "rosieIncluded": "If you later become a Rosie member, this same indicator bundle is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie.",
+  "rosieIncluded": "If you later become a Rosie member, this same Sniper Pack is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie.",
   "gift": {
     "heading": "Gift a year",
     "body": [
-      "Give a year of the LIME indicator bundle. At checkout, enter your recipient's name and email and add a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
-      "This gift is the indicator bundle for one year, at the same $559 yearly price. It does not include Rosie."
+      "Give a year of the Sniper Pack. At checkout, enter your recipient's name and email and add a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
+      "This gift is the Sniper Pack for one year, at the same $559 yearly price. It does not include Rosie."
     ],
     "button": "Give a year for $559",
     "price": "$559"
   },
+  "plansHeading": "Sniper Pack",
   "accessHeading": "How access works",
   "accessSteps": [
     "Choose monthly or yearly.",
@@ -88,14 +89,14 @@
   ],
   "accessNote": "You will need a TradingView account. Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
   "rosieHeading": "When you are ready for Rosie",
-  "rosieBody": "When you are ready for a trading operator who trades by her own written rules, with a stop on every position, you can step up to Rosie. If you start Rosie within 12 months, we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300, and Rosie includes this same indicator bundle. Cancel the indicator plan any time.",
+  "rosieBody": "When you are ready for a trading operator who trades by her own written rules, with a stop on every position, you can step up to Rosie. If you start Rosie within 12 months, we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300, and Rosie includes this same Sniper Pack. Cancel the indicator plan any time.",
   "close": "If you want these chart tools on your own charts, choose monthly or yearly above. If you have a question first, write us and we will answer it plainly.",
   "closeWithGift": "If you want these chart tools on your own charts, choose monthly or yearly above, or give the year as a gift. If you have a question first, write us and we will answer it plainly.",
   "risk": "These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care.",
   "faq": [
     {
-      "q": "What is in the bundle?",
-      "a": "Three invite-only scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™. The pack includes the Harbor Now daily market note, a daily read on the market. Together the scripts cover Sniper, Exhaustion, Stretch, Rubber Band, and Notify."
+      "q": "What is in the Sniper Pack?",
+      "a": "Three invite-only scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™. The Sniper Pack includes the Harbor Now daily market note, a daily read on the market. Together the scripts cover Sniper, Exhaustion, Stretch, Rubber Band, and Notify."
     },
     {
       "q": "Do I need Rosie?",
@@ -115,7 +116,7 @@
     },
     {
       "q": "What if I want Rosie later?",
-      "a": "Rosie is a separate product. She trades by her own written rules, with a stop on every position. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes this same bundle."
+      "a": "Rosie is a separate product. She trades by her own written rules, with a stop on every position. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes this same Sniper Pack."
     },
     {
       "q": "Do these tools place trades?",
@@ -133,7 +134,7 @@
     "member": {
       "heading": "You’re in. We’re adding your access today.",
       "body": [
-        "Thank you. Your payment for the LIME indicator bundle is in.",
+        "Thank you. Your payment for the Sniper Pack is in.",
         "You now have membership access to all three invite-only TradingView scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.",
         "We’ll add your TradingView username by hand the same day, then email you at the address you gave us. After that, open a chart in TradingView, choose Indicators, and look under Invite-only Scripts.",
         "The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
@@ -144,10 +145,10 @@
     "gift": {
       "heading": "Your gift is ready to be claimed.",
       "body": [
-        "Thank you. Your payment for a year of the LIME indicator bundle is in.",
+        "Thank you. Your payment for a year of the Sniper Pack is in.",
         "We’ll email the recipient with how to claim it, and we’ll include your note. They don’t need a TradingView username yet. Their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
         "The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-        "This gift is the indicator bundle for one year. It does not include Rosie.",
+        "This gift is the Sniper Pack for one year. It does not include Rosie.",
         "If the gift isn’t claimed within six months, we’ll email you once to offer a new recipient.",
         "A receipt is on its way to your email."
       ]
