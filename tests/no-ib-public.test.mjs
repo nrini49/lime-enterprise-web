@@ -2,6 +2,7 @@
  * Public site copy must not name Interactive Brokers (or IB/IBKR/TWS),
  * tastytrade, or thinkorswim. Schwab is the only broker named, for stocks
  * and ETFs, with no wording about future brokers.
+ * Public pages and source must also not name Vercel, Redis, or Upstash.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const FORBIDDEN_NAMES = /Interactive Brokers|\bIBKR\b|\bIB Gateway\b|interactivebrokers|tastytrade|thinkorswim/gi;
+const FORBIDDEN_NAMES = /Interactive Brokers|\bIBKR\b|\bIB Gateway\b|interactivebrokers|tastytrade|thinkorswim|vercel\.app|\bvercel\b|\bupstash\b|\bredis\b/gi;
 const FORBIDDEN_TICKER = /\bIB\b|\bTWS\b/g;
 
 const SKIP_DIRS = new Set([
@@ -59,13 +60,13 @@ function hitsIn(text, file) {
   return found;
 }
 
-test('public pages, data, and source have no IB, tastytrade, or thinkorswim', () => {
+test('public pages, data, and source have no IB, tastytrade, thinkorswim, Vercel, Redis, or Upstash', () => {
   const files = walk(root).filter((p) => {
     const rel = path.relative(root, p);
     // README is public-ish docs in the repo; include it.
     // Keep test files out (they may mention forbidden names in denylists).
     if (rel.startsWith('tests' + path.sep)) return false;
-    return /\.(html|xml|mjs|js|json|md|txt|css)$/i.test(rel) || rel === 'README.md';
+    return /\.(html|xml|mjs|js|json|md|txt|css)$/i.test(rel) || rel === 'README.md' || rel === '.htaccess';
   });
   const all = [];
   for (const file of files) {
