@@ -108,10 +108,15 @@ test('indicators: checkout buttons use the configurable URLs, and there is no ch
   assert.equal(weatherYearly.length, 1);
   assert.equal(harborMonthly.length, 1);
   assert.equal(harborYearly.length, 1);
+  assert.equal(weatherMonthly.attr('href'), '/?pack=weather&plan=monthly#contact');
+  assert.equal(weatherYearly.attr('href'), '/?pack=weather&plan=yearly#contact');
+  assert.equal(harborMonthly.attr('href'), '/?pack=harbor&plan=monthly#contact');
+  assert.equal(harborYearly.attr('href'), '/?pack=harbor&plan=yearly#contact');
   for (const btn of [weatherMonthly, weatherYearly, harborMonthly, harborYearly]) {
-    assert.equal(btn.attr('href'), INDICATOR_CONTACT_HREF);
     assert.equal(btn.attr('target') || null, null);
   }
+  assert.equal(checkoutHref('', 'weather-monthly'), '/?pack=weather&plan=monthly#contact');
+  assert.equal(checkoutHref('', 'harbor-yearly'), '/?pack=harbor&plan=yearly#contact');
   assert.equal(norm(weatherMonthly.text()), 'Pay $69 a month');
   assert.equal(norm(weatherYearly.text()), 'Pay $559 for a year');
   assert.equal(norm(harborMonthly.text()), 'Pay $99 a month');

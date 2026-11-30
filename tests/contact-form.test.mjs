@@ -46,7 +46,7 @@ test('contact form: homepage and /indicators/ share the same footer fields', () 
   }
 });
 
-test('contact form: pack and plan options, with only the live packs listed', () => {
+test('contact form: pack and plan options include all three packs', () => {
   const $ = load('index.html');
   const packValues = $('[data-contact-form] select[name="pack"] option')
     .toArray()
@@ -54,12 +54,12 @@ test('contact form: pack and plan options, with only the live packs listed', () 
   const packLabels = $('[data-contact-form] select[name="pack"] option')
     .toArray()
     .map((el) => norm($(el).text()));
-  assert.deepEqual(packValues, ['', 'sniper', 'rosie', 'question']);
+  assert.deepEqual(packValues, ['', 'sniper', 'weather', 'harbor', 'rosie', 'question']);
   assert.ok(packLabels.includes('Sniper Pack'));
+  assert.ok(packLabels.includes('Weather Pack'));
+  assert.ok(packLabels.includes('The Harbor Set'));
   assert.ok(packLabels.includes('Rosie'));
   assert.ok(packLabels.includes('A question'));
-  assert.ok(!packValues.includes('weather'));
-  assert.ok(!packValues.includes('harbor'));
   const planValues = $('[data-contact-form] select[name="plan"] option')
     .toArray()
     .map((el) => $(el).attr('value'));
@@ -72,6 +72,10 @@ test('contact form: Pay buttons pre-fill pack and plan, and stay in the same win
   const yearly = $('[data-checkout="yearly"]');
   assert.equal(monthly.attr('href'), '/?pack=sniper&plan=monthly#contact');
   assert.equal(yearly.attr('href'), '/?pack=sniper&plan=yearly#contact');
+  assert.equal($('[data-checkout="weather-monthly"]').attr('href'), '/?pack=weather&plan=monthly#contact');
+  assert.equal($('[data-checkout="weather-yearly"]').attr('href'), '/?pack=weather&plan=yearly#contact');
+  assert.equal($('[data-checkout="harbor-monthly"]').attr('href'), '/?pack=harbor&plan=monthly#contact');
+  assert.equal($('[data-checkout="harbor-yearly"]').attr('href'), '/?pack=harbor&plan=yearly#contact');
   assert.equal(monthly.attr('target') || null, null);
   assert.equal(yearly.attr('target') || null, null);
   assert.deepEqual(CONTACT_PREFILL.monthly, { pack: 'sniper', plan: 'monthly' });
