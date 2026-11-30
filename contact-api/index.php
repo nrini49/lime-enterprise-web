@@ -2,8 +2,10 @@
 /**
  * Lime Signalworks contact form — one small PHP endpoint for GoDaddy cPanel hosting.
  *
- * No database, no third-party service. Messages are kept in a JSON file in a
- * private folder beside public_html (never served), with a file lock.
+ * Messages are kept in a JSON file in a private folder beside public_html
+ * (never served), with a file lock. After a successful save, a best-effort
+ * ntfy.sh ping may fire if a private topic is configured outside public_html.
+ * That ping never includes the sender's details, and it must not break the form.
  *
  *   GET  index.php?action=health
  *   POST index.php  JSON or form fields:
@@ -163,6 +165,110 @@ function lf_clean($value, $max) {
     return substr($value, 0, $max);
 }
 
+
+/**
+ * Best-effort ntfy.sh ping after a message is saved.
+ * The topic comes from LIME_CONTACT_NTFY_TOPIC, LIME_CONTACT_NTFY_CONF,
+ * $LIME_CONTACT_DATA/ntfy.conf, or lime-contact-data/ntfy.conf beside
+ * public_html. Never from a file inside public_html. Missing or empty: no-op.
+ * Failures are ignored and must not affect the form response.
+ */
+function lf_ntfy_conf_path() {
+    $envFile = getenv('LIME_CONTACT_NTFY_CONF');
+    if (is_string($envFile) && trim($envFile) !== '') {
+        return trim($envFile);
+    }
+    $data = getenv('LIME_CONTACT_DATA');
+    if (is_string($data) && $data !== '') {
+        return rtrim($data, '/') . '/ntfy.conf';
+    }
+    $docroot = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') : '';
+    if ($docroot !== '') {
+        return dirname($docroot) . '/lime-contact-data/ntfy.conf';
+    }
+    // Do not fall back to contact-api/data (inside the web root).
+    return '';
+}
+
+function lf_ntfy_topic() {
+    $env = getenv('LIME_CONTACT_NTFY_TOPIC');
+    if (is_string($env) && trim($env) !== '') {
+        return trim($env);
+    }
+    $file = lf_ntfy_conf_path();
+    if ($file === '' || !is_readable($file)) return '';
+    $raw = @file_get_contents($file);
+    if ($raw === false) return '';
+    $topic = '';
+    foreach (preg_split("/\r\n|\n|\r/", $raw) as $line) {
+        $line = trim($line);
+        if ($line === '' || strpos($line, '#') === 0) continue;
+        if (stripos($line, 'TOPIC=') === 0) {
+            $topic = trim(substr($line, strlen('TOPIC=')));
+            $len = strlen($topic);
+            if ($len >= 2) {
+                $q = $topic[0];
+                if (($q === '"' || $q === "'") && substr($topic, -1) === $q) {
+                    $topic = substr($topic, 1, $len - 2);
+                }
+            }
+            break;
+        }
+        $topic = $line;
+        break;
+    }
+    return trim($topic);
+}
+
+function lf_ntfy_topic_ok($topic) {
+    return is_string($topic) && (bool) preg_match('/^[A-Za-z0-9._-]{1,128}$/', $topic);
+}
+
+function lf_ntfy_post($url, $body) {
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        if ($ch === false) return;
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: text/plain; charset=utf-8'));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 3);
+        curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTPS | CURLPROTO_HTTP);
+        curl_setopt($ch, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTPS);
+        @curl_exec($ch);
+        @curl_close($ch);
+        return;
+    }
+    $ctx = stream_context_create(array(
+        'http' => array(
+            'method' => 'POST',
+            'header' => "Content-Type: text/plain; charset=utf-8\r\n",
+            'content' => $body,
+            'timeout' => 3,
+            'ignore_errors' => true,
+        ),
+    ));
+    @file_get_contents($url, false, $ctx);
+}
+
+function lf_ntfy_best_effort($pack, $plan) {
+    try {
+        $topic = lf_ntfy_topic();
+        if ($topic === '' || !lf_ntfy_topic_ok($topic)) return;
+        $body = 'New LIME contact:';
+        if ($pack !== '') $body .= ' ' . $pack;
+        if ($plan !== '') $body .= ' ' . $plan;
+        $base = getenv('LIME_CONTACT_NTFY_URL');
+        if (!is_string($base) || trim($base) === '') $base = 'https://ntfy.sh';
+        $base = rtrim(trim($base), '/');
+        $url = $base . '/' . rawurlencode($topic);
+        lf_ntfy_post($url, $body);
+    } catch (Throwable $e) {
+        // Never break the form.
+    }
+}
+
 function lf_create($input, $checkElapsed) {
     $website = isset($input['website']) ? (string) $input['website'] : '';
     if (trim($website) !== '') {
@@ -199,6 +305,7 @@ function lf_create($input, $checkElapsed) {
     if (!is_dir($dir) || !is_writable($dir)) lf_fail(503, 'The form is not available right now.');
     $lock = fopen($dir . '/.lock', 'c');
     if (!$lock || !flock($lock, LOCK_EX)) lf_fail(503, 'The form is busy. Please try again.');
+    $saved = false;
     try {
         $state = lf_read_json('messages.json', array('next_id' => 1, 'messages' => array()));
         $rate = lf_read_json('ratelimit.json', array());
@@ -224,11 +331,14 @@ function lf_create($input, $checkElapsed) {
         $rate[$visitor][] = $now;
         lf_write_json('messages.json', $state);
         lf_write_json('ratelimit.json', $rate);
-        return array('ok' => true, 'message' => 'We received your message and will get back to you.');
+        $saved = true;
     } finally {
         flock($lock, LOCK_UN);
         fclose($lock);
     }
+    // After the lock is released, and only once the message is on disk.
+    if ($saved) lf_ntfy_best_effort($pack, $plan);
+    return array('ok' => true, 'message' => 'We received your message and will get back to you.');
 }
 
 $action = isset($_GET['action']) ? $_GET['action'] : '';
