@@ -4,7 +4,8 @@
  * The processor is Stripe Payment Links (no monthly fee). Jenny and Noal
  * are finishing the Stripe setup. Do not create the Stripe account from
  * this repository. Paste the three live Payment Link URLs below when they
- * are ready. Empty values keep the sales-page buttons on #plans.
+ * are ready. Empty values send the buyer to contact@limesignalworks.com
+ * with a plan-specific subject, so a purchase request can be made now.
  *
  * Each Payment Link allows only three custom fields. Configure them on
  * the Stripe link, not as a form on this site:
@@ -24,3 +25,15 @@ export const INDICATOR_CHECKOUT = {
   yearly: '',
   gift: '',
 };
+
+export const INDICATOR_CHECKOUT_MAILTO = {
+  monthly: 'mailto:contact@limesignalworks.com?subject=' + encodeURIComponent('LIME Indicators monthly $49'),
+  yearly: 'mailto:contact@limesignalworks.com?subject=' + encodeURIComponent('LIME Indicators yearly $399'),
+  gift: 'mailto:contact@limesignalworks.com?subject=' + encodeURIComponent('LIME Indicators gift a year $399'),
+};
+
+/** A live Payment Link URL wins; otherwise the button opens an email. */
+export function checkoutHref(url, key) {
+  if (typeof url === 'string' && url.length) return url;
+  return INDICATOR_CHECKOUT_MAILTO[key] || 'mailto:contact@limesignalworks.com';
+}

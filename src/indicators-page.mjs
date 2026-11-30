@@ -1,10 +1,10 @@
 /**
  * Sales page body for /indicators/. Copy comes from data/indicators-offer.json.
  * Gift markup is rendered only when offer.showGift is true. Checkout hrefs come
- * from src/indicator-checkout.mjs; empty URLs stay on #plans.
+ * from src/indicator-checkout.mjs; empty URLs open a mail to contact@.
  */
 import { NEW_WINDOW } from './site.mjs';
-import { INDICATOR_CHECKOUT } from './indicator-checkout.mjs';
+import { INDICATOR_CHECKOUT, checkoutHref } from './indicator-checkout.mjs';
 
 const esc = (s) =>
   String(s)
@@ -13,9 +13,8 @@ const esc = (s) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-const checkoutHref = (url) => (typeof url === 'string' && url.length ? url : '#plans');
-const checkoutAttrs = (url) => {
-  const href = checkoutHref(url);
+const checkoutAttrs = (url, key) => {
+  const href = checkoutHref(url, key);
   const external = /^(https?:)?\/\//i.test(href);
   return `href="${esc(href)}"${external ? NEW_WINDOW : ''}`;
 };
@@ -34,7 +33,7 @@ function renderPlans(offer) {
                 <span class="price-hero__term">${esc(plan.period)}</span>
               </p>
               <p class="panel__note">${esc(plan.note)}</p>
-              <p class="btn-row"><a class="btn btn--primary" ${checkoutAttrs(url)} data-checkout="${esc(plan.id)}">${esc(plan.button)}</a></p>
+              <p class="btn-row"><a class="btn btn--primary" ${checkoutAttrs(url, plan.checkoutKey)} data-checkout="${esc(plan.id)}">${esc(plan.button)}</a></p>
             </article>`;
     })
     .join('');
@@ -52,7 +51,7 @@ function renderGift(offer) {
             <h2 id="gift-title">${esc(offer.gift.heading)}</h2>
             ${paras}
           </div>
-          <p class="btn-row"><a class="btn btn--ghost" ${checkoutAttrs(url)} data-checkout="gift">${esc(offer.gift.button)}</a></p>
+          <p class="btn-row"><a class="btn btn--ghost" ${checkoutAttrs(url, "gift")} data-checkout="gift">${esc(offer.gift.button)}</a></p>
         </div>
       </section>`;
 }

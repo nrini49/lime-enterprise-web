@@ -8,7 +8,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
-import { INDICATOR_CHECKOUT } from '../src/indicator-checkout.mjs';
+import { INDICATOR_CHECKOUT, INDICATOR_CHECKOUT_MAILTO, checkoutHref } from '../src/indicator-checkout.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const offer = JSON.parse(readFileSync(path.join(root, 'data/indicators-offer.json'), 'utf8'));
@@ -86,11 +86,17 @@ test('indicators: checkout buttons use the configurable URLs, and there is no fo
   const yearly = $('[data-checkout="yearly"]');
   assert.equal(monthly.length, 1);
   assert.equal(yearly.length, 1);
-  const expected = (url) => (url && url.length ? url : '#plans');
-  assert.equal(monthly.attr('href'), expected(INDICATOR_CHECKOUT.monthly));
-  assert.equal(yearly.attr('href'), expected(INDICATOR_CHECKOUT.yearly));
+  assert.equal(monthly.attr('href'), checkoutHref(INDICATOR_CHECKOUT.monthly, 'monthly'));
+  assert.equal(yearly.attr('href'), checkoutHref(INDICATOR_CHECKOUT.yearly, 'yearly'));
+  assert.equal(monthly.attr('href'), INDICATOR_CHECKOUT_MAILTO.monthly);
+  assert.equal(yearly.attr('href'), INDICATOR_CHECKOUT_MAILTO.yearly);
+  assert.match(monthly.attr('href'), /^mailto:contact@limesignalworks\.com\?subject=/);
+  assert.match(decodeURIComponent(monthly.attr('href')), /LIME Indicators monthly \$49/);
+  assert.match(decodeURIComponent(yearly.attr('href')), /LIME Indicators yearly \$399/);
   assert.equal($('[data-checkout="gift"]').length, 0);
   assert.doesNotMatch(norm(monthly.text() + ' ' + yearly.text()), /buy now/i);
+  assert.equal(monthly.attr('target') || null, null);
+  assert.equal(yearly.attr('target') || null, null);
 });
 
 test('indicators: plan picker copy, terms link, and no on-site checkout form', () => {
