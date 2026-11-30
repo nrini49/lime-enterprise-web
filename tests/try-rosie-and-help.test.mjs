@@ -88,7 +88,7 @@ test('try-rosie and help: practice mode, $1 first month, no free-trial or paper 
   for (const p of pages) {
     const text = visible(p.file);
     assert.match(text, /practice mode/);
-    assert.match(text, /real-money orders only start when you turn them on/i);
+    assert.match(text, /real-money orders (begin|only start) when you turn them on/i);
     assert.match(text, /your first month is \$1/i);
     assert.match(text, /\$183\.33/);
     assert.doesNotMatch(text, /free month|free trial|Try me free/i);

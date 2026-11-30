@@ -65,7 +65,7 @@ export function renderRosieHelp() {
             <h3>Which brokers does Rosie use?</h3>
             <p>Schwab or Interactive Brokers. Setup needs your own connection to one of them. We’ll help you set it up — just <a href="mailto:contact@limesignalworks.com?subject=${encodeURIComponent('Help me set up Rosie')}" data-setup-help-mail>email contact@limesignalworks.com</a>.</p>
             <h3>What is practice mode?</h3>
-            <p>Rosie starts in practice mode on your Windows PC. Live trading is available only after a signed licence is installed, and real-money orders only start when you turn them on.</p>
+            <p>Rosie starts in practice mode on your Windows PC, and real-money orders begin when you turn them on.</p>
             <h3>How do I buy Rosie?</h3>
             <p>Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300). Email us to get started.</p>
             <p class="btn-row">

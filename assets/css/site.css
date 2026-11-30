@@ -435,7 +435,7 @@ html {
   }
 }
 
-/* Narrow-screen masthead menu (draft). Only .masthead__nav collapses, and only after
+/* Narrow-screen masthead menu (draft). Only .masthead__nav collapses, once
    app.js marks the page ready — without JavaScript the links stay in the row below.
    Author display:flex would otherwise beat the hidden attribute. */
 .masthead__nav[hidden] {

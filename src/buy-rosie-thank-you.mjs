@@ -31,7 +31,7 @@ export function renderRosieThankYou() {
             <p class="label rule-after">Rosie Keelwise</p>
             <h1 id="page-title">You’re in. Here is how to install Rosie.</h1>
             <p>Thank you. Your place with Rosie is set. If you chose the monthly plan, your first month is $1, and Rosie runs in practice mode during it. Your card is on file, and the next payment, $183.33, is charged from day 30. If you paid in full, your payment is in.</p>
-            <p>Rosie is a Windows application. It starts in practice mode. Live trading is available only after a signed licence is installed, and real-money orders only start when you turn them on.</p>
+            <p>Rosie is a Windows application. It starts in practice mode, and real-money orders begin when you turn them on.</p>
           </div>
 
           <div class="section__head" id="download">

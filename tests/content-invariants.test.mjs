@@ -691,7 +691,7 @@ test('dom: the opening names the two brokers in Rosie\'s voice, Schwab first, th
   assert.ok(text.toLowerCase().indexOf('schwab') < text.toLowerCase().indexOf('interactive brokers'), 'Schwab is named first');
   assert.ok(
     text.includes(
-      'I connect only to brokers that hand customers a real, public trading API, so your software can place its own orders.',
+      'I work with Schwab and Interactive Brokers, through their public trading APIs, so orders go to your own account.',
     ),
   );
   assert.match(text, /walk you through Rosie on your computer, with Schwab first and Interactive Brokers next/);
@@ -741,7 +741,7 @@ test('naming: "Rosie Keelwise" introduces her once up top; "Rosie" after that', 
   // visitors know which Rosie this is. It is set aside here like the introduction.
   assert.equal(
     norm($('[data-welcome]').text()),
-    'Welcome to Rosie Keelwise, the AI-powered stock trading assistant from Lime Signalworks LLC',
+    'Welcome to Rosie Keelwise, the trading operator from Lime Signalworks who never blinks.',
   );
   assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise,? LLC|Keelwise LLC/, 'Rosie Keelwise is never called an LLC');
   const body = norm($('main').clone().find('[data-rosie-intro], [data-welcome]').remove().end().text());
@@ -773,41 +773,26 @@ test('dom: the footer links quietly to About results and drops the disclaimer bl
   }
 });
 
-/* ---------- module wording (2026-11-29) ---------- */
+/* ---------- markets wording (2026-11-30) ---------- */
 
-// Stocks and ETFs are the standard offering and already trade live.
-// Module 2 (options and crypto ETFs) and module 3 (futures and forex) are described
-// by what they do, with no add-on prices, no status talk and no "trades now" claim.
-test('dom: stocks and ETFs are the standard offering; modules 2 and 3 are described without prices', () => {
-  const items = $('section#markets .roadmap li');
-  assert.equal(items.length, 3);
-  const byTitle = Object.fromEntries(
-    items.map((_, el) => [[norm($(el).find('h3').text()), norm($(el).find('.flag').text())]]).get(),
-  );
-  assert.match(byTitle['Stocks and ETFs'], /standard offering/i);
-  const live = norm(items.first().text());
-  assert.match(live, /included with Rosie/i);
-  assert.match(live, /real-money orders begin when you turn them on/i);
-  assert.doesNotMatch(live, /paper|practice|coming|not live/i);
-  assert.equal(byTitle['Options and crypto ETFs'], 'Module 2');
-  assert.equal(byTitle['Futures and forex'], 'Module 3');
-  const module2 = norm(items.eq(1).text());
-  assert.match(module2, /extended to options and crypto ETFs/i);
-  assert.match(module2, /one contract at a time/i);
-  assert.doesNotMatch(module2, /coming|not live|handles options|trades options/i);
-  const module3 = norm(items.eq(2).text());
-  assert.match(module3, /brought to futures and forex/i);
-  assert.doesNotMatch(module3, /coming|not live|date/i);
+// Public copy speaks of Rosie sweeping every market and turning her focus
+// where the strength is. No module roadmap and no "standard offering" line.
+test('dom: the markets section matches the lighthouse read, with no module roadmap', () => {
+  assert.equal($('section#markets .roadmap').length, 0);
   const intro = norm($('section#markets .section__head').text());
-  assert.match(intro, /standard offering/i);
-  assert.match(intro, /Module 2 is options and crypto ETFs/);
-  assert.match(intro, /Module 3 is futures and forex/);
+  assert.match(intro, /Where the strength is/);
+  assert.match(intro, /Rosie sweeps every market/);
+  assert.match(intro, /stocks and ETFs, crypto, gold, oil, bonds, and currencies/);
+  assert.match(intro, /she turns her focus there/);
+  assert.match(intro, /The read lives right on her dashboard/);
+  assert.doesNotMatch(intro, /standard offering/i);
+  assert.doesNotMatch(intro, /Module 2|Module 3/);
   assert.doesNotMatch(intro, /\$660|\$990/);
-  assert.doesNotMatch(intro, /cryptocurrency|options and futures|coming|not live/i);
+  assert.doesNotMatch(intro, /coming|not live|watch-only/i);
   const status = norm($('[data-pricing-status]').text());
   assert.match(status, /Cancel any time/);
   assert.doesNotMatch(status, /\$660|\$990/);
-  assert.doesNotMatch(status, /pending|cryptocurrency|options and futures/i);
+  assert.doesNotMatch(status, /pending|cryptocurrency|options and futures|Module 2|Module 3|standard offering/i);
 });
 
 test('voice: no beta or in-development wording for the brokers, and a clean hero', () => {
@@ -1255,7 +1240,7 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.match(text, /leaves the protective stops/i);
   assert.doesNotMatch(text, /One button halts me\. One button closes every open position/i);
   assert.doesNotMatch(text, /27 October 2026|27 Oct 2026/);
-  assert.match(text, /casual-money sideline/i);
+  assert.match(text, /a personal account you care about/i);
   assert.match(text, /a thousand to ten thousand dollars/);
   assert.match(text, /installs me with you on your computer/i);
   assert.match(text, /real-money orders begin when you turn them on/i);
