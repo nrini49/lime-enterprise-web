@@ -245,6 +245,11 @@
       "eyebrow": "Section 05"
     },
     {
+      "id": "lighthouse",
+      "page": "how-rosie-works",
+      "eyebrow": "Section 06"
+    },
+    {
       "id": "pros",
       "page": "how-rosie-works",
       "eyebrow": "Section 07"
