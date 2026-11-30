@@ -317,16 +317,13 @@ test('data: prices are the locked figures (2026-11-26)', () => {
       ['Rosie, paid over 18 months', '$3,300'],
       ['Monthly payment, months 1 to 18', '$183.33'],
       ['Maintenance from month 19', '$330/year'],
-      ['Module 2, options and crypto ETFs', '+$660'],
-      ['Module 3, futures and forex', '+$660'],
-      ['Both modules together (save $330)', '+$990'],
     ],
   );
 });
 
 test('dom: no retired price appears anywhere', () => {
   const text = visibleText();
-  for (const old of ['$200', '$1,000', '$20 ']) {
+  for (const old of ['$200', '$1,000', '$20 ', '$660', '$990']) {
     assert.ok(!text.includes(old), `retired price on the page: ${old}`);
   }
 });
@@ -768,8 +765,8 @@ test('dom: the footer links quietly to About results and drops the disclaimer bl
 
 // Stocks and ETFs are the standard offering and already trade live.
 // Module 2 (options and crypto ETFs) and module 3 (futures and forex) are described
-// by what they do, at the confirmed prices, with no status talk and no "trades now" claim.
-test('dom: stocks and ETFs are the standard offering; modules 2 and 3 are priced by what they do', () => {
+// by what they do, with no add-on prices, no status talk and no "trades now" claim.
+test('dom: stocks and ETFs are the standard offering; modules 2 and 3 are described without prices', () => {
   const items = $('section#markets .roadmap li');
   assert.equal(items.length, 3);
   const byTitle = Object.fromEntries(
@@ -780,8 +777,8 @@ test('dom: stocks and ETFs are the standard offering; modules 2 and 3 are priced
   assert.match(live, /included with Rosie/i);
   assert.match(live, /real-money orders begin when you turn them on/i);
   assert.doesNotMatch(live, /paper|practice|coming|not live/i);
-  assert.equal(byTitle['Options and crypto ETFs'], 'Module 2 · +$660');
-  assert.equal(byTitle['Futures and forex'], 'Module 3 · +$660');
+  assert.equal(byTitle['Options and crypto ETFs'], 'Module 2');
+  assert.equal(byTitle['Futures and forex'], 'Module 3');
   const module2 = norm(items.eq(1).text());
   assert.match(module2, /extended to options and crypto ETFs/i);
   assert.match(module2, /one contract at a time/i);
@@ -793,11 +790,11 @@ test('dom: stocks and ETFs are the standard offering; modules 2 and 3 are priced
   assert.match(intro, /standard offering/i);
   assert.match(intro, /Module 2 is options and crypto ETFs/);
   assert.match(intro, /Module 3 is futures and forex/);
-  assert.match(intro, /Each is \+\$660, or both together are \+\$990/);
+  assert.doesNotMatch(intro, /\$660|\$990/);
   assert.doesNotMatch(intro, /cryptocurrency|options and futures|coming|not live/i);
   const status = norm($('[data-pricing-status]').text());
-  assert.match(status, /Module 2, options and crypto ETFs, and module 3, futures and forex, are optional, each \+\$660/);
-  assert.match(status, /Both modules together are \+\$990, which saves \$330/);
+  assert.match(status, /Cancel any time/);
+  assert.doesNotMatch(status, /\$660|\$990/);
   assert.doesNotMatch(status, /pending|cryptocurrency|options and futures/i);
 });
 
