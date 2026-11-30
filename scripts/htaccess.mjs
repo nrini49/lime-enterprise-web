@@ -42,8 +42,8 @@ export function redirectRule(r) {
 export function htaccessText(redirects) {
   const rules = [...new Set(redirects.map(redirectRule))].join('\n');
   return `# Lime Signalworks — Apache rules for GoDaddy cPanel (Web Hosting Deluxe).
-# Path redirects are generated from vercel.json. Do not hand-edit the rule list;
-# change vercel.json and run \`npm run build\` (or node scripts/write-htaccess.mjs).
+# Path redirects are generated from scripts/redirects.json. Do not hand-edit the rule list;
+# change scripts/redirects.json and run \`npm run build\` (or node scripts/write-htaccess.mjs).
 
 DirectoryIndex index.html
 Options -Indexes
@@ -53,7 +53,7 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
-  # Apex → https://www in one hop (Vercel uses 308 for this).
+  # Apex → https://www in one hop (308).
   RewriteCond %{HTTP_HOST} ^${HOST_RE}$ [NC]
   RewriteRule ^ https://${WWW}%{REQUEST_URI} [R=308,L]
 
@@ -61,7 +61,7 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-  # Old paths, matching vercel.json (301 unless marked otherwise).
+  # Old paths, from scripts/redirects.json (301 unless marked otherwise).
   # /data/harbor/* is a 302 to /harbor-now/, and must sit above the /data/ block.
 ${rules}
 
@@ -74,7 +74,7 @@ ${rules}
 
   # If the whole repo is uploaded by mistake, do not serve source or internals.
   RewriteRule ^(data|src|tests|scripts|node_modules)(/|$) - [F,L]
-  RewriteRule ^(package(-lock)?\\.json|vercel\\.json|README\\.md|CNAME|\\.gitignore)$ - [F,L]
+  RewriteRule ^(package(-lock)?\\.json|README\\.md|CNAME|\\.gitignore)$ - [F,L]
   RewriteRule ^\\.git - [F,L]
 </IfModule>
 `;
