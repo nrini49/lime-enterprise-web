@@ -2989,6 +2989,17 @@ html {
 .blog-post__quote { margin: var(--space-4) 0; padding: var(--space-2) var(--space-4); border-inline-start: 3px solid var(--color-accent); color: var(--color-text-muted); }
 .blog-post__quote p { margin: 0; }
 .blog-post a:not(.btn) { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.blog-post a.video-card {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.blog-post__video {
+  margin: var(--space-5) 0;
+  max-width: 22rem;
+}
+.blog-post__video[data-blog-video="blog-bottom"] {
+  margin-top: var(--space-6);
+}
 .blog-post__risk { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-divider); color: var(--color-text-muted); font-size: 0.92em; }
 .blog-list__item[data-blog-entry] {
   max-width: 62ch;

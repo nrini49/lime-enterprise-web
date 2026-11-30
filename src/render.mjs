@@ -315,6 +315,15 @@ const renderVideoCards = (videos, cls = '') =>
             </ul>`
     : '';
 
+/**
+ * The Steady Hand at the top of a blog post, At the Helm at the bottom.
+ * Same self-hosted thumbnail cards as Home. library is canonical.videos.library.
+ */
+function renderBlogVideo(library, slot) {
+  const cards = renderVideoCards((library || []).filter((v) => v.pages.includes(slot)), 'video-cards--blog');
+  return cards ? `<div class="blog-post__video" data-blog-video="${esc(slot)}">${cards}</div>` : '';
+}
+
 /** The page heading for every page but Home, whose opening already carries the h1. */
 const renderPageHead = (pg, videos) => `
       <div class="page-head${pg.hooks ? ' page-head--hero' : ''}" data-page-head="${esc(pg.id)}">
@@ -380,7 +389,7 @@ function renderComments(p) {
  */
 export const POST_RISK_NOTE =
   'General market education from Lime Signalworks, shared for learning. Trading carries risk, including the loss of money, and your own plan and choices are always yours.';
-function renderPostPage(p) {
+function renderPostPage(p, library) {
   const fmtDate = (iso) =>
     new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return `
@@ -391,7 +400,9 @@ function renderPostPage(p) {
             <p class="label blog-post__meta"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time> · By <span data-attribution>${esc(p.author)}</span></p>
             <h1 id="post-title" class="blog-post__title">${esc(p.title)}</h1>
             <p class="blog-post__summary" data-blog-summary>${esc(p.summary)}</p>
+            ${renderBlogVideo(library, 'blog-top')}
             ${renderBody(p.body, '            ')}
+            ${renderBlogVideo(library, 'blog-bottom')}
             <p class="blog-post__risk" data-risk-note>${esc(POST_RISK_NOTE)} <a href="/terms/#about-results">About results</a></p>
             <p class="btn-row blog-post__share"><a class="btn btn--ghost" href="#contact" data-share-experience>Share your experience</a> <a class="btn btn--ghost" href="/blog/" data-all-posts>All posts</a></p>
           </article>
@@ -401,7 +412,7 @@ function renderPostPage(p) {
 }
 
 /** The blog list, or its coming-soon note while there are no posts. Never invented posts. */
-function renderBlog(posts) {
+function renderBlog(posts, library) {
   // 2026-11-22 (owner t1991u): a pinned post stays on top. A post with a body is shown in
   // full here, credited to its author; it ends with a "Share your experience" link to the
   // contact section, because comments are not built yet (no fake comment box).
@@ -416,7 +427,9 @@ function renderBlog(posts) {
               <article aria-labelledby="${esc(p.id)}-title">
                 <p class="label blog-post__meta">${p.pinned ? '<span class="blog-post__pin" data-pinned>Pinned</span> ' : ''}<time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time> · By <span data-attribution>${esc(p.author)}</span></p>
                 <h3 id="${esc(p.id)}-title" class="blog-post__title">${esc(p.title)}</h3>
+                ${renderBlogVideo(library, 'blog-top')}
                 ${renderBody(p.body)}
+                ${renderBlogVideo(library, 'blog-bottom')}
                 <p class="btn-row blog-post__share"><a class="btn btn--ghost" href="#contact" data-share-experience>Share your experience</a></p>
                 ${renderComments(p)}
               </article>
@@ -620,7 +633,7 @@ async function main() {
       })
       .join('');
     if (pg.heading) body = renderPageHead(pg, videosFor(pg.id)) + body;
-    if (pg.id === 'blog') body += renderBlog(blog.posts);
+    if (pg.id === 'blog') body += renderBlog(blog.posts, canonical.videos.library);
     if (pg.id === 'indicators') {
       const offer = JSON.parse(await readFile(path.join(root, 'data', 'indicators-offer.json'), 'utf8'));
       body += renderIndicatorsOffer(offer);
@@ -682,7 +695,7 @@ async function main() {
   for (const p of blog.posts.filter((x) => x.page)) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id) || p.id === 'moderate') throw new Error(`blog post id "${p.id}" is not a usable slug`);
     if (p.url !== `/blog/${p.id}/`) throw new Error(`blog post ${p.id} must have url /blog/${p.id}/`);
-    const body = linkAcross(renderPostPage(p), 'blog');
+    const body = linkAcross(renderPostPage(p, canonical.videos.library), 'blog');
     const file = `blog/${p.id}/index.html`;
     const out = (shellBefore + body + '\n    ' + shellAfter)
       .replaceAll('{{PAGE_TITLE}}', esc(`${p.title} — Lime Signalworks Blog`))
