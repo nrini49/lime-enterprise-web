@@ -249,6 +249,10 @@ test('harbor: every link and asset on the pages resolves to a built file', () =>
     $('a[href], link[href], script[src], img[src]').each((_, el) => {
       const ref = $(el).attr('href') || $(el).attr('src');
       if (/^data:/.test(ref)) return;
+      if (el.tagName === 'link' && $(el).attr('rel') === 'canonical') {
+        assert.match(ref, /^https:\/\/www\.limesignalworks\.com\/harbor-now\//, `${rel}: harbor canonical is a www URL`);
+        return;
+      }
       assert.ok(!/^(https?:)?\/\//.test(ref), `${rel}: off-origin reference ${ref}`);
       if (ref.startsWith('#')) {
         assert.ok(ids.has(ref.slice(1)), `${rel}: anchor ${ref} has no target`);

@@ -33,6 +33,11 @@ const SHIP = [
   'rosie-demo-schwab',
   'assets',
   'comments-api',
+  'robots.txt',
+  'sitemap.xml',
+  // Search Console verification. Never remove this file from the repo or the zip,
+  // or the https://limesignalworks.com property loses verification.
+  'google51a6ef7a736f12ff.html',
 ];
 
 async function mustExist(rel) {

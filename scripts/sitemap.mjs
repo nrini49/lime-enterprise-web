@@ -1,0 +1,79 @@
+/**
+ * Write robots.txt and sitemap.xml at the site root (and into dist/ on export).
+ * Only www URLs. Noindex pages are omitted. Called from the site build so a
+ * newly published blog post is added to the sitemap automatically.
+ */
+import { writeFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { SITE_ORIGIN, absoluteUrl } from '../src/seo.mjs';
+
+export const ROBOTS_TEXT = `User-agent: *
+Allow: /
+Disallow: /rosie-demo/
+Disallow: /rosie-demo-schwab/
+Disallow: /blog/moderate/
+Disallow: /buy-rosie/thank-you/
+Disallow: /indicators/thanks/
+Disallow: /indicators/gift-thanks/
+Sitemap: ${SITE_ORIGIN}/sitemap.xml
+`;
+
+function isoDate(value) {
+  if (!value) return undefined;
+  const m = String(value).match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : undefined;
+}
+
+export function sitemapXml(entries) {
+  const rows = entries
+    .map(({ loc, lastmod }) => {
+      const url = absoluteUrl(loc);
+      if (!url.startsWith(`${SITE_ORIGIN}/`) || url.includes('index.html')) {
+        throw new Error(`sitemap entry is not a public www URL: ${loc}`);
+      }
+      const last = lastmod ? `\n    <lastmod>${isoDate(lastmod)}</lastmod>` : '';
+      return `  <url>\n    <loc>${url}</loc>${last}\n  </url>`;
+    })
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${rows}
+</urlset>
+`;
+}
+
+/** Public, indexable pages plus every blog post and Harbor Now edition. */
+export async function collectSitemapEntries({ root, posts = [] }) {
+  const staticPages = [
+    '/',
+    '/how-rosie-works/',
+    '/indicators/',
+    '/try-rosie/',
+    '/help/',
+    '/blog/',
+    '/harbor-now/',
+    '/privacy/',
+    '/terms/',
+  ];
+  const entries = staticPages.map((loc) => ({ loc }));
+  for (const p of posts) {
+    if (!p.url || p.draft) continue;
+    entries.push({ loc: p.url, lastmod: p.date });
+  }
+  const harborDir = path.join(root, 'data', 'harbor');
+  const files = (await readdir(harborDir)).filter((f) => /^\d{4}-\d{2}-\d{2}\.data\.json$/.test(f)).sort();
+  for (const f of files) {
+    const date = f.slice(0, 10);
+    entries.push({ loc: `/harbor-now/${date}/`, lastmod: date });
+  }
+  return entries;
+}
+
+export async function writeRobotsAndSitemap(root, { posts = [] } = {}) {
+  const entries = await collectSitemapEntries({ root, posts });
+  const robotsPath = path.join(root, 'robots.txt');
+  const sitemapPath = path.join(root, 'sitemap.xml');
+  await writeFile(robotsPath, ROBOTS_TEXT, 'utf8');
+  await writeFile(sitemapPath, sitemapXml(entries), 'utf8');
+  return { robotsPath, sitemapPath, urls: entries.length };
+}

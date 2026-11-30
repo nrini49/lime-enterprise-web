@@ -31,6 +31,8 @@ import { renderIndicatorsOffer, renderIndicatorConfirmation } from './indicators
 import { renderRosieThankYou } from './buy-rosie-thank-you.mjs';
 import { renderTryRosie } from './try-rosie.mjs';
 import { renderRosieHelp } from './help-page.mjs';
+import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
+import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -171,6 +173,10 @@ function renderCards(cards) {
  * light/dark toggle. Decorative, so hidden from assistive tech.
  */
 const INDICATOR_ART = {
+  sniper: `
+                <path class="art__line" d="M16 118 L58 90 L96 104 L138 58 L176 72 L224 28" />
+                <circle class="art__rule" cx="138" cy="58" r="14" />
+                <path class="art__rule" d="M138 38v40M118 58h40" />`,
   weather: `
                 <rect class="art__fill-a" x="0" y="0" width="240" height="38" />
                 <rect class="art__fill-b" x="0" y="38" width="240" height="38" />
@@ -273,7 +279,21 @@ ${habits}
 }
 
 /** Tokens filled in per page, after the shared template tokens. */
-const PAGE_TOKENS = ['{{PAGE_TITLE}}', '{{PAGE_DESCRIPTION}}', '{{BRAND_LINK}}', '{{NAV}}'];
+const PAGE_TOKENS = ['{{PAGE_TITLE}}', '{{PAGE_DESCRIPTION}}', '{{BRAND_LINK}}', '{{NAV}}', '{{SEO_HEAD}}'];
+
+/** Title, description, canonical, Open Graph, Twitter, and JSON-LD for one page. */
+function withSeo(html, { path, title, description, ogType = 'website', ogImage, videos = [], extras = [], contact }) {
+  const image = ogImage || (videos[0] ? `/assets/img/video/${videos[0].youtubeId}.jpg` : undefined);
+  return fillSeoHead(html, {
+    path,
+    title,
+    description,
+    ogType,
+    ogImage: image,
+    jsonLd: pageGraph({ contact, videos, extras }),
+  });
+}
+
 
 /**
  * Split the template's <main> into one chunk per <section id>, each chunk carrying the
@@ -307,7 +327,7 @@ const renderVideoCards = (videos, cls = '') =>
         .map(
           (v) => `
               <li><a class="video-card" href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}"${NEW_WINDOW} data-video="${esc(v.youtubeId)}">
-                <span class="video-card__thumb"><img src="/assets/img/video/${esc(v.youtubeId)}.jpg" width="640" height="360" loading="lazy" decoding="async" alt="" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">${esc(v.duration)}</span></span>
+                <span class="video-card__thumb"><img src="/assets/img/video/${esc(v.youtubeId)}.jpg" width="640" height="360" loading="lazy" decoding="async" alt="${esc(v.title)}: a Lime Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">${esc(v.duration)}</span></span>
                 <span class="video-card__title">${esc(v.title)}<span class="sr-only"> (video on YouTube, opens in a new tab)</span></span>
               </a></li>`,
         )
@@ -642,11 +662,46 @@ async function main() {
 
     let after = shellAfter;
     if (pg.id === 'blog') after = withCommentsScript(after);
-    const out = (shellBefore + body + '\n    ' + after)
-      .replaceAll('{{PAGE_TITLE}}', esc(pg.title))
-      .replaceAll('{{PAGE_DESCRIPTION}}', esc(pg.description))
-      .replaceAll('{{BRAND_LINK}}', brandLink(pg.id))
-      .replaceAll('{{NAV}}', siteNav(pages, pg.id));
+    const pageVideos =
+      pg.id === 'blog'
+        ? (canonical.videos.library || []).filter((v) => v.pages.includes('blog-top') || v.pages.includes('blog-bottom'))
+        : videosFor(pg.id);
+    const extras = [];
+    if (pg.id === 'home') {
+      extras.push(
+        rosieApplicationJsonLd({
+          url: `${SITE_ORIGIN}/`,
+          description: pg.description,
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'USD',
+            price: '1.00',
+            description: 'Your first month is $1, then $183.33 a month from day 30.',
+          },
+        }),
+      );
+    } else if (pg.id === 'how-rosie-works') {
+      extras.push(rosieApplicationJsonLd({ url: `${SITE_ORIGIN}/how-rosie-works/`, description: pg.description }));
+    } else if (pg.id === 'indicators') {
+      extras.push(indicatorsApplicationJsonLd());
+    } else if (pg.id === 'blog') {
+      extras.push(blogJsonLd());
+    }
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + after)
+        .replaceAll('{{PAGE_TITLE}}', esc(pg.title))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(pg.description))
+        .replaceAll('{{BRAND_LINK}}', brandLink(pg.id))
+        .replaceAll('{{NAV}}', siteNav(pages, pg.id)),
+      {
+        path: pg.path,
+        title: pg.title,
+        description: pg.description,
+        videos: pageVideos,
+        extras,
+        contact: canonical.contact,
+      },
+    );
 
     if (pg.id !== 'indicators') assertSectionOrder(out, ids);
     assertUniqueIds(out);
@@ -677,12 +732,17 @@ async function main() {
         </div>
       </section>
 `;
-  const modOut = (shellBefore + modBody + '\n    ' + withCommentsScript(shellAfter))
-    .replaceAll('{{PAGE_TITLE}}', 'Comment moderation — Lime Signalworks')
-    .replaceAll('{{PAGE_DESCRIPTION}}', 'Moderator page for blog comments.')
-    .replaceAll('{{BRAND_LINK}}', brandLink('moderate'))
-    .replaceAll('{{NAV}}', siteNav(pages, null))
-    .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, nofollow" />');
+  const modTitle = 'Comment moderation — Lime Signalworks';
+  const modDescription = 'Moderator page for blog comments.';
+  const modOut = withSeo(
+    (shellBefore + modBody + '\n    ' + withCommentsScript(shellAfter))
+      .replaceAll('{{PAGE_TITLE}}', modTitle)
+      .replaceAll('{{PAGE_DESCRIPTION}}', modDescription)
+      .replaceAll('{{BRAND_LINK}}', brandLink('moderate'))
+      .replaceAll('{{NAV}}', siteNav(pages, null))
+      .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, nofollow" />'),
+    { path: '/blog/moderate/', title: modTitle, description: modDescription, contact: canonical.contact },
+  );
   assertUniqueIds(modOut);
   assertSingleH1(modOut, 'blog/moderate/index.html');
   await mkdir(path.join(root, 'blog', 'moderate'), { recursive: true });
@@ -697,11 +757,24 @@ async function main() {
     if (p.url !== `/blog/${p.id}/`) throw new Error(`blog post ${p.id} must have url /blog/${p.id}/`);
     const body = linkAcross(renderPostPage(p, canonical.videos.library), 'blog');
     const file = `blog/${p.id}/index.html`;
-    const out = (shellBefore + body + '\n    ' + shellAfter)
-      .replaceAll('{{PAGE_TITLE}}', esc(`${p.title} — Lime Signalworks Blog`))
-      .replaceAll('{{PAGE_DESCRIPTION}}', esc(p.summary))
-      .replaceAll('{{BRAND_LINK}}', brandLink(null))
-      .replaceAll('{{NAV}}', siteNav(pages, null).replace(`href="${blogPage.path}" data-page-link="blog"`, `href="${blogPage.path}" data-page-link="blog" data-section-current`));
+    const postTitle = `${p.title} — Lime Signalworks Blog`;
+    const postVideos = (canonical.videos.library || []).filter((v) => v.pages.includes('blog-top') || v.pages.includes('blog-bottom'));
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(postTitle))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(p.summary))
+        .replaceAll('{{BRAND_LINK}}', brandLink(null))
+        .replaceAll('{{NAV}}', siteNav(pages, null).replace(`href="${blogPage.path}" data-page-link="blog"`, `href="${blogPage.path}" data-page-link="blog" data-section-current`)),
+      {
+        path: p.url,
+        title: postTitle,
+        description: p.summary,
+        ogType: 'article',
+        videos: postVideos,
+        extras: [blogPostingJsonLd({ title: p.title, description: p.summary, date: p.date, author: p.author, url: p.url })],
+        contact: canonical.contact,
+      },
+    );
     assertSingleH1(out, file);
     assertUniqueIds(out);
     assertAnchorsResolve(out);
@@ -730,17 +803,16 @@ async function main() {
   );
 
   const notFoundBody = renderNotFound(pages);
-  let notFound = (shellBefore + notFoundBody + '\n    ' + shellAfter)
-    .replaceAll('{{PAGE_TITLE}}', 'Page not found — Lime Signalworks')
-    .replaceAll(
-      '{{PAGE_DESCRIPTION}}',
-      'This address is not a page on Lime Signalworks. The link may be old, or it may have been typed incorrectly.',
-    )
-    .replaceAll('{{BRAND_LINK}}', 'href="/"')
-    .replaceAll('{{NAV}}', siteNav(pages, null));
-  notFound = notFound.replace(
-    '<meta name="robots" content="index, follow" />',
-    '<meta name="robots" content="noindex" />',
+  const notFoundTitle = 'Page not found — Lime Signalworks';
+  const notFoundDescription = 'This address is not a page on Lime Signalworks. The link may be old, or it may have been typed incorrectly.';
+  let notFound = withSeo(
+    (shellBefore + notFoundBody + '\n    ' + shellAfter)
+      .replaceAll('{{PAGE_TITLE}}', notFoundTitle)
+      .replaceAll('{{PAGE_DESCRIPTION}}', notFoundDescription)
+      .replaceAll('{{BRAND_LINK}}', 'href="/"')
+      .replaceAll('{{NAV}}', siteNav(pages, null))
+      .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex" />'),
+    { path: '/404.html', title: notFoundTitle, description: notFoundDescription, contact: canonical.contact },
   );
   assertSingleH1(notFound, '404.html');
   assertUniqueIds(notFound);
@@ -751,11 +823,14 @@ async function main() {
   const legal = JSON.parse(await readFile(path.join(root, 'data', 'legal.json'), 'utf8'));
   for (const page of legal.pages) {
     const body = renderLegal(page, legal.updated);
-    const out = (shellBefore + body + '\n    ' + shellAfter)
-      .replaceAll('{{PAGE_TITLE}}', esc(page.title))
-      .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
-      .replaceAll('{{BRAND_LINK}}', 'href="/"')
-      .replaceAll('{{NAV}}', siteNav(pages, null));
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(page.title))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
+        .replaceAll('{{BRAND_LINK}}', 'href="/"')
+        .replaceAll('{{NAV}}', siteNav(pages, null)),
+      { path: page.path, title: page.title, description: page.description, contact: canonical.contact },
+    );
     assertSingleH1(out, page.file);
     assertUniqueIds(out);
     assertAnchorsResolve(out);
@@ -781,15 +856,19 @@ async function main() {
   ];
   for (const page of confirmPages) {
     const body = linkAcross(renderIndicatorConfirmation(page.copy), 'indicators');
-    const out = (shellBefore + body + '\n    ' + shellAfter)
-      .replaceAll('{{PAGE_TITLE}}', esc(page.title))
-      .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
-      .replaceAll('{{BRAND_LINK}}', brandLink(null))
-      .replaceAll('{{NAV}}', siteNav(pages, null))
-      .replace(
-        '<meta name="robots" content="index, follow" />',
-        '<meta name="robots" content="noindex, nofollow" />',
-      );
+    const confirmPath = `/${page.file.replace(/index\.html$/, '')}`;
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(page.title))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
+        .replaceAll('{{BRAND_LINK}}', brandLink(null))
+        .replaceAll('{{NAV}}', siteNav(pages, null))
+        .replace(
+          '<meta name="robots" content="index, follow" />',
+          '<meta name="robots" content="noindex, nofollow" />',
+        ),
+      { path: confirmPath, title: page.title, description: page.description, contact: canonical.contact },
+    );
     assertSingleH1(out, page.file);
     assertUniqueIds(out);
     assertAnchorsResolve(out);
@@ -800,15 +879,20 @@ async function main() {
   {
     const file = 'buy-rosie/thank-you/index.html';
     const body = linkAcross(renderRosieThankYou(), 'buy-rosie-thank-you');
-    const out = (shellBefore + body + '\n    ' + shellAfter)
-      .replaceAll('{{PAGE_TITLE}}', esc('You’re in — next steps for Rosie — Lime Signalworks'))
-      .replaceAll('{{PAGE_DESCRIPTION}}', esc('Thank you. Download the Rosie installer and send your PC code so we can prepare your licence.'))
-      .replaceAll('{{BRAND_LINK}}', brandLink(null))
-      .replaceAll('{{NAV}}', siteNav(pages, null))
-      .replace(
-        '<meta name="robots" content="index, follow" />',
-        '<meta name="robots" content="noindex, nofollow" />',
-      );
+    const thanksTitle = 'You’re in — next steps for Rosie — Lime Signalworks';
+    const thanksDescription = 'Thank you. Download the Rosie installer and send your PC code so we can prepare your licence.';
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(thanksTitle))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(thanksDescription))
+        .replaceAll('{{BRAND_LINK}}', brandLink(null))
+        .replaceAll('{{NAV}}', siteNav(pages, null))
+        .replace(
+          '<meta name="robots" content="index, follow" />',
+          '<meta name="robots" content="noindex, nofollow" />',
+        ),
+      { path: '/buy-rosie/thank-you/', title: thanksTitle, description: thanksDescription, contact: canonical.contact },
+    );
     assertSingleH1(out, file);
     assertUniqueIds(out);
     assertAnchorsResolve(out);
@@ -835,11 +919,16 @@ async function main() {
   ];
   for (const page of rosieSupportPages) {
     const body = linkAcross(page.body, page.marker);
-    const out = (shellBefore + body + '\n    ' + shellAfter)
-      .replaceAll('{{PAGE_TITLE}}', esc(page.title))
-      .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
-      .replaceAll('{{BRAND_LINK}}', brandLink(null))
-      .replaceAll('{{NAV}}', siteNav(pages, null));
+    const supportPath = page.marker === 'try-rosie' ? '/try-rosie/' : '/help/';
+    const extras = [rosieApplicationJsonLd({ url: `${SITE_ORIGIN}${supportPath}`, description: page.description })];
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(page.title))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
+        .replaceAll('{{BRAND_LINK}}', brandLink(null))
+        .replaceAll('{{NAV}}', siteNav(pages, null)),
+      { path: supportPath, title: page.title, description: page.description, extras, contact: canonical.contact },
+    );
     assertSingleH1(out, page.file);
     assertUniqueIds(out);
     assertAnchorsResolve(out);
@@ -848,7 +937,11 @@ async function main() {
     console.log(`built ${page.file}`);
   }
 
+  const sitemap = await writeRobotsAndSitemap(root, { posts: blog.posts });
+  console.log(`wrote robots.txt and sitemap.xml (${sitemap.urls} URLs)`);
+
 }
+
 
 main().catch((err) => {
   console.error(err.message);

@@ -1,0 +1,163 @@
+/**
+ * Canonical, Open Graph, Twitter, and JSON-LD tags for every page.
+ * All public URLs point at https://www.limesignalworks.com, including pages
+ * also served on business.limesignalworks.com.
+ */
+export const SITE_ORIGIN = 'https://www.limesignalworks.com';
+export const SITE_NAME = 'Lime Signalworks';
+export const DEFAULT_OG_PATH = '/assets/img/rosie-portrait.png';
+
+const esc = (s) =>
+  String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+export function absoluteUrl(path) {
+  if (!path) return `${SITE_ORIGIN}/`;
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function defaultOgImage() {
+  return absoluteUrl(DEFAULT_OG_PATH);
+}
+
+export function videoThumbUrl(youtubeId) {
+  return absoluteUrl(`/assets/img/video/${youtubeId}.jpg`);
+}
+
+export function videoWatchUrl(youtubeId) {
+  return `https://www.youtube.com/watch?v=${youtubeId}`;
+}
+
+/** "15:11" → "PT15M11S" */
+export function durationToIso(mmss) {
+  const m = String(mmss || '').trim().match(/^(\d+):(\d{2})$/);
+  if (!m) return undefined;
+  return `PT${Number(m[1])}M${Number(m[2])}S`;
+}
+
+export function organizationJsonLd(contact = {}) {
+  const org = {
+    '@type': 'Organization',
+    name: 'Lime Signalworks LLC',
+    url: `${SITE_ORIGIN}/`,
+    logo: absoluteUrl('/assets/img/lighthouse-poster.png'),
+  };
+  if (contact.email) org.email = contact.email;
+  if (contact.phone) org.telephone = String(contact.phone).replace(/\s+/g, '-');
+  if (contact.address) {
+    org.address = {
+      '@type': 'PostalAddress',
+      streetAddress: '2722 Erie Ave, Suite 219',
+      addressLocality: 'Cincinnati',
+      addressRegion: 'OH',
+      postalCode: '45208',
+      addressCountry: 'US',
+    };
+  }
+  return org;
+}
+
+export function videoObjectJsonLd(video, description) {
+  const obj = {
+    '@type': 'VideoObject',
+    name: video.title,
+    description: description || `${video.title}, a Lime Signalworks video.`,
+    thumbnailUrl: videoThumbUrl(video.youtubeId),
+    contentUrl: videoWatchUrl(video.youtubeId),
+  };
+  const dur = durationToIso(video.duration);
+  if (dur) obj.duration = dur;
+  return obj;
+}
+
+export function rosieApplicationJsonLd({ url, description, offers } = {}) {
+  const app = {
+    '@type': 'SoftwareApplication',
+    name: 'Rosie Keelwise',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Windows',
+    url: url || `${SITE_ORIGIN}/`,
+  };
+  if (description) app.description = description;
+  if (offers) app.offers = offers;
+  return app;
+}
+
+export function indicatorsApplicationJsonLd() {
+  return {
+    '@type': 'SoftwareApplication',
+    name: 'LIME indicator pack',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'TradingView',
+    url: absoluteUrl('/indicators/'),
+    description: 'The LIME indicator pack for TradingView: LIME Sniper, LIME 4, and LIME 6 Notify.',
+    offers: [
+      { '@type': 'Offer', priceCurrency: 'USD', price: '49.00', unitText: 'MONTH' },
+      { '@type': 'Offer', priceCurrency: 'USD', price: '399.00', unitText: 'YEAR' },
+    ],
+  };
+}
+
+export function blogPostingJsonLd({ title, description, date, author, url }) {
+  return {
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    datePublished: date,
+    author: { '@type': 'Person', name: author || 'Noal' },
+    mainEntityOfPage: absoluteUrl(url),
+    publisher: { '@type': 'Organization', name: 'Lime Signalworks LLC', url: `${SITE_ORIGIN}/` },
+    url: absoluteUrl(url),
+  };
+}
+
+export function blogJsonLd() {
+  return {
+    '@type': 'Blog',
+    name: `${SITE_NAME} Blog`,
+    url: absoluteUrl('/blog/'),
+    publisher: { '@type': 'Organization', name: 'Lime Signalworks LLC', url: `${SITE_ORIGIN}/` },
+  };
+}
+
+/**
+ * Build the JSON-LD graph for a page. Only real facts; no ratings.
+ * pricesOnlyWhenProvided: offers are passed in by the caller when they appear on the page.
+ */
+export function pageGraph({ contact, videos, extras = [] } = {}) {
+  const graph = [organizationJsonLd(contact)];
+  for (const v of videos || []) graph.push(videoObjectJsonLd(v));
+  for (const extra of extras) if (extra) graph.push(extra);
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+export function seoHead({ path, title, description, ogType = 'website', ogImage, jsonLd }) {
+  const url = absoluteUrl(path);
+  const image = ogImage ? absoluteUrl(ogImage) : defaultOgImage();
+  const graph = jsonLd || pageGraph();
+  const ld = JSON.stringify(graph).replace(/</g, '\\u003c');
+  return `    <link rel="canonical" href="${esc(url)}" />
+    <meta property="og:type" content="${esc(ogType)}" />
+    <meta property="og:site_name" content="${esc(SITE_NAME)}" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:url" content="${esc(url)}" />
+    <meta property="og:image" content="${esc(image)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:description" content="${esc(description)}" />
+    <meta name="twitter:image" content="${esc(image)}" />
+    <script type="application/ld+json">${ld}</script>`;
+}
+
+/** Fill {{SEO_HEAD}} (and optionally title/description) on a rendered page. */
+export function fillSeoHead(html, opts) {
+  if (!html.includes('{{SEO_HEAD}}')) {
+    throw new Error('template is missing {{SEO_HEAD}}');
+  }
+  return html.replaceAll('{{SEO_HEAD}}', seoHead(opts));
+}

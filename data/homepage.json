@@ -91,7 +91,7 @@
       "path": "/how-rosie-works/",
       "file": "how-rosie-works/index.html",
       "title": "How Rosie Works — Lime Signalworks",
-      "description": "How Rosie Keelwise works: the three steps, the protective stop on every position, the risk limits she keeps, the markets she handles, and the five Lime Signalworks TradingView indicators.",
+      "description": "How Rosie Keelwise works: the three steps, the protective stop on every position, the risk limits she keeps, the markets she handles, and the three Lime Signalworks TradingView indicators: LIME Sniper, LIME 4, and LIME 6 Notify.",
       "eyebrow": "Lime Signalworks · How Rosie Works",
       "heading": "How Rosie Works",
       "lede": "The watching, the sizing, the order entry and the protection: that’s my side of the room. You set the rules, and you stay in charge.",
@@ -134,8 +134,8 @@
         },
         {
           "label": "Indicators",
-          "title": "Four TradingView indicators",
-          "text": "They work on their own, on your TradingView chart, no Rosie required.",
+          "title": "Three TradingView indicators",
+          "text": "LIME Sniper, LIME 4, and LIME 6 Notify, on your TradingView chart, no Rosie required.",
           "href": "#indicators"
         },
         {
@@ -367,32 +367,26 @@
   "startCards": [],
   "indicators": [
     {
-      "name": "Lime Notify",
-      "art": "notify",
-      "problem": "There are so many signals on your screen that you can’t tell what you’re actually supposed to do.",
-      "answer": "Reduces the noise to three readings only: Buy, Trim and Exit, each checked on the 1-day, 6-hour and 3-hour time frames.",
-      "technical": "The published reading is Alignment + Momentum − Exhaustion − Risk: Buy when it is strong, Trim when it softens, Exit when it breaks down. Tiredness and risk count against a Buy."
+      "name": "LIME Sniper",
+      "art": "sniper",
+      "problem": "You want the daily trend and the index checked before you look at a short-term entry.",
+      "answer": "A long-only, shares-only tool for stocks and ETFs. It checks the daily trend and SPY/QQQ first, then marks 5-minute entries, a stop area and a target by clear written rules.",
+      "technical": "Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart."
     },
     {
-      "name": "LIME 4 Exhaustion™",
+      "name": "LIME 4 Exhaustion + Stretch + Rubber Band",
       "art": "exhaustion",
       "problem": "You keep getting in too late, buying right as the move runs out of steam.",
-      "answer": "Shows whether a move is fresh, mid-journey or worn out, so you can avoid buying the last gasp of a move.",
-      "technical": "The published reading is Stretch from Trend + Momentum Extremes + Volatility Expansion − Fresh Support. The further price stretches from its trend, the more tired the move reads."
+      "answer": "One script with three readings. Exhaustion is an oscillator in its own pane. Stretch and Rubber Band are daily readings, and their marks appear on price.",
+      "technical": "Rubber Band is active when a tide filter is on. By default, that filter is SPY's daily close sitting below its 50-period simple moving average. Then the script looks for a stretch, a trigger, a stop area, and a target."
     },
     {
-      "name": "Lime StopWatcher",
-      "art": "stopwatcher",
-      "problem": "You never know where to put your stop, so you either get shaken out or give back what you made.",
-      "answer": "Three tools for the life of a trade: a first stop level at entry, a trailing guard as the trade moves your way, and a line that marks where a mature move may be ending.",
-      "technical": "Three parts: StopWatcher I (First Stop), StopWatcher II (Trailing Guard) and StopWatcher III (Harvest Line), which gives its final read as CAND, AVOID, WATCH or HOLD."
-    },
-    {
-      "name": "Lime 8 Filter Stack",
-      "art": "filters",
-      "problem": "When the signals are mixed, it’s easy to talk yourself into the trade anyway.",
-      "answer": "Combines several safety checks into one pass or fail view, so you can stand aside when the signals are mixed.",
-      "technical": null
+      "name": "LIME 6 Notify",
+      "art": "notify",
+      "problem": "There are so many signals on your screen that you can’t tell what you’re actually supposed to do.",
+      "answer": "The alert companion to Exhaustion. It packages the same exhaustion reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
+      "technical": "Set the Notify alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
     }
+
   ]
 }

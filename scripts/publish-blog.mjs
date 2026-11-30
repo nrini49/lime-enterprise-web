@@ -15,7 +15,7 @@
  *   reviews/<name>.md     the review; its first line is APPROVED or CHANGES NEEDED
  *   published/            where a post and its review move once they are live (with --push)
  *
- * A post publishes only when: its review's first line is APPROVED, its date is today or
+ * A post publishes only when: it is not marked status: hold in the front matter, its review's first line is APPROVED, its date is today or
  * earlier (New York time), its slug is new, and it passes the copy rules in
  * src/blog-post.mjs. Anything else is skipped with a reason and left where it is.
  * Exit code: 0 = ran (even if nothing was due), 1 = a build, test or push failed.
@@ -25,7 +25,7 @@ import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { postFromMarkdown, insertPost, reviewVerdict } from '../src/blog-post.mjs';
+import { parseFrontMatter, postFromMarkdown, insertPost, reviewVerdict } from '../src/blog-post.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -89,6 +89,17 @@ let posts = blog.posts;
 for (const file of candidates) {
   const name = path.basename(file);
   const reviewFile = path.join(from, 'reviews', name);
+  const raw = existsSync(file) ? await readFile(file, 'utf8') : '';
+  let status = '';
+  try {
+    status = String(parseFrontMatter(raw).meta.status || '').toLowerCase();
+  } catch {
+    /* a later parse reports the real front-matter error */
+  }
+  if (status === 'hold') {
+    skipped.push(`${name}: on hold (status: hold)`);
+    continue;
+  }
   if (!forceApproved) {
     if (!existsSync(reviewFile)) {
       skipped.push(`${name}: waiting for review (no reviews/${name})`);
@@ -102,7 +113,7 @@ for (const file of candidates) {
   }
   let post;
   try {
-    post = postFromMarkdown(await readFile(file, 'utf8'), { fileName: name });
+    post = postFromMarkdown(raw || await readFile(file, 'utf8'), { fileName: name });
   } catch (err) {
     skipped.push(`REFUSED ${err.message}`);
     continue;
