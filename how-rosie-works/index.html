@@ -156,7 +156,6 @@
             <figcaption data-attribution>Noal</figcaption>
           </figure>
           <div class="life__close" data-voice="rosie"><p>I do the watching. You do the living. Everyone gets the part they do best.</p></div>
-          <p class="warm-note life__note">The evaluation covers stocks and ETFs, the standard offering.</p>
         </div>
       </section>
 
@@ -391,36 +390,18 @@
           <div class="section__head">
             <p class="label rule-after">Section 05</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            <h2 id="markets-title">Stocks and ETFs, handled with style.</h2>
+            <h2 id="markets-title">Where the strength is.</h2>
             <p>
-              I trade stocks and ETFs through your own broker account. That is the standard
-              offering, and it is included. Module 2 is options and crypto ETFs. Module 3 is
-              futures and forex.
+              Rosie sweeps every market &mdash; stocks and ETFs, crypto, gold, oil, bonds, and currencies &mdash;
+              to read where the strength is right now, and she turns her focus there.
+              The read lives right on her dashboard, so you always see where she&rsquo;s looking.
             </p>
           </div>
-          <ol class="roadmap">
-            <li>
-              <p class="flag flag--live">Standard offering</p>
-              <h3>Stocks and ETFs</h3>
-              <p>Included with Rosie. During the first month, which is $1, you watch me work, and real-money orders begin when you turn them on.</p>
-            </li>
-            <li>
-              <p class="flag">Module 2</p>
-              <h3>Options and crypto ETFs</h3>
-              <p>The same rules-first protection, extended to options and crypto ETFs. You approve each options order, one contract at a time.</p>
-            </li>
-            <li>
-              <p class="flag">Module 3</p>
-              <h3>Futures and forex</h3>
-              <p>The same written rules, brought to futures and forex.</p>
-            </li>
-          </ol>
         </div>
       </section>
 
       <!-- The lighthouse turns (2026-11-30): rotating market read, in the company
-           voice so Dan's wording can stay in the third person. 2026-11-30 later:
-           no public limit language (no "watch-only", no "trades only"). -->
+           voice so Dan's wording can stay in the third person. -->
       <section class="section" id="lighthouse" aria-labelledby="lighthouse-title" data-voice="noal">
         <div class="shell">
           <div class="section__head">
@@ -617,7 +598,7 @@
             <div class="tile"><p class="label">Open position</p><p class="tile__big">No add</p><p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Total open risk</p><p class="tile__big">4.5–10.5<small>% of equity</small></p><p><strong>Every order I send passes the same safety checks first.</strong> Total open risk follows the season: Conservative 4.5%, Normal 7.5%, Aggressive 10.5%. An order that would go over is refused, politely and absolutely.</p><p class="tile__src">Source: my written risk limits, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Trailing stops</p><p class="tile__big">Off</p><p>A trailing stop follows the price up and sells when it turns back. I don&rsquo;t use them: your protective stop does not follow the price. A position closes when you approve one of my exit proposals, when I sell it on my own, which I do only if you have turned on automatic trading, when you close it yourself, or when the stop is reached.</p><p class="tile__src">Source: my written protection rules, checked by an automated test</p></div>
-            <div class="tile"><p class="label">Automated tests</p><p class="tile__big">Checked</p><p>My rules are checked by an automated test suite before a change is shipped. I don't print a dated scoreboard here, because a stale date would be a poor receipt.</p><p class="tile__src">Source: the Lime Signalworks automated test suite</p></div>
+            <div class="tile"><p class="label">Automated tests</p><p class="tile__big">Checked</p><p>My rules are checked by an automated suite before a change is shipped. I show you the rules themselves, not a dated results sheet.</p><p class="tile__src">Source: the Lime Signalworks automated test suite</p></div>
           </div>
           <div class="table-wrap">
             <table class="data-table" data-risk-modes>
@@ -682,7 +663,7 @@
               <p class="artwork__no label">No. 1</p>
               <h3>LIME Sniper</h3>
               <p class="artwork__problem"><span class="label">The problem it solves</span> You want the daily trend and the index checked before you look at a short-term entry.</p>
-              <p class="artwork__answer">A long-only, shares-only tool for stocks and ETFs. It checks the daily trend and SPY/QQQ first, then marks 5-minute entries, a stop area and a target by clear written rules.</p>
+              <p class="artwork__answer">A shares tool that checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a target, by written rules.</p>
               <p class="artwork__tech"><span class="label">A little technical</span> Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart.</p>
             </li>
             <li class="artwork">

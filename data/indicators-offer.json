@@ -4,9 +4,9 @@
   "title": "LIME Indicators — Lime Signalworks",
   "description": "The LIME indicator bundle for TradingView: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, sold separately from Rosie.",
   "eyebrow": "Lime Signalworks · Indicators",
-  "heading": "LIME chart tools, on your TradingView chart, without Rosie.",
+  "heading": "The chart should feel alive.",
   "lede": "The LIME indicator bundle is for traders who want LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™ on their own charts. It is sold separately from Rosie.",
-  "opening": "These tools help you read stocks and ETFs. They do not place trades for you.",
+  "opening": "These tools help you read a chart. They mark and alert; they do not place trades.",
   "ctas": [
     {
       "label": "Choose a plan",
@@ -23,7 +23,7 @@
   "tools": [
     {
       "name": "LIME Sniper",
-      "text": "A long-only, shares-only tool for stocks and ETFs. It checks the daily trend and SPY/QQQ first, then marks 5-minute entries, a stop area and a first target by clear written rules. Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart.",
+      "text": "A shares tool that checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a first target, by written rules. Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart.",
       "href": "https://www.tradingview.com/script/6cXoOnUg-LIME-Sniper/",
       "linkLabel": "View LIME Sniper on TradingView"
     },

@@ -106,7 +106,7 @@
           <!-- Welcome line (2026-11-22, owner t1975u): the first words on the site, so visitors know
                which Rosie this is (other products share the name). Lime Signalworks LLC is the
                legal entity; Rosie Keelwise is its product, never an LLC herself. -->
-          <div class="hero__welcome" data-welcome>Welcome to <strong>Rosie Keelwise</strong>, the AI-powered stock trading assistant from Lime Signalworks LLC</div>
+          <div class="hero__welcome" data-welcome>Welcome to <strong>Rosie Keelwise</strong>, the trading operator from Lime Signalworks who never blinks.</div>
           <div class="opening__col" data-voice="rosie">
             <p class="label opening__label voice-tag" data-voice-tag>From Rosie</p>
             <!-- Hero (2026-11-22, owner direction: "snap and pop"): a big display line that
@@ -172,9 +172,8 @@
                  in her own voice. Only Schwab and Interactive Brokers are named (Schwab first since 2026-11-22: the first customers are Schwab clients). -->
             <div class="brokers-note" data-voice="rosie" data-brokers>
               <p class="label voice-tag" data-voice-tag>From Rosie</p>
-              <p class="brokers-note__line">I work with <strong>Schwab</strong> and <strong>Interactive Brokers</strong> today.</p>
-              <p class="brokers-note__line">I connect only to brokers that hand customers a real, public trading API, so your software can place its own orders.</p>
-              <p class="brokers-note__line">I'm built as a small, casual-money sideline, for an account of about a thousand to ten thousand dollars, not as a professional trading desk.</p>
+              <p class="brokers-note__line">I work with <strong>Schwab</strong> and <strong>Interactive Brokers</strong>, through their public trading APIs, so orders go to your own account.</p>
+              <p class="brokers-note__line">I'm built for a personal account you care about, typically about a thousand to ten thousand dollars, with the rules you set and a protective stop on every position.</p>
               <p class="brokers-note__line brokers-note__eval">During your first month for $1, I walk you through Rosie on your computer, with Schwab first and Interactive Brokers next. Real-money orders begin when you turn them on.</p>
             </div>
             </div>
@@ -205,16 +204,15 @@
             <figcaption data-attribution>Noal</figcaption>
           </figure>
           <div class="life__close" data-voice="rosie"><p>I do the watching. You do the living. Everyone gets the part they do best.</p></div>
-          <p class="warm-note life__note">The evaluation covers stocks and ETFs, the standard offering.</p>
         </div>
       </section>
 
-      <!-- What Rosie will and won't do — single column, warm first person (PR #13) -->
+      <!-- What I love about Rosie — single column, warm first person (PR #13) -->
       <section class="ww" id="will-wont" aria-labelledby="will-wont-title">
         <div class="shell">
           <div class="ww__col" data-voice="noal">
-            <p class="label">What Rosie will and won't do</p>
-            <h2 id="will-wont-title">What Rosie will and won't do</h2>
+            <p class="label">What I love about Rosie</p>
+            <h2 id="will-wont-title">What I love about Rosie</h2>
             <p class="lighthouse-line">The turning lighthouse in our logo is Rosie, sweeping every market to read where the strength is right now. <a href="/how-rosie-works/#lighthouse">How the lighthouse turns</a></p>
             <p>I'll tell you what I love about her, because it's the reason I trust her.</p>
             <ul class="ww-cards">
@@ -228,7 +226,6 @@
               <blockquote>Rosie is the primo teammate. There's no one I'd rather have on my team than Rosie, because she's the only team member I can truly trust.</blockquote>
               <figcaption data-attribution>Noal</figcaption>
             </figure>
-            <p class="warm-note">The evaluation covers stocks and ETFs, the standard offering.</p>
           </div>
         </div>
       </section>
@@ -257,7 +254,7 @@
             <div class="tile"><p class="label">Open position</p><p class="tile__big">No add</p><p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Total open risk</p><p class="tile__big">4.5–10.5<small>% of equity</small></p><p><strong>Every order I send passes the same safety checks first.</strong> Total open risk follows the season: Conservative 4.5%, Normal 7.5%, Aggressive 10.5%. An order that would go over is refused, politely and absolutely.</p><p class="tile__src">Source: my written risk limits, on both Schwab and Interactive Brokers</p></div>
             <div class="tile"><p class="label">Trailing stops</p><p class="tile__big">Off</p><p>A trailing stop follows the price up and sells when it turns back. I don&rsquo;t use them: your protective stop does not follow the price. A position closes when you approve one of my exit proposals, when I sell it on my own, which I do only if you have turned on automatic trading, when you close it yourself, or when the stop is reached.</p><p class="tile__src">Source: my written protection rules, checked by an automated test</p></div>
-            <div class="tile"><p class="label">Automated tests</p><p class="tile__big">Checked</p><p>My rules are checked by an automated test suite before a change is shipped. I don't print a dated scoreboard here, because a stale date would be a poor receipt.</p><p class="tile__src">Source: the Lime Signalworks automated test suite</p></div>
+            <div class="tile"><p class="label">Automated tests</p><p class="tile__big">Checked</p><p>My rules are checked by an automated suite before a change is shipped. I show you the rules themselves, not a dated results sheet.</p><p class="tile__src">Source: the Lime Signalworks automated test suite</p></div>
           </div>
           <div class="table-wrap">
             <table class="data-table" data-risk-modes>
@@ -641,36 +638,18 @@
           <div class="section__head">
             <p class="label rule-after">Section 05</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            <h2 id="markets-title">Stocks and ETFs, handled with style.</h2>
+            <h2 id="markets-title">Where the strength is.</h2>
             <p>
-              I trade stocks and ETFs through your own broker account. That is the standard
-              offering, and it is included. Module 2 is options and crypto ETFs. Module 3 is
-              futures and forex.
+              Rosie sweeps every market &mdash; stocks and ETFs, crypto, gold, oil, bonds, and currencies &mdash;
+              to read where the strength is right now, and she turns her focus there.
+              The read lives right on her dashboard, so you always see where she&rsquo;s looking.
             </p>
           </div>
-          <ol class="roadmap">
-            <li>
-              <p class="flag flag--live">Standard offering</p>
-              <h3>Stocks and ETFs</h3>
-              <p>Included with Rosie. During the first month, which is $1, you watch me work, and real-money orders begin when you turn them on.</p>
-            </li>
-            <li>
-              <p class="flag">Module 2</p>
-              <h3>Options and crypto ETFs</h3>
-              <p>The same rules-first protection, extended to options and crypto ETFs. You approve each options order, one contract at a time.</p>
-            </li>
-            <li>
-              <p class="flag">Module 3</p>
-              <h3>Futures and forex</h3>
-              <p>The same written rules, brought to futures and forex.</p>
-            </li>
-          </ol>
         </div>
       </section>
 
       <!-- The lighthouse turns (2026-11-30): rotating market read, in the company
-           voice so Dan's wording can stay in the third person. 2026-11-30 later:
-           no public limit language (no "watch-only", no "trades only"). -->
+           voice so Dan's wording can stay in the third person. -->
       <section class="section" id="lighthouse" aria-labelledby="lighthouse-title" data-voice="noal">
         <div class="shell">
           <div class="section__head">
@@ -747,8 +726,7 @@
             <h2 id="pricing-title">A clear price. Then I&rsquo;m yours.</h2>
             <p>
               Your first month is $1, then $183.33 a month from day 30 (18 payments total,
-              $3,300), while you supervise. Stocks and ETFs, the standard offering, are included,
-              and then I&rsquo;m yours to keep. I find surprises in pricing terribly vulgar.
+              $3,300), while you supervise. Then I&rsquo;m yours to keep. I find surprises in pricing terribly vulgar.
             </p>
           </div>
 
