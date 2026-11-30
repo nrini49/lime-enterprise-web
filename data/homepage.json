@@ -177,6 +177,29 @@
       ]
     },
     {
+      "id": "indicators",
+      "nav": "Indicators",
+      "path": "/indicators/",
+      "file": "indicators/index.html",
+      "title": "LIME Indicators — Lime Signalworks",
+      "description": "The LIME indicator bundle for TradingView: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, sold separately from Rosie.",
+      "eyebrow": "Lime Signalworks · Indicators",
+      "heading": "LIME chart tools, on your TradingView chart, without Rosie.",
+      "lede": "The LIME indicator bundle is for traders who want LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™ on their own charts. It is sold separately from Rosie.",
+      "ctas": [
+        {
+          "label": "Choose a plan",
+          "href": "#plans",
+          "kind": "primary"
+        },
+        {
+          "label": "How access works",
+          "href": "#access",
+          "kind": "ghost"
+        }
+      ]
+    },
+    {
       "id": "harbor",
       "nav": "Harbor Now",
       "path": "/harbor-now/",

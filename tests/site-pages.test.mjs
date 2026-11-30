@@ -1,6 +1,6 @@
 /**
- * The four-page site (2026-11-22, owner approval t1954u): Home, How Rosie Works,
- * Harbor Now and Blog. Every page carries the same masthead menu, one h1, and only links
+ * The site pages: Home, How Rosie Works, Indicators, Harbor Now and Blog.
+ * Every page carries the same masthead menu, one h1, and only links
  * and assets that resolve to real files, so the output can be uploaded to any static
  * host as plain files.
  */
@@ -18,12 +18,12 @@ const { pages, sectionOrder } = data;
 const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'));
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 
-test('site: four pages, each built to its folder', () => {
-  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-rosie-works/index.html', 'harbor-now/index.html', 'blog/index.html']);
+test('site: each menu page is built to its folder', () => {
+  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-rosie-works/index.html', 'indicators/index.html', 'harbor-now/index.html', 'blog/index.html']);
   for (const p of pages) assert.ok(existsSync(path.join(root, p.file)), `${p.file} exists`);
 });
 
-test('site: every page has the same four-link menu, with itself marked current', () => {
+test('site: every page has the same menu, with itself marked current', () => {
   for (const p of pages) {
     const $ = load(p.file);
     const links = $('.masthead__nav a')
@@ -47,6 +47,10 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
     assert.equal($('h1').length, 1, `${p.file}: one h1`);
     const expected = sectionOrder.filter((s) => s.page === p.id).map((s) => s.id);
     const rendered = $('main section[id]').map((_, el) => $(el).attr('id')).get();
+    if (p.id === 'indicators') {
+      assert.deepEqual(rendered, ['bundle', 'plans', 'access', 'rosie-upsell', 'close', 'faq'], `${p.file}: sales sections`);
+      continue;
+    }
     assert.deepEqual(rendered, expected, `${p.file}: sections`);
   }
 });

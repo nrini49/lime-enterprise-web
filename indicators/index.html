@@ -1,0 +1,305 @@
+<!doctype html>
+<!-- data-theme is set in the markup so the dark palette is the default on first paint
+     (no flash of light), even with JavaScript disabled and whatever the operating
+     system prefers. The toggle switches to light for the current page view. -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LIME Indicators — Lime Signalworks</title>
+    <meta
+      name="description"
+      content="The LIME indicator bundle for TradingView: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, sold separately from Rosie."
+    />
+    <meta name="robots" content="index, follow" />
+    <!-- Declares dark as the default rendering scheme so a light operating system does
+         not paint the canvas or form controls light before the stylesheet applies. The
+         light palette is reached only through the toggle, via the color-scheme property. -->
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1416" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f6b45'/%3E%3Cg stroke='%23f4f6f4' stroke-width='2.5' fill='none' stroke-linecap='square'%3E%3Cpath d='M6 21l7-7 5 5 8-8'/%3E%3Cpath d='M6 26h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <!-- Self-hosted OFL 1.1 typefaces. No external font service is contacted. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/inter-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/archivo-latin.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- E1 — header and primary call to action -->
+    <header class="masthead">
+      <div class="shell masthead__inner">
+        <!-- Header logos (2026-11-01), the same two as the Rosie Operator Workstation header:
+             the lighthouse mark on the left and Rosie's portrait on the right, equal squares
+             (92px wide screens, 56px tablets, 48px phones, as on the workstation). The
+             lighthouse is the workstation's own looping video; it shows its first frame as a
+             still poster and only plays when app.js starts it (never under reduced motion). -->
+        <video
+          class="masthead__logo masthead__lighthouse"
+          src="/assets/img/lighthouse-loop.mp4"
+          poster="/assets/img/lighthouse-poster.png"
+          width="92"
+          height="92"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          role="img"
+          aria-label="Lime Signalworks logo: a lighthouse shining over the sea"
+          data-header-logo="lighthouse"
+        ></video>
+        <a class="brand" href="/">
+          <span class="brand__name"
+            >Lime Signalworks<span class="brand__unit" data-site-unit>LIME Enterprise</span></span
+          >
+        </a>
+
+        <nav class="masthead__nav" aria-label="Site pages"><a href="/" data-page-link="home">Home</a>
+          <a href="/how-rosie-works/" data-page-link="how-rosie-works">How Rosie Works</a>
+          <a href="#main" aria-current="page" data-page-link="indicators">Indicators</a>
+          <a href="/harbor-now/" data-page-link="harbor">Harbor Now</a>
+          <a href="/blog/" data-page-link="blog">Blog</a></nav>
+
+        <img
+          class="masthead__logo masthead__rosie"
+          src="/assets/img/rosie-portrait.png"
+          width="92"
+          height="92"
+          alt="Rosie: a line-art portrait of a woman beside a small multicolored bar chart"
+          data-header-logo="rosie"
+        />
+
+        <!-- The theme toggle is created by assets/js/app.js, the same script that makes it
+             work. It is deliberately absent from the served markup so that a visitor with
+             JavaScript disabled is never shown a control that cannot do anything. -->
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head" data-page-head="indicators">
+        <div class="shell">
+          <p class="label rule-after">Lime Signalworks · Indicators</p>
+          <h1 class="page-head__title" id="page-title">LIME chart tools, on your TradingView chart, without Rosie.</h1>
+          <p class="page-head__lede">The LIME indicator bundle is for traders who want LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™ on their own charts. It is sold separately from Rosie.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#plans">Choose a plan</a>
+            <a class="btn btn--ghost" href="#access">How access works</a></div>
+        </div>
+      </div>
+
+      <section class="section" id="bundle" aria-labelledby="bundle-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">What you get</p>
+            <h2 id="bundle-title">What you get</h2>
+            <p>These tools help you read stocks and ETFs. They do not place trades for you.</p>
+            <p>One membership. Access to all three invite-only TradingView scripts together: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, plus the free Harbor Now note.</p>
+          </div>
+          <ul class="gallery gallery--offer">
+            
+            <li class="artwork">
+              <h3>LIME Sniper</h3>
+              <p>A long-only, shares-only entry tool for a 5-minute chart. It stays out when the daily moving-average stack is not aligned upward, or when SPY or QQQ is in a down state. Daily filters use the last completed daily bar. When conditions are met, it marks possible entries at key levels (a 30-minute pivot and an undercut-and-reclaim), a suggested stop area, a first target at the prior day’s high, and a runner exit.</p>
+            </li>
+            <li class="artwork">
+              <h3>LIME 4 Exhaustion™ + Stretch + Rubber Band</h3>
+              <p>One script with three readings. Exhaustion is an oscillator in its own pane. Stretch and Rubber Band are daily readings, and their marks appear on price. Rubber Band is active when a tide filter is on (default: SPY’s daily close is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.</p>
+            </li>
+            <li class="artwork">
+              <h3>LIME 6 Notify™</h3>
+              <p>The alert companion to Exhaustion. It packages the same exhaustion reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.</p>
+            </li>
+            <li class="artwork">
+              <h3>Harbor Now</h3>
+              <p>The free, dated, after-the-close market note, included with membership.</p>
+            </li>
+          </ul>
+          <p>You never see the script source. Access is added to your TradingView username after you pay.</p>
+        </div>
+      </section>
+      <section class="section" id="plans" aria-labelledby="plans-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Price</p>
+            <h2 id="plans-title">Price</h2>
+          </div>
+          <div class="plan-grid">
+            
+            <article class="panel plan-card" data-plan="monthly">
+              <div class="panel__head">
+                <p class="label">Monthly</p>
+              </div>
+              <p class="price-hero">
+                <span class="price-hero__amount">$49</span>
+                <span class="price-hero__term">a month</span>
+              </p>
+              <p class="panel__note">The full LIME indicator bundle, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.</p>
+              <p class="btn-row"><a class="btn btn--primary" href="#plans" data-checkout="monthly">Pay $49 a month</a></p>
+            </article>
+            <article class="panel plan-card" data-plan="yearly">
+              <div class="panel__head">
+                <p class="label">Yearly</p>
+              </div>
+              <p class="price-hero">
+                <span class="price-hero__amount">$399</span>
+                <span class="price-hero__term">a year</span>
+              </p>
+              <p class="panel__note">The same full bundle for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.</p>
+              <p class="btn-row"><a class="btn btn--primary" href="#plans" data-checkout="yearly">Pay $399 for a year</a></p>
+            </article>
+          </div>
+                      <p class="plan-terms">By continuing, you agree to the <a href="/terms/#indicators">terms</a>.</p>
+          <p>If you later become a Rosie member, this same indicator bundle is included with Rosie, and you are not asked to keep paying the $49 on top of Rosie.</p>
+        </div>
+      </section>
+      <section class="section" id="access" aria-labelledby="access-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Access</p>
+            <h2 id="access-title">How access works</h2>
+          </div>
+          <ol class="stages">
+            
+            <li>
+              <p class="label">Step 1</p>
+              <p>Choose monthly or yearly.</p>
+            </li>
+            <li>
+              <p class="label">Step 2</p>
+              <p>Pay on this site and enter the TradingView username that should receive access.</p>
+            </li>
+            <li>
+              <p class="label">Step 3</p>
+              <p>We add that username to the invite-only scripts, usually the same day, and send a welcome email so you are not left wondering.</p>
+            </li>
+            <li>
+              <p class="label">Step 4</p>
+              <p>In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts.</p>
+            </li>
+          </ol>
+          <p data-plan-limits>You will need a TradingView account. Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.</p>
+        </div>
+      </section>
+      <section class="section" id="rosie-upsell" aria-labelledby="rosie-upsell-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Rosie</p>
+            <h2 id="rosie-upsell-title">When you are ready for Rosie</h2>
+            <p>Members also receive the free Harbor Now note. When you are ready for a trading operator who trades by her own written rules, with a stop on every position, you can step up to Rosie. If you start Rosie within 12 months, we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300, and Rosie includes this same indicator bundle. Cancel the indicator plan any time.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--cta" id="close" aria-labelledby="close-title">
+        <div class="shell">
+          <div class="section__head">
+            <h2 id="close-title">Choose a plan</h2>
+            <p>If you want these chart tools on your own charts, choose monthly or yearly above. If you have a question first, write us and we will answer it plainly.</p>
+          </div>
+          <p class="btn-row cta-final__row">
+            <a class="btn btn--primary" href="#plans">Choose a plan</a>
+            <a class="btn btn--ghost" href="#contact">Call or email Lime Signalworks</a>
+          </p>
+          <p class="offer-risk" data-risk-note>These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care.</p>
+        </div>
+      </section>
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Questions</p>
+            <h2 id="faq-title">Questions</h2>
+          </div>
+          <div class="faq" data-faq>
+            
+            <div class="faq__item">
+              <h3 class="faq__q">What is in the bundle?</h3>
+              <p class="faq__a">Three invite-only scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, plus the free Harbor Now note. Together they cover Sniper, Exhaustion, Stretch, Rubber Band, and Notify.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Do I need Rosie?</h3>
+              <p class="faq__a">No. This membership is for traders who want the chart tools only.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Do I need a paid TradingView plan?</h3>
+              <p class="faq__a">Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. You also need a TradingView account and our access on that account. Once access has been granted, open a chart, choose Indicators, and find the tools under Invite-only Scripts.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">How quickly do I get access?</h3>
+              <p class="faq__a">We add your TradingView username the same day we receive payment, and we email you when that is done.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Can I cancel?</h3>
+              <p class="faq__a">Yes. Cancel the monthly plan any time. You keep access until the end of the period you have already paid. The yearly plan covers one year from the day access is granted.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">What if I want Rosie later?</h3>
+              <p class="faq__a">Rosie is a separate product. She trades by her own written rules, with a stop on every position, and costs $3,300 paid over 18 months, then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $147) toward that $3,300. Rosie then includes this same bundle.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Do these tools place trades?</h3>
+              <p class="faq__a">No. They mark and alert on your TradingView chart. You stay in charge.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- E12 — footer -->
+    <footer class="foot">
+      <div class="shell foot__grid">
+        <div>
+          <p class="label">Lime Signalworks LLC · LIME Enterprise</p>
+          <p class="foot__note">
+            Rosie is a product of Lime Signalworks LLC. Lime Signalworks also offers the
+            <a href="/indicators/">LIME indicator bundle</a> for TradingView. The daily market report, Harbor Now, is published on this
+            site; the Leadership library is a separate site.
+          </p>
+          <p class="foot__harbor"><a class="anchor-link" href="/harbor-now/" data-harbor-link>Daily market report</a></p>
+          <!-- Contact is by real mailto: and tel: links; there is no form on this site. -->
+          <dl class="contact" id="contact" data-contact>
+            <div>
+              <dt>Email</dt>
+              <dd><a class="contact__link" href="mailto:contact@limesignalworks.com" data-contact-email>contact@limesignalworks.com</a></dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a class="contact__link" href="tel:+13802000288" data-contact-phone>+1 380-200-0288</a></dd>
+            </div>
+            <div>
+              <dt>Office</dt>
+              <dd>2722 Erie Ave, Suite 219, Cincinnati, OH 45208</dd>
+            </div>
+            <div>
+              <dt>Availability</dt>
+              <dd>By appointment.</dd>
+            </div>
+          </dl>
+          <p class="foot__copyright">© 2026 Lime Signalworks LLC.</p>
+          <nav class="foot__legal" aria-label="Legal">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Use</a>
+            <a href="/terms/#about-results">About results</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/app.js" defer></script>
+  </body>
+</html>

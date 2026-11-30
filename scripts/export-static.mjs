@@ -4,7 +4,7 @@
  * into a host's public_html (GoDaddy cPanel). No Vercel runtime is required.
  *   npm run build && npm run export   →   dist/
  *   npm run package:godaddy           →   dist/ plus a zip
- * dist/ is gitignored. It holds the four pages, 404.html, the Harbor Now
+ * dist/ is gitignored. It holds the site pages, 404.html, the Harbor Now
  * editions, the sample-data demos, the assets, and an .htaccess. It does not
  * include /preview/evidence/, source, tests, or data. comments-api/ is the blog
  * comments endpoint (PHP); its stored comments live outside public_html. Nothing here uploads
@@ -21,6 +21,7 @@ const SHIP = [
   'index.html',
   '404.html',
   'how-rosie-works',
+  'indicators',
   'harbor-now',
   'blog',
   'privacy',
