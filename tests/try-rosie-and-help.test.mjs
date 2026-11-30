@@ -122,3 +122,20 @@ test('footer: Help and Download Rosie sit beside the legal links, on every menu 
     );
   }
 });
+
+test('help: One computer per Schwab login sits near the setup questions, with the approved wording', () => {
+  const $ = load('help/index.html');
+  const section = $('[data-rosie-help] #schwab-login');
+  assert.equal(section.length, 1);
+  assert.equal(norm(section.find('h2').text()), 'One computer per Schwab login');
+  const items = section.find('ul li').toArray().map((el) => norm($(el).text()));
+  assert.deepEqual(items, [
+    'Use each person’s own Schwab login on one computer. Schwab keeps one saved sign-in per login, so signing in with the same login on a second computer replaces the first one, and the first computer will show “Sign in needed.”',
+    'Several accounts under one login can run together on that computer. They all appear in TRADING IN, and Rosie can trade two at once.',
+    'If someone else in your household has their own accounts, use their own login, ideally on their own computer.',
+    'Interactive Brokers: practice and live accounts have separate logins, and each IB Gateway runs one or the other.',
+  ]);
+  const ids = $('[data-rosie-help] .section__head[id]').toArray().map((el) => $(el).attr('id'));
+  assert.deepEqual(ids, ['download', 'install', 'pc-code', 'schwab-login', 'faq']);
+  assert.doesNotMatch(visible('help/index.html'), /\bpaper\b|\bbeta\b|\btesting\b/);
+});
