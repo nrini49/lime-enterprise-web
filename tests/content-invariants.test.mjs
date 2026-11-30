@@ -570,18 +570,15 @@ test('dom: the contact channels are the approved ones, rendered once each', () =
   const email = $('[data-contact-email]');
   const phone = $('[data-contact-phone]');
 
-  assert.equal(email.length, 1, 'exactly one email channel — no duplicate paths');
-  assert.equal(email.attr('href'), `mailto:${CONTACT_EMAIL}`, 'mailto is correctly encoded');
-  assert.equal(norm(email.text()), CONTACT_EMAIL, 'the address is legible, not hidden in a label');
+  // The contact@ mailbox is not in the footer until it works (copy cleanup, Nov 30).
+  assert.equal(email.length, 0, 'the footer contact block has no mailto until the mailbox works');
 
   assert.equal(phone.length, 1, 'exactly one telephone channel');
   assert.equal(phone.attr('href'), CONTACT_TEL_HREF, 'tel: uses the dialable E.164 form');
   assert.equal(norm(phone.text()), CONTACT_PHONE_DISPLAY, 'the number is shown in readable form');
 
-  // Footer contact stays a plain mailto. Extra mailtos are the $1 first-month
-  // buttons, all to the same address, with a plan-specific subject.
+  // Remaining mailtos are buttons and help links, all to the same address.
   const mailtos = $('a[href^="mailto:"]').toArray().map((el) => $(el).attr('href'));
-  assert.ok(mailtos.length >= 1, 'at least the footer mailto exists');
   for (const href of mailtos) {
     assert.match(href, /^mailto:contact@limesignalworks\.com(?:\?|$)/, 'every mailto goes to contact@');
   }
@@ -598,6 +595,12 @@ test('dom: the contact channels are the approved ones, rendered once each', () =
   const text = norm(block.text());
   assert.ok(text.includes(CONTACT_ADDRESS), 'the office address is rendered');
   assert.ok(text.includes('By appointment'), 'availability is stated');
+  assert.match(text, /Telephone: \+1 380-200-0288 · Office: 2722 Erie Ave, Suite 219, Cincinnati, OH 45208 · By appointment\./);
+  assert.equal($('[data-footer-disclaimer]').length, 1);
+  assert.equal(
+    norm($('[data-footer-disclaimer]').text()),
+    'General market education from Lime Signalworks, shared for learning. Trading carries risk, including the loss of money. Your own plan and choices are always yours.',
+  );
   assert.equal(contact.email, CONTACT_EMAIL);
   assert.equal(contact.phoneHref, CONTACT_TEL_HREF);
   assert.equal(contact.address, CONTACT_ADDRESS);
@@ -759,7 +762,7 @@ test('dom: the Signals and LIME Leadership sister-site buttons are gone, with no
 
 /* ---------- footer ---------- */
 
-test('dom: the footer links quietly to About results and drops the disclaimer blocks', () => {
+test('dom: the footer links quietly to About results and keeps the one approved risk line', () => {
   assert.equal($('[data-securities-disclaimer]').length, 0);
   assert.equal($('[data-risk-disclosure]').length, 0);
   assert.equal($('.contact__risk').length, 0);

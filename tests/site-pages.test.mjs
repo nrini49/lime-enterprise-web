@@ -146,7 +146,7 @@ test('blog: the pinned first post is shown in full, by Noal, with a link to shar
   assert.equal(first.attr('data-voice'), 'noal');
   assert.equal(
     norm(first.find('article > p').not('.label').not('.btn-row').text()),
-    "Who judges whether a trading rule works? Not me, and not Rosie. Whether she follows the rules exactly can be checked today. Whether the rules are worth having only shows up over many trades, in real markets, in your own records. That's where you come in. Tell us what you saw: a stop that saved you, a rule that felt too tight, a day you didn't have to watch. Your experience is the test.",
+    "Rules you wrote on a calm day, kept on a loud one. Whether Rosie follows those rules can be checked in the record. Whether a rule is worth having shows up over many trades, in real markets, in your own records. That's where you come in. Tell us what you saw: a stop that saved you, a rule that felt too tight, a day you didn't have to watch. Your experience is the test.",
   );
   const share = first.find('a[data-share-experience]');
   assert.equal(norm(share.text()), 'Share your experience');

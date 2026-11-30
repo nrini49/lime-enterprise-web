@@ -447,7 +447,6 @@ test('rendered: the contact channels are visible, sized and keyboard reachable',
         assert.ok(blockText.includes('By appointment'), 'availability is on screen');
 
         for (const [selector, href, text] of [
-          ['[data-contact-email]', 'mailto:contact@limesignalworks.com', 'contact@limesignalworks.com'],
           ['[data-contact-phone]', 'tel:+13802000288', '+1 380-200-0288'],
         ]) {
           const link = page.locator(selector);
@@ -819,8 +818,8 @@ test('rendered: the page is complete and usable with JavaScript disabled', async
     // market-report explainer is on Harbor Now (covered by the Harbor tests).
     for (const selector of [
       '[data-contact]',
-      '[data-contact-email]',
       '[data-contact-phone]',
+      '[data-footer-disclaimer]',
       'footer a[href="/terms/#about-results"]',
       '#pricing',
       '#how-to-begin',
