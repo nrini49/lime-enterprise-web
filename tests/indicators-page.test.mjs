@@ -95,6 +95,9 @@ test('indicators: checkout buttons use the configurable URLs, and there is no fo
   assert.match(monthly.attr('href'), /^mailto:contact@limesignalworks\.com\?subject=/);
   assert.match(decodeURIComponent(monthly.attr('href')), /LIME Indicators monthly \$49/);
   assert.match(decodeURIComponent(yearly.attr('href')), /LIME Indicators yearly \$399/);
+  assert.match(decodeURIComponent(monthly.attr('href')), /Please include your TradingView username so we can add your access/);
+  assert.match(decodeURIComponent(yearly.attr('href')), /Please include your TradingView username so we can add your access/);
+  assert.doesNotMatch(decodeURIComponent(INDICATOR_CHECKOUT_MAILTO.gift), /TradingView username/);
   assert.equal($('[data-checkout="gift"]').length, 0);
   assert.doesNotMatch(norm(monthly.text() + ' ' + yearly.text()), /buy now/i);
   assert.equal(monthly.attr('target') || null, null);
@@ -138,24 +141,50 @@ test('indicators: checkout has three Payment Link constants', () => {
   assert.equal(INDICATOR_CHECKOUT.gift, '');
 });
 
-test('indicators: LIME Sniper links to its live TradingView listing, and the others do not', () => {
-  const sniperUrl = 'https://www.tradingview.com/script/6cXoOnUg-LIME-Sniper/';
-  const sniperLink = $('a[href="' + sniperUrl + '"]');
-  assert.equal(sniperLink.length, 1);
-  assert.equal(norm(sniperLink.text()), 'View LIME Sniper on TradingView');
-  assert.equal(sniperLink.attr('target'), '_blank');
-  assert.match(String(sniperLink.attr('rel') || ''), /noopener/);
-  assert.equal($('a[href*="tradingview.com/script/"]').length, 1);
+test('indicators: all three live scripts link to their TradingView listings', () => {
+  const listings = [
+    ['https://www.tradingview.com/script/6cXoOnUg-LIME-Sniper/', 'View LIME Sniper on TradingView'],
+    ['https://www.tradingview.com/script/hWjgmcys-LIME-4-Exhaustion-Stretch-Rubber-Band/', 'View LIME 4 on TradingView'],
+    ['https://www.tradingview.com/script/WnKnJiYe-LIME-6-Notify/', 'View LIME 6 Notify on TradingView'],
+  ];
+  assert.equal($('a[href*="tradingview.com/script/"]').length, listings.length);
+  for (const [url, label] of listings) {
+    const link = $('a[href="' + url + '"]');
+    assert.equal(link.length, 1, 'missing listing: ' + url);
+    assert.equal(norm(link.text()), label);
+    assert.equal(link.attr('target'), '_blank');
+    assert.match(String(link.attr('rel') || ''), /noopener/);
+  }
   const cards = $('.gallery--offer .artwork').toArray().map((el) => ({
     name: norm($(el).find('h3').first().text()),
     scripts: $(el).find('a[href*="tradingview.com/script/"]').length,
   }));
-  const sniper = cards.find((c) => c.name === 'LIME Sniper');
-  assert.ok(sniper, 'Sniper card is present');
-  assert.equal(sniper.scripts, 1);
-  for (const name of ['LIME 4 Exhaustion™ + Stretch + Rubber Band', 'LIME 6 Notify™', 'Harbor Now']) {
-    const card = cards.find((c) => c.name === name);
-    assert.ok(card, 'missing card: ' + name);
-    assert.equal(card.scripts, 0, name + ' must not have a script URL yet');
-  }
+  assert.deepEqual(cards.map((c) => c.name), [
+    'LIME Sniper',
+    'LIME 4 Exhaustion™ + Stretch + Rubber Band',
+    'LIME 6 Notify™',
+  ]);
+  for (const card of cards) assert.equal(card.scripts, 1, card.name + ' needs its script URL');
+  assert.equal(cards.some((c) => c.name === 'Harbor Now'), false);
+});
+
+test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie pointer', () => {
+  const text = visible();
+  assert.match(text, /Set the Notify alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires/);
+  const harbor = $('[data-harbor-benefit]');
+  assert.equal(harbor.length, 1);
+  assert.match(norm(harbor.text()), /Includes the Harbor Now daily market note, a daily read on the market/);
+  const harborLink = harbor.find('a[href="/harbor-now/"]');
+  assert.equal(harborLink.length, 1);
+  assert.equal(norm(harborLink.text()), 'Harbor Now daily market note');
+  assert.equal(harborLink.attr('target') || null, null);
+  assert.doesNotMatch(text, /prophet|predict|forecast|guarantee/i);
+  const pointer = $('[data-rosie-pointer]');
+  assert.equal(pointer.length, 1);
+  assert.match(norm(pointer.text()), /without sitting at a screen/);
+  assert.match(norm(pointer.text()), /trades by her own written rules, with a stop on every position/);
+  const rosieLink = pointer.find('a[href="/how-rosie-works/"]');
+  assert.equal(rosieLink.length, 1);
+  assert.equal(norm(rosieLink.text()), 'Rosie');
+  assert.equal(rosieLink.attr('target') || null, null);
 });

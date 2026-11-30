@@ -75,6 +75,22 @@ function renderFaq(offer) {
 }
 
 
+
+function renderLinkedLine(line, className = '', attr = '') {
+  if (!line || !line.text) return '';
+  const cls = className ? ` class="${className}"` : '';
+  const extra = attr ? ` ${attr}` : '';
+  if (!line.href || !line.linkText) return `          <p${cls}${extra}>${esc(line.text)}</p>`;
+  const href = line.href;
+  const external = /^(https?:)?\/\//i.test(href);
+  const attrs = `href="${esc(href)}"${external ? NEW_WINDOW : ''}`;
+  const i = line.text.indexOf(line.linkText);
+  if (i === -1) return `          <p${cls}${extra}><a ${attrs}>${esc(line.linkText)}</a> ${esc(line.text)}</p>`;
+  const before = line.text.slice(0, i);
+  const after = line.text.slice(i + line.linkText.length);
+  return `          <p${cls}${extra}>${esc(before)}<a ${attrs}>${esc(line.linkText)}</a>${esc(after)}</p>`;
+}
+
 function renderTermsLine(offer) {
   if (!offer.termsLine || !offer.termsHref) return '';
   const linkText = offer.termsLinkText || 'terms';
@@ -112,6 +128,7 @@ export function renderIndicatorsOffer(offer) {
             <li class="artwork">
               <h3>${esc(tool.name)}</h3>
               <p>${esc(tool.text)}</p>
+              ${tool.useLine ? `<p>${esc(tool.useLine)}</p>` : ''}
               ${tool.href ? `<p><a href="${esc(tool.href)}"${NEW_WINDOW}>${esc(tool.linkLabel || 'View on TradingView')}</a></p>` : ''}
             </li>`,
     )
@@ -137,6 +154,7 @@ export function renderIndicatorsOffer(offer) {
           <ul class="gallery gallery--offer">
             ${tools}
           </ul>
+${renderLinkedLine(offer.harborBenefit, 'pack-benefit', 'data-harbor-benefit')}
           <p>${esc(offer.sourceNote)}</p>
         </div>
       </section>
@@ -170,6 +188,7 @@ export function renderIndicatorsOffer(offer) {
           <div class="section__head">
             <p class="label rule-after">Rosie</p>
             <h2 id="rosie-upsell-title">${esc(offer.rosieHeading)}</h2>
+${renderLinkedLine(offer.rosiePointer, '', 'data-rosie-pointer')}
             <p>${esc(offer.rosieBody)}</p>
           </div>
         </div>

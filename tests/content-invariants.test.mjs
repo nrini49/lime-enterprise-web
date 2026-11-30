@@ -53,7 +53,7 @@ const CONTACT_TEL_HREF = 'tel:+13802000288';
 const CONTACT_PHONE_DISPLAY = '+1 380-200-0288';
 const CONTACT_ADDRESS = '2722 Erie Ave, Suite 219, Cincinnati, OH 45208';
 const HOME_DESCRIPTION =
-  'Rosie Keelwise is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every position, while you supervise. Try her free for one month.';
+  'Rosie Keelwise is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every position, while you supervise. Your first month is $1.';
 const ABOUT_RESULTS =
   'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; Lime Signalworks offers general education and tools, not personal advice on what to buy.';
 
@@ -315,8 +315,8 @@ test('data: prices are the locked figures (2026-11-26)', () => {
   assert.deepEqual(
     pricing.rows.map((r) => [r.term, r.price]),
     [
-      ['Rosie, paid over 18 months', '$3,300'],
-      ['Monthly payment, months 1 to 18', '$183.33'],
+      ['First month', '$1'],
+      ['Then, from day 30 (18 payments total, $3,300)', '$183.33 a month'],
       ['Maintenance from month 19', '$330/year'],
     ],
   );
@@ -504,12 +504,15 @@ test('dom: the demo is never presented as open, anonymous, or guaranteed to work
 
 /* ---------- evaluation, pricing, SPY boundary, signup ---------- */
 
-test('dom: the evaluation is a free one-month walkthrough, with real-money orders when you turn them on', () => {
+test('dom: the evaluation is a $1 first-month walkthrough, with real-money orders when you turn them on', () => {
   const text = visibleText();
-  assert.ok(/free one-month/i.test(text), 'the one-month term is stated plainly');
+  assert.ok(/your first month is \$1/i.test(text), 'the first month is $1');
+  assert.ok(/\$183\.33 a month from day 30/i.test(text), 'the price from day 30 is stated');
+  assert.ok(/18 payments total, \$3,300/i.test(text), 'eighteen payments total $3,300');
   assert.ok(/walkthrough on your computer/i.test(text), 'the evaluation is a walkthrough on the customer computer');
   assert.ok(/real-money orders begin when you turn them on/i.test(text), 'real-money orders begin when the customer turns them on');
-  assert.doesNotMatch(text, /paper|practice mode|dry run|paper-trading api|no live capital/i);
+  assert.doesNotMatch(text, /free one-month|free month|Try me free|Try her free/i);
+  assert.doesNotMatch(text, /paper|dry run|paper-trading api|no live capital/i);
 });
 
 test('dom: prices carry no online purchase path or purchase control', () => {
@@ -573,8 +576,13 @@ test('dom: the contact channels are the approved ones, rendered once each', () =
   assert.equal(phone.attr('href'), CONTACT_TEL_HREF, 'tel: uses the dialable E.164 form');
   assert.equal(norm(phone.text()), CONTACT_PHONE_DISPLAY, 'the number is shown in readable form');
 
-  // Every mailto:/tel: on the page is one of those two, and nothing else.
-  assert.equal($('a[href^="mailto:"]').length, 1, 'no second mailto path');
+  // Footer contact stays a plain mailto. Extra mailtos are the $1 first-month
+  // buttons, all to the same address, with a plan-specific subject.
+  const mailtos = $('a[href^="mailto:"]').toArray().map((el) => $(el).attr('href'));
+  assert.ok(mailtos.length >= 1, 'at least the footer mailto exists');
+  for (const href of mailtos) {
+    assert.match(href, /^mailto:contact@limesignalworks\.com(?:\?|$)/, 'every mailto goes to contact@');
+  }
   assert.equal($('a[href^="tel:"]').length, 1, 'no second tel path');
 
   const block = $('[data-contact]');
