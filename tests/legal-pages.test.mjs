@@ -126,6 +126,15 @@ test('legal: truthful product facts, no people, no profit promises, Schwab befor
     norm(about.next('p').text()),
     'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; Lime Signalworks offers general education and tools, not personal advice on what to buy.',
   );
+  const indicators = load('terms/index.html')('#indicators');
+  assert.equal(norm(indicators.text()), 'Indicators');
+  const indicatorBlock = norm(indicators.parent().text());
+  assert.match(indicatorBlock, /cancel any time/i);
+  assert.match(indicatorBlock, /access runs to the end of the period you have already paid/i);
+  assert.match(indicatorBlock, /refunded within 7 days/i);
+  assert.match(indicatorBlock, /refunded until it is claimed/i);
+  assert.match(indicatorBlock, /not personalized investment advice/i);
+
   assert.match(terms, /confirm click/);
   assert.match(terms, /Auto mode is optional/);
   assert.match(terms, /Only you can turn it on/);
