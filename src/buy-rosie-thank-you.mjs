@@ -1,4 +1,6 @@
 import { NEW_WINDOW } from './site.mjs';
+import { ROSIE_INSTALLER_HREF, renderSetupHelp } from './rosie-installer.mjs';
+export { ROSIE_INSTALLER_HREF };
 /**
  * Confirmation page at /buy-rosie/thank-you/ after a Rosie payment.
  * The installer button points at the hosted customer zip Bubba posted.
@@ -12,9 +14,6 @@ const esc = (s) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
-
-export const ROSIE_INSTALLER_HREF =
-  'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d_ib-d2d9f10-protected.zip';
 
 const PC_CODE_MAILTO =
   'mailto:contact@limesignalworks.com?subject=' +
@@ -42,6 +41,7 @@ export function renderRosieThankYou() {
             <p class="btn-row">
               <a class="btn btn--primary" href="${esc(ROSIE_INSTALLER_HREF)}"${NEW_WINDOW} data-installer="download">Download the Rosie installer</a>
             </p>
+            ${renderSetupHelp()}
           </div>
 
           <div class="section__head" id="install">

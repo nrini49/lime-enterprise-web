@@ -10,7 +10,9 @@
  *   indicators/index.html      LIME indicator sales page (data/indicators-offer.json)
  *   indicators/thanks/         Confirmation after a monthly or yearly purchase
  *   indicators/gift-thanks/    Confirmation after a gift purchase
- *   buy-rosie/thank-you/       Confirmation after a Rosie payment (installer placeholder)
+ *   buy-rosie/thank-you/       Confirmation after a Rosie payment (installer download)
+ *   try-rosie/index.html      Public Rosie download, practice mode
+ *   help/index.html           Rosie help: install steps, practice mode, setup help
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
  *   blog/<slug>/index.html     One page per daily post (data/blog.json posts with "page": true)
@@ -27,6 +29,8 @@ import { siteNav, brandLink, legalNav, NEW_WINDOW as SITE_NEW_WINDOW } from './s
 import { renderBody } from './blog-post.mjs';
 import { renderIndicatorsOffer, renderIndicatorConfirmation } from './indicators-page.mjs';
 import { renderRosieThankYou } from './buy-rosie-thank-you.mjs';
+import { renderTryRosie } from './try-rosie.mjs';
+import { renderRosieHelp } from './help-page.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -798,6 +802,37 @@ async function main() {
     await mkdir(path.dirname(path.join(root, file)), { recursive: true });
     await writeFile(path.join(root, file), out, 'utf8');
     console.log(`built ${file}`);
+  }
+
+  const rosieSupportPages = [
+    {
+      file: 'try-rosie/index.html',
+      title: 'Try Rosie on your computer — Lime Signalworks',
+      description: 'Download Rosie and run her in practice mode on your Windows PC. Setup needs your own Schwab or Interactive Brokers connection; we will help you set it up.',
+      body: renderTryRosie(),
+      marker: 'try-rosie',
+    },
+    {
+      file: 'help/index.html',
+      title: 'Help with Rosie — Lime Signalworks',
+      description: 'Install Rosie, send your PC code, and get help setting up your Schwab or Interactive Brokers connection.',
+      body: renderRosieHelp(),
+      marker: 'rosie-help',
+    },
+  ];
+  for (const page of rosieSupportPages) {
+    const body = linkAcross(page.body, page.marker);
+    const out = (shellBefore + body + '\n    ' + shellAfter)
+      .replaceAll('{{PAGE_TITLE}}', esc(page.title))
+      .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
+      .replaceAll('{{BRAND_LINK}}', brandLink(null))
+      .replaceAll('{{NAV}}', siteNav(pages, null));
+    assertSingleH1(out, page.file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, page.file)), { recursive: true });
+    await writeFile(path.join(root, page.file), out, 'utf8');
+    console.log(`built ${page.file}`);
   }
 
 }
