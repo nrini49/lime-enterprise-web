@@ -19,7 +19,7 @@
       "kind": "ghost"
     }
   ],
-  "bundleIntro": "One membership. Access to all three invite-only TradingView scripts together: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, plus the free Harbor Now note.",
+  "bundleIntro": "One membership. Access to all three invite-only TradingView scripts together: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.",
   "tools": [
     {
       "name": "LIME Sniper",
@@ -29,15 +29,16 @@
     },
     {
       "name": "LIME 4 Exhaustion™ + Stretch + Rubber Band",
-      "text": "One script with three readings. Exhaustion is an oscillator in its own pane. Stretch and Rubber Band are daily readings, and their marks appear on price. Rubber Band is active when a tide filter is on (default: SPY’s daily close is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target."
+      "text": "One script with three readings. Exhaustion is an oscillator in its own pane. Stretch and Rubber Band are daily readings, and their marks appear on price. Rubber Band is active when a tide filter is on (default: SPY’s daily close is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.",
+      "href": "https://www.tradingview.com/script/hWjgmcys-LIME-4-Exhaustion-Stretch-Rubber-Band/",
+      "linkLabel": "View LIME 4 on TradingView"
     },
     {
       "name": "LIME 6 Notify™",
-      "text": "The alert companion to Exhaustion. It packages the same exhaustion reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart."
-    },
-    {
-      "name": "Harbor Now",
-      "text": "The free, dated, after-the-close market note, included with membership."
+      "text": "The alert companion to Exhaustion. It packages the same exhaustion reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
+      "href": "https://www.tradingview.com/script/WnKnJiYe-LIME-6-Notify/",
+      "linkLabel": "View LIME 6 Notify on TradingView",
+      "useLine": "Set the Notify alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
     }
   ],
   "sourceNote": "You never see the script source. Access is added to your TradingView username after you pay.",
@@ -87,18 +88,18 @@
   ],
   "accessNote": "You will need a TradingView account. Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
   "rosieHeading": "When you are ready for Rosie",
-  "rosieBody": "Members also receive the free Harbor Now note. When you are ready for a trading operator who trades by her own written rules, with a stop on every position, you can step up to Rosie. If you start Rosie within 12 months, we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300, and Rosie includes this same indicator bundle. Cancel the indicator plan any time.",
+  "rosieBody": "When you are ready for a trading operator who trades by her own written rules, with a stop on every position, you can step up to Rosie. If you start Rosie within 12 months, we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300, and Rosie includes this same indicator bundle. Cancel the indicator plan any time.",
   "close": "If you want these chart tools on your own charts, choose monthly or yearly above. If you have a question first, write us and we will answer it plainly.",
   "closeWithGift": "If you want these chart tools on your own charts, choose monthly or yearly above, or give the year as a gift. If you have a question first, write us and we will answer it plainly.",
   "risk": "These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care.",
   "faq": [
     {
       "q": "What is in the bundle?",
-      "a": "Three invite-only scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, plus the free Harbor Now note. Together they cover Sniper, Exhaustion, Stretch, Rubber Band, and Notify."
+      "a": "Three invite-only scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™. The pack includes the Harbor Now daily market note, a daily read on the market. Together the scripts cover Sniper, Exhaustion, Stretch, Rubber Band, and Notify."
     },
     {
       "q": "Do I need Rosie?",
-      "a": "No. This membership is for traders who want the chart tools only."
+      "a": "No. This membership is for traders who want the chart tools only. If you'd rather have the rules followed for you, without sitting at a screen, Rosie is a separate product. She trades by her own written rules, with a stop on every position."
     },
     {
       "q": "Do I need a paid TradingView plan?",
@@ -114,7 +115,7 @@
     },
     {
       "q": "What if I want Rosie later?",
-      "a": "Rosie is a separate product. She trades by her own written rules, with a stop on every position, and costs $3,300 paid over 18 months, then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $147) toward that $3,300. Rosie then includes this same bundle."
+      "a": "Rosie is a separate product. She trades by her own written rules, with a stop on every position. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $147) toward that $3,300. Rosie then includes this same bundle."
     },
     {
       "q": "Do these tools place trades?",
@@ -151,5 +152,15 @@
         "A receipt is on its way to your email."
       ]
     }
+  },
+  "harborBenefit": {
+    "text": "Includes the Harbor Now daily market note, a daily read on the market.",
+    "href": "/harbor-now/",
+    "linkText": "Harbor Now daily market note"
+  },
+  "rosiePointer": {
+    "text": "If you'd rather have the rules followed for you, without sitting at a screen, see Rosie. She trades by her own written rules, with a stop on every position.",
+    "href": "/how-rosie-works/",
+    "linkText": "Rosie"
   }
 }

@@ -90,7 +90,7 @@
       "path": "/",
       "file": "index.html",
       "title": "LIME Enterprise — Rosie Keelwise, the automated trading operator who never blinks",
-      "description": "Rosie Keelwise is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every position, while you supervise. Try her free for one month.",
+      "description": "Rosie Keelwise is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every position, while you supervise. Your first month is $1.",
       "hero": {
         "display": [
           "I monitor your trades.",
@@ -98,8 +98,8 @@
         ],
         "ctas": [
           {
-            "label": "Try me free for one month",
-            "href": "#evaluation",
+            "label": "Your first month for $1",
+            "href": "mailto:contact@limesignalworks.com?subject=Rosie%20first%20month%20%241",
             "kind": "primary"
           },
           {
@@ -110,7 +110,7 @@
         ],
         "chips": [
           "A protective stop at your broker on every position",
-          "Free for one month, while you supervise.",
+          "Your first month is $1, then $183.33 a month from day 30.",
           "Schwab and Interactive Brokers"
         ]
       }
@@ -133,8 +133,8 @@
           "kind": "primary"
         },
         {
-          "label": "Try me free for one month",
-          "href": "/#evaluation",
+          "label": "Your first month for $1",
+          "href": "mailto:contact@limesignalworks.com?subject=Rosie%20first%20month%20%241",
           "kind": "ghost"
         }
       ],
@@ -171,7 +171,7 @@
         {
           "label": "Try me first",
           "title": "Try me first, so you can judge me",
-          "text": "Free for one month, while you supervise.",
+          "text": "Your first month is $1, while you supervise.",
           "href": "/#evaluation"
         }
       ]
@@ -367,15 +367,15 @@
   },
   "pricing": {
     "heading": "Rosie pricing",
-    "status": "Pay $183.33 a month for 18 months and Rosie is yours to keep. Cancel any time, no questions asked; if payments stop, Rosie pauses until they resume. From month 19, maintenance of $330 a year covers software updates and the daily market report. Enrollment is arranged directly with us, by phone or email, after your evaluation. Nothing is sold or charged on this site.",
+    "status": "Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), and Rosie is yours to keep. Cancel any time, no questions asked; if payments stop, Rosie pauses until they resume. From month 19, maintenance of $330 a year covers software updates and the daily market report. Enrollment is arranged directly with us, by phone or email. Nothing is sold or charged on this site.",
     "rows": [
       {
-        "term": "Rosie, paid over 18 months",
-        "price": "$3,300"
+        "term": "First month",
+        "price": "$1"
       },
       {
-        "term": "Monthly payment, months 1 to 18",
-        "price": "$183.33"
+        "term": "Then, from day 30 (18 payments total, $3,300)",
+        "price": "$183.33 a month"
       },
       {
         "term": "Maintenance from month 19",

@@ -26,10 +26,17 @@ export const INDICATOR_CHECKOUT = {
   gift: '',
 };
 
+const checkoutMail = (subject, body) =>
+  'mailto:contact@limesignalworks.com?subject=' +
+  encodeURIComponent(subject) +
+  (body ? '&body=' + encodeURIComponent(body) : '');
+
+const TRADINGVIEW_BODY = 'Please include your TradingView username so we can add your access.';
+
 export const INDICATOR_CHECKOUT_MAILTO = {
-  monthly: 'mailto:contact@limesignalworks.com?subject=' + encodeURIComponent('LIME Indicators monthly $49'),
-  yearly: 'mailto:contact@limesignalworks.com?subject=' + encodeURIComponent('LIME Indicators yearly $399'),
-  gift: 'mailto:contact@limesignalworks.com?subject=' + encodeURIComponent('LIME Indicators gift a year $399'),
+  monthly: checkoutMail('LIME Indicators monthly $49', TRADINGVIEW_BODY),
+  yearly: checkoutMail('LIME Indicators yearly $399', TRADINGVIEW_BODY),
+  gift: checkoutMail('LIME Indicators gift a year $399'),
 };
 
 /** A live Payment Link URL wins; otherwise the button opens an email. */
