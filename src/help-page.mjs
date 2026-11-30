@@ -48,8 +48,19 @@ export function renderRosieHelp() {
             <p>If you chose the monthly plan, Rosie stays in practice mode during your first month, which is $1. After your first $183.33 payment, we will email a signed licence the same day so you can turn on live trading if you choose. If you paid in full, we will email that licence the same day we have your PC code. Real-money orders only start when you turn them on.</p>
           </div>
 
+          <div class="section__head" id="schwab-login">
+            <p class="label rule-after">04 · Sign-in</p>
+            <h2>One computer per Schwab login</h2>
+            <ul>
+              <li>Use each person’s own Schwab login on one computer. Schwab keeps one saved sign-in per login, so signing in with the same login on a second computer replaces the first one, and the first computer will show “Sign in needed.”</li>
+              <li>Several accounts under one login can run together on that computer. They all appear in TRADING IN, and Rosie can trade two at once.</li>
+              <li>If someone else in your household has their own accounts, use their own login, ideally on their own computer.</li>
+              <li>Interactive Brokers: practice and live accounts have separate logins, and each IB Gateway runs one or the other.</li>
+            </ul>
+          </div>
+
           <div class="section__head" id="faq">
-            <p class="label rule-after">04 · Questions</p>
+            <p class="label rule-after">05 · Questions</p>
             <h2>Common questions</h2>
             <h3>Which brokers does Rosie use?</h3>
             <p>Schwab or Interactive Brokers. Setup needs your own connection to one of them. We’ll help you set it up — just <a href="mailto:contact@limesignalworks.com?subject=${encodeURIComponent('Help me set up Rosie')}" data-setup-help-mail>email contact@limesignalworks.com</a>.</p>
