@@ -1401,6 +1401,7 @@ function customerFacingFiles() {
     'indicators/index.html',
     'indicators/thanks/index.html',
     'indicators/gift-thanks/index.html',
+    'buy-rosie/thank-you/index.html',
     'blog/index.html',
     'blog/moderate/index.html',
     'privacy/index.html',
@@ -1446,6 +1447,9 @@ test('wording: customer-facing pages keep the canon and one About results note',
     const text = customerText(file, readPage(file));
     if (text.includes(ABOUT_RESULTS)) copies += 1;
     for (const [re, label] of CANON_BANNED) {
+      // The Rosie thank-you page must say "practice mode"; every other
+      // customer-facing page still keeps that word off the page.
+      if (label === 'practice' && file === 'buy-rosie/thank-you/index.html') continue;
       assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
     }
     assert.doesNotMatch(text, /Options and futures add-on|Cryptocurrency and forex/i, `${file} keeps an old module grouping`);

@@ -1,0 +1,71 @@
+/**
+ * Rosie thank-you page at /buy-rosie/thank-you/.
+ * Not in the menu. noindex until (and after) it is used as a payment redirect.
+ * Installer href stays a placeholder until Bubba posts the hosted zip URL.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import * as cheerio from 'cheerio';
+import { ROSIE_INSTALLER_HREF } from '../src/buy-rosie-thank-you.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const file = path.join(root, 'buy-rosie/thank-you/index.html');
+const html = readFileSync(file, 'utf8');
+const $ = cheerio.load(html);
+const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+const visible = () => {
+  const clone = cheerio.load(html);
+  clone('script, style, .sr-only').remove();
+  return norm(clone('body').text());
+};
+
+test('buy-rosie thank-you: built, noindex, and not in the main menu', () => {
+  assert.ok(existsSync(file));
+  assert.equal($('meta[name="robots"]').attr('content'), 'noindex, nofollow');
+  assert.equal($('h1').length, 1);
+  assert.equal(norm($('h1').text()), 'You’re in. Here is how to install Rosie.');
+  const labels = $('.masthead__nav a')
+    .map((_, el) => norm($(el).text()))
+    .get();
+  assert.deepEqual(labels, ['Home', 'How Rosie Works', 'Indicators', 'Harbor Now', 'Blog']);
+  assert.equal($('.masthead__nav a[aria-current]').length, 0);
+  assert.equal($('.masthead__nav a[href*="thank-you"]').length, 0);
+  const home = cheerio.load(readFileSync(path.join(root, 'index.html'), 'utf8'));
+  const how = cheerio.load(readFileSync(path.join(root, 'how-rosie-works/index.html'), 'utf8'));
+  assert.equal(home('a[href*="/buy-rosie/thank-you"]').length, 0);
+  assert.equal(how('a[href*="/buy-rosie/thank-you"]').length, 0);
+});
+
+test('buy-rosie thank-you: first month is $1, practice mode, no free trial wording', () => {
+  const text = visible();
+  assert.match(text, /Thank you/);
+  assert.match(text, /your first month is \$1/i);
+  assert.match(text, /practice mode/);
+  assert.match(text, /\$183\.33/);
+  assert.match(text, /If you paid in full, we will email that licence the same day we have your PC code/);
+  assert.match(text, /After your first \$183\.33 payment, we will email a signed licence the same day/);
+  assert.match(text, /real-money orders only start when you turn them on/i);
+  assert.doesNotMatch(text, /free month|free trial|Try me free/i);
+  assert.doesNotMatch(text, /\bpaper\b|\bbeta\b|\btesting\b|coming soon|not yet available/i);
+});
+
+test('buy-rosie thank-you: installer is a placeholder, and the PC-code button emails contact@', () => {
+  assert.equal(ROSIE_INSTALLER_HREF, '#installer-link-pending');
+  const download = $('[data-installer="pending"]');
+  assert.equal(download.length, 1);
+  assert.equal(download.attr('href'), '#installer-link-pending');
+  assert.equal(norm(download.text()), 'Download the Rosie installer');
+  assert.equal(download.attr('target') || null, null);
+  const mail = $('[data-pc-code-mail]');
+  assert.equal(mail.length, 1);
+  assert.match(mail.attr('href'), /^mailto:contact@limesignalworks\.com\?subject=/);
+  assert.match(decodeURIComponent(mail.attr('href')), /subject=Rosie PC code/);
+  assert.match(decodeURIComponent(mail.attr('href')), /PC code:/);
+  assert.equal(mail.attr('target') || null, null);
+  assert.match(visible(), /START HERE/);
+  assert.match(visible(), /This PC/);
+  assert.equal($('form, input, textarea, select').length, 0);
+});
