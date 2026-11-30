@@ -45,7 +45,9 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   ]) {
     assert.ok(text.includes(name), `missing script title: ${name}`);
   }
-  assert.match(text, /last completed daily bar/);
+  assert.match(text, /It checks the daily trend and SPY\/QQQ first, then marks 5-minute entries, a stop area and a first target by clear written rules/);
+  assert.match(text, /Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart/);
+  assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
   assert.match(text, /Stretch and Rubber Band are daily readings/);
   assert.match(text, /does not draw marks on the chart/);
   assert.doesNotMatch(text, /\bREADY\b|\bAIM\b|\bFIRE\b/);
@@ -132,4 +134,26 @@ test('indicators: checkout has three Payment Link constants', () => {
   assert.equal(INDICATOR_CHECKOUT.monthly, '');
   assert.equal(INDICATOR_CHECKOUT.yearly, '');
   assert.equal(INDICATOR_CHECKOUT.gift, '');
+});
+
+test('indicators: LIME Sniper links to its live TradingView listing, and the others do not', () => {
+  const sniperUrl = 'https://www.tradingview.com/script/6cXoOnUg-LIME-Sniper/';
+  const sniperLink = $('a[href="' + sniperUrl + '"]');
+  assert.equal(sniperLink.length, 1);
+  assert.equal(norm(sniperLink.text()), 'View LIME Sniper on TradingView');
+  assert.equal(sniperLink.attr('target'), '_blank');
+  assert.match(String(sniperLink.attr('rel') || ''), /noopener/);
+  assert.equal($('a[href*="tradingview.com/script/"]').length, 1);
+  const cards = $('.gallery--offer .artwork').toArray().map((el) => ({
+    name: norm($(el).find('h3').first().text()),
+    scripts: $(el).find('a[href*="tradingview.com/script/"]').length,
+  }));
+  const sniper = cards.find((c) => c.name === 'LIME Sniper');
+  assert.ok(sniper, 'Sniper card is present');
+  assert.equal(sniper.scripts, 1);
+  for (const name of ['LIME 4 Exhaustion™ + Stretch + Rubber Band', 'LIME 6 Notify™', 'Harbor Now']) {
+    const card = cards.find((c) => c.name === name);
+    assert.ok(card, 'missing card: ' + name);
+    assert.equal(card.scripts, 0, name + ' must not have a script URL yet');
+  }
 });

@@ -23,7 +23,9 @@
   "tools": [
     {
       "name": "LIME Sniper",
-      "text": "A long-only, shares-only entry tool for a 5-minute chart. It stays out when the daily moving-average stack is not aligned upward, or when SPY or QQQ is in a down state. Daily filters use the last completed daily bar. When conditions are met, it marks possible entries at key levels (a 30-minute pivot and an undercut-and-reclaim), a suggested stop area, a first target at the prior day’s high, and a runner exit."
+      "text": "A long-only, shares-only tool for stocks and ETFs. It checks the daily trend and SPY/QQQ first, then marks 5-minute entries, a stop area and a first target by clear written rules. Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart.",
+      "href": "https://www.tradingview.com/script/6cXoOnUg-LIME-Sniper/",
+      "linkLabel": "View LIME Sniper on TradingView"
     },
     {
       "name": "LIME 4 Exhaustion™ + Stretch + Rubber Band",

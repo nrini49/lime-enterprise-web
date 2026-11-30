@@ -112,6 +112,7 @@ export function renderIndicatorsOffer(offer) {
             <li class="artwork">
               <h3>${esc(tool.name)}</h3>
               <p>${esc(tool.text)}</p>
+              ${tool.href ? `<p><a href="${esc(tool.href)}"${NEW_WINDOW}>${esc(tool.linkLabel || 'View on TradingView')}</a></p>` : ''}
             </li>`,
     )
     .join('');

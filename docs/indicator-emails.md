@@ -28,7 +28,7 @@ When that’s done, open a chart in TradingView, choose Indicators, and look und
 
 The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.
 
-These tools are built for stocks and ETFs. LIME Sniper uses the last completed daily bar for its daily filters. LIME 6 Notify™ sends named BUY, EXIT, and TRIM alerts; it does not draw marks on the chart.
+These tools are built for stocks and ETFs. LIME Sniper checks the daily trend and SPY/QQQ first, then marks 5-minute entries, a stop area and a first target by clear written rules. Its daily trend filters use the last completed daily bar; its entries trigger on the 5-minute chart. LIME 6 Notify™ sends named BUY, EXIT, and TRIM alerts; it does not draw marks on the chart.
 
 If you chose monthly, you can cancel any time and you’ll keep access until the end of the period you’ve already paid. If you chose yearly, your twelve months start the day we add your access.
 
