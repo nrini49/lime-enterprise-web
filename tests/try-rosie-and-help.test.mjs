@@ -1,7 +1,7 @@
 /**
  * Public Rosie download at /try-rosie/ and help at /help/.
  * Not in the main menu. Both carry the installer and a prominent setup-help
- * callout (own Schwab or Interactive Brokers connection; contact link
+ * callout (own Schwab connection; contact link
  * "Help me set up Rosie"). Practice mode is the approved wording.
  */
 import test from 'node:test';
@@ -48,7 +48,7 @@ test('try-rosie and help: built, indexable, and not in the main menu', () => {
   }
 });
 
-test('try-rosie and help: installer sits with a prominent Schwab or IB setup-help callout', () => {
+test('try-rosie and help: installer sits with a prominent Schwab setup-help callout', () => {
   assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
   assert.equal(SETUP_HELP_SUBJECT, 'Help me set up Rosie');
   assert.equal(SETUP_HELP_HREF, '/#contact');
@@ -68,7 +68,7 @@ test('try-rosie and help: installer sits with a prominent Schwab or IB setup-hel
     assert.equal(buttonParent.next().is(help), true, `${p.file}: setup help sits directly under the download button`);
 
     const text = norm(help.text());
-    assert.match(text, /Setup needs your own Schwab or Interactive Brokers connection/);
+    assert.match(text, /Setup needs your own Schwab connection/);
     assert.match(text, /We’ll help you set it up/);
     assert.match(text, /call or write to us/);
     const mails = help.find('[data-setup-help-mail]');
@@ -130,7 +130,6 @@ test('help: One computer per Schwab login sits near the setup questions, with th
     'Use each person’s own Schwab login on one computer. Schwab keeps one saved sign-in per login, so signing in with the same login on a second computer replaces the first one, and the first computer will show “Sign in needed.”',
     'Several accounts under one login can run together on that computer. They all appear in TRADING IN, and Rosie can trade two at once.',
     'If someone else in your household has their own accounts, use their own login, ideally on their own computer.',
-    'Interactive Brokers: practice and live accounts have separate logins, and each IB Gateway runs one or the other.',
   ]);
   const ids = $('[data-rosie-help] .section__head[id]').toArray().map((el) => $(el).attr('id'));
   assert.deepEqual(ids, ['download', 'install', 'pc-code', 'schwab-login', 'faq']);

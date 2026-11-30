@@ -27,7 +27,7 @@ export const HARBOR_NOTICE =
 export const DROPPED_FIELDS = {
   account:
     '"Account & Behavior Stance": "Mission for today" directives, "Broker status" lines ' +
-    '(IB paper / Schwab pending) and event-risk posture. Personal account posture, not ' +
+    '(Schwab pending) and event-risk posture. Personal account posture, not ' +
     'market commentary.',
   checklist:
     '"Operations Checklist": internal pre-open checks (data flow, broker connections, ' +
@@ -60,7 +60,7 @@ const esc = (s) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-/** Account-number shapes (IB U1234567 / DU1234567, long digit runs, masked numbers). */
+/** Account-number shapes (U/DU prefixes, long digit runs, masked numbers). */
 const ACCOUNT_NUMBER = /\b(?:D?U\d{5,}|\d{7,})\b|[*xX]{2,}\d{3,}/g;
 export const scrub = (s) => String(s).replace(ACCOUNT_NUMBER, '[redacted]');
 

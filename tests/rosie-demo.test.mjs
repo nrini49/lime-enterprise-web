@@ -1,5 +1,5 @@
 /**
- * Public Rosie demo (rosie-demo/): a static snapshot of the current Rosie IB
+ * Public Rosie demo (rosie-demo/): a static snapshot of an earlier Rosie
  * Operator Workstation filled with SAMPLE data. These checks keep it static,
  * inert, honest about being a demo, and free of real account data.
  */
@@ -48,7 +48,7 @@ test('demo: every control is inert', () => {
 });
 
 test('demo: no real account data and no operator login', () => {
-  assert.ok(!/DUO\d+|U\d{6,}/.test(html), 'no IB account number');
+  assert.ok(!/DUO\d+|U\d{6,}/.test(html), 'no broker account number');
   assert.ok(text.includes('SAMPLE'), 'account is labelled sample');
   assert.doesNotMatch(text, /\bpaper\b/i);
   assert.ok(!/log ?out|log ?in|password/i.test(text), 'no operator login controls');

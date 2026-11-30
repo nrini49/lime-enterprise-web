@@ -94,7 +94,7 @@ test('legal: footer links appear on every built page, including Harbor editions 
   }
 });
 
-test('legal: truthful product facts, no people, no profit promises, Schwab before IB', () => {
+test('legal: truthful product facts, no people, no profit promises, Schwab is named', () => {
   const privacy = norm(load('privacy/index.html')('main').text());
   const terms = norm(load('terms/index.html')('main').text());
   const both = `${privacy} ${terms}`;
@@ -151,10 +151,10 @@ test('legal: truthful product facts, no people, no profit promises, Schwab befor
   assert.ok(!/safety suit/i.test(both));
   assert.ok(!/rules?[-\s]+based/i.test(both));
 
-  const ib = both.toLowerCase().indexOf('interactive brokers');
   const schwab = both.toLowerCase().indexOf('schwab');
-  assert.ok(schwab !== -1 && ib !== -1, 'brokers are named');
-  assert.ok(schwab < ib, 'Schwab is listed before Interactive Brokers');
+  assert.ok(schwab !== -1, 'Schwab is named');
+  assert.ok(!both.toLowerCase().includes('interactive brokers'), 'Interactive Brokers is not named');
+  assert.doesNotMatch(both, /\bIBKR\b|\bIB Gateway\b|\bIB\b/);
 
   // Contact stays in the existing footer. The contact@ mailbox is not in the
   // footer until it works, so these pages have no mailto.
