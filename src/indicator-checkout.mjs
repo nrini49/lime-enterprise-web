@@ -3,7 +3,7 @@
  *
  * The processor is Stripe Payment Links (no monthly fee). Jenny and Noal
  * are finishing the Stripe setup. Do not create the Stripe account from
- * this repository. Paste the three live Payment Link URLs below when they
+ * this repository. Paste the live Payment Link URLs below when they
  * are ready. Empty values send the buyer to the site contact form, with
  * the pack and plan already selected, until those links are in place.
  *
@@ -21,9 +21,14 @@
  * Flip showGift in data/indicators-offer.json only after the gift URL works.
  */
 export const INDICATOR_CHECKOUT = {
+  'light-monthly': '',
+  'light-yearly': '',
+  'heavy-monthly': '',
+  'heavy-yearly': '',
+  gift: '',
+  // Aliases for older checkout keys, mapped to Harbor Light / Harbor Heavy below.
   monthly: '',
   yearly: '',
-  gift: '',
   'weather-monthly': '',
   'weather-yearly': '',
   'harbor-monthly': '',
@@ -34,12 +39,16 @@ export const INDICATOR_CONTACT_HREF = '/#contact';
 
 /** Pack and plan used to pre-fill the footer contact form for a checkout key. */
 export const CONTACT_PREFILL = {
-  monthly: { pack: 'sniper', plan: 'monthly' },
-  yearly: { pack: 'sniper', plan: 'yearly' },
-  'weather-monthly': { pack: 'weather', plan: 'monthly' },
-  'weather-yearly': { pack: 'weather', plan: 'yearly' },
-  'harbor-monthly': { pack: 'harbor', plan: 'monthly' },
-  'harbor-yearly': { pack: 'harbor', plan: 'yearly' },
+  'light-monthly': { pack: 'light', plan: 'monthly' },
+  'light-yearly': { pack: 'light', plan: 'yearly' },
+  'heavy-monthly': { pack: 'heavy', plan: 'monthly' },
+  'heavy-yearly': { pack: 'heavy', plan: 'yearly' },
+  monthly: { pack: 'light', plan: 'monthly' },
+  yearly: { pack: 'light', plan: 'yearly' },
+  'weather-monthly': { pack: 'light', plan: 'monthly' },
+  'weather-yearly': { pack: 'light', plan: 'yearly' },
+  'harbor-monthly': { pack: 'heavy', plan: 'monthly' },
+  'harbor-yearly': { pack: 'heavy', plan: 'yearly' },
 };
 
 /** A /?pack=&plan=#contact link, or /#contact when the key has no pack/plan. */

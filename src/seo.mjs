@@ -109,18 +109,13 @@ const monthYear = (month, year) => [
 export function indicatorsApplicationJsonLd() {
   return [
     indicatorApp(
-      'Sniper Pack',
-      'The Sniper Pack for TradingView: LIME Sniper, LIME 4, and LIME 6 Notify.',
+      'Harbor Light',
+      'Harbor Light for TradingView: LIME Weather, LIME Sniper, and LIME 4.',
       monthYear('69.00', '559.00'),
     ),
     indicatorApp(
-      'Weather Pack',
-      'The Weather Pack for TradingView: LIME Weather, LIME Scalp Watch, and Swing+.',
-      monthYear('69.00', '559.00'),
-    ),
-    indicatorApp(
-      'The Harbor Set',
-      'The Harbor Set is both packs together: the Sniper Pack and the Weather Pack.',
+      'Harbor Heavy',
+      'Harbor Heavy is all six scripts: Harbor Light plus LIME Notify, LIME Scalp Watch, and Swing+.',
       monthYear('99.00', '799.00'),
     ),
   ];

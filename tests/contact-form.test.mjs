@@ -46,7 +46,7 @@ test('contact form: homepage and /indicators/ share the same footer fields', () 
   }
 });
 
-test('contact form: pack and plan options include all three packs', () => {
+test('contact form: pack and plan options include Harbor Light and Harbor Heavy', () => {
   const $ = load('index.html');
   const packValues = $('[data-contact-form] select[name="pack"] option')
     .toArray()
@@ -54,10 +54,12 @@ test('contact form: pack and plan options include all three packs', () => {
   const packLabels = $('[data-contact-form] select[name="pack"] option')
     .toArray()
     .map((el) => norm($(el).text()));
-  assert.deepEqual(packValues, ['', 'sniper', 'weather', 'harbor', 'rosie', 'question']);
-  assert.ok(packLabels.includes('Sniper Pack'));
-  assert.ok(packLabels.includes('Weather Pack'));
-  assert.ok(packLabels.includes('The Harbor Set'));
+  assert.deepEqual(packValues, ['', 'light', 'heavy', 'rosie', 'question']);
+  assert.ok(packLabels.includes('Harbor Light'));
+  assert.ok(packLabels.includes('Harbor Heavy'));
+  assert.ok(!packLabels.includes('Sniper Pack'));
+  assert.ok(!packLabels.includes('Weather Pack'));
+  assert.ok(!packLabels.includes('The Harbor Set'));
   assert.ok(packLabels.includes('Rosie'));
   assert.ok(packLabels.includes('A question'));
   const planValues = $('[data-contact-form] select[name="plan"] option')
@@ -68,21 +70,19 @@ test('contact form: pack and plan options include all three packs', () => {
 
 test('contact form: Pay buttons pre-fill pack and plan, and stay in the same window', () => {
   const $ = load('indicators/index.html');
-  const monthly = $('[data-checkout="monthly"]');
-  const yearly = $('[data-checkout="yearly"]');
-  assert.equal(monthly.attr('href'), '/?pack=sniper&plan=monthly#contact');
-  assert.equal(yearly.attr('href'), '/?pack=sniper&plan=yearly#contact');
-  assert.equal($('[data-checkout="weather-monthly"]').attr('href'), '/?pack=weather&plan=monthly#contact');
-  assert.equal($('[data-checkout="weather-yearly"]').attr('href'), '/?pack=weather&plan=yearly#contact');
-  assert.equal($('[data-checkout="harbor-monthly"]').attr('href'), '/?pack=harbor&plan=monthly#contact');
-  assert.equal($('[data-checkout="harbor-yearly"]').attr('href'), '/?pack=harbor&plan=yearly#contact');
-  assert.equal(monthly.attr('target') || null, null);
-  assert.equal(yearly.attr('target') || null, null);
-  assert.deepEqual(CONTACT_PREFILL.monthly, { pack: 'sniper', plan: 'monthly' });
-  assert.deepEqual(CONTACT_PREFILL.yearly, { pack: 'sniper', plan: 'yearly' });
-  assert.equal(contactPrefillHref('monthly'), '/?pack=sniper&plan=monthly#contact');
-  assert.equal(checkoutHref(INDICATOR_CHECKOUT.monthly, 'monthly'), '/?pack=sniper&plan=monthly#contact');
-  assert.equal(checkoutHref('https://example.com/pay', 'monthly'), 'https://example.com/pay');
+  const lightMonthly = $('[data-checkout="light-monthly"]');
+  const lightYearly = $('[data-checkout="light-yearly"]');
+  assert.equal(lightMonthly.attr('href'), '/?pack=light&plan=monthly#contact');
+  assert.equal(lightYearly.attr('href'), '/?pack=light&plan=yearly#contact');
+  assert.equal($('[data-checkout="heavy-monthly"]').attr('href'), '/?pack=heavy&plan=monthly#contact');
+  assert.equal($('[data-checkout="heavy-yearly"]').attr('href'), '/?pack=heavy&plan=yearly#contact');
+  assert.equal(lightMonthly.attr('target') || null, null);
+  assert.equal(lightYearly.attr('target') || null, null);
+  assert.deepEqual(CONTACT_PREFILL['light-monthly'], { pack: 'light', plan: 'monthly' });
+  assert.deepEqual(CONTACT_PREFILL['heavy-yearly'], { pack: 'heavy', plan: 'yearly' });
+  assert.equal(contactPrefillHref('light-monthly'), '/?pack=light&plan=monthly#contact');
+  assert.equal(checkoutHref(INDICATOR_CHECKOUT['light-monthly'], 'light-monthly'), '/?pack=light&plan=monthly#contact');
+  assert.equal(checkoutHref('https://example.com/pay', 'light-monthly'), 'https://example.com/pay');
 });
 
 test('contact form: the script reads pack and plan from the query, and talks only to this site', () => {

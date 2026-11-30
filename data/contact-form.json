@@ -6,16 +6,12 @@
       "label": "Please choose"
     },
     {
-      "value": "sniper",
-      "label": "Sniper Pack"
+      "value": "light",
+      "label": "Harbor Light"
     },
     {
-      "value": "weather",
-      "label": "Weather Pack"
-    },
-    {
-      "value": "harbor",
-      "label": "The Harbor Set"
+      "value": "heavy",
+      "label": "Harbor Heavy"
     },
     {
       "value": "rosie",

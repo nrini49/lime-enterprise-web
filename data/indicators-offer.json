@@ -2,11 +2,11 @@
   "_comment": "Public copy for /indicators/, from section 3 of the offer package, corrected with Chocolate's TradingView fact-check (tv-listing-factcheck.md). showGift must stay false until gift checkout actually works; gift fields stay in this file and are not rendered while it is false.",
   "showGift": false,
   "title": "LIME Indicators — Lime Signalworks",
-  "description": "The Sniper Pack, the Weather Pack, and The Harbor Set for TradingView. Sold separately from Rosie.",
+  "description": "Harbor Light and Harbor Heavy for TradingView. Sold separately from Rosie.",
   "eyebrow": "Lime Signalworks · Indicators",
   "heading": "The chart should feel alive.",
-  "lede": "The Sniper Pack, the Weather Pack, and The Harbor Set are Lime Signalworks chart tools for TradingView. They are sold separately from Rosie.",
-  "opening": "Choose the Sniper Pack, the Weather Pack, or The Harbor Set, which is both packs together. These tools help you read a chart. They mark and alert; they do not place trades.",
+  "lede": "Harbor Light and Harbor Heavy are Lime Signalworks chart tools for TradingView. They are sold separately from Rosie.",
+  "opening": "Choose Harbor Light or Harbor Heavy. These tools help you read a chart. They mark and alert; they do not place trades.",
   "ctas": [
     {
       "label": "Choose a plan",
@@ -19,7 +19,7 @@
       "kind": "ghost"
     }
   ],
-  "bundleIntro": "The Sniper Pack is LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™. The Weather Pack is LIME Weather, LIME Scalp Watch, and Swing+. The Harbor Set is both packs at one price.",
+  "bundleIntro": "Harbor Light is LIME Weather, LIME Sniper, and LIME 4 Exhaustion™ + Stretch + Rubber Band. Harbor Heavy is all six scripts: Harbor Light plus LIME 6 Notify™, LIME Scalp Watch, and Swing+.",
   "tools": [
     {
       "name": "LIME Sniper",
@@ -49,7 +49,7 @@
       "label": "Monthly",
       "price": "$69",
       "period": "a month",
-      "note": "The Sniper Pack, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+      "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
       "button": "Pay $69 a month",
       "checkoutKey": "monthly"
     },
@@ -58,17 +58,17 @@
       "label": "Yearly",
       "price": "$559",
       "period": "a year",
-      "note": "The same Sniper Pack for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+      "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
       "button": "Pay $559 for a year",
       "checkoutKey": "yearly"
     }
   ],
-  "rosieIncluded": "If you later become a Rosie member, this same Sniper Pack is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie.",
+  "rosieIncluded": "If you later become a Rosie member, Harbor Light is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie.",
   "gift": {
     "heading": "Gift a year",
     "body": [
-      "Give a year of the Sniper Pack. At checkout, enter your recipient's name and email and add a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
-      "This gift is the Sniper Pack for one year, at the same $559 yearly price. It does not include Rosie."
+      "Give a year of Harbor Light. At checkout, enter your recipient's name and email and add a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
+      "This gift is Harbor Light for one year, at the same $559 yearly price. It does not include Rosie."
     ],
     "button": "Give a year for $559",
     "price": "$559"
@@ -89,22 +89,18 @@
   ],
   "accessNote": "You will need a TradingView account. Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
   "rosieHeading": "When you are ready for Rosie",
-  "rosieBody": "When you are ready for a trading operator who trades by her own written rules, with a stop on every position, you can step up to Rosie. If you start Rosie within 12 months, we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300, and Rosie includes this same Sniper Pack. Cancel the indicator plan any time.",
+  "rosieBody": "When you are ready for a trading operator who trades by her own written rules, with a stop on every position, you can step up to Rosie. If you start Rosie within 12 months, we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300, and Rosie includes Harbor Light. Cancel the indicator plan any time.",
   "close": "If you want these chart tools on your own charts, choose a pack above. If you have a question first, write us and we will answer it plainly.",
-  "closeWithGift": "If you want these chart tools on your own charts, choose a pack above, or give a year of the Sniper Pack as a gift. If you have a question first, write us and we will answer it plainly.",
+  "closeWithGift": "If you want these chart tools on your own charts, choose a pack above, or give a year of Harbor Light as a gift. If you have a question first, write us and we will answer it plainly.",
   "risk": "These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care.",
   "faq": [
     {
-      "q": "What is in the Sniper Pack?",
-      "a": "Three invite-only scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™. The Sniper Pack includes the Harbor Now daily market note, a daily read on the market. Together the scripts cover Sniper, Exhaustion, Stretch, Rubber Band, and Notify."
+      "q": "What is in Harbor Light?",
+      "a": "Three invite-only scripts: LIME Weather, LIME Sniper, and LIME 4 Exhaustion™ + Stretch + Rubber Band. Harbor Light includes the Harbor Now daily market note, a daily read on the market. Together the scripts cover Weather, Sniper, Exhaustion, Stretch, and Rubber Band."
     },
     {
-      "q": "What is in the Weather Pack?",
-      "a": "Three invite-only scripts: LIME Weather, LIME Scalp Watch, and Swing+. The Weather Pack includes the Harbor Now daily market note, a daily read on the market."
-    },
-    {
-      "q": "What is The Harbor Set?",
-      "a": "The Harbor Set is both packs together: the Sniper Pack and the Weather Pack, at $99 a month or $799 a year."
+      "q": "What is in Harbor Heavy?",
+      "a": "All six scripts: everything in Harbor Light, plus LIME 6 Notify™, LIME Scalp Watch, and Swing+, at $99 a month or $799 a year. Harbor Heavy includes the Harbor Now daily market note, a daily read on the market."
     },
     {
       "q": "Do I need Rosie?",
@@ -124,7 +120,7 @@
     },
     {
       "q": "What if I want Rosie later?",
-      "a": "Rosie is a separate product. She trades by her own written rules, with a stop on every position. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes this same Sniper Pack."
+      "a": "Rosie is a separate product. She trades by her own written rules, with a stop on every position. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes Harbor Light."
     },
     {
       "q": "Do these tools place trades?",
@@ -142,8 +138,8 @@
     "member": {
       "heading": "You’re in. We’re adding your access today.",
       "body": [
-        "Thank you. Your payment for the Sniper Pack is in.",
-        "You now have membership access to all three invite-only TradingView scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.",
+        "Thank you. Your payment is in.",
+        "You now have membership access to the Harbor Light or Harbor Heavy scripts you chose.",
         "We’ll add your TradingView username by hand the same day, then email you at the address you gave us. After that, open a chart in TradingView, choose Indicators, and look under Invite-only Scripts.",
         "The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
         "If you chose monthly, you can cancel any time and you’ll keep access until the end of the period you’ve already paid. If you chose yearly, your twelve months start the day we add your access.",
@@ -153,10 +149,10 @@
     "gift": {
       "heading": "Your gift is ready to be claimed.",
       "body": [
-        "Thank you. Your payment for a year of the Sniper Pack is in.",
+        "Thank you. Your payment for a year of Harbor Light is in.",
         "We’ll email the recipient with how to claim it, and we’ll include your note. They don’t need a TradingView username yet. Their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
         "The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-        "This gift is the Sniper Pack for one year. It does not include Rosie.",
+        "This gift is Harbor Light for one year. It does not include Rosie.",
         "If the gift isn’t claimed within six months, we’ll email you once to offer a new recipient.",
         "A receipt is on its way to your email."
       ]
@@ -174,10 +170,14 @@
   },
   "packs": [
     {
-      "id": "sniper",
-      "name": "Sniper Pack",
-      "intro": "The Sniper Pack is one membership. Access to all three invite-only TradingView scripts together: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.",
+      "id": "light",
+      "name": "Harbor Light",
+      "intro": "Harbor Light is the starter set: Weather reads the conditions, LIME 4 shows when a move is tiring, and LIME Sniper marks the entry. It is one membership for three invite-only TradingView scripts together: LIME Weather, LIME Sniper, and LIME 4 Exhaustion™ + Stretch + Rubber Band.",
       "tools": [
+        {
+          "name": "LIME Weather",
+          "text": "A regime panel for a stock or ETF chart. It sits in its own pane and shows a short table of the current weather reading."
+        },
         {
           "name": "LIME Sniper",
           "text": "A shares tool that checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a first target, by written rules. Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart.",
@@ -189,46 +189,42 @@
           "text": "One script with three readings. Exhaustion is an oscillator in its own pane. Stretch and Rubber Band are daily readings, and their marks appear on price. Rubber Band is active when a tide filter is on (default: SPY’s daily close is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.",
           "href": "https://www.tradingview.com/script/hWjgmcys-LIME-4-Exhaustion-Stretch-Rubber-Band/",
           "linkLabel": "View LIME 4 on TradingView"
+        }
+      ],
+      "showHarborBenefit": true,
+      "plans": [
+        {
+          "id": "light-monthly",
+          "label": "Monthly",
+          "price": "$69",
+          "period": "a month",
+          "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+          "button": "Pay $69 a month",
+          "checkoutKey": "light-monthly"
         },
+        {
+          "id": "light-yearly",
+          "label": "Yearly",
+          "price": "$559",
+          "period": "a year",
+          "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+          "button": "Pay $559 for a year",
+          "checkoutKey": "light-yearly"
+        }
+      ],
+      "afterPlans": "If you later become a Rosie member, Harbor Light is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie."
+    },
+    {
+      "id": "heavy",
+      "name": "Harbor Heavy",
+      "intro": "Harbor Heavy is all six scripts: everything in Harbor Light, plus LIME 6 Notify™, LIME Scalp Watch, and Swing+, at one price.",
+      "tools": [
         {
           "name": "LIME 6 Notify™",
           "text": "The alert companion to Exhaustion. It packages the same exhaustion reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
           "href": "https://www.tradingview.com/script/WnKnJiYe-LIME-6-Notify/",
           "linkLabel": "View LIME 6 Notify on TradingView",
           "useLine": "Set the Notify alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
-        }
-      ],
-      "showHarborBenefit": true,
-      "plans": [
-        {
-          "id": "monthly",
-          "label": "Monthly",
-          "price": "$69",
-          "period": "a month",
-          "note": "The Sniper Pack, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-          "button": "Pay $69 a month",
-          "checkoutKey": "monthly"
-        },
-        {
-          "id": "yearly",
-          "label": "Yearly",
-          "price": "$559",
-          "period": "a year",
-          "note": "The same Sniper Pack for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-          "button": "Pay $559 for a year",
-          "checkoutKey": "yearly"
-        }
-      ],
-      "afterPlans": "If you later become a Rosie member, this same Sniper Pack is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie."
-    },
-    {
-      "id": "weather",
-      "name": "Weather Pack",
-      "intro": "The Weather Pack reads the market's conditions on your chart, from the quick scalp to the multi-day swing, so you can see the backdrop before you decide. It is one membership for three invite-only TradingView scripts together: LIME Weather, LIME Scalp Watch, and Swing+.",
-      "tools": [
-        {
-          "name": "LIME Weather",
-          "text": "A regime panel for a stock or ETF chart. It sits in its own pane and shows a short table of the current weather reading."
         },
         {
           "name": "LIME Scalp Watch",
@@ -239,52 +235,25 @@
           "text": "An overlay for a stock or ETF chart. It marks candidate swing setups and shows a small status table of the conditions behind them."
         }
       ],
-      "showHarborBenefit": false,
+      "showHarborBenefit": true,
       "plans": [
         {
-          "id": "weather-monthly",
-          "label": "Monthly",
-          "price": "$69",
-          "period": "a month",
-          "note": "The Weather Pack, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-          "button": "Pay $69 a month",
-          "checkoutKey": "weather-monthly"
-        },
-        {
-          "id": "weather-yearly",
-          "label": "Yearly",
-          "price": "$559",
-          "period": "a year",
-          "note": "The same Weather Pack for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-          "button": "Pay $559 for a year",
-          "checkoutKey": "weather-yearly"
-        }
-      ]
-    },
-    {
-      "id": "harbor-set",
-      "name": "The Harbor Set",
-      "intro": "The Harbor Set is both packs together: the Sniper Pack and the Weather Pack, at one price.",
-      "tools": [],
-      "showHarborBenefit": false,
-      "plans": [
-        {
-          "id": "harbor-monthly",
+          "id": "heavy-monthly",
           "label": "Monthly",
           "price": "$99",
           "period": "a month",
-          "note": "The Harbor Set, billed monthly: the Sniper Pack and the Weather Pack together. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+          "note": "Harbor Heavy, billed monthly: all six scripts. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
           "button": "Pay $99 a month",
-          "checkoutKey": "harbor-monthly"
+          "checkoutKey": "heavy-monthly"
         },
         {
-          "id": "harbor-yearly",
+          "id": "heavy-yearly",
           "label": "Yearly",
           "price": "$799",
           "period": "a year",
-          "note": "The Harbor Set for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+          "note": "Harbor Heavy for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
           "button": "Pay $799 for a year",
-          "checkoutKey": "harbor-yearly"
+          "checkoutKey": "heavy-yearly"
         }
       ]
     }
