@@ -1,7 +1,7 @@
 import { NEW_WINDOW } from './site.mjs';
 /**
  * Confirmation page at /buy-rosie/thank-you/ after a Rosie payment.
- * The installer button stays a placeholder until Bubba posts the hosted zip URL.
+ * The installer button points at the hosted customer zip Bubba posted.
  * Copy matches /workspace/marketing/buyer-emails-final.md: first month $1,
  * practice mode, live licence after the first $183.33 payment or the same day
  * as the PC code when paid in full. No "free month" or "free trial".
@@ -13,8 +13,8 @@ const esc = (s) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-/** Replace this with the hosted zip URL once Bubba posts it. */
-export const ROSIE_INSTALLER_HREF = '#installer-link-pending';
+export const ROSIE_INSTALLER_HREF =
+  'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d_ib-d2d9f10-protected.zip';
 
 const PC_CODE_MAILTO =
   'mailto:contact@limesignalworks.com?subject=' +
@@ -40,7 +40,7 @@ export function renderRosieThankYou() {
             <h2>Get the installer</h2>
             <p>Download the Rosie installer zip to this Windows PC. It is one file, about 48 MB, and it covers both Schwab and Interactive Brokers. You will choose your broker during setup.</p>
             <p class="btn-row">
-              <a class="btn btn--primary" id="installer-link-pending" href="${esc(ROSIE_INSTALLER_HREF)}" data-installer="pending">Download the Rosie installer</a>
+              <a class="btn btn--primary" href="${esc(ROSIE_INSTALLER_HREF)}"${NEW_WINDOW} data-installer="download">Download the Rosie installer</a>
             </p>
           </div>
 

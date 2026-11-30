@@ -1,7 +1,7 @@
 /**
  * Rosie thank-you page at /buy-rosie/thank-you/.
  * Not in the menu. noindex until (and after) it is used as a payment redirect.
- * Installer href stays a placeholder until Bubba posts the hosted zip URL.
+ * Installer href is the hosted customer zip Bubba posted.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -52,13 +52,16 @@ test('buy-rosie thank-you: first month is $1, practice mode, no free trial wordi
   assert.doesNotMatch(text, /\bpaper\b|\bbeta\b|\btesting\b|coming soon|not yet available/i);
 });
 
-test('buy-rosie thank-you: installer is a placeholder, and the PC-code button emails contact@', () => {
-  assert.equal(ROSIE_INSTALLER_HREF, '#installer-link-pending');
-  const download = $('[data-installer="pending"]');
+test('buy-rosie thank-you: installer uses the hosted zip URL, and the PC-code button emails contact@', () => {
+  const installerUrl =
+    'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d_ib-d2d9f10-protected.zip';
+  assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
+  const download = $('[data-installer="download"]');
   assert.equal(download.length, 1);
-  assert.equal(download.attr('href'), '#installer-link-pending');
+  assert.equal(download.attr('href'), installerUrl);
   assert.equal(norm(download.text()), 'Download the Rosie installer');
-  assert.equal(download.attr('target') || null, null);
+  assert.equal(download.attr('target'), '_blank');
+  assert.match(String(download.attr('rel') || ''), /noopener/);
   const mail = $('[data-pc-code-mail]');
   assert.equal(mail.length, 1);
   assert.match(mail.attr('href'), /^mailto:contact@limesignalworks\.com\?subject=/);
