@@ -2,7 +2,7 @@
  * Blog comments (2026-11-24, owner t2287u): real comments on blog posts, which the writer
  * can edit or delete afterwards from the same browser. Talks only to the site's own
  * /comments-api/index.php (PHP on the GoDaddy host). Everything is built here, so a page
- * without this script, or a copy of the site without the PHP endpoint (the Vercel preview),
+ * without this script, or a copy of the site without the PHP endpoint,
  * shows no comment box at all — never a box that cannot work.
  *
  * Each post has <section data-comments="post-id">. The moderator page has

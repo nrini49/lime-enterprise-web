@@ -4,8 +4,8 @@
  * module turns them into the same <nav> links on every page, including Harbor Now.
  *
  * Links are root-relative ("/how-rosie-works/"), folder + index.html, so the output runs
- * as plain static files on any host that serves index.html for a folder (Vercel today,
- * GoDaddy later). Links between the site's own pages open in the same window
+ * as plain static files on GoDaddy, which serves index.html for a folder.
+ * Links between the site's own pages open in the same window
  * (owner default, 2026-11-22); links to other sites still open a new window. The current
  * page's own entry is a same-page link to #main, marked aria-current="page".
  */

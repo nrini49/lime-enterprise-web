@@ -384,8 +384,8 @@ const renderPageHead = (pg, videos) => `
  * Comments under a post shown in full (2026-11-24, owner t2287u: real comments, and the writer
  * can edit theirs after posting). The markup here is only the heading, the rules line, the
  * not-advice notice and a no-JavaScript note: /assets/js/comments.js builds the list and the
- * form, and only when the site's own /comments-api/ answers, so a copy without PHP (the Vercel
- * preview) never shows a box that cannot work.
+ * form, and only when the site's own /comments-api/ answers, so a copy without PHP
+ * never shows a box that cannot work.
  */
 export const COMMENT_RULES =
   'Comment rules: be kind, stay on topic, no ads, and never post account numbers, keys or passwords. Comments are public, and the site owner may hide or remove any comment.';

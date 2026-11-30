@@ -1,4 +1,0 @@
-# PHP comments run only on the GoDaddy host; the Vercel preview does not serve them.
-comments-api/
-# PHP contact form runs only on the GoDaddy host.
-contact-api/

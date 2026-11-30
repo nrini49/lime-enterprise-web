@@ -1,7 +1,7 @@
 /**
  * Apache .htaccess for GoDaddy cPanel (and any Apache host).
- * Path redirects are generated from vercel.json so they stay in sync with Vercel.
- * Also: HTTPS, apex → www (308, as on the Vercel project), no directory listing,
+ * Path redirects are read from scripts/redirects.json.
+ * Also: HTTPS, apex → www (308), no directory listing,
  * a branded 404, and a forbid-list so a whole-repo upload cannot serve source.
  *
  *   node scripts/write-htaccess.mjs        # writes ./.htaccess
@@ -27,7 +27,7 @@ function apacheDestination(dest) {
   return { target: `"${dest}"`, flags: ',NE' };
 }
 
-/** Turn one vercel.json redirect into a mod_rewrite rule. */
+/** Turn one redirect into a mod_rewrite rule. */
 export function redirectRule(r) {
   const code = r.permanent ? 301 : 302;
   const { target, flags } = apacheDestination(r.destination);
@@ -81,7 +81,7 @@ ${rules}
 }
 
 export async function writeHtaccess(destDir, repoDir = destDir) {
-  const raw = await readFile(path.join(repoDir, 'vercel.json'), 'utf8');
+  const raw = await readFile(path.join(repoDir, 'scripts/redirects.json'), 'utf8');
   const { redirects = [] } = JSON.parse(raw);
   const text = htaccessText(redirects);
   const dest = path.join(destDir, '.htaccess');

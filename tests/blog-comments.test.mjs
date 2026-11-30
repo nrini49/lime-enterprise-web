@@ -76,7 +76,6 @@ test('comments: the endpoint folder refuses to serve its data', () => {
   assert.match(read('comments-api/.htaccess'), /Require all denied/);
   assert.match(read('comments-api/.htaccess'), /RewriteRule \^\(data\|posts\\\.json\$\|\\\.\) - \[F,L\]/);
   assert.match(read('comments-api/data/.htaccess'), /Require all denied/);
-  assert.match(read('.vercelignore'), /^comments-api\/$/m);
 });
 
 test('privacy: says what comment data is stored, briefly', () => {

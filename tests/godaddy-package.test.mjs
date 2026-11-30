@@ -1,6 +1,6 @@
 /**
  * GoDaddy public_html packaging (draft PR #30): the Apache .htaccess must match
- * vercel.json, the 404 page must stay in the site's style without new promises,
+ * scripts/redirects.json, the 404 page must stay in the site's style without new promises,
  * and the export must ship only public files.
  */
 import test from 'node:test';
@@ -16,9 +16,9 @@ import { htaccessText, redirectRule } from '../scripts/htaccess.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
 const data = JSON.parse(read('data/homepage.json'));
-const { redirects } = JSON.parse(read('vercel.json'));
+const { redirects } = JSON.parse(read('scripts/redirects.json'));
 
-test('htaccess: committed file matches vercel.json plus the GoDaddy rules', () => {
+test('htaccess: committed file matches scripts/redirects.json plus the GoDaddy rules', () => {
   const expected = htaccessText(redirects);
   assert.equal(read('.htaccess'), expected, '.htaccess is generated, not hand-edited');
   const text = read('.htaccess');
@@ -45,6 +45,9 @@ test('htaccess: committed file matches vercel.json plus the GoDaddy rules', () =
   }
   assert.match(text, /RewriteRule \^get-rosie\/\?\$ "\/#evaluation" \[R=301,NE,L\]/);
   assert.match(text, /RewriteRule \^buy-rosie\/\?\$ "\/#evaluation" \[R=301,NE,L\]/);
+  assert.equal(redirects.length, 29);
+  assert.equal(existsSync(path.join(root, 'vercel.json')), false);
+  assert.equal(existsSync(path.join(root, '.vercelignore')), false);
   const harborIdx = text.indexOf('RewriteRule ^data/harbor(/.*)?$ /harbor-now/ [R=302,L]');
   const blockIdx = text.indexOf('RewriteRule ^(data|src|tests|scripts|node_modules)');
   assert.ok(harborIdx !== -1 && blockIdx !== -1 && harborIdx < blockIdx, '/data/harbor redirect sits above the /data/ block');
@@ -146,6 +149,7 @@ test('export: public_html set has the pages and .htaccess, not source or preview
       'node_modules',
       'package.json',
       'vercel.json',
+      '.vercelignore',
       'README.md',
       'CNAME',
     ];

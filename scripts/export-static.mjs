@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Copy the built site into dist/ as plain static files, ready to unzip or copy
- * into a host's public_html (GoDaddy cPanel). No Vercel runtime is required.
+ * into GoDaddy cPanel public_html.
  *   npm run build && npm run export   →   dist/
  *   npm run package:godaddy           →   dist/ plus a zip
  * dist/ is gitignored. It holds the site pages, 404.html, the Harbor Now

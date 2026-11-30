@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Build the site and pack only the public files into a zip meant for GoDaddy
- * public_html. Does not upload, change DNS, or touch Vercel.
+ * public_html. Does not upload or change DNS.
  *
  *   npm run package:godaddy
  *   node scripts/package-godaddy.mjs [path/to/output.zip]
