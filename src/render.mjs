@@ -9,6 +9,7 @@
  *   how-rosie-works/index.html How Rosie Works
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
+ *   blog/<slug>/index.html     One page per daily post (data/blog.json posts with "page": true)
  *   privacy/index.html         Privacy Policy (from data/legal.json; not in the menu)
  *   terms/index.html           Terms of Use (from data/legal.json; not in the menu)
  *   404.html                   Branded not-found page (same shell; not in the menu)
@@ -19,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { buildHarbor } from './harbor.mjs';
 import { siteNav, brandLink, legalNav, NEW_WINDOW as SITE_NEW_WINDOW } from './site.mjs';
+import { renderBody } from './blog-post.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -360,6 +362,34 @@ function renderComments(p) {
                 </section>`;
 }
 
+/**
+ * One daily post on its own page, /blog/<slug>/ (2026-11-29: a post every morning, published
+ * from a reviewed markdown file by scripts/publish-blog.mjs). The title is the page's h1.
+ * Comments stay on the posts shown in full on the Blog page (they need the PHP host), so a
+ * daily post ends with the same "Share your experience" link instead of a comment box.
+ */
+export const POST_RISK_NOTE =
+  'General market education from Lime Signalworks, shared for learning. Trading carries risk, including the loss of money, and your own plan and choices are always yours.';
+function renderPostPage(p) {
+  const fmtDate = (iso) =>
+    new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  return `
+      <section class="section blog blog-single" aria-labelledby="post-title" data-blog-single="${esc(p.id)}">
+        <div class="shell">
+          <p class="label rule-after"><a href="/blog/">Lime Signalworks · Blog</a></p>
+          <article class="blog-post blog-post--single" data-blog-post="${esc(p.id)}"${p.author === 'Noal' ? ' data-voice="noal"' : ''}>
+            <p class="label blog-post__meta"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time> · By <span data-attribution>${esc(p.author)}</span></p>
+            <h1 id="post-title" class="blog-post__title">${esc(p.title)}</h1>
+            <p class="blog-post__summary" data-blog-summary>${esc(p.summary)}</p>
+            ${renderBody(p.body, '            ')}
+            <p class="blog-post__risk" data-risk-note>${esc(POST_RISK_NOTE)} <a href="/terms/#about-results">About results</a></p>
+            <p class="btn-row blog-post__share"><a class="btn btn--ghost" href="#contact" data-share-experience>Share your experience</a> <a class="btn btn--ghost" href="/blog/" data-all-posts>All posts</a></p>
+          </article>
+        </div>
+      </section>
+`;
+}
+
 /** The blog list, or its coming-soon note while there are no posts. Never invented posts. */
 function renderBlog(posts) {
   // 2026-11-22 (owner t1991u): a pinned post stays on top. A post with a body is shown in
@@ -370,22 +400,23 @@ function renderBlog(posts) {
   const fmtDate = (iso) =>
     new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   const item = (p) =>
-    p.body
+    p.body && !p.page
       ? `
             <li class="blog-list__item blog-post${p.pinned ? ' blog-post--pinned' : ''}" id="${esc(p.id)}" data-blog-post="${esc(p.id)}"${p.author === 'Noal' ? ' data-voice="noal"' : ''}>
               <article aria-labelledby="${esc(p.id)}-title">
                 <p class="label blog-post__meta">${p.pinned ? '<span class="blog-post__pin" data-pinned>Pinned</span> ' : ''}<time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time> · By <span data-attribution>${esc(p.author)}</span></p>
                 <h3 id="${esc(p.id)}-title" class="blog-post__title">${esc(p.title)}</h3>
-                ${p.body.map((para) => `<p>${esc(para)}</p>`).join('\n                ')}
+                ${renderBody(p.body)}
                 <p class="btn-row blog-post__share"><a class="btn btn--ghost" href="#contact" data-share-experience>Share your experience</a></p>
                 ${renderComments(p)}
               </article>
             </li>`
       : `
-            <li class="blog-list__item">
-              <p class="label"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time></p>
+            <li class="blog-list__item"${p.page ? ` data-blog-entry="${esc(p.id)}"` : ''}>
+              <p class="label"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.author ? ` · By <span data-attribution>${esc(p.author)}</span>` : ''}</p>
               <h3><a href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.title)}</a></h3>
-              <p>${esc(p.summary)}</p>
+              <p>${esc(p.summary)}</p>${p.page ? `
+              <p class="blog-list__more"><a href="${esc(p.url)}">Read the post</a></p>` : ''}
             </li>`;
   const list = posts.length
     ? `<ul class="blog-list" data-blog-posts>${ordered.map(item).join('')}
@@ -601,7 +632,7 @@ async function main() {
   }
   // Blog comments: the posts that take comments (read by comments-api/index.php), and the
   // unlisted, noindex moderator page.
-  const commentPosts = blog.posts.filter((p) => p.body).map((p) => p.id);
+  const commentPosts = blog.posts.filter((p) => p.body && !p.page).map((p) => p.id);
   await mkdir(path.join(root, 'comments-api'), { recursive: true });
   await writeFile(
     path.join(root, 'comments-api', 'posts.json'),
@@ -630,6 +661,28 @@ async function main() {
   await mkdir(path.join(root, 'blog', 'moderate'), { recursive: true });
   await writeFile(path.join(root, 'blog', 'moderate', 'index.html'), modOut, 'utf8');
   results.push('blog/moderate/index.html');
+
+  // Daily posts: one page each at /blog/<slug>/ (data/blog.json posts with "page": true).
+  const blogPage = pages.find((p) => p.id === 'blog');
+  let postPages = 0;
+  for (const p of blog.posts.filter((x) => x.page)) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id) || p.id === 'moderate') throw new Error(`blog post id "${p.id}" is not a usable slug`);
+    if (p.url !== `/blog/${p.id}/`) throw new Error(`blog post ${p.id} must have url /blog/${p.id}/`);
+    const body = linkAcross(renderPostPage(p), 'blog');
+    const file = `blog/${p.id}/index.html`;
+    const out = (shellBefore + body + '\n    ' + shellAfter)
+      .replaceAll('{{PAGE_TITLE}}', esc(`${p.title} — Lime Signalworks Blog`))
+      .replaceAll('{{PAGE_DESCRIPTION}}', esc(p.summary))
+      .replaceAll('{{BRAND_LINK}}', brandLink(null))
+      .replaceAll('{{NAV}}', siteNav(pages, null).replace(`href="${blogPage.path}" data-page-link="blog"`, `href="${blogPage.path}" data-page-link="blog" data-section-current`));
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.join(root, 'blog', p.id), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    postPages += 1;
+  }
+  if (postPages) results.push(`${postPages} blog post page(s)`);
 
   console.log(
     `built ${results.join(', ')} — ${startCards.length} start cards, ` +

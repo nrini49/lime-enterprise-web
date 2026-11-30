@@ -227,3 +227,24 @@ labelled controls, captioned and scoped data tables, visible `:focus-visible` ou
 2px, ≥44px interactive targets, tab order equal to document order, no horizontal scroll at 1920,
 1440, 1280, 414, 375 or 320px in either palette, honoured `prefers-reduced-motion`, and WCAG-AA
 contrast for all rendered text in both themes.
+
+## Daily blog (2026-11-29)
+
+A post can go live every morning with no sign-in to GoDaddy. Reviewed markdown posts are
+turned into `/blog/<slug>/` pages and listed newest first on `/blog/`:
+
+```
+node scripts/publish-blog.mjs --from /workspace/blog --dry-run   # what would publish today
+node scripts/publish-blog.mjs --from /workspace/blog --push      # publish: build, check, commit, push main
+```
+
+- A post file (`ready/<name>.md`) starts with front matter: `title`, `date` (YYYY-MM-DD),
+  `summary`, `slug`, optional `author`. Markdown: paragraphs, `##` subheads, lists, `>` quotes,
+  `**bold**`, `*italic*`, `[links](https://...)`. No raw HTML.
+- It publishes only when `reviews/<name>.md` starts with `APPROVED`, its date is today or
+  earlier (New York), its slug is new, and it passes the copy rules in `src/blog-post.mjs`
+  (no profit promises, no unfinished-product wording, no private indicator name).
+- The push to `main` deploys GitHub Pages: live at `https://business.limesignalworks.com/blog/<slug>/`
+  in about a minute. On the GoDaddy host, `.htaccess` sends a `/blog/<slug>/` that is not there
+  yet to that address. Daily posts do not take comments (comments need the PHP host).
+- Tests: `tests/blog-daily.test.mjs`.

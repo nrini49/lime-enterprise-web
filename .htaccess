@@ -48,6 +48,13 @@ ErrorDocument 404 /404.html
   RewriteRule ^get-rosie/?$ "/#evaluation" [R=301,NE,L]
   RewriteRule ^buy-rosie/?$ "/#evaluation" [R=301,NE,L]
 
+  # Daily blog posts (2026-11-29) go live every morning on GitHub Pages at
+  # business.limesignalworks.com/blog/<slug>/ with no cPanel upload. A post page that is
+  # not on this host yet is sent there, so a www link to a new post always works.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/([a-z0-9]+(-[a-z0-9]+)*)/?$ https://business.limesignalworks.com/blog/$1/ [R=302,L]
+
   # If the whole repo is uploaded by mistake, do not serve source or internals.
   RewriteRule ^(data|src|tests|scripts|node_modules)(/|$) - [F,L]
   RewriteRule ^(package(-lock)?\.json|vercel\.json|README\.md|CNAME|\.gitignore)$ - [F,L]
