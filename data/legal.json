@@ -19,7 +19,7 @@
         {
           "heading": "What stays on your computer",
           "paragraphs": [
-            "Rosie runs on your computer. Your broker keys, Schwab and Interactive Brokers sign-in tokens, and account data stay on that PC. We do not receive them. We do not sell them.",
+            "Rosie runs on your computer. Your broker keys, Schwab sign-in tokens, and account data stay on that PC. We do not receive them. We do not sell them.",
             "Never send your key or secret to anyone, including us."
           ]
         },

@@ -1,7 +1,7 @@
 /**
  * Public Rosie demo, Schwab (rosie-demo-schwab/, 2026-11-22): a static snapshot of the current
  * Rosie Schwab dashboard filled with SAMPLE data. The first customers are Schwab clients, so the
- * site's demo links open this page. Same rules as the IB demo: static, inert, honest about
+ * site's demo links open this page. Same rules as the earlier demo: static, inert, honest about
  * being a demo, and free of real account data.
  */
 import test from 'node:test';

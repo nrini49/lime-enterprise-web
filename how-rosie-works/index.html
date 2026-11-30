@@ -160,7 +160,7 @@
       </section>
 
       <!-- Rosie's rules, full list (2026-11-22, owner t1984u/t1985u). Each line checked against
-           the code on both servers (Schwab main d7e8633, IB main b429892); file:line citations
+           the code on the Schwab server (main d7e8633); file:line citations
            are in PR #30. Guardrails only: no signal logic, no indicator settings. -->
       <section class="section" id="rules" aria-labelledby="rules-title" data-voice="rosie">
         <div class="shell">
@@ -168,7 +168,7 @@
             <p class="label rule-after">Rosie's rules</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="rules-title">All my rules, in plain words</h2>
-            <p>These are the guardrails I follow on every order, with Schwab and with Interactive Brokers.</p>
+            <p>These are the guardrails I follow on every order, with Schwab.</p>
           </div>
           <ol class="rules-full" data-rules="full">
             <li><strong>A stop on every buy.</strong> Every buy is a limit order, never a market order, and it goes in with one protective stop held at your broker as a good-till-cancelled order, so the stop stays in place whether you&rsquo;re watching or not.</li>
@@ -185,16 +185,16 @@
             <li><strong>Your list only.</strong> I buy only symbols on my approved list.</li>
             <li><strong>Exits are never blocked.</strong> None of these limits ever stops a sell, your stop, or closing everything.</li>
             <li><strong>Real money, when you say so.</strong> Real-money orders only begin when you turn them on.</li>
-            <li><strong>Your keys stay home.</strong> With Schwab, your app key and sign-in stay in files on your own computer. With Interactive Brokers, you sign in to IB&rsquo;s own app on your computer, and I never hold your IB password.</li>
+            <li><strong>Your keys stay home.</strong> With Schwab, your app key and sign-in stay in files on your own computer.</li>
             <li><strong>Your account only.</strong> Orders go only to your own broker account.</li>
           </ol>
           <!-- 2026-11-23 (owner t2029u, reviewer feedback: "are the trading rules fixed or variable?").
-               Checked against the code on both servers (Schwab main d7e8633, IB main b429892):
+               Checked against the code on the Schwab server (main d7e8633):
                dashboard controls (account choice, risk tiers, share-price cap, real-money switch, LIVE AUTO,
                STOP ALL, FLATTEN ALL); settings-file values with built-in ceilings (stop distance 3%,
                hard max 7.5%; seasonal risk per trade 1.5% / 2.5% / 3.5%; total open risk 4.5% / 7.5% / 10.5%; daily stop 2.5% / 3.5% / 5%; 20 automatic
                orders, 3 losses in a row); constants in code (limit buy + one broker-held stop,
-               7.5% ceiling and refusal, 15-minute open skip, mode cash cap 20/35/50% for all buys (Schwab #184, IB #264), 3 manual buys/day (#180/#260), reason/target/exit (#182/#262), even lots (#178/#256), no averaging down (#176/#253),
+               7.5% ceiling and refusal, 15-minute open skip, mode cash cap 20/35/50% for all buys (Schwab #184), 3 manual buys/day (#180), reason/target/exit (#182), even lots (#178), no averaging down (#176),
                exits never blocked). Citations are in PR #30. -->
           <div class="rules-who" id="rules-who-sets" data-rules="who-sets">
             <h3 class="rules-who__title">Which rules you can change</h3>
@@ -314,7 +314,7 @@
       </section>
 
       <!-- Demo — the static sample-data demo is the only demo link: /rosie-demo-schwab/ since
-           2026-11-22 (Schwab first, t1975u); the IB demo at /rosie-demo/ (PR #15) stays in place, unlinked.
+           2026-11-22 (Schwab first, t1975u); the earlier demo at /rosie-demo/ (PR #15) stays in place, unlinked.
            The hosted demo was retired on 2026-10-28 at the owner's direction;
            the full demo is offered on request through the contact block. -->
       <section class="section demo" id="demo" aria-labelledby="demo-title" data-voice="rosie">
@@ -362,7 +362,7 @@
                 </div>
                 <div>
                   <dt>Brokers</dt>
-                  <dd>Schwab and Interactive Brokers</dd>
+                  <dd>Schwab</dd>
                 </div>
                 <div>
                   <dt>Try me first</dt>
@@ -498,11 +498,11 @@
             </li>
             <li>
               <h3>Even shares, at least 2</h3>
-              <p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected. This is the same on Schwab and on Interactive Brokers.</p>
+              <p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected. This is the same on Schwab.</p>
             </li>
             <li>
               <h3>No added shares while a position is open</h3>
-              <p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed. This is the same on Schwab and on Interactive Brokers.</p>
+              <p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed. This is the same on Schwab.</p>
             </li>
             <li>
               <h3>Daily stop</h3>
@@ -588,15 +588,15 @@
           </div>
           <!-- 2026-11-23 (owner t2029u, reviewer feedback): the stop and trailing-stop tiles were rewritten
                as finished copy and brought up to date with the code (3% default and 7.5% ceiling since
-               2026-11-14: Schwab stops.py, IB interactive_socket.py; trailing stops off on both). -->
+               2026-11-14: Schwab stops.py; trailing stops off). -->
           <h3 class="evidence__sub">A beauty in digits: the rules every order has to pass</h3>
           <div class="tiles">
-            <div class="tile"><p class="label">Protective stop</p><p class="tile__big">3<small>% below entry</small></p><p><strong>I place a protective stop at your broker on every position.</strong> I send it together with the buy, for the same number of shares. It starts 3% below the entry price and can never be more than 7.5% below. With Interactive Brokers I may give a stock a little more room when its ordinary overnight moves are bigger, still within 7.5%. If a stock would need more room than that, I don&rsquo;t buy it. If you sell part of a position, I put the stop back on the shares you still hold, at the same price.</p><p class="tile__src">Source: my written protection rules, on both Schwab and Interactive Brokers</p></div>
-            <div class="tile"><p class="label">Size cap per buy</p><p class="tile__big">20–50<small>% of cash</small></p><p>One buy may cost at most 20% of the cash on hand in Conservative, 35% in Normal, and 50% in Aggressive. My automatic buys follow the same mode as yours. These sit alongside the seasonal risk limits, your share price cap and even lots, and the tightest limit always wins. I buy with cash only, never on margin.</p><p class="tile__src">Source: my written risk-mode rules, on both Schwab and Interactive Brokers</p></div>
-            <div class="tile"><p class="label">Risk per trade</p><p class="tile__big">1.5–3.5<small>% of equity</small></p><p>Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. The tightest limit always wins.</p><p class="tile__src">Source: my written sizing rules, on both Schwab and Interactive Brokers</p></div>
-            <div class="tile"><p class="label">Even shares</p><p class="tile__big">2<small> at least</small></p><p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
-            <div class="tile"><p class="label">Open position</p><p class="tile__big">No add</p><p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</p><p class="tile__src">Source: my written order rules, on both Schwab and Interactive Brokers</p></div>
-            <div class="tile"><p class="label">Total open risk</p><p class="tile__big">4.5–10.5<small>% of equity</small></p><p><strong>Every order I send passes the same safety checks first.</strong> Total open risk follows the season: Conservative 4.5%, Normal 7.5%, Aggressive 10.5%. An order that would go over is refused, politely and absolutely.</p><p class="tile__src">Source: my written risk limits, on both Schwab and Interactive Brokers</p></div>
+            <div class="tile"><p class="label">Protective stop</p><p class="tile__big">3<small>% below entry</small></p><p><strong>I place a protective stop at your broker on every position.</strong> I send it together with the buy, for the same number of shares. It starts 3% below the entry price and can never be more than 7.5% below. If a stock would need more room than that, I don&rsquo;t buy it. If you sell part of a position, I put the stop back on the shares you still hold, at the same price.</p><p class="tile__src">Source: my written protection rules, on Schwab</p></div>
+            <div class="tile"><p class="label">Size cap per buy</p><p class="tile__big">20–50<small>% of cash</small></p><p>One buy may cost at most 20% of the cash on hand in Conservative, 35% in Normal, and 50% in Aggressive. My automatic buys follow the same mode as yours. These sit alongside the seasonal risk limits, your share price cap and even lots, and the tightest limit always wins. I buy with cash only, never on margin.</p><p class="tile__src">Source: my written risk-mode rules, on Schwab</p></div>
+            <div class="tile"><p class="label">Risk per trade</p><p class="tile__big">1.5–3.5<small>% of equity</small></p><p>Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. The tightest limit always wins.</p><p class="tile__src">Source: my written sizing rules, on Schwab</p></div>
+            <div class="tile"><p class="label">Even shares</p><p class="tile__big">2<small> at least</small></p><p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</p><p class="tile__src">Source: my written order rules, on Schwab</p></div>
+            <div class="tile"><p class="label">Open position</p><p class="tile__big">No add</p><p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</p><p class="tile__src">Source: my written order rules, on Schwab</p></div>
+            <div class="tile"><p class="label">Total open risk</p><p class="tile__big">4.5–10.5<small>% of equity</small></p><p><strong>Every order I send passes the same safety checks first.</strong> Total open risk follows the season: Conservative 4.5%, Normal 7.5%, Aggressive 10.5%. An order that would go over is refused, politely and absolutely.</p><p class="tile__src">Source: my written risk limits, on Schwab</p></div>
             <div class="tile"><p class="label">Trailing stops</p><p class="tile__big">Off</p><p>A trailing stop follows the price up and sells when it turns back. I don&rsquo;t use them: your protective stop does not follow the price. A position closes when you approve one of my exit proposals, when I sell it on my own, which I do only if you have turned on automatic trading, when you close it yourself, or when the stop is reached.</p><p class="tile__src">Source: my written protection rules, checked by an automated test</p></div>
             <div class="tile"><p class="label">Automated tests</p><p class="tile__big">Checked</p><p>My rules are checked by an automated suite before a change is shipped. I show you the rules themselves, not a dated results sheet.</p><p class="tile__src">Source: the Lime Signalworks automated test suite</p></div>
           </div>

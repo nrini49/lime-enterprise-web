@@ -38,7 +38,7 @@ const html = $.html();
 // direction. The only demo link is the static sample-data demo at /rosie-demo/ (PR #15),
 // and the full demo is offered on request through the contact block.
 // 2026-11-22 (owner, t1975u): Schwab first. The demo link opens the Schwab sample-data demo;
-// the IB demo at /rosie-demo/ stays in place but is no longer linked.
+// the earlier demo at /rosie-demo/ stays in place but is no longer linked.
 const DEMO_URL = '/rosie-demo-schwab/';
 const RETIRED_DEMO_URL = 'https://limesignalworks.pplx.app/';
 const LEADERSHIP_URL = 'https://signals.limesignalworks.com';
@@ -682,25 +682,24 @@ test('dom: the tour button is in the opening and the demo, from the one video co
   assert.equal($('a[data-video="harbor-how-to"]').length, 0);
 });
 
-test('dom: the opening names the two brokers in Rosie\'s voice, Schwab first, then a supervised walkthrough', () => {
+test('dom: the opening names Schwab in Rosie\'s voice, then a supervised walkthrough', () => {
   const note = $('#opening [data-brokers]');
   assert.equal(note.length, 1);
   assert.equal(note.attr('data-voice'), 'rosie');
   const text = norm(note.text());
-  assert.match(text, /Interactive Brokers/);
   assert.match(text, /Schwab/);
-  assert.ok(text.toLowerCase().indexOf('schwab') < text.toLowerCase().indexOf('interactive brokers'), 'Schwab is named first');
+  assert.doesNotMatch(text, /Interactive Brokers|\bIBKR\b|\bIB\b/);
   assert.ok(
     text.includes(
-      'I work with Schwab and Interactive Brokers, through their public trading APIs, so orders go to your own account.',
+      'I work with Schwab, through their public trading API, so orders go to your own account.',
     ),
   );
-  assert.match(text, /walk you through Rosie on your computer, with Schwab first and Interactive Brokers next/);
+  assert.match(text, /walk you through Rosie on your computer, with Schwab/);
   assert.match(text, /Real-money orders begin when you turn them on/);
   for (const other of [/tastytrade/i, /tradestation/i, /webull/i, /alpaca/i, /next on my list/i, /\bbeta\b/i, /coming soon/i, /paper/i, /practice mode/i, /dry run/i]) {
     assert.doesNotMatch(text, other);
   }
-  assert.doesNotMatch(visibleText() + ' ' + metadataText(), /tastytrade|tradestation|webull|alpaca/i);
+  assert.doesNotMatch(visibleText() + ' ' + metadataText(), /tastytrade|thinkorswim|tradestation|webull|alpaca/i);
 });
 
 test('dom: the header carries the lighthouse logo left and Rosie\'s portrait right', () => {
@@ -808,7 +807,8 @@ test('voice: no beta or in-development wording for the brokers, and a clean hero
   // 2026-11-01: the "Rosie (Keelwise)" label left the demo; "Rosie Keelwise" is introduced
   // once, in the opening (see the naming test). The demo says "Rosie".
   assert.ok(/\bRosie\b/.test(hero) && !/Keelwise/.test(hero), 'the demo headline area says "Rosie"');
-  assert.ok(/interactive brokers/i.test(hero) && /schwab/i.test(hero), 'the hero names both brokers');
+  assert.ok(/schwab/i.test(hero), 'the hero names Schwab');
+  assert.ok(!/interactive brokers/i.test(hero) && !/\bIBKR\b/.test(hero) && !/\bIB\b/.test(hero), 'the hero does not name Interactive Brokers');
 });
 
 test('voice: Rosie never sounds like advice', () => {
@@ -1221,7 +1221,7 @@ test('market report: no claim that Rosie reads the posture before every buy', ()
   assert.ok(!/before I open any new buy/i.test(text), 'posture-before-buy claim removed');
 });
 
-/* ---------- 2026-11-13 claim audit: match the live IB and Schwab servers ---------- */
+/* ---------- 2026-11-13 claim audit: match the live Schwab server ---------- */
 
 test('dom: risk choices, approve flow, and STOP ALL match the current servers', () => {
   const text = visibleText();
@@ -1294,7 +1294,7 @@ test('wording: "rule-based" appears exactly once on the whole site, in Rosie\'s 
 
 // 2026-11-22 (owner, t1985u/t1986u): a short "Rosie's rules" list on Home, right after her
 // intro, linking to the full list on How Rosie Works. Every line was checked against the
-// code on both servers (Schwab main d7e8633, IB main b429892); guardrails only.
+// code on the Schwab server (main d7e8633); guardrails only.
 const EVEN_SHARES =
   "Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.";
 const NO_ADD =
@@ -1325,8 +1325,8 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
   const howText = norm(how('main').text());
   assert.ok(howText.includes(EVEN_SHARES), 'How Rosie Works states the even-share rule');
   assert.ok(howText.includes(NO_ADD), 'How Rosie Works states the no-added-shares rule');
-  assert.match(norm(how('#protection').text()), /same on Schwab and on Interactive Brokers/);
-  assert.match(norm(how('#evidence').text()), /on both Schwab and Interactive Brokers/);
+  assert.match(norm(how('#protection').text()), /same on Schwab/);
+  assert.match(norm(how('#evidence').text()), /on Schwab/);
   assert.match(howText, /Risk per trade follows the season: Conservative 1\.5%, Normal 2\.5%, Aggressive 3\.5%/);
   assert.match(howText, /daily stop is 2\.5%, 3\.5%, and 5%/);
   assert.match(howText, /Total open risk is 4\.5%, 7\.5%, and 10\.5%/);

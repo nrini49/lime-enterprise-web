@@ -3,7 +3,7 @@ import { renderInstallerButton, renderSetupHelp } from './rosie-installer.mjs';
 /**
  * Public help page at /help/.
  * Install steps, practice mode, the PC code, and how to reach us.
- * Setup needs the visitor's own Schwab or Interactive Brokers connection;
+ * Setup needs the visitor's own Schwab connection;
  * the setup-help link sits next to the download button. No "free month",
  * "free trial", "paper", "beta", or "coming soon".
  */
@@ -14,13 +14,13 @@ export function renderRosieHelp() {
           <div class="section__head">
             <p class="label rule-after">Lime Signalworks</p>
             <h1 id="page-title">Help with Rosie</h1>
-            <p>Install steps, practice mode, and how to reach us. Setup needs your own Schwab or Interactive Brokers connection. We’ll help you set it up.</p>
+            <p>Install steps, practice mode, and how to reach us. Setup needs your own Schwab connection. We’ll help you set it up.</p>
           </div>
 
           <div class="section__head" id="download">
             <p class="label rule-after">01 · Download</p>
             <h2>Get the installer</h2>
-            <p>Download the Rosie installer zip to this Windows PC. It is one file, about 48 MB, and it covers both Schwab and Interactive Brokers. You will choose your broker during setup.</p>
+            <p>Download the Rosie installer zip to this Windows PC. It is one file, about 48 MB, and it covers Schwab. You will set up Schwab during setup.</p>
             ${renderInstallerButton()}
             ${renderSetupHelp()}
           </div>
@@ -33,7 +33,7 @@ export function renderRosieHelp() {
               <li>In the new folder you will see <strong>START HERE</strong>, a short guide called <strong>What you will see</strong>, and a folder named <strong>Rosie files</strong>. Double-click <strong>START HERE</strong>.</li>
               <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. If it only asks “Do you want to run this file?”, click <strong>Run</strong>.</li>
               <li>Click <strong>Continue</strong> in the Rosie window. Setup takes about 45 minutes, with long quiet stretches. That is normal. Keep the window open.</li>
-              <li>Answer the setup questions and choose your broker, Schwab or Interactive Brokers. Rosie then opens in practice mode.</li>
+              <li>Answer the setup questions and set up Schwab. Rosie then opens in practice mode.</li>
             </ol>
             <p>If Windows blocks the file and there is no “Run anyway” button, stop there. Do not change your security settings. <a href="/#contact">Call or write to us</a> and we will help.</p>
           </div>
@@ -55,7 +55,6 @@ export function renderRosieHelp() {
               <li>Use each person’s own Schwab login on one computer. Schwab keeps one saved sign-in per login, so signing in with the same login on a second computer replaces the first one, and the first computer will show “Sign in needed.”</li>
               <li>Several accounts under one login can run together on that computer. They all appear in TRADING IN, and Rosie can trade two at once.</li>
               <li>If someone else in your household has their own accounts, use their own login, ideally on their own computer.</li>
-              <li>Interactive Brokers: practice and live accounts have separate logins, and each IB Gateway runs one or the other.</li>
             </ul>
           </div>
 
@@ -63,7 +62,7 @@ export function renderRosieHelp() {
             <p class="label rule-after">05 · Questions</p>
             <h2>Common questions</h2>
             <h3>Which brokers does Rosie use?</h3>
-            <p>Schwab or Interactive Brokers. Setup needs your own connection to one of them. We’ll help you set it up — just <a href="/#contact" data-setup-help-mail>call or write to us</a>.</p>
+            <p>Schwab. Setup needs your own connection. We’ll help you set it up — just <a href="/#contact" data-setup-help-mail>call or write to us</a>.</p>
             <h3>What is practice mode?</h3>
             <p>Rosie starts in practice mode on your Windows PC, and real-money orders begin when you turn them on.</p>
             <h3>How do I buy Rosie?</h3>
