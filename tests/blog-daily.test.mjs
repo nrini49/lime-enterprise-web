@@ -21,6 +21,7 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const blog = JSON.parse(readFileSync(path.join(root, 'data/blog.json'), 'utf8'));
 const load = (f) => cheerio.load(readFileSync(path.join(root, f), 'utf8'));
+const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 
 const SAMPLE = `---
 title: Why rules beat gut feel
@@ -125,4 +126,46 @@ test('blog-daily: every daily post has its own page, an index entry, the risk no
 test('blog-daily: non-pinned posts are stored newest first', () => {
   const dates = blog.posts.filter((p) => !p.pinned).map((p) => p.date);
   assert.deepEqual(dates, [...dates].sort().reverse());
+});
+
+test('blog: every full post shows The Steady Hand at the top and At the Helm at the bottom', () => {
+  const titleOf = ($, el) =>
+    norm($(el).find('.video-card__title').clone().find('.sr-only').remove().end().text());
+  const check = ($, where) => {
+    const top = $('[data-blog-video="blog-top"] a.video-card');
+    const bottom = $('[data-blog-video="blog-bottom"] a.video-card');
+    assert.equal(top.length, 1, `${where}: one Steady Hand card at the top`);
+    assert.equal(bottom.length, 1, `${where}: one At the Helm card at the bottom`);
+    assert.equal(top.attr('data-video'), 'G7WIsoKyC1E');
+    assert.equal(bottom.attr('data-video'), 'pBUAwrPCVLQ');
+    assert.equal(titleOf($, top), 'The Steady Hand');
+    assert.equal(titleOf($, bottom), 'At the Helm');
+    assert.equal(top.attr('href'), 'https://www.youtube.com/watch?v=G7WIsoKyC1E');
+    assert.equal(bottom.attr('href'), 'https://www.youtube.com/watch?v=pBUAwrPCVLQ');
+    assert.equal(top.attr('target'), '_blank');
+    assert.equal(bottom.attr('target'), '_blank');
+    assert.match(top.find('img').attr('src'), /\/assets\/img\/video\/G7WIsoKyC1E\.jpg$/);
+    const topEl = $('[data-blog-video="blog-top"]').get(0);
+    const bottomEl = $('[data-blog-video="blog-bottom"]').get(0);
+    const bodyEl = $('article .blog-post__title').get(0);
+    assert.ok(topEl && bottomEl && bodyEl, `${where}: title and both video slots exist`);
+    const all = $('[data-blog-video], article .blog-post__title').toArray();
+    assert.ok(all.indexOf(topEl) < all.indexOf(bodyEl) || all.indexOf(topEl) < all.indexOf(bottomEl), `${where}: top video precedes the bottom video`);
+    assert.ok($('[data-blog-video="blog-top"]').nextAll('[data-blog-video="blog-bottom"]').length === 1, `${where}: the bottom card follows the top card`);
+  };
+  // The pinned post is shown in full on the Blog index.
+  for (const p of blog.posts.filter((x) => x.body && !x.page)) {
+    const page = load('blog/index.html');
+    const article = page(`[data-blog-post="${p.id}"]`);
+    check(cheerio.load(`<div>${article.html()}</div>`), `blog index #${p.id}`);
+  }
+  // Daily posts, including every future post published through scripts/publish-blog.mjs.
+  for (const p of blog.posts.filter((x) => x.page)) {
+    check(load(`blog/${p.id}/index.html`), `/blog/${p.id}/`);
+  }
+  // Index teasers for daily posts do not repeat the cards.
+  const index = load('blog/index.html');
+  for (const p of blog.posts.filter((x) => x.page)) {
+    assert.equal(index(`[data-blog-entry="${p.id}"] [data-blog-video]`).length, 0, `teaser for ${p.id} has no video cards`);
+  }
 });

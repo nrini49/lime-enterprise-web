@@ -101,9 +101,9 @@ test('blog: an honest empty state until a real post exists, and no comment box i
   if (blog.posts.length === 0) {
     assert.equal($('[data-blog-empty]').length, 1, 'the coming-soon note shows');
     assert.match(norm($('[data-blog-empty]').text()), /No posts yet\./);
-    assert.equal($('[data-blog-posts] li').length, 0, 'no invented posts');
+    assert.equal($('[data-blog-posts] > li').length, 0, 'no invented posts');
   } else {
-    assert.equal($('[data-blog-posts] li').length, blog.posts.length);
+    assert.equal($('[data-blog-posts] > li').length, blog.posts.length);
   }
   assert.equal($('form, input, textarea, select').length, 0, 'the comment box is built by comments.js only where the endpoint answers');
 });
