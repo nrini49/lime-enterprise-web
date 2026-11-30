@@ -228,7 +228,11 @@ test('harbor: the calm "resume soon" line shows until the first daily edition, t
 test('harbor: no signup, form, capture or alerts promise on any page', () => {
   for (const rel of pages) {
     const $ = load(rel);
-    assert.equal($('form, input, textarea, select, button').length, 0, `${rel}: no form controls`);
+    assert.equal(
+      $('form, input, textarea, select, button').filter((_, el) => $(el).closest('[data-contact]').length === 0).length,
+      0,
+      `${rel}: no form controls outside the contact block`,
+    );
     const text = visible($).toLowerCase();
     for (const phrase of ['subscribe', 'sign up', 'newsletter', 'notify me', 'get alerts', 'daily alerts', 'alert me', 'join the list']) {
       assert.ok(!text.includes(phrase), `${rel}: "${phrase}"`);

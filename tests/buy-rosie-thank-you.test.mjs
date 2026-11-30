@@ -69,5 +69,6 @@ test('buy-rosie thank-you: installer uses the hosted zip URL, and the PC-code bu
   assert.equal(mail.attr('target') || null, null);
   assert.match(visible(), /START HERE/);
   assert.match(visible(), /This PC/);
-  assert.equal($('form, input, textarea, select').length, 0);
+  assert.equal($('form, input, textarea, select').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0);
+  assert.equal($('[data-contact-form]').length, 1);
 });

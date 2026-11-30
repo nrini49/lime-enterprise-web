@@ -33,6 +33,7 @@ import { renderTryRosie } from './try-rosie.mjs';
 import { renderRosieHelp } from './help-page.mjs';
 import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
+import { renderContactForm } from './contact-form.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -81,7 +82,7 @@ const NEW_WINDOW = ' target="_blank" rel="noopener noreferrer"';
 const leavesPage = (href) => !/^(#|mailto:|tel:)/i.test(String(href));
 const newWindow = (href) => (leavesPage(href) ? NEW_WINDOW : '');
 
-/** A working contact channel: a real mailto:/tel: anchor, never a form. */
+/** A working contact channel: a real tel: (or mailto: once the mailbox works) anchor. */
 const contactLink = (href, label, marker) =>
   `<a class="contact__link" href="${esc(href)}" data-${esc(marker)}>${esc(label)}</a>`;
 
@@ -596,6 +597,7 @@ async function main() {
     .replaceAll('{{CONTACT_EMAIL}}', contactLink(`mailto:${canonical.contact.email}`, canonical.contact.email, 'contact-email'))
     .replaceAll('{{CONTACT_PHONE}}', contactLink(canonical.contact.phoneHref, canonical.contact.phone, 'contact-phone'))
     .replaceAll('{{CONTACT_ADDRESS}}', esc(canonical.contact.address))
+    .replaceAll('{{CONTACT_FORM}}', renderContactForm())
     .replaceAll('{{CONTACT_AVAILABILITY}}', esc(canonical.contact.availability))
     .replaceAll('{{MARKET_AS_OF}}', esc(marketReport.asOfLabel))
     .replaceAll('{{MARKET_TABLE}}', renderMarketTable(marketReport))

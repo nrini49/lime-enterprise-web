@@ -43,7 +43,8 @@ test('try-rosie and help: built, indexable, and not in the main menu', () => {
     assert.equal($('.masthead__nav a[aria-current]').length, 0);
     assert.equal($('.masthead__nav a[href*="try-rosie"]').length, 0);
     assert.equal($('.masthead__nav a[href*="/help"]').length, 0);
-    assert.equal($('form, input, textarea, select').length, 0);
+    assert.equal($('form, input, textarea, select').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0);
+    assert.equal($('[data-contact-form]').length, 1);
   }
 });
 

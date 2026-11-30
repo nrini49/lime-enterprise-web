@@ -68,7 +68,8 @@ test('site: links to another page and its sections resolve', () => {
     const $ = load(p.file);
     $('a[href^="/"]').each((_, el) => {
       const href = $(el).attr('href');
-      const [pathPart, hash] = href.split('#');
+      const [pathAndQuery, hash] = href.split('#');
+      const pathPart = pathAndQuery.split('?')[0];
       const file = path.join(root, pathPart.endsWith('/') ? `${pathPart}index.html` : pathPart);
       assert.ok(existsSync(file) && statSync(file).isFile(), `${p.file}: ${href} has a file behind it`);
       if (hash && file.endsWith('.html')) {
@@ -109,7 +110,8 @@ test('blog: an honest empty state until a real post exists, and no comment box i
   } else {
     assert.equal($('[data-blog-posts] > li').length, blog.posts.length);
   }
-  assert.equal($('form, input, textarea, select').length, 0, 'the comment box is built by comments.js only where the endpoint answers');
+  assert.equal($('form, input, textarea, select').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0, 'the comment box is built by comments.js only where the endpoint answers');
+  assert.equal($('[data-contact-form]').length, 1);
 });
 
 test('harbor: the "Latest from the blog" strip closes the Harbor Now page', () => {
@@ -153,5 +155,5 @@ test('blog: the pinned first post is shown in full, by Noal, with a link to shar
   assert.equal(share.attr('href'), '#contact');
   assert.equal(share.attr('target'), undefined);
   assert.equal($('#contact').length, 1, 'the contact section is on the page');
-  assert.equal($('form, input, textarea, select, button').length, 0, 'no box in the served markup');
+  assert.equal($('form, input, textarea, select, button').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0, 'no comment box in the served markup');
 });

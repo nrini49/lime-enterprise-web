@@ -491,8 +491,9 @@ test('rendered: the contact channels are visible, sized and keyboard reachable',
             throw new Error('the contact anchor never arrived');
           });
 
-        // No form or field was introduced alongside the contact path.
-        assert.equal(await page.locator('form, input, textarea, select').count(), 0, 'no capture');
+        // The only form on the page is the footer contact form.
+        assert.equal(await page.locator('form:not([data-contact-form]), main input, main textarea, main select').count(), 0, 'no capture outside the contact form');
+        assert.equal(await page.locator('[data-contact-form]').count(), 1, 'the contact form is present');
 
         await context.close();
       });

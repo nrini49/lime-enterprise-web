@@ -82,18 +82,20 @@ test('indicators: the gift section is in source but not rendered', () => {
   assert.ok(!text.includes('Someone gave you a year'), 'claim email is not on the page');
 });
 
-test('indicators: checkout buttons use the configurable URLs, and there is no form', () => {
-  assert.equal($('form, input, textarea, select').length, 0);
+test('indicators: checkout buttons use the configurable URLs, and there is no checkout form', () => {
+  assert.equal($('main form, main input, main textarea, main select').length, 0);
   const monthly = $('[data-checkout="monthly"]');
   const yearly = $('[data-checkout="yearly"]');
   assert.equal(monthly.length, 1);
   assert.equal(yearly.length, 1);
   assert.equal(monthly.attr('href'), checkoutHref(INDICATOR_CHECKOUT.monthly, 'monthly'));
   assert.equal(yearly.attr('href'), checkoutHref(INDICATOR_CHECKOUT.yearly, 'yearly'));
-  assert.equal(monthly.attr('href'), INDICATOR_CONTACT_HREF);
-  assert.equal(yearly.attr('href'), INDICATOR_CONTACT_HREF);
+  assert.equal(monthly.attr('href'), '/?pack=sniper&plan=monthly#contact');
+  assert.equal(yearly.attr('href'), '/?pack=sniper&plan=yearly#contact');
   assert.equal(INDICATOR_CONTACT_HREF, '/#contact');
   assert.equal(checkoutHref('', 'gift'), '/#contact');
+  assert.equal(checkoutHref('', 'monthly'), '/?pack=sniper&plan=monthly#contact');
+  assert.equal(checkoutHref('', 'yearly'), '/?pack=sniper&plan=yearly#contact');
   assert.equal($('[data-checkout="gift"]').length, 0);
   assert.doesNotMatch(norm(monthly.text() + ' ' + yearly.text()), /buy now/i);
   assert.equal(monthly.attr('target') || null, null);
@@ -109,7 +111,7 @@ test('indicators: plan picker copy, terms link, and no on-site checkout form', (
   assert.match(norm(terms.parent().text()), /See terms and the 7-day refund/);
   // The link sits with the plan prices, not as a second risk note.
   assert.equal($('[data-risk-note]').length, 1);
-  assert.equal($('form, input, textarea, select, [type="checkbox"]').length, 0);
+  assert.equal($('main form, main input, main textarea, main select, main [type="checkbox"]').length, 0);
 });
 
 test('indicators: confirmation pages exist, and gift-thanks is not linked from the sales page', () => {

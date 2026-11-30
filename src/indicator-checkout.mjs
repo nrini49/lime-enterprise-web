@@ -4,8 +4,8 @@
  * The processor is Stripe Payment Links (no monthly fee). Jenny and Noal
  * are finishing the Stripe setup. Do not create the Stripe account from
  * this repository. Paste the three live Payment Link URLs below when they
- * are ready. Empty values send the buyer to the site contact block
- * (/#contact) until the contact@ mailbox works.
+ * are ready. Empty values send the buyer to the site contact form, with
+ * the pack and plan already selected, until those links are in place.
  *
  * Each Payment Link allows only three custom fields. Configure them on
  * the Stripe link, not as a form on this site:
@@ -28,8 +28,23 @@ export const INDICATOR_CHECKOUT = {
 
 export const INDICATOR_CONTACT_HREF = '/#contact';
 
-/** A live Payment Link URL wins; otherwise the button goes to the contact block. */
+/** Pack and plan used to pre-fill the footer contact form for a checkout key. */
+export const CONTACT_PREFILL = {
+  monthly: { pack: 'sniper', plan: 'monthly' },
+  yearly: { pack: 'sniper', plan: 'yearly' },
+};
+
+/** A /?pack=&plan=#contact link, or /#contact when the key has no pack/plan. */
+export function contactPrefillHref(key) {
+  const pre = CONTACT_PREFILL[key];
+  if (!pre || !pre.pack || !pre.plan) return INDICATOR_CONTACT_HREF;
+  const pack = encodeURIComponent(pre.pack);
+  const plan = encodeURIComponent(pre.plan);
+  return `/?pack=${pack}&plan=${plan}#contact`;
+}
+
+/** A live Payment Link URL wins; otherwise the button pre-fills the contact form. */
 export function checkoutHref(url, key) {
   if (typeof url === 'string' && url.length) return url;
-  return INDICATOR_CONTACT_HREF;
+  return contactPrefillHref(key);
 }

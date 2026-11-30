@@ -39,8 +39,8 @@ test('comments: every full post has a comments section with rules and the not-ad
   // The repeated footer disclaimer is gone. The comment notice still says comments are not the company's advice.
   assert.equal($('[data-securities-disclaimer], [data-risk-disclosure]').length, 0);
   assert.equal(norm($('footer a[href="/terms/#about-results"]').text()), 'About results');
-  // The served markup has no box: the script builds it only where the PHP endpoint answers.
-  assert.equal($('form, input, textarea, select, button').length, 0);
+  // The comment box is built by the script. The footer contact form is the only markup form.
+  assert.equal($('form, input, textarea, select, button').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0);
   assert.equal($('script[src="/assets/js/comments.js"]').length, 1, 'the comments script loads');
   assert.match(norm($('.page-head, header, main').first().text() + $('main').text()), /your comments/);
   assert.ok(!/later, your comments/.test($('main').text()), 'the "later" wording is gone');
@@ -82,7 +82,7 @@ test('comments: the endpoint folder refuses to serve its data', () => {
 test('privacy: says what comment data is stored, briefly', () => {
   const $ = cheerio.load(read('privacy/index.html'));
   const t = norm($('main').text());
-  assert.match(t, /The only form is the comment box on blog posts/);
+  assert.match(t, /Blog posts also have a comment box/);
   assert.match(t, /name you choose, your comment, and when it was posted or edited/);
   assert.match(t, /No email address is needed/);
   assert.match(t, /for up to a day/);
