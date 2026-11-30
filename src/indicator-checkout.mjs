@@ -9,9 +9,9 @@
  *
  * Each Payment Link allows only three custom fields. Configure them on
  * the Stripe link, not as a form on this site:
- *   monthly — $49 a month. Collect the buyer’s TradingView username.
- *   yearly  — $399 a year. Collect the buyer’s TradingView username.
- *   gift    — $399 for one year. Collect the recipient’s name, the
+ *   monthly — $69 a month. Collect the buyer’s TradingView username.
+ *   yearly  — $559 a year. Collect the buyer’s TradingView username.
+ *   gift    — $559 for one year. Collect the recipient’s name, the
  *             recipient’s email, and the gift note. Do not ask for a
  *             TradingView username on the gift link.
  *

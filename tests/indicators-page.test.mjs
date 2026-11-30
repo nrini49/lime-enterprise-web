@@ -53,12 +53,12 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   assert.doesNotMatch(text, /\bREADY\b|\bAIM\b|\bFIRE\b/);
   assert.equal(norm($('[data-plan-limits]').text()).includes(PLAN_LIMITS), true);
   assert.ok(text.includes(PLAN_LIMITS));
-  assert.match(text, /\$49/);
-  assert.match(text, /\$399/);
+  assert.match(text, /\$69/);
+  assert.match(text, /\$559/);
   assert.match(text, /Cancel any time/);
   assert.match(text, /32% off/);
   assert.match(text, /\$3,300/);
-  assert.match(text, /\$147/);
+  assert.match(text, /\$207/);
   assert.match(text, /trades by her own written rules, with a stop on every position/);
 });
 
@@ -101,8 +101,8 @@ test('indicators: checkout buttons use the configurable URLs, and there is no fo
 });
 
 test('indicators: plan picker copy, terms link, and no on-site checkout form', () => {
-  assert.equal(norm($('[data-checkout="monthly"]').text()), 'Pay $49 a month');
-  assert.equal(norm($('[data-checkout="yearly"]').text()), 'Pay $399 for a year');
+  assert.equal(norm($('[data-checkout="monthly"]').text()), 'Pay $69 a month');
+  assert.equal(norm($('[data-checkout="yearly"]').text()), 'Pay $559 for a year');
   const terms = $('.plan-grid').nextAll('.plan-terms').first().find('a[href="/terms/#indicators"]');
   assert.equal(terms.length, 1);
   assert.equal(norm(terms.text()), 'terms and the 7-day refund');

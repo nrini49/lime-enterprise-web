@@ -47,31 +47,31 @@
     {
       "id": "monthly",
       "label": "Monthly",
-      "price": "$49",
+      "price": "$69",
       "period": "a month",
       "note": "The full LIME indicator bundle, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Pay $49 a month",
+      "button": "Pay $69 a month",
       "checkoutKey": "monthly"
     },
     {
       "id": "yearly",
       "label": "Yearly",
-      "price": "$399",
+      "price": "$559",
       "period": "a year",
       "note": "The same full bundle for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Pay $399 for a year",
+      "button": "Pay $559 for a year",
       "checkoutKey": "yearly"
     }
   ],
-  "rosieIncluded": "If you later become a Rosie member, this same indicator bundle is included with Rosie, and you are not asked to keep paying the $49 on top of Rosie.",
+  "rosieIncluded": "If you later become a Rosie member, this same indicator bundle is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie.",
   "gift": {
     "heading": "Gift a year",
     "body": [
       "Give a year of the LIME indicator bundle. At checkout, enter your recipient's name and email and add a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
-      "This gift is the indicator bundle for one year, at the same $399 yearly price. It does not include Rosie."
+      "This gift is the indicator bundle for one year, at the same $559 yearly price. It does not include Rosie."
     ],
-    "button": "Give a year for $399",
-    "price": "$399"
+    "button": "Give a year for $559",
+    "price": "$559"
   },
   "accessHeading": "How access works",
   "accessSteps": [
@@ -115,7 +115,7 @@
     },
     {
       "q": "What if I want Rosie later?",
-      "a": "Rosie is a separate product. She trades by her own written rules, with a stop on every position. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $147) toward that $3,300. Rosie then includes this same bundle."
+      "a": "Rosie is a separate product. She trades by her own written rules, with a stop on every position. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes this same bundle."
     },
     {
       "q": "Do these tools place trades?",
@@ -124,7 +124,7 @@
   ],
   "giftFaq": {
     "q": "Can I give it as a gift?",
-    "a": "Yes. You can buy the $399 year as a gift, at that same price, and include a short note. At checkout, enter the recipient’s name and email. They don’t need a TradingView username yet. We’ll email them how to claim it, and their 12 months start the day they claim. Gifts can be claimed for six months from purchase. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts."
+    "a": "Yes. You can buy the $559 year as a gift, at that same price, and include a short note. At checkout, enter the recipient’s name and email. They don’t need a TradingView username yet. We’ll email them how to claim it, and their 12 months start the day they claim. Gifts can be claimed for six months from purchase. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts."
   },
   "termsLine": "See terms and the 7-day refund.",
   "termsHref": "/terms/#indicators",
