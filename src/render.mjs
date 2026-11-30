@@ -685,7 +685,7 @@ async function main() {
     } else if (pg.id === 'how-rosie-works') {
       extras.push(rosieApplicationJsonLd({ url: `${SITE_ORIGIN}/how-rosie-works/`, description: pg.description }));
     } else if (pg.id === 'indicators') {
-      extras.push(indicatorsApplicationJsonLd());
+      extras.push(...indicatorsApplicationJsonLd());
     } else if (pg.id === 'blog') {
       extras.push(blogJsonLd());
     }

@@ -24,6 +24,10 @@ export const INDICATOR_CHECKOUT = {
   monthly: '',
   yearly: '',
   gift: '',
+  'weather-monthly': '',
+  'weather-yearly': '',
+  'harbor-monthly': '',
+  'harbor-yearly': '',
 };
 
 export const INDICATOR_CONTACT_HREF = '/#contact';

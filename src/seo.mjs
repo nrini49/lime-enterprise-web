@@ -90,19 +90,40 @@ export function rosieApplicationJsonLd({ url, description, offers } = {}) {
   return app;
 }
 
+const indicatorApp = (name, description, offers) => ({
+  '@type': 'SoftwareApplication',
+  name,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'TradingView',
+  url: absoluteUrl('/indicators/'),
+  description,
+  offers,
+});
+
+const monthYear = (month, year) => [
+  { '@type': 'Offer', priceCurrency: 'USD', price: month, unitText: 'MONTH' },
+  { '@type': 'Offer', priceCurrency: 'USD', price: year, unitText: 'YEAR' },
+];
+
+/** One SoftwareApplication node per public pack. Callers should spread the array into extras. */
 export function indicatorsApplicationJsonLd() {
-  return {
-    '@type': 'SoftwareApplication',
-    name: 'Sniper Pack',
-    applicationCategory: 'FinanceApplication',
-    operatingSystem: 'TradingView',
-    url: absoluteUrl('/indicators/'),
-    description: 'The Sniper Pack for TradingView: LIME Sniper, LIME 4, and LIME 6 Notify.',
-    offers: [
-      { '@type': 'Offer', priceCurrency: 'USD', price: '69.00', unitText: 'MONTH' },
-      { '@type': 'Offer', priceCurrency: 'USD', price: '559.00', unitText: 'YEAR' },
-    ],
-  };
+  return [
+    indicatorApp(
+      'Sniper Pack',
+      'The Sniper Pack for TradingView: LIME Sniper, LIME 4, and LIME 6 Notify.',
+      monthYear('69.00', '559.00'),
+    ),
+    indicatorApp(
+      'Weather Pack',
+      'The Weather Pack for TradingView: LIME Weather, LIME Scalp Watch, and Swing+.',
+      monthYear('69.00', '559.00'),
+    ),
+    indicatorApp(
+      'The Harbor Set',
+      'The Harbor Set is both packs together: the Sniper Pack and the Weather Pack.',
+      monthYear('99.00', '799.00'),
+    ),
+  ];
 }
 
 export function blogPostingJsonLd({ title, description, date, author, url }) {

@@ -100,12 +100,28 @@ test('indicators: checkout buttons use the configurable URLs, and there is no ch
   assert.doesNotMatch(norm(monthly.text() + ' ' + yearly.text()), /buy now/i);
   assert.equal(monthly.attr('target') || null, null);
   assert.equal(yearly.attr('target') || null, null);
+  const weatherMonthly = $('[data-checkout="weather-monthly"]');
+  const weatherYearly = $('[data-checkout="weather-yearly"]');
+  const harborMonthly = $('[data-checkout="harbor-monthly"]');
+  const harborYearly = $('[data-checkout="harbor-yearly"]');
+  assert.equal(weatherMonthly.length, 1);
+  assert.equal(weatherYearly.length, 1);
+  assert.equal(harborMonthly.length, 1);
+  assert.equal(harborYearly.length, 1);
+  for (const btn of [weatherMonthly, weatherYearly, harborMonthly, harborYearly]) {
+    assert.equal(btn.attr('href'), INDICATOR_CONTACT_HREF);
+    assert.equal(btn.attr('target') || null, null);
+  }
+  assert.equal(norm(weatherMonthly.text()), 'Pay $69 a month');
+  assert.equal(norm(weatherYearly.text()), 'Pay $559 for a year');
+  assert.equal(norm(harborMonthly.text()), 'Pay $99 a month');
+  assert.equal(norm(harborYearly.text()), 'Pay $799 for a year');
 });
 
 test('indicators: plan picker copy, terms link, and no on-site checkout form', () => {
   assert.equal(norm($('[data-checkout="monthly"]').text()), 'Pay $69 a month');
   assert.equal(norm($('[data-checkout="yearly"]').text()), 'Pay $559 for a year');
-  const terms = $('.plan-grid').nextAll('.plan-terms').first().find('a[href="/terms/#indicators"]');
+  const terms = $('#plans .plan-terms a[href="/terms/#indicators"]');
   assert.equal(terms.length, 1);
   assert.equal(norm(terms.text()), 'terms and the 7-day refund');
   assert.match(norm(terms.parent().text()), /See terms and the 7-day refund/);
@@ -133,7 +149,7 @@ test('indicators: confirmation pages exist, and gift-thanks is not linked from t
 });
 
 test('indicators: checkout has three Payment Link constants', () => {
-  assert.deepEqual(Object.keys(INDICATOR_CHECKOUT).sort(), ['gift', 'monthly', 'yearly']);
+  assert.deepEqual(Object.keys(INDICATOR_CHECKOUT).sort(), ['gift', 'harbor-monthly', 'harbor-yearly', 'monthly', 'weather-monthly', 'weather-yearly', 'yearly']);
   assert.equal(INDICATOR_CHECKOUT.monthly, '');
   assert.equal(INDICATOR_CHECKOUT.yearly, '');
   assert.equal(INDICATOR_CHECKOUT.gift, '');
@@ -161,8 +177,14 @@ test('indicators: all three live scripts link to their TradingView listings', ()
     'LIME Sniper',
     'LIME 4 Exhaustion™ + Stretch + Rubber Band',
     'LIME 6 Notify™',
+    'LIME Weather',
+    'LIME Scalp Watch',
+    'Swing+',
   ]);
-  for (const card of cards) assert.equal(card.scripts, 1, card.name + ' needs its script URL');
+  const live = cards.slice(0, 3);
+  const later = cards.slice(3);
+  for (const card of live) assert.equal(card.scripts, 1, card.name + ' needs its script URL');
+  for (const card of later) assert.equal(card.scripts, 0, card.name + ' has no public listing URL yet');
   assert.equal(cards.some((c) => c.name === 'Harbor Now'), false);
 });
 
@@ -185,4 +207,19 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
   assert.equal(rosieLink.length, 1);
   assert.equal(norm(rosieLink.text()), 'Rosie');
   assert.equal(rosieLink.attr('target') || null, null);
+});
+
+test('indicators: Sniper Pack, Weather Pack and The Harbor Set are all offered, and the page never says seven', () => {
+  const text = visible();
+  assert.match(text, /Sniper Pack/);
+  assert.match(text, /Weather Pack/);
+  assert.match(text, /The Harbor Set/);
+  assert.match(text, /LIME Weather/);
+  assert.match(text, /LIME Scalp Watch/);
+  assert.match(text, /Swing\+/);
+  assert.doesNotMatch(text, /\bseven\b/i);
+  assert.equal($('[data-pack="sniper"]').length, 1);
+  assert.equal($('[data-pack="weather"]').length, 1);
+  assert.equal($('[data-pack="harbor-set"]').length, 1);
+  assert.equal($('h2#plans-title').text().trim(), 'Choose a pack');
 });

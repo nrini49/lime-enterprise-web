@@ -100,10 +100,12 @@ test('seo: Rosie and indicator pages carry SoftwareApplication; Home includes th
   assert.equal(howApp.offers, undefined);
 
   const ind = JSON.parse(load('indicators/index.html')('script[type="application/ld+json"]').text());
-  const pack = ind['@graph'].find((n) => n['@type'] === 'SoftwareApplication');
-  assert.equal(pack.name, 'Sniper Pack');
-  const prices = pack.offers.map((o) => o.price).sort();
-  assert.deepEqual(prices, ['559.00', '69.00']);
+  const apps = ind['@graph'].filter((n) => n['@type'] === 'SoftwareApplication');
+  assert.deepEqual(apps.map((a) => a.name), ['Sniper Pack', 'Weather Pack', 'The Harbor Set']);
+  const byName = Object.fromEntries(apps.map((a) => [a.name, a]));
+  assert.deepEqual(byName['Sniper Pack'].offers.map((o) => o.price).sort(), ['559.00', '69.00']);
+  assert.deepEqual(byName['Weather Pack'].offers.map((o) => o.price).sort(), ['559.00', '69.00']);
+  assert.deepEqual(byName['The Harbor Set'].offers.map((o) => o.price).sort(), ['799.00', '99.00']);
 });
 
 test('seo: VideoObject appears where the videos are embedded, with self-hosted thumbnails', () => {
