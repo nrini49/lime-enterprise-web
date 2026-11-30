@@ -90,11 +90,11 @@ export function rosieApplicationJsonLd({ url, description, offers } = {}) {
 export function indicatorsApplicationJsonLd() {
   return {
     '@type': 'SoftwareApplication',
-    name: 'LIME indicator pack',
+    name: 'Sniper Pack',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'TradingView',
     url: absoluteUrl('/indicators/'),
-    description: 'The LIME indicator pack for TradingView: LIME Sniper, LIME 4, and LIME 6 Notify.',
+    description: 'The Sniper Pack for TradingView: LIME Sniper, LIME 4, and LIME 6 Notify.',
     offers: [
       { '@type': 'Offer', priceCurrency: 'USD', price: '69.00', unitText: 'MONTH' },
       { '@type': 'Offer', priceCurrency: 'USD', price: '559.00', unitText: 'YEAR' },

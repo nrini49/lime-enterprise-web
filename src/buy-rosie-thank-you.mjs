@@ -70,7 +70,7 @@ export function renderRosieThankYou() {
             <p>If you chose the monthly plan, Rosie stays in practice mode during your first month. After your first $183.33 payment, we will email a signed licence the same day so you can turn on live trading if you choose.</p>
             <p>If you paid in full, we will email that licence the same day we have your PC code.</p>
             <p>The email will include a small licence file. In Rosie, paste the licence line or choose that file, then press <strong>Install licence</strong>. Live trading can then be turned on, under your own broker account, when you choose. Real-money orders only start when you turn them on.</p>
-            <p>The LIME indicator pack is included with Rosie. If you have not already given us your TradingView username, include it when you send the PC code and we will add access the same day.</p>
+            <p>The Sniper Pack is included with Rosie. If you have not already given us your TradingView username, include it when you send the PC code and we will add access the same day.</p>
             <p class="plan-terms">Cancel, refund, and related rules are in the <a href="/terms/">terms</a>.</p>
           </div>
 

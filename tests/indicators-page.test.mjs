@@ -77,7 +77,7 @@ test('indicators: the gift section is in source but not rendered', () => {
   assert.doesNotMatch(text, /\bgift\b/i);
   assert.ok(offer.gift.body.join(' ').includes("They don't need a TradingView username yet"));
   const email = readFileSync(path.join(root, 'docs/indicator-gift-claim-email.md'), 'utf8');
-  assert.match(email, /Someone gave you a year of the LIME indicator bundle/);
+  assert.match(email, /Someone gave you a year of the Sniper Pack/);
   assert.ok(email.includes(PLAN_LIMITS.replace('Works best', 'Works best') ) || email.toLowerCase().includes('works best on tradingview essential'));
   assert.ok(!text.includes('Someone gave you a year'), 'claim email is not on the page');
 });
@@ -125,7 +125,7 @@ test('indicators: confirmation pages exist, and gift-thanks is not linked from t
   assert.equal(thanks('meta[name="robots"]').attr('content'), 'noindex, nofollow');
   const emails = readFileSync(path.join(root, 'docs/indicator-emails.md'), 'utf8');
   assert.match(emails, /Your LIME indicator access is being added today/);
-  assert.match(emails, /Someone gave you a year of the LIME indicator bundle/);
+  assert.match(emails, /Someone gave you a year of the Sniper Pack/);
   assert.match(emails, /Your LIME gift is still unclaimed/);
   assert.ok(emails.includes(PLAN_LIMITS.replace('Works best', 'work best')) || /work best on TradingView Essential/i.test(emails));
 });

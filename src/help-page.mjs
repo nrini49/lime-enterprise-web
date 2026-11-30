@@ -72,7 +72,7 @@ export function renderRosieHelp() {
               <a class="btn btn--ghost" href="/try-rosie/">Your first month for $1</a>
             </p>
             <h3>What about the LIME indicators?</h3>
-            <p>The LIME indicator pack is included with Rosie. If you have not already given us your TradingView username, include it when you write to us and we will add access. The pack is also available on its own from the <a href="/indicators/">indicators page</a>.</p>
+            <p>The Sniper Pack is included with Rosie. If you have not already given us your TradingView username, include it when you write to us and we will add access. The pack is also available on its own from the <a href="/indicators/">indicators page</a>.</p>
           </div>
         </div>
       </section>

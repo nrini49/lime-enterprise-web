@@ -1,5 +1,5 @@
 /**
- * Checkout URLs for the LIME indicator bundle on /indicators/.
+ * Checkout URLs for the Sniper Pack on /indicators/.
  *
  * The processor is Stripe Payment Links (no monthly fee). Jenny and Noal
  * are finishing the Stripe setup. Do not create the Stripe account from
