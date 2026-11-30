@@ -96,8 +96,8 @@ export function indicatorsApplicationJsonLd() {
     url: absoluteUrl('/indicators/'),
     description: 'The LIME indicator pack for TradingView: LIME Sniper, LIME 4, and LIME 6 Notify.',
     offers: [
-      { '@type': 'Offer', priceCurrency: 'USD', price: '49.00', unitText: 'MONTH' },
-      { '@type': 'Offer', priceCurrency: 'USD', price: '399.00', unitText: 'YEAR' },
+      { '@type': 'Offer', priceCurrency: 'USD', price: '69.00', unitText: 'MONTH' },
+      { '@type': 'Offer', priceCurrency: 'USD', price: '559.00', unitText: 'YEAR' },
     ],
   };
 }

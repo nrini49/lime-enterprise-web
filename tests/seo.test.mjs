@@ -98,7 +98,7 @@ test('seo: Rosie and indicator pages carry SoftwareApplication; Home includes th
   const pack = ind['@graph'].find((n) => n['@type'] === 'SoftwareApplication');
   assert.equal(pack.name, 'LIME indicator pack');
   const prices = pack.offers.map((o) => o.price).sort();
-  assert.deepEqual(prices, ['399.00', '49.00']);
+  assert.deepEqual(prices, ['559.00', '69.00']);
 });
 
 test('seo: VideoObject appears where the videos are embedded, with self-hosted thumbnails', () => {

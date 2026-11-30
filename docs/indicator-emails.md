@@ -79,4 +79,4 @@ LIME Signalworks
 
 Give a year of the LIME indicator bundle. At checkout, enter your recipient's name and email and add a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.
 
-This gift is the indicator bundle for one year, at the same $399 yearly price. It does not include Rosie.
+This gift is the indicator bundle for one year, at the same $559 yearly price. It does not include Rosie.
