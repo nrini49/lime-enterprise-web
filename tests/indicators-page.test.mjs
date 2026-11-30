@@ -36,15 +36,21 @@ test('indicators: the sales page is built and is in the shared menu', () => {
   assert.ok(nav.some((l) => l.text === 'Home' && l.href === '/'));
 });
 
-test('indicators: three published scripts, exact titles, and the plan-limits line', () => {
+test('indicators: six published scripts, exact titles, and the plan-limits line', () => {
   const text = visible();
   for (const name of [
     'LIME Sniper',
     'LIME 4 Exhaustion™ + Stretch + Rubber Band',
     'LIME 6 Notify™',
+    'LIME Weather',
+    'LIME Scalp Watch',
+    'Swing+',
   ]) {
     assert.ok(text.includes(name), `missing script title: ${name}`);
   }
+  assert.match(text, /A separate pane and a small table that color the chart's momentum into a four-color weather reading and a seven-band map, and show whether a squeeze is on or off/);
+  assert.match(text, /A table of ten symbols showing price, the previous bar, percent change, and a short-term Long, Short, or Neutral bias/);
+  assert.doesNotMatch(text, /LIME Trend Tracking|\bseven-tool\b|\bseven scripts\b|\bseven-script\b/i);
   assert.match(text, /It checks the daily trend and SPY\/QQQ first, then marks 5-minute entries, a stop area and a first target by clear written rules/);
   assert.match(text, /Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart/);
   assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
@@ -53,8 +59,12 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   assert.doesNotMatch(text, /\bREADY\b|\bAIM\b|\bFIRE\b/);
   assert.equal(norm($('[data-plan-limits]').text()).includes(PLAN_LIMITS), true);
   assert.ok(text.includes(PLAN_LIMITS));
+  assert.match(text, /\$99/);
+  assert.match(text, /\$799/);
+  assert.match(text, /\$22/);
+  assert.match(text, /\$179/);
   assert.match(text, /\$49/);
-  assert.match(text, /\$399/);
+  assert.match(text, /you keep that price and receive the full pack/);
   assert.match(text, /Cancel any time/);
   assert.match(text, /32% off/);
   assert.match(text, /\$3,300/);
@@ -66,9 +76,9 @@ test('indicators: exactly one soft risk statement, and no leftover canon breaks'
   const text = visible();
   assert.equal($('[data-risk-note]').length, 1);
   assert.match(norm($('[data-risk-note]').text()), /Trading carries risk/);
-  assert.doesNotMatch(text, /coming soon|not yet available|\bbeta\b|in development|\bpaper\b|Color Weather|weather colour|mentor/i);
+  assert.doesNotMatch(text, /coming soon|not yet available|\bbeta\b|in development|\bpaper\b|(?<!four-)Color Weather|weather colour|mentor/i);
   assert.doesNotMatch(text, /not a promise|promise of results|win[- ]rate|profit/i);
-  assert.doesNotMatch(text, /\bfive (tools|scripts|indicators)\b/i);
+  assert.doesNotMatch(text, /\b(five|seven) (tools|scripts|indicators)\b/i);
 });
 
 test('indicators: the gift section is in source but not rendered', () => {
@@ -93,10 +103,19 @@ test('indicators: checkout buttons use the configurable URLs, and there is no fo
   assert.equal(monthly.attr('href'), INDICATOR_CHECKOUT_MAILTO.monthly);
   assert.equal(yearly.attr('href'), INDICATOR_CHECKOUT_MAILTO.yearly);
   assert.match(monthly.attr('href'), /^mailto:contact@limesignalworks\.com\?subject=/);
-  assert.match(decodeURIComponent(monthly.attr('href')), /LIME Indicators monthly \$49/);
-  assert.match(decodeURIComponent(yearly.attr('href')), /LIME Indicators yearly \$399/);
+  assert.match(decodeURIComponent(monthly.attr('href')), /LIME Indicators monthly \$99/);
+  assert.match(decodeURIComponent(yearly.attr('href')), /LIME Indicators yearly \$799/);
   assert.match(decodeURIComponent(monthly.attr('href')), /Please include your TradingView username so we can add your access/);
   assert.match(decodeURIComponent(yearly.attr('href')), /Please include your TradingView username so we can add your access/);
+  const singleM = $('[data-checkout="single-monthly"]');
+  const singleY = $('[data-checkout="single-yearly"]');
+  assert.equal(singleM.length, 1);
+  assert.equal(singleY.length, 1);
+  assert.equal(singleM.attr('href'), INDICATOR_CHECKOUT_MAILTO.singleMonthly);
+  assert.equal(singleY.attr('href'), INDICATOR_CHECKOUT_MAILTO.singleYearly);
+  assert.match(decodeURIComponent(singleM.attr('href')), /LIME Indicators single tool \$22/);
+  assert.match(decodeURIComponent(singleY.attr('href')), /LIME Indicators single tool \$179/);
+  assert.match(decodeURIComponent(singleM.attr('href')), /which single tool you want/);
   assert.doesNotMatch(decodeURIComponent(INDICATOR_CHECKOUT_MAILTO.gift), /TradingView username/);
   assert.equal($('[data-checkout="gift"]').length, 0);
   assert.doesNotMatch(norm(monthly.text() + ' ' + yearly.text()), /buy now/i);
@@ -105,8 +124,12 @@ test('indicators: checkout buttons use the configurable URLs, and there is no fo
 });
 
 test('indicators: plan picker copy, terms link, and no on-site checkout form', () => {
-  assert.equal(norm($('[data-checkout="monthly"]').text()), 'Pay $49 a month');
-  assert.equal(norm($('[data-checkout="yearly"]').text()), 'Pay $399 for a year');
+  assert.equal(norm($('[data-checkout="monthly"]').text()), 'Pay $99 a month');
+  assert.equal(norm($('[data-checkout="yearly"]').text()), 'Pay $799 for a year');
+  assert.equal(norm($('[data-checkout="single-monthly"]').text()), 'Pay $22 a month for one tool');
+  assert.equal(norm($('[data-checkout="single-yearly"]').text()), 'Pay $179 a year for one tool');
+  assert.match(norm($('[data-single-price]').text()), /Any one script is \$22 a month or \$179 a year/);
+  assert.match(norm($('[data-early-buyer]').text()), /you keep that price and receive the full pack/);
   const terms = $('.plan-grid').nextAll('.plan-terms').first().find('a[href="/terms/#indicators"]');
   assert.equal(terms.length, 1);
   assert.equal(norm(terms.text()), 'terms and the 7-day refund');
@@ -134,18 +157,18 @@ test('indicators: confirmation pages exist, and gift-thanks is not linked from t
   assert.ok(emails.includes(PLAN_LIMITS.replace('Works best', 'work best')) || /work best on TradingView Essential/i.test(emails));
 });
 
-test('indicators: checkout has three Payment Link constants', () => {
-  assert.deepEqual(Object.keys(INDICATOR_CHECKOUT).sort(), ['gift', 'monthly', 'yearly']);
-  assert.equal(INDICATOR_CHECKOUT.monthly, '');
-  assert.equal(INDICATOR_CHECKOUT.yearly, '');
-  assert.equal(INDICATOR_CHECKOUT.gift, '');
+test('indicators: checkout has pack and single-tool Payment Link constants', () => {
+  assert.deepEqual(Object.keys(INDICATOR_CHECKOUT).sort(), ['gift', 'monthly', 'singleMonthly', 'singleYearly', 'yearly']);
+  for (const key of Object.keys(INDICATOR_CHECKOUT)) assert.equal(INDICATOR_CHECKOUT[key], '');
 });
 
-test('indicators: all three live scripts link to their TradingView listings', () => {
+test('indicators: live scripts link to their TradingView listings, and Swing+ waits', () => {
   const listings = [
     ['https://www.tradingview.com/script/6cXoOnUg-LIME-Sniper/', 'View LIME Sniper on TradingView'],
     ['https://www.tradingview.com/script/hWjgmcys-LIME-4-Exhaustion-Stretch-Rubber-Band/', 'View LIME 4 on TradingView'],
     ['https://www.tradingview.com/script/WnKnJiYe-LIME-6-Notify/', 'View LIME 6 Notify on TradingView'],
+    ['https://www.tradingview.com/script/Uc0ZFUsh-LIME-Weather/', 'View LIME Weather on TradingView'],
+    ['https://www.tradingview.com/script/RJZvQoSy-LIME-Scalp-Watch/', 'View LIME Scalp Watch on TradingView'],
   ];
   assert.equal($('a[href*="tradingview.com/script/"]').length, listings.length);
   for (const [url, label] of listings) {
@@ -163,8 +186,14 @@ test('indicators: all three live scripts link to their TradingView listings', ()
     'LIME Sniper',
     'LIME 4 Exhaustion™ + Stretch + Rubber Band',
     'LIME 6 Notify™',
+    'LIME Weather',
+    'LIME Scalp Watch',
+    'Swing+',
   ]);
-  for (const card of cards) assert.equal(card.scripts, 1, card.name + ' needs its script URL');
+  for (const card of cards) {
+    const expect = card.name === 'Swing+' ? 0 : 1;
+    assert.equal(card.scripts, expect, card.name + ' script URL count');
+  }
   assert.equal(cards.some((c) => c.name === 'Harbor Now'), false);
 });
 

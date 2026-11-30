@@ -168,6 +168,8 @@ ${renderLinkedLine(offer.harborBenefit, 'pack-benefit', 'data-harbor-benefit')}
             ${renderPlans(offer)}
           </div>
             ${renderTermsLine(offer)}
+          ${offer.singlePriceNote ? `<p data-single-price>${esc(offer.singlePriceNote)}</p>` : ''}
+          ${offer.earlyBuyer ? `<p data-early-buyer>${esc(offer.earlyBuyer)}</p>` : ''}
           <p>${esc(offer.rosieIncluded)}</p>
         </div>
       </section>${renderGift(offer)}
