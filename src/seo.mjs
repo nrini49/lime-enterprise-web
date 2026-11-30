@@ -3,6 +3,8 @@
  * All public URLs point at https://www.limesignalworks.com, including pages
  * also served on business.limesignalworks.com.
  */
+import { FACEBOOK_PAGE_URL } from './site.mjs';
+
 export const SITE_ORIGIN = 'https://www.limesignalworks.com';
 export const SITE_NAME = 'Lime Signalworks';
 export const DEFAULT_OG_PATH = '/assets/img/rosie-portrait.png';
@@ -39,13 +41,14 @@ export function durationToIso(mmss) {
   return `PT${Number(m[1])}M${Number(m[2])}S`;
 }
 
-export function organizationJsonLd(contact = {}) {
+export function organizationJsonLd(contact = {}, { social = true } = {}) {
   const org = {
     '@type': 'Organization',
     name: 'Lime Signalworks LLC',
     url: `${SITE_ORIGIN}/`,
     logo: absoluteUrl('/assets/img/lighthouse-poster.png'),
   };
+  if (social) org.sameAs = [FACEBOOK_PAGE_URL];
   if (contact.email) org.email = contact.email;
   if (contact.phone) org.telephone = String(contact.phone).replace(/\s+/g, '-');
   if (contact.address) {
@@ -128,8 +131,8 @@ export function blogJsonLd() {
  * Build the JSON-LD graph for a page. Only real facts; no ratings.
  * pricesOnlyWhenProvided: offers are passed in by the caller when they appear on the page.
  */
-export function pageGraph({ contact, videos, extras = [] } = {}) {
-  const graph = [organizationJsonLd(contact)];
+export function pageGraph({ contact, videos, extras = [], social = true } = {}) {
+  const graph = [organizationJsonLd(contact, { social })];
   for (const v of videos || []) graph.push(videoObjectJsonLd(v));
   for (const extra of extras) if (extra) graph.push(extra);
   return { '@context': 'https://schema.org', '@graph': graph };
