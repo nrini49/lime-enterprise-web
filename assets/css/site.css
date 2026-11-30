@@ -2394,6 +2394,20 @@ html {
   height: 1.3rem;
 }
 
+.lighthouse-line {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  max-width: 34em;
+  line-height: 1.45;
+}
+
+.lighthouse-line a {
+  color: var(--color-text);
+  text-underline-offset: 0.15em;
+}
+
 .hero-shot {
   position: relative;
   display: block;

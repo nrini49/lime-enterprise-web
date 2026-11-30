@@ -116,11 +116,12 @@ const FORBIDDEN_TERMS = [
   'manifest',
   // 2026-10-28: 'harbor', 'harbour', 'market weather' and 'sea state' removed at the
   // owner's direction ("don't ban anything"). Harbor Now is published on this site.
+  // 2026-11-30 (owner): 'lighthouse' removed so the logo can be named in the agreed
+  // rotating-focus copy. It is the company mark, not a Site 1 or scriptural term.
   'wicket gate',
   'nine doors',
   'metaphor gate',
   'laugh lounge',
-  'lighthouse',
   'beacon',
   'safety suit',
   'inner rail',
@@ -288,6 +289,7 @@ test('data: the section order and the page each section sits on', () => {
       ['how-rosie-works', 'how-it-works'],
       ['how-rosie-works', 'demo'],
       ['how-rosie-works', 'markets'],
+      ['how-rosie-works', 'lighthouse'],
       ['how-rosie-works', 'pros'],
       ['how-rosie-works', 'protection'],
       ['how-rosie-works', 'commitments'],
@@ -858,8 +860,8 @@ test('dom: no forbidden Site 1 or scriptural terminology in rendered text or met
 test('dom: the pros block is the approved copy, on How Rosie Works, naming no one', () => {
   const sec = $('section#pros');
   assert.equal(sec.length, 1);
-  // 2026-11-22: on How Rosie Works, between the light sections and the rules.
-  assert.equal(sec.prev('section').attr('id'), 'markets', 'it follows the markets panels');
+  // 2026-11-30: the lighthouse section sits between markets and the pros block.
+  assert.equal(sec.prev('section').attr('id'), 'lighthouse', 'it follows the lighthouse section');
   assert.equal(sec.next('section').attr('id'), 'protection', 'it comes before I count the cost');
   assert.equal(norm(sec.find('h2').text()), 'Trading the way the pros do.');
   assert.equal(norm(sec.find('.section__head > p:not(.label)').text()), data.pros.body);
@@ -1179,7 +1181,7 @@ test('voice: every first-person line belongs to a labelled voice, Noal or Rosie'
   // 2026-11-01 the opening is Rosie's, telling his story, with a "From Rosie" tag.
   assert.deepEqual(
     $('[data-voice="noal"]').map((_, el) => $(el).closest('section').attr('id')).get(),
-    ['will-wont', 'life'], // 2026-11-22: will-wont on Home, life on How Rosie Works
+    ['will-wont', 'life', 'lighthouse'], // 2026-11-22: will-wont on Home, life on How Rosie Works; 2026-11-30: lighthouse
   );
   assert.equal($('#opening [data-voice="noal"]').length, 0, 'the opening is no longer in Noal\'s voice');
   assert.equal($('#opening > .shell > .opening__col[data-voice="rosie"] > [data-voice-tag]').length, 1, 'the opening is labelled From Rosie');
@@ -1258,6 +1260,28 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.match(text, /installs me with you on your computer/i);
   assert.match(text, /real-money orders begin when you turn them on/i);
   assert.doesNotMatch(text, /paper-trading API|no self-serve download|practice mode|dry run/i);
+});
+
+// 2026-11-30: lighthouse / rotating-focus copy. Watch-only read; no tickers, no
+// "scoreboard", no "best opportunity", no every-dashboard claim. Today's "Cash, on
+// watch" read belongs on the dated blog post, not on these evergreen pages.
+test('wording: the lighthouse is a watch-only read, with no tickers or scoreboard', () => {
+  const homeLine = norm($('.lighthouse-line').text());
+  assert.match(homeLine, /The turning lighthouse in our logo is Rosie/);
+  assert.match(homeLine, /to read where the strength is right now/);
+  assert.match(homeLine, /How the lighthouse turns/);
+  const text = norm($('section#lighthouse').text());
+  assert.match(text, /The turning lighthouse in our logo is Rosie/);
+  assert.match(text, /to read where the strength is right now/);
+  assert.match(text, /It['\u2019]s a watch-only read\. Today Rosie places trades only in stocks and ETFs/);
+  assert.match(text, /part of Rosie['\u2019]s dashboard/);
+  assert.match(text, /never moves money or picks trades on its own/);
+  assert.match(text, /When nothing leads, she waits/);
+  assert.doesNotMatch(text, /\b(SPY|QQQ|IBIT|UUP|GLD|USO|TLT)\b/);
+  assert.doesNotMatch(text + ' ' + homeLine, /scoreboard/i);
+  assert.doesNotMatch(text + ' ' + homeLine, /best opportunity/i);
+  assert.doesNotMatch(text + ' ' + homeLine, /every dashboard/i);
+  assert.doesNotMatch(text + ' ' + homeLine, /Cash, on watch/i);
 });
 
 // 2026-11-22 (owner, t1983u): "use the phrase rule-based once, and that's it. Less is more."
