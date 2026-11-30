@@ -60,7 +60,8 @@ test('404: branded page, dark default, noindex, no forms, no promises', () => {
   assert.equal($('h1').length, 1);
   assert.match($('h1').text(), /This page isn't here/);
   assert.equal($('[data-voice="rosie"]').length, 1);
-  assert.equal($('form, input, textarea, select, button').length, 0);
+  assert.equal($('form, input, textarea, select, button').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0);
+  assert.equal($('[data-contact-form]').length, 1);
   assert.ok($('a[href="/"]').length >= 1, '404 links back to home');
   const nav = $('.masthead__nav a')
     .map((_, el) => ({ text: $(el).text().trim(), href: $(el).attr('href'), current: $(el).attr('aria-current') || null }))
@@ -125,6 +126,10 @@ test('export: public_html set has the pages and .htaccess, not source or preview
       'comments-api/.htaccess',
       'comments-api/posts.json',
       'comments-api/data/.htaccess',
+      'assets/js/contact-form.js',
+      'contact-api/index.php',
+      'contact-api/.htaccess',
+      'contact-api/data/.htaccess',
     ];
     for (const rel of must) {
       assert.ok(existsSync(path.join(dest, rel)), `export includes ${rel}`);

@@ -201,7 +201,10 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
         });
         const page = await context.newPage();
         await page.goto(ORIGIN + path, { waitUntil: 'load' });
-        assert.equal(await page.locator('button').count(), 0);
+        const extra = await page.locator('button').evaluateAll((els) =>
+          els.filter((el) => !el.closest('[data-contact]')).length,
+        );
+        assert.equal(extra, 0);
         assert.equal(await page.locator('[data-nav-toggle]').count(), 0);
         const nav = page.locator('.masthead__nav');
         assert.ok(await nav.isVisible());

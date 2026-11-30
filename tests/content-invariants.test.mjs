@@ -557,11 +557,11 @@ test('dom: the partners section sends people to contact, with no access control'
 
 test('dom: there is no signup or capture of any kind', () => {
   const text = visibleText();
-  assert.equal($('form').length, 0, 'no forms on this surface');
-  assert.equal($('input, textarea, select').length, 0, 'no fields of any kind');
-  assert.equal($('[type="submit"], [type="email"]').length, 0, 'no submit or email control');
-  // A contact path exists, but it is a direct channel, never a capture: there is no
-  // backend on this surface that could receive a submission.
+  const outside = $('form, input, textarea, select, [type="submit"], [type="email"]').filter(
+    (_, el) => $(el).closest('[data-contact]').length === 0,
+  );
+  assert.equal(outside.length, 0, 'no capture outside the contact form');
+  assert.equal($('[data-contact-form]').length, 1, 'the footer has the contact form');
   assert.ok(!/subscribe|newsletter|join the list|notify me/i.test(text), 'no list capture');
 });
 
@@ -937,10 +937,11 @@ test('dom: every interactive control does something', () => {
     assert.ok(!/^javascript:/i.test(href), 'no javascript: anchors');
     assert.equal($(el).attr('aria-disabled'), undefined, 'no disabled-looking links');
   });
-  // The theme toggle is the only control on this surface, and it is created by the
-  // script that operates it, so the served markup ships no button at all. Nothing
-  // visible without JavaScript can therefore be inert.
-  assert.equal($('button').length, 0, 'no button ships in the static markup');
+  // The theme toggle is created by the script that operates it. The only button
+  // in the served markup is the contact form's Send message control, which posts
+  // without JavaScript.
+  assert.equal($('button').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0, 'no button ships in the static markup outside the contact form');
+  assert.equal($('[data-contact-form] button[type="submit"]').length, 1);
   assert.equal($('[role="button"]').length, 0, 'no faux buttons');
   const js = readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
   assert.ok(js.includes("createElement('button')"), 'the toggle is created by its own script');

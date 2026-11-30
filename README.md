@@ -205,8 +205,8 @@ npm run serve           # serve the repo root on http://localhost:4173
   verification is unbuilt. It carries **no button and no link**, and no affiliate URL exists anywhere.
 - The footer carries the securities disclaimer verbatim, and the one working contact path: the
   already-public Lime Signalworks email, telephone, and office address as real `mailto:` and `tel:`
-  anchors, each rendered exactly once, plus "By appointment." Contact is never a form, a capture
-  field, or a backend submission.
+  anchors, each rendered exactly once, plus "By appointment." The footer also has a contact form
+  that takes a name, email, message, pack, plan, and an optional TradingView username.
 - **Rosie speaks in her own first person** (queen-with-a-sense-of-humor voice, 2026-10-29) everywhere
   except Noal's credited blocks. Interactive Brokers and Schwab are both presented as working for
   stocks and ETFs, the standard offering, which is included. Module 2 (options and crypto ETFs)

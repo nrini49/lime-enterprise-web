@@ -1364,8 +1364,8 @@ html {
   max-width: 60ch;
 }
 
-/* Contact channels. Sized to the 44px target baseline so the mailto and tel links are
-   comfortable to hit on a phone, where they are the ones most likely to be used. */
+/* Contact channels and the footer form. The telephone link stays at the 44px
+   target baseline so it is comfortable to hit on a phone. */
 .contact {
   margin-top: var(--space-6);
   display: grid;
@@ -1373,11 +1373,38 @@ html {
   max-width: 40rem;
 }
 
-@media (min-width: 30rem) {
-  .contact {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4) var(--space-8);
-  }
+.contact-form { display: grid; gap: var(--space-3); max-width: 100%; margin: 0; }
+.contact-form__intro { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.contact-form__field { display: grid; gap: 0.35rem; margin: 0; }
+.contact-form__field label { font-weight: 600; font-size: var(--text-sm); }
+.contact-form__optional { font-weight: 400; color: var(--color-text-faint); }
+.contact-form input[type='text'],
+.contact-form input[type='email'],
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  min-height: 2.75rem;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border, currentColor);
+  border-radius: 0.25rem;
+}
+.contact-form textarea { resize: vertical; min-height: 7rem; }
+.contact-form__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-form__buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.contact-form__status { margin: 0; font-size: var(--text-sm); min-height: 1.2em; }
+.contact-form__status--error { color: var(--color-down); }
+.contact-form__status--ok { color: var(--color-primary); }
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .contact dt {

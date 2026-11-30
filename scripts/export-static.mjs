@@ -33,6 +33,7 @@ const SHIP = [
   'rosie-demo-schwab',
   'assets',
   'comments-api',
+  'contact-api',
   'robots.txt',
   'sitemap.xml',
   // Search Console verification. Never remove this file from the repo or the zip,
@@ -52,9 +53,13 @@ for (const item of SHIP) await mustExist(item);
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-// Never ship stored comments from a local test run: only the folder's own .htaccess.
-const commentData = path.join(root, 'comments-api', 'data') + path.sep;
-const shipIt = (src) => !src.startsWith(commentData) || path.basename(src) === '.htaccess';
+// Never ship stored comments or contact messages from a local test run: only each folder's own .htaccess.
+const privateData = [
+  path.join(root, 'comments-api', 'data') + path.sep,
+  path.join(root, 'contact-api', 'data') + path.sep,
+];
+const shipIt = (src) =>
+  !privateData.some((dir) => src.startsWith(dir)) || path.basename(src) === '.htaccess';
 for (const item of SHIP) await cp(path.join(root, item), path.join(out, item), { recursive: true, filter: shipIt });
 const { redirects } = await writeHtaccess(out, root);
 console.log(`exported ${SHIP.join(', ')} and .htaccess (${redirects} redirects) to dist/`);

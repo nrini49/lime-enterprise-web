@@ -4,3 +4,5 @@ screenshots/
 dist/
 comments-api/data/*
 !comments-api/data/.htaccess
+contact-api/data/*
+!contact-api/data/.htaccess

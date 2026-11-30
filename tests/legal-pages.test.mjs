@@ -43,7 +43,8 @@ test('legal: both pages are built, dark by default, one h1 each, and stay out of
     assert.equal($('meta[name="color-scheme"]').attr('content'), 'dark');
     assert.equal($('h1').length, 1);
     assert.equal(norm($('h1').text()), p.heading);
-    assert.equal($('form, input, textarea, select').length, 0, `${p.file} has no forms`);
+    assert.equal($('form, input, textarea, select').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0, `${p.file} has no forms outside the contact block`);
+    assert.equal($('[data-contact-form]').length, 1, `${p.file} keeps the footer contact form`);
     const nav = $('.masthead__nav a')
       .map((_, el) => ({ text: norm($(el).text()), href: $(el).attr('href'), current: $(el).attr('aria-current') || null }))
       .get();
@@ -108,7 +109,9 @@ test('legal: truthful product facts, no people, no profit promises, Schwab befor
   assert.match(privacy, /do not sell them/i);
   assert.match(privacy, /Never send your key or secret to anyone/);
   assert.match(privacy, /has no accounts/i);
-  assert.match(privacy, /only form is the comment box on blog posts/i);
+  assert.match(privacy, /contact form in the footer/i);
+  assert.match(privacy, /TradingView username/i);
+  assert.match(privacy, /Blog posts also have a comment box/i);
   assert.match(privacy, /did not add advertising or analytics/i);
   assert.match(privacy, /GoDaddy/);
   assert.match(privacy, /performance-monitoring script/);
