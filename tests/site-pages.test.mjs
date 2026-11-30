@@ -87,6 +87,10 @@ test('site: assets are root-relative files that exist, with no host-specific pat
       for (const attr of ['src', 'href', 'poster']) {
         const v = $(el).attr(attr);
         if (!v || v.startsWith('data:') || el.tagName === 'a') continue;
+        if (el.tagName === 'link' && $(el).attr('rel') === 'canonical') {
+          assert.match(v, /^https:\/\/www\.limesignalworks\.com\//, `${p.file}: canonical is a www URL`);
+          continue;
+        }
         assert.ok(v.startsWith('/'), `${p.file}: ${attr}="${v}" is root-relative`);
         assert.ok(existsSync(path.join(root, v)), `${p.file}: ${v} exists`);
       }

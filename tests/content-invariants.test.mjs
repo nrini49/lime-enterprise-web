@@ -974,12 +974,14 @@ test('dom: accessibility scaffolding is present', () => {
   // attribute; this guards against silently proliferating raster images later.
   // 2026-11-01: plus Rosie's portrait in the header (the workstation header pair; the
   // lighthouse half is a <video> with an aria-label, checked in the header test).
-  // 2026-11-22: the same product screenshot also sits in the Home hero, and the video
-  // links carry self-hosted thumbnails. A thumbnail is decorative (alt="") because the
-  // link around it names the video in text.
+  // 2026-11-30: video thumbnails use the video title as descriptive alt text.
   const thumbs = $('a.video-card img');
   thumbs.each((_, el) => {
-    assert.equal($(el).attr('alt'), '', 'video thumbnails are decorative');
+    const alt = $(el).attr('alt') || '';
+    const title = norm($(el).closest('a').find('.video-card__title').clone().find('.sr-only').remove().end().text());
+    assert.ok(alt.startsWith(`${title}:`), `video thumbnail alt starts with the title: ${alt}`);
+    assert.match(alt, /a Lime Signalworks video \(opens on YouTube\)$/, 'video thumbnails name the video');
+
     assert.match($(el).attr('src'), /^\/assets\/img\/video\/[\w-]+\.jpg$/, 'thumbnails are self-hosted');
     assert.ok(norm($(el).closest('a').text()).length > 10, 'the video link names the video');
   });
@@ -1102,6 +1104,7 @@ test('dom: the page makes no external requests of its own', () => {
   });
   $('link[href]').each((_, el) => {
     const href = $(el).attr('href').trim();
+    if ($(el).attr('rel') === 'canonical' && href.startsWith('https://www.limesignalworks.com')) return;
     assert.ok(!/^(https?:)?\/\//i.test(href), `off-origin <link> in the document head: ${href}`);
   });
   assert.equal($('link[rel="preconnect"], link[rel="dns-prefetch"]').length, 0, 'no preconnects');
