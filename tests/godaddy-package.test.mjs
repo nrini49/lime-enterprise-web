@@ -109,6 +109,8 @@ test('export: public_html set has the pages and .htaccess, not source or preview
       'indicators/thanks/index.html',
       'indicators/gift-thanks/index.html',
       'buy-rosie/thank-you/index.html',
+      'try-rosie/index.html',
+      'help/index.html',
       'harbor-now/index.html',
       'blog/index.html',
       'privacy/index.html',

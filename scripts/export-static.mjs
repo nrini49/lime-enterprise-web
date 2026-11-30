@@ -23,6 +23,8 @@ const SHIP = [
   'how-rosie-works',
   'indicators',
   'buy-rosie',
+  'try-rosie',
+  'help',
   'harbor-now',
   'blog',
   'privacy',

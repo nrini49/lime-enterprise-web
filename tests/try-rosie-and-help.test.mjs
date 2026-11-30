@@ -1,0 +1,124 @@
+/**
+ * Public Rosie download at /try-rosie/ and help at /help/.
+ * Not in the main menu. Both carry the installer and a prominent setup-help
+ * callout (own Schwab or Interactive Brokers connection; mailto subject
+ * "Help me set up Rosie"). Practice mode is the approved wording.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import * as cheerio from 'cheerio';
+import { ROSIE_INSTALLER_HREF, SETUP_HELP_MAILTO, SETUP_HELP_SUBJECT } from '../src/rosie-installer.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const installerUrl =
+  'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d_ib-d2d9f10-protected.zip';
+const pages = [
+  { file: 'try-rosie/index.html', heading: 'Try Rosie on your computer', marker: '[data-try-rosie]' },
+  { file: 'help/index.html', heading: 'Help with Rosie', marker: '[data-rosie-help]' },
+];
+const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'));
+const visible = (file) => {
+  const html = readFileSync(path.join(root, file), 'utf8');
+  const clone = cheerio.load(html);
+  clone('script, style, .sr-only').remove();
+  return norm(clone('body').text());
+};
+
+test('try-rosie and help: built, indexable, and not in the main menu', () => {
+  for (const p of pages) {
+    assert.ok(existsSync(path.join(root, p.file)), `${p.file} exists`);
+    const $ = load(p.file);
+    assert.equal($(p.marker).length, 1, `${p.file} has its page marker`);
+    assert.equal($('meta[name="robots"]').attr('content'), 'index, follow');
+    assert.equal($('h1').length, 1);
+    assert.equal(norm($('h1').text()), p.heading);
+    const labels = $('.masthead__nav a')
+      .map((_, el) => norm($(el).text()))
+      .get();
+    assert.deepEqual(labels, ['Home', 'How Rosie Works', 'Indicators', 'Harbor Now', 'Blog']);
+    assert.equal($('.masthead__nav a[aria-current]').length, 0);
+    assert.equal($('.masthead__nav a[href*="try-rosie"]').length, 0);
+    assert.equal($('.masthead__nav a[href*="/help"]').length, 0);
+    assert.equal($('form, input, textarea, select').length, 0);
+  }
+});
+
+test('try-rosie and help: installer sits with a prominent Schwab or IB setup-help callout', () => {
+  assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
+  assert.equal(SETUP_HELP_SUBJECT, 'Help me set up Rosie');
+  assert.equal(
+    SETUP_HELP_MAILTO,
+    'mailto:contact@limesignalworks.com?subject=' + encodeURIComponent(SETUP_HELP_SUBJECT),
+  );
+  for (const p of pages) {
+    const $ = load(p.file);
+    const download = $(`${p.marker} [data-installer="download"]`);
+    assert.equal(download.length, 1, `${p.file} has one installer button`);
+    assert.equal(download.attr('href'), installerUrl);
+    assert.equal(norm(download.text()), 'Download the Rosie installer');
+    assert.equal(download.attr('target'), '_blank');
+    assert.match(String(download.attr('rel') || ''), /noopener/);
+
+    const help = $(`${p.marker} [data-setup-help]`);
+    assert.equal(help.length, 1, `${p.file} has one setup-help callout`);
+    // The callout is the next notable block after the download button.
+    const buttonParent = download.closest('p.btn-row');
+    assert.equal(buttonParent.next().is(help), true, `${p.file}: setup help sits directly under the download button`);
+
+    const text = norm(help.text());
+    assert.match(text, /Setup needs your own Schwab or Interactive Brokers connection/);
+    assert.match(text, /We’ll help you set it up/);
+    assert.match(text, /email contact@limesignalworks\.com/);
+    const mails = help.find('[data-setup-help-mail]');
+    assert.ok(mails.length >= 1, `${p.file} has a setup-help mailto`);
+    mails.each((_, el) => {
+      const href = $(el).attr('href');
+      assert.equal(href, SETUP_HELP_MAILTO, `${p.file} setup mailto uses the agreed subject`);
+      assert.equal($(el).attr('target') || null, null);
+      assert.match(decodeURIComponent(href), /subject=Help me set up Rosie/);
+    });
+  }
+});
+
+test('try-rosie and help: practice mode, $1 first month, no free-trial or paper wording', () => {
+  for (const p of pages) {
+    const text = visible(p.file);
+    assert.match(text, /practice mode/);
+    assert.match(text, /real-money orders only start when you turn them on/i);
+    assert.match(text, /your first month is \$1/i);
+    assert.match(text, /\$183\.33/);
+    assert.doesNotMatch(text, /free month|free trial|Try me free/i);
+    assert.doesNotMatch(text, /\bpaper\b|\bbeta\b|\btesting\b|coming soon|not yet available/i);
+  }
+  const helpText = visible('help/index.html');
+  assert.match(helpText, /START HERE/);
+  assert.match(helpText, /This PC/);
+  const tryHtml = load('try-rosie/index.html');
+  assert.equal(tryHtml('a[href="/help/"]').length >= 1, true, 'try-rosie links to help');
+});
+
+test('footer: Help and Download Rosie sit beside the legal links, on every menu page', () => {
+  for (const file of ['index.html', 'how-rosie-works/index.html', 'try-rosie/index.html', 'help/index.html']) {
+    const $ = load(file);
+    const nav = $('footer .foot__support');
+    assert.equal(nav.length, 1, `${file} has one support footer nav`);
+    assert.equal(nav.attr('aria-label'), 'Help');
+    const links = nav.find('a').toArray().map((el) => [
+      norm($(el).text()),
+      $(el).attr('href'),
+      $(el).attr('target') || null,
+    ]);
+    assert.deepEqual(
+      links,
+      [
+        ['Help', '/help/', null],
+        ['Download Rosie', '/try-rosie/', null],
+      ],
+      `${file} footer support links`,
+    );
+  }
+});

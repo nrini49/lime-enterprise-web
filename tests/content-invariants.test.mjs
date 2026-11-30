@@ -1260,7 +1260,7 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
 // 2026-11-22 (owner, t1983u): "use the phrase rule-based once, and that's it. Less is more."
 // Counted across every built page of the site (markup and metadata), in any spelling.
 test('wording: "rule-based" appears exactly once on the whole site, in Rosie\'s introduction', () => {
-  const files = ['index.html', 'how-rosie-works/index.html', 'blog/index.html', 'privacy/index.html', 'terms/index.html', '404.html', 'rosie-demo/index.html', 'rosie-demo-schwab/index.html'];
+  const files = ['index.html', 'how-rosie-works/index.html', 'blog/index.html', 'privacy/index.html', 'terms/index.html', '404.html', 'rosie-demo/index.html', 'rosie-demo-schwab/index.html', 'try-rosie/index.html', 'help/index.html', 'buy-rosie/thank-you/index.html'];
   const harborDir = path.join(root, 'harbor-now');
   files.push('harbor-now/index.html');
   for (const d of readdirSync(harborDir)) {
@@ -1402,6 +1402,8 @@ function customerFacingFiles() {
     'indicators/thanks/index.html',
     'indicators/gift-thanks/index.html',
     'buy-rosie/thank-you/index.html',
+    'try-rosie/index.html',
+    'help/index.html',
     'blog/index.html',
     'blog/moderate/index.html',
     'privacy/index.html',
@@ -1447,9 +1449,14 @@ test('wording: customer-facing pages keep the canon and one About results note',
     const text = customerText(file, readPage(file));
     if (text.includes(ABOUT_RESULTS)) copies += 1;
     for (const [re, label] of CANON_BANNED) {
-      // The Rosie thank-you page must say "practice mode"; every other
-      // customer-facing page still keeps that word off the page.
-      if (label === 'practice' && file === 'buy-rosie/thank-you/index.html') continue;
+      // Rosie download, help, and thank-you pages must say "practice mode";
+      // every other customer-facing page still keeps that word off the page.
+      const practicePages = new Set([
+        'buy-rosie/thank-you/index.html',
+        'try-rosie/index.html',
+        'help/index.html',
+      ]);
+      if (label === 'practice' && practicePages.has(file)) continue;
       assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
     }
     assert.doesNotMatch(text, /Options and futures add-on|Cryptocurrency and forex/i, `${file} keeps an old module grouping`);

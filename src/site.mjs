@@ -55,9 +55,13 @@ export function blogStrip(posts) {
       </section>`;
 }
 
-/** Footer links to Privacy, Terms, and the one results note. Same window; not in the main menu. */
+/** Footer links: Help and Download Rosie, then Privacy, Terms, and the one results note. Same window; not in the main menu. */
 export function legalNav() {
-  return `<nav class="foot__legal" aria-label="Legal">
+  return `<nav class="foot__support" aria-label="Help">
+            <a href="/help/">Help</a>
+            <a href="/try-rosie/">Download Rosie</a>
+          </nav>
+          <nav class="foot__legal" aria-label="Legal">
             <a href="/privacy/">Privacy Policy</a>
             <a href="/terms/">Terms of Use</a>
             <a href="/terms/#about-results">About results</a>
