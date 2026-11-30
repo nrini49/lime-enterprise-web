@@ -2,10 +2,10 @@
   "_comment": "Public copy for /indicators/, from section 3 of the offer package, corrected with Chocolate's TradingView fact-check (tv-listing-factcheck.md). showGift must stay false until gift checkout actually works; gift fields stay in this file and are not rendered while it is false.",
   "showGift": false,
   "title": "LIME Indicators — Lime Signalworks",
-  "description": "The LIME indicator bundle for TradingView: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™, sold separately from Rosie.",
+  "description": "The LIME indicator bundle for TradingView: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, LIME 6 Notify™, LIME Weather, LIME Scalp Watch, and Swing+, sold separately from Rosie.",
   "eyebrow": "Lime Signalworks · Indicators",
   "heading": "LIME chart tools, on your TradingView chart, without Rosie.",
-  "lede": "The LIME indicator bundle is for traders who want LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™ on their own charts. It is sold separately from Rosie.",
+  "lede": "The LIME indicator bundle is for traders who want LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, LIME 6 Notify™, LIME Weather, LIME Scalp Watch, and Swing+ on their own charts. It is sold separately from Rosie.",
   "opening": "These tools help you read stocks and ETFs. They do not place trades for you.",
   "ctas": [
     {
@@ -19,7 +19,7 @@
       "kind": "ghost"
     }
   ],
-  "bundleIntro": "One membership. Access to all three invite-only TradingView scripts together: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.",
+  "bundleIntro": "One membership. Access to all six invite-only TradingView scripts together: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, LIME 6 Notify™, LIME Weather, LIME Scalp Watch, and Swing+.",
   "tools": [
     {
       "name": "LIME Sniper",
@@ -39,6 +39,22 @@
       "href": "https://www.tradingview.com/script/WnKnJiYe-LIME-6-Notify/",
       "linkLabel": "View LIME 6 Notify on TradingView",
       "useLine": "Set the Notify alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
+    },
+    {
+      "name": "LIME Weather",
+      "text": "A separate pane and a small table that color the chart's momentum into a four-color weather reading and a seven-band map, and show whether a squeeze is on or off.",
+      "href": "https://www.tradingview.com/script/Uc0ZFUsh-LIME-Weather/",
+      "linkLabel": "View LIME Weather on TradingView"
+    },
+    {
+      "name": "LIME Scalp Watch",
+      "text": "A table of ten symbols showing price, the previous bar, percent change, and a short-term Long, Short, or Neutral bias.",
+      "href": "https://www.tradingview.com/script/RJZvQoSy-LIME-Scalp-Watch/",
+      "linkLabel": "View LIME Scalp Watch on TradingView"
+    },
+    {
+      "name": "Swing+",
+      "text": "A TradingView chart tool included in the full pack."
     }
   ],
   "sourceNote": "You never see the script source. Access is added to your TradingView username after you pay.",
@@ -46,24 +62,42 @@
   "plans": [
     {
       "id": "monthly",
-      "label": "Monthly",
-      "price": "$49",
+      "label": "Monthly pack",
+      "price": "$99",
       "period": "a month",
-      "note": "The full LIME indicator bundle, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Pay $49 a month",
+      "note": "The full six-script pack. About three-quarters of buying all six separately at $22 a month each. Anyone who already bought the three-tool pack at $49 keeps that price and receives the full pack. Cancel any time.",
+      "button": "Pay $99 a month",
       "checkoutKey": "monthly"
     },
     {
       "id": "yearly",
-      "label": "Yearly",
-      "price": "$399",
+      "label": "Yearly pack",
+      "price": "$799",
       "period": "a year",
-      "note": "The same full bundle for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Pay $399 for a year",
+      "note": "The full six-script pack. About three-quarters of buying all six separately at $179 a year each, and 32% off the monthly pack.",
+      "button": "Pay $799 for a year",
       "checkoutKey": "yearly"
+    },
+    {
+      "id": "single-monthly",
+      "label": "Any single tool, monthly",
+      "price": "$22",
+      "period": "a month",
+      "note": "Access to any one script. In your email, tell us which tool you want and your TradingView username.",
+      "button": "Pay $22 a month for one tool",
+      "checkoutKey": "singleMonthly"
+    },
+    {
+      "id": "single-yearly",
+      "label": "Any single tool, yearly",
+      "price": "$179",
+      "period": "a year",
+      "note": "Access to any one script for a year. In your email, tell us which tool you want and your TradingView username.",
+      "button": "Pay $179 a year for one tool",
+      "checkoutKey": "singleYearly"
     }
   ],
-  "rosieIncluded": "If you later become a Rosie member, this same indicator bundle is included with Rosie, and you are not asked to keep paying the $49 on top of Rosie.",
+  "rosieIncluded": "If you later become a Rosie member, this same indicator bundle is included with Rosie, and you are not asked to keep paying a separate indicator plan on top of Rosie.",
   "gift": {
     "heading": "Gift a year",
     "body": [
@@ -95,7 +129,7 @@
   "faq": [
     {
       "q": "What is in the bundle?",
-      "a": "Three invite-only scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™. The pack includes the Harbor Now daily market note, a daily read on the market. Together the scripts cover Sniper, Exhaustion, Stretch, Rubber Band, and Notify."
+      "a": "Six invite-only scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, LIME 6 Notify™, LIME Weather, LIME Scalp Watch, and Swing+. The pack includes the Harbor Now daily market note, a daily read on the market."
     },
     {
       "q": "Do I need Rosie?",
@@ -134,7 +168,7 @@
       "heading": "You’re in. We’re adding your access today.",
       "body": [
         "Thank you. Your payment for the LIME indicator bundle is in.",
-        "You now have membership access to all three invite-only TradingView scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.",
+        "You now have membership access to all six invite-only TradingView scripts: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, LIME 6 Notify™, LIME Weather, LIME Scalp Watch, and Swing+.",
         "We’ll add your TradingView username by hand the same day, then email you at the address you gave us. After that, open a chart in TradingView, choose Indicators, and look under Invite-only Scripts.",
         "The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
         "If you chose monthly, you can cancel any time and you’ll keep access until the end of the period you’ve already paid. If you chose yearly, your twelve months start the day we add your access.",
@@ -162,5 +196,7 @@
     "text": "If you'd rather have the rules followed for you, without sitting at a screen, see Rosie. She trades by her own written rules, with a stop on every position.",
     "href": "/how-rosie-works/",
     "linkText": "Rosie"
-  }
+  },
+  "earlyBuyer": "If you already bought the three-tool pack at $49 a month or $399 a year, you keep that price and receive the full pack.",
+  "singlePriceNote": "Any one script is $22 a month or $179 a year. The full pack is $99 a month or $799 a year, about three-quarters of buying all six separately."
 }
