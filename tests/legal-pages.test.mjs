@@ -94,6 +94,46 @@ test('legal: footer links appear on every built page, including Harbor editions 
   }
 });
 
+test('legal: the footer has the Facebook Page link on every built page except Harbor Now, and no Instagram placeholder', () => {
+  const facebook = 'https://www.facebook.com/profile.php?id=61596691006977';
+  const harbor = ['harbor-now/index.html'];
+  for (const d of readdirSync(path.join(root, 'harbor-now'))) {
+    if (existsSync(path.join(root, 'harbor-now', d, 'index.html'))) harbor.push(`harbor-now/${d}/index.html`);
+  }
+  const files = [
+    ...menuFiles.filter((f) => !f.startsWith('harbor-now/')),
+    'privacy/index.html',
+    'terms/index.html',
+    'try-rosie/index.html',
+    'help/index.html',
+    '404.html',
+  ];
+  for (const file of files) {
+    const $ = load(file);
+    const nav = $('footer .foot__social');
+    assert.equal(nav.length, 1, `${file} has one social footer nav`);
+    assert.equal(nav.attr('aria-label'), 'Social');
+    const links = nav.find('a').toArray().map((el) => [
+      norm($(el).text()),
+      $(el).attr('href'),
+      $(el).attr('target') || null,
+      ($(el).attr('rel') || '').split(/\s+/).includes('noopener') ? 'noopener' : ($(el).attr('rel') || null),
+    ]);
+    assert.deepEqual(
+      links,
+      [['Facebook', facebook, '_blank', 'noopener']],
+      `${file} footer Facebook link`,
+    );
+    assert.equal($('footer a[href*="instagram"]').length, 0, `${file} has no Instagram footer link`);
+  }
+  for (const file of harbor) {
+    const $ = load(file);
+    assert.equal($('footer .foot__social').length, 0, `${file} has no social footer nav`);
+    assert.equal($('footer a[href*="facebook.com"]').length, 0, `${file} has no Facebook href`);
+    assert.equal($('footer a[href*="instagram"]').length, 0, `${file} has no Instagram footer link`);
+  }
+});
+
 test('legal: truthful product facts, no people, no profit promises, Schwab is named', () => {
   const privacy = norm(load('privacy/index.html')('main').text());
   const terms = norm(load('terms/index.html')('main').text());

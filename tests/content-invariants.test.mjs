@@ -637,23 +637,26 @@ test('dom: every mention of real-time data is negated', () => {
 /* ---------- links off this surface ---------- */
 
 const YOUTUBE_URL = 'https://www.youtube.com/@noelrini3882';
+const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61596691006977';
 // 2026-11-01: the "Watch the tour" buttons in the opening and the demo join the
-// how-to-begin YouTube link. Every off-origin link still goes to YouTube only (the
-// channel, or a real video URL once one is set in canonical.videos), and opens in a new
-// window with noopener noreferrer.
-test('dom: the only off-origin destination is YouTube (the demo is on this site)', () => {
+// how-to-begin YouTube link. Off-origin links go to YouTube (the channel, or a real
+// video URL once one is set in canonical.videos) or to the public Facebook Page,
+// and open in a new window with noopener noreferrer.
+test('dom: the only off-origin destinations are YouTube and the Facebook Page (the demo is on this site)', () => {
   const links = $('a[href^="http"]');
   const hrefs = links.map((_, el) => $(el).attr('href')).get();
   assert.ok(hrefs.includes(YOUTUBE_URL), 'the channel link is present');
+  assert.ok(hrefs.includes(FACEBOOK_PAGE_URL), 'the Facebook Page link is present');
   for (const href of hrefs) {
-    assert.match(href, /^https:\/\/www\.youtube\.com\//, `off-origin link that is not YouTube: ${href}`);
+    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL;
+    assert.ok(ok, `off-origin link that is not YouTube or Facebook: ${href}`);
   }
   // 2026-11-22 (owner direction, t1970u): plus one link per video card, each to a real
   // video in data/homepage.json canonical.videos.library and nowhere else.
   const library = new Set((canonical.videos.library || []).map((v) => `https://www.youtube.com/watch?v=${v.youtubeId}`));
   const cards = $('a.video-card').map((_, el) => $(el).attr('href')).get();
   for (const href of cards) assert.ok(library.has(href), `video card for a listed video: ${href}`);
-  assert.ok(hrefs.length - cards.length <= 3, 'only the channel link, the two tour buttons and the video cards go off-site');
+  assert.ok(hrefs.length - cards.length <= 4, 'only the channel link, the two tour buttons, the Facebook Page and the video cards go off-site');
   links.each((_, el) => {
     assert.equal($(el).attr('target'), '_blank', 'off-site links open in a new window');
     assert.equal($(el).attr('rel'), 'noopener noreferrer');

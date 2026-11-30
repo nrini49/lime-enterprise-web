@@ -52,6 +52,11 @@ function assertHead($, file, pathUrl, { article = false } = {}) {
   const org = (ld['@graph'] || [ld]).find((n) => n['@type'] === 'Organization');
   assert.equal(org.url, `${SITE_ORIGIN}/`);
   assert.equal(org.email, 'contact@limesignalworks.com');
+  if (file.startsWith('harbor-now/')) {
+    assert.equal(org.sameAs, undefined, `${file} omits sameAs; Harbor pages cannot carry the Facebook Page id`);
+  } else {
+    assert.deepEqual(org.sameAs, ['https://www.facebook.com/profile.php?id=61596691006977']);
+  }
   assert.doesNotMatch(JSON.stringify(ld), /"aggregateRating"|ratingValue/);
 }
 

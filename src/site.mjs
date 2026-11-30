@@ -11,6 +11,9 @@
  */
 export const NEW_WINDOW = ' target="_blank" rel="noopener noreferrer"';
 
+/** Public Facebook Page. Instagram is not ready; do not add a placeholder. */
+export const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61596691006977';
+
 const esc = (s) =>
   String(s)
     .replaceAll('&', '&amp;')
@@ -55,8 +58,14 @@ export function blogStrip(posts) {
       </section>`;
 }
 
-/** Footer links: Help and Download Rosie, then Privacy, Terms, and the one results note. Same window; not in the main menu. */
-export function legalNav() {
+/** Footer links: Help and Download Rosie, then Privacy, Terms, and the one results note. Same window; not in the main menu. Facebook is the live social link and opens in a new window. Harbor Now pages omit it: those pages must not include digit runs or off-origin links, and the Page URL has a numeric id. */
+export function legalNav({ social = true } = {}) {
+  const socialNav = social
+    ? `
+          <nav class="foot__social" aria-label="Social">
+            <a href="${FACEBOOK_PAGE_URL}"${NEW_WINDOW}>Facebook</a>
+          </nav>`
+    : '';
   return `<nav class="foot__support" aria-label="Help">
             <a href="/help/">Help</a>
             <a href="/try-rosie/">Download Rosie</a>
@@ -65,6 +74,6 @@ export function legalNav() {
             <a href="/privacy/">Privacy Policy</a>
             <a href="/terms/">Terms of Use</a>
             <a href="/terms/#about-results">About results</a>
-          </nav>`;
+          </nav>${socialNav}`;
 }
 

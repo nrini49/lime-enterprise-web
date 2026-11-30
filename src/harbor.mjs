@@ -637,7 +637,7 @@ function page({ title, description, canonicalPath, body, canonical, pages, curre
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="robots" content="index, follow" />
-${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact: canonical.contact }) })}
+${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact: canonical.contact, social: false }) })}
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b1416" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f6b45'/%3E%3Cg stroke='%23f4f6f4' stroke-width='2.5' fill='none' stroke-linecap='square'%3E%3Cpath d='M6 21l7-7 5 5 8-8'/%3E%3Cpath d='M6 26h20'/%3E%3C/g%3E%3C/svg%3E" />
@@ -678,7 +678,7 @@ ${after}
                link in the legal nav, not a repeated disclaimer here. -->
           <p class="foot__phone"><a class="anchor-link" href="/#contact">Call or email Lime Signalworks</a></p>
           <p class="foot__copyright">${esc(canonical.copyright)}</p>
-          ${legalNav()}
+          ${legalNav({ social: false })}
         </div>
       </div>
     </footer>

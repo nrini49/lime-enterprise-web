@@ -1456,7 +1456,9 @@ html {
   color: var(--color-text-faint);
 }
 
-.foot__legal {
+.foot__legal,
+.foot__support,
+.foot__social {
   margin-top: var(--space-4);
   display: flex;
   flex-wrap: wrap;
@@ -1464,33 +1466,18 @@ html {
   font-size: var(--text-sm);
 }
 
-.foot__legal a {
+.foot__legal a,
+.foot__support a,
+.foot__social a {
   color: var(--color-primary);
   font-weight: 600;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
 }
 
-.foot__legal a:hover {
-  color: var(--color-primary-hover);
-}
-
-.foot__support {
-  margin-top: var(--space-4);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
-  font-size: var(--text-sm);
-}
-
-.foot__support a {
-  color: var(--color-primary);
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-}
-
-.foot__support a:hover {
+.foot__legal a:hover,
+.foot__support a:hover,
+.foot__social a:hover {
   color: var(--color-primary-hover);
 }
 
