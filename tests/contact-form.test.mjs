@@ -95,6 +95,5 @@ test('contact form: the endpoint folder is packaged and its data is not served',
   assert.ok(existsSync(path.join(root, 'contact-api/index.php')));
   assert.match(read('contact-api/.htaccess'), /Require all denied/);
   assert.match(read('contact-api/data/.htaccess'), /Require all denied/);
-  assert.match(read('.vercelignore'), /^contact-api\/$/m);
   assert.match(read('.gitignore'), /^contact-api\/data\/\*$/m);
 });

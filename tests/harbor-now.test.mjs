@@ -295,8 +295,8 @@ test('home: the footer links to the daily market report', () => {
   assert.equal(link.closest('footer').length, 1);
 });
 
-test('vercel: /harbor-now is served here, /daily-alerts still redirects, raw data is not served', () => {
-  const v = JSON.parse(readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+test('redirects: /harbor-now is served here, /daily-alerts still redirects, raw data is not served', () => {
+  const v = JSON.parse(readFileSync(path.join(root, 'scripts/redirects.json'), 'utf8'));
   const sources = v.redirects.map((r) => r.source);
   assert.ok(!sources.some((s) => s.startsWith('/harbor-now')), 'no /harbor-now redirect');
   const short = v.redirects.find((r) => r.source === '/harbor');

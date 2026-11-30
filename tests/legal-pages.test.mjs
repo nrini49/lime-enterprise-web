@@ -12,7 +12,7 @@ import * as cheerio from 'cheerio';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const legal = JSON.parse(readFileSync(path.join(root, 'data/legal.json'), 'utf8'));
 const site = JSON.parse(readFileSync(path.join(root, 'data/homepage.json'), 'utf8'));
-const { redirects } = JSON.parse(readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+const { redirects } = JSON.parse(readFileSync(path.join(root, 'scripts/redirects.json'), 'utf8'));
 const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'));
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 const words = (s) => norm(s).split(' ').filter(Boolean);

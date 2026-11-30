@@ -16,8 +16,8 @@ Static site for limesignalworks.com, in four pages (split from the single homepa
 (`sectionOrder[].page`). `src/template.html` still holds each section's markup exactly once;
 `src/render.mjs` places it on its page and turns a link to a section on another page into a
 page link. The output is plain HTML/CSS/assets with root-relative links: `npm run export`
-copies the files to upload into `dist/` (with an `.htaccess` that repeats `vercel.json`'s
-redirects for Apache hosts, plus HTTPS, the apex-to-www redirect, a branded 404, and
+copies the files to upload into `dist/` (with an `.htaccess` that repeats `scripts/redirects.json`'s
+redirects for Apache, plus HTTPS, the apex-to-www redirect, a branded 404, and
 blocks for source folders). `npm run package:godaddy` builds that set into a zip for
 GoDaddy `public_html`. Neither command uploads anything.
 
@@ -31,7 +31,7 @@ Posts shown in full on `/blog/` take reader comments. A commenter types a name a
 "edited") or delete their own comment later from that browser.
 
 - `assets/js/comments.js` builds the list and the form, and only when `/comments-api/` answers,
-  so the Vercel preview (no PHP; `.vercelignore` leaves the folder out) shows a short note instead.
+  so a copy of the site without PHP shows a short note instead.
 - `comments-api/index.php` is the whole backend: PHP 7.0+, no database. Comments are a JSON file
   in a private folder beside `public_html` (`~/lime-comments-data/`, created on first use), or, if
   that cannot be created, `comments-api/data/`, which its `.htaccess` refuses to serve.
@@ -66,7 +66,7 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
 - `src/site.mjs` — the shared page menu, brand link and Harbor Now "Latest from the blog" strip
 - `data/blog.json` — blog posts, newest first; empty until a real post exists
 - `scripts/export-static.mjs` — `npm run export`: copies the uploadable site into `dist/`
-- `scripts/htaccess.mjs` / `scripts/write-htaccess.mjs` — generate `.htaccess` from `vercel.json`
+- `scripts/redirects.json` — path redirects (old URLs). `scripts/htaccess.mjs` / `scripts/write-htaccess.mjs` turn that list into `.htaccess`
 - `scripts/package-godaddy.mjs` — `npm run package:godaddy`: build, export, and zip for `public_html`
 - `404.html` — **generated artifact**, branded not-found page, same shell as the other pages
 - `.htaccess` — **generated artifact**, Apache rules for GoDaddy; do not hand-edit
@@ -100,7 +100,7 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
   archive) and `harbor-now/<date>/index.html`. Public pages are built from an **allowlist** of
   fields; account/broker/mission/checklist material is dropped here (see `DROPPED_FIELDS`), never
   by editing the source JSON. Every page carries the educational-commentary notice; freshness is checked in the
-  browser (see "Freshness" below), because a static page is not rebuilt when publishing stops. `vercel.json` redirects `/data/harbor/*` so the unfiltered source is not served here.
+  browser (see "Freshness" below), because a static page is not rebuilt when publishing stops. `scripts/redirects.json` redirects `/data/harbor/*` so the unfiltered source is not served here.
 - `data/harbor-voice/<date>.json` — the voice layer for Harbor Now. `"rewrites"` maps exact source
   text to the descriptive, first-person wording that renders (no advice: no "protect first", "size
   down", "wait", "no chase", "discipline first"); `"descriptive"` lists text that contains a
