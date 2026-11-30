@@ -341,7 +341,7 @@ const renderPageHead = (pg, videos) => `
             videos.length
               ? `
           <div class="page-head__videos">
-            <h2 class="page-head__videos-title" id="videos-title">Short videos</h2>
+            <h2 class="page-head__videos-title" id="videos-title">Videos</h2>
             ${renderVideoCards(videos)}
           </div>`
               : ''

@@ -1350,20 +1350,31 @@ test('rules: one short story paragraph in the opening', () => {
   assert.ok(norm(paras.text()).split(/\s+/).length <= 80, 'and a short one');
 });
 
-// 2026-11-22 (owner t1998u): one video beside Rosie's rules and two beside the story,
-// as the same click-to-play thumbnail cards. No "Safety" wording on the cards.
-test('videos: one card beside the rules, two beside the story', () => {
+// 2026-11-30: Home shows The Steady Hand, then At the Helm. The previous
+// library, including the two spiritual pieces, is off every page.
+test('videos: Home shows The Steady Hand then At the Helm; How Rosie Works shows At the Helm', () => {
   const home = cheerio.load(readPage('index.html'));
-  const rules = home('[data-rules="home"] a.video-card').map((_, el) => home(el).attr('data-video')).get();
-  assert.deepEqual(rules, ['Ml9IbfF0j5E']);
-  const story = home('#opening .opening__text a.video-card').map((_, el) => home(el).attr('data-video')).get();
-  assert.deepEqual(story, ['TNlWIQySd8U', '4O7ONwgFTP4']);
-  const titles = home('a.video-card .video-card__title').map((_, el) => norm(home(el).clone().find('.sr-only').remove().end().text())).get();
-  assert.ok(titles.includes('Investing Without the Chaos'));
-  assert.ok(titles.includes('Tame the Sharks Inside First'));
-  assert.ok(titles.includes('Reality Is Code: 15 Principles You Were Not Taught'));
-  for (const t of titles) assert.ok(!/safety/i.test(t), `no "Safety" wording on a card: ${t}`);
-  home('a.video-card').each((_, el) => assert.equal(home(el).attr('target'), '_blank', 'YouTube opens in a new window'));
+  const how = cheerio.load(readPage('how-rosie-works/index.html'));
+  const hero = home('.hero-copy a.video-card').map((_, el) => home(el).attr('data-video')).get();
+  assert.deepEqual(hero, ['G7WIsoKyC1E', 'pBUAwrPCVLQ']);
+  assert.deepEqual(home('[data-rules="home"] a.video-card').length, 0, 'no leftover card beside the rules');
+  assert.deepEqual(home('#opening .opening__text a.video-card').length, 0, 'no leftover card beside the story');
+  const homeTitles = home('a.video-card .video-card__title').map((_, el) => norm(home(el).clone().find('.sr-only').remove().end().text())).get();
+  assert.deepEqual(homeTitles, ['The Steady Hand', 'At the Helm']);
+  const howIds = how('a.video-card').map((_, el) => how(el).attr('data-video')).get();
+  const howTitles = how('a.video-card .video-card__title').map((_, el) => norm(how(el).clone().find('.sr-only').remove().end().text())).get();
+  assert.deepEqual(howIds, ['pBUAwrPCVLQ']);
+  assert.deepEqual(howTitles, ['At the Helm']);
+  assert.equal(norm(how('#videos-title').text()), 'Videos');
+  for (const t of [...homeTitles, ...howTitles]) assert.ok(!/safety/i.test(t), `no "Safety" wording on a card: ${t}`);
+  home('a.video-card').add(how('a.video-card')).each((_, el) => {
+    const $el = home(el).length ? home(el) : how(el);
+    assert.equal($el.attr('target'), '_blank', 'YouTube opens in a new window');
+  });
+  // The two spiritual pieces, and the other retired IDs, appear on no built page.
+  const retired = ['5utNNpUwppA', 'Ml9IbfF0j5E', 'TNlWIQySd8U', '4O7ONwgFTP4', 'iuUHE499z1I', 'vv_kziBPwOI'];
+  const html = readPage('index.html') + readPage('how-rosie-works/index.html');
+  for (const id of retired) assert.ok(!html.includes(id), `retired id ${id} is gone from Home and How Rosie Works`);
 });
 
 // 2026-11-29: customer-facing pages keep one results note, on Terms, and fail if
