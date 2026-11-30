@@ -10,6 +10,7 @@
  *   indicators/index.html      LIME indicator sales page (data/indicators-offer.json)
  *   indicators/thanks/         Confirmation after a monthly or yearly purchase
  *   indicators/gift-thanks/    Confirmation after a gift purchase
+ *   buy-rosie/thank-you/       Confirmation after a Rosie payment (installer placeholder)
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
  *   blog/<slug>/index.html     One page per daily post (data/blog.json posts with "page": true)
@@ -25,6 +26,7 @@ import { buildHarbor } from './harbor.mjs';
 import { siteNav, brandLink, legalNav, NEW_WINDOW as SITE_NEW_WINDOW } from './site.mjs';
 import { renderBody } from './blog-post.mjs';
 import { renderIndicatorsOffer, renderIndicatorConfirmation } from './indicators-page.mjs';
+import { renderRosieThankYou } from './buy-rosie-thank-you.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -778,6 +780,26 @@ async function main() {
     await writeFile(path.join(root, page.file), out, 'utf8');
     console.log(`built ${page.file}`);
   }
+  {
+    const file = 'buy-rosie/thank-you/index.html';
+    const body = linkAcross(renderRosieThankYou(), 'buy-rosie-thank-you');
+    const out = (shellBefore + body + '\n    ' + shellAfter)
+      .replaceAll('{{PAGE_TITLE}}', esc('You’re in — next steps for Rosie — Lime Signalworks'))
+      .replaceAll('{{PAGE_DESCRIPTION}}', esc('Thank you. Download the Rosie installer and send your PC code so we can prepare your licence.'))
+      .replaceAll('{{BRAND_LINK}}', brandLink(null))
+      .replaceAll('{{NAV}}', siteNav(pages, null))
+      .replace(
+        '<meta name="robots" content="index, follow" />',
+        '<meta name="robots" content="noindex, nofollow" />',
+      );
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    console.log(`built ${file}`);
+  }
+
 }
 
 main().catch((err) => {
