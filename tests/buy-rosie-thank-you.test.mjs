@@ -52,7 +52,7 @@ test('buy-rosie thank-you: first month is $1, practice mode, no free trial wordi
   assert.doesNotMatch(text, /\bpaper\b|\bbeta\b|\btesting\b|coming soon|not yet available/i);
 });
 
-test('buy-rosie thank-you: installer uses the hosted zip URL, and the PC-code button emails contact@', () => {
+test('buy-rosie thank-you: installer uses the hosted zip URL, and the PC-code button goes to /#contact', () => {
   const installerUrl =
     'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d_ib-d2d9f10-protected.zip';
   assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
@@ -64,9 +64,8 @@ test('buy-rosie thank-you: installer uses the hosted zip URL, and the PC-code bu
   assert.match(String(download.attr('rel') || ''), /noopener/);
   const mail = $('[data-pc-code-mail]');
   assert.equal(mail.length, 1);
-  assert.match(mail.attr('href'), /^mailto:contact@limesignalworks\.com\?subject=/);
-  assert.match(decodeURIComponent(mail.attr('href')), /subject=Rosie PC code/);
-  assert.match(decodeURIComponent(mail.attr('href')), /PC code:/);
+  assert.equal(mail.attr('href'), '/#contact');
+  assert.equal(norm(mail.text()), 'Send us your PC code');
   assert.equal(mail.attr('target') || null, null);
   assert.match(visible(), /START HERE/);
   assert.match(visible(), /This PC/);

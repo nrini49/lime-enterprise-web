@@ -577,11 +577,9 @@ test('dom: the contact channels are the approved ones, rendered once each', () =
   assert.equal(phone.attr('href'), CONTACT_TEL_HREF, 'tel: uses the dialable E.164 form');
   assert.equal(norm(phone.text()), CONTACT_PHONE_DISPLAY, 'the number is shown in readable form');
 
-  // Remaining mailtos are buttons and help links, all to the same address.
+  // The contact@ mailbox is down, so no page surface uses mailto:contact@.
   const mailtos = $('a[href^="mailto:"]').toArray().map((el) => $(el).attr('href'));
-  for (const href of mailtos) {
-    assert.match(href, /^mailto:contact@limesignalworks\.com(?:\?|$)/, 'every mailto goes to contact@');
-  }
+  assert.equal(mailtos.length, 0, 'no mailto links while the mailbox is down');
   assert.equal($('a[href^="tel:"]').length, 1, 'no second tel path');
 
   const block = $('[data-contact]');

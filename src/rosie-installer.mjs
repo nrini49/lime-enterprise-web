@@ -18,8 +18,8 @@ export const ROSIE_INSTALLER_HREF =
 
 export const SETUP_HELP_SUBJECT = 'Help me set up Rosie';
 
-export const SETUP_HELP_MAILTO =
-  'mailto:contact@limesignalworks.com?subject=' + encodeURIComponent(SETUP_HELP_SUBJECT);
+/** The contact@ mailbox is not working yet, so setup help goes to the footer contact block. */
+export const SETUP_HELP_HREF = '/#contact';
 
 /** The download button, always opening the hosted zip in a new window. */
 export function renderInstallerButton() {
@@ -31,14 +31,14 @@ export function renderInstallerButton() {
 /**
  * Prominent callout to sit directly under the download button.
  * Setup needs the visitor's own Schwab or Interactive Brokers connection;
- * the mailto opens a message to contact@ with the agreed subject.
+ * the link goes to the site contact block until the mailbox works.
  */
 export function renderSetupHelp() {
   return `<div class="setup-help" data-setup-help>
               <p class="setup-help__title">We’ll help you set it up</p>
-              <p>Setup needs your own Schwab or Interactive Brokers connection. We’ll help you set it up, just <a href="${esc(SETUP_HELP_MAILTO)}" data-setup-help-mail>email contact@limesignalworks.com</a>.</p>
+              <p>Setup needs your own Schwab or Interactive Brokers connection. We’ll help you set it up, just <a href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>call or write to us</a>.</p>
               <p class="btn-row">
-                <a class="btn btn--ghost" href="${esc(SETUP_HELP_MAILTO)}" data-setup-help-mail>Email us to set up Rosie</a>
+                <a class="btn btn--ghost" href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>Call or write to set up Rosie</a>
               </p>
             </div>`;
 }

@@ -3,7 +3,7 @@ import { renderInstallerButton, renderSetupHelp } from './rosie-installer.mjs';
 /**
  * Public download page at /try-rosie/.
  * Rosie starts in practice mode. Setup needs the visitor's own Schwab or
- * Interactive Brokers connection; we help by email. No "free month",
+ * Interactive Brokers connection; we help you set it up. No "free month",
  * "free trial", "paper", "beta", or "coming soon".
  */
 export function renderTryRosie() {
@@ -30,7 +30,7 @@ export function renderTryRosie() {
             <p>The <a href="/help/">Help</a> page has the install steps, how to send your PC code, and what happens when you are ready for a licence.</p>
             <p>When you are ready to buy, your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300).</p>
             <p class="btn-row">
-              <a class="btn btn--ghost" href="mailto:contact@limesignalworks.com?subject=Rosie%20first%20month%20%241">Your first month for $1</a>
+              <a class="btn btn--ghost" href="/try-rosie/">Your first month for $1</a>
               <a class="btn btn--ghost" href="/help/">Help with Rosie</a>
             </p>
           </div>
