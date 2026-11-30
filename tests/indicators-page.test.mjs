@@ -104,10 +104,12 @@ test('indicators: checkout buttons use the configurable URLs, and there is no fo
 test('indicators: plan picker copy, terms link, and no on-site checkout form', () => {
   assert.equal(norm($('[data-checkout="monthly"]').text()), 'Pay $49 a month');
   assert.equal(norm($('[data-checkout="yearly"]').text()), 'Pay $399 for a year');
-  const terms = $('.plan-terms a[href="/terms/#indicators"]');
+  const terms = $('.plan-grid').nextAll('.plan-terms').first().find('a[href="/terms/#indicators"]');
   assert.equal(terms.length, 1);
-  assert.equal(norm(terms.text()), 'terms');
-  assert.match(norm(terms.parent().text()), /By continuing, you agree to the terms/);
+  assert.equal(norm(terms.text()), 'terms and the 7-day refund');
+  assert.match(norm(terms.parent().text()), /See terms and the 7-day refund/);
+  // The link sits with the plan prices, not as a second risk note.
+  assert.equal($('[data-risk-note]').length, 1);
   assert.equal($('form, input, textarea, select, [type="checkbox"]').length, 0);
 });
 

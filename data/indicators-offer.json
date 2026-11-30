@@ -125,9 +125,9 @@
     "q": "Can I give it as a gift?",
     "a": "Yes. You can buy the $399 year as a gift, at that same price, and include a short note. At checkout, enter the recipient’s name and email. They don’t need a TradingView username yet. We’ll email them how to claim it, and their 12 months start the day they claim. Gifts can be claimed for six months from purchase. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts."
   },
-  "termsLine": "By continuing, you agree to the terms.",
+  "termsLine": "See terms and the 7-day refund.",
   "termsHref": "/terms/#indicators",
-  "termsLinkText": "terms",
+  "termsLinkText": "terms and the 7-day refund",
   "confirmation": {
     "member": {
       "heading": "You’re in. We’re adding your access today.",
