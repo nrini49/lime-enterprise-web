@@ -128,6 +128,7 @@ test('export: public_html set has the pages and .htaccess, not source or preview
       'comments-api/data/.htaccess',
       'assets/js/contact-form.js',
       'contact-api/index.php',
+      'contact-api/inbox.php',
       'contact-api/.htaccess',
       'contact-api/data/.htaccess',
     ];

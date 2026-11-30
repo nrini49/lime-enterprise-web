@@ -1,11 +1,11 @@
-# Contact form endpoint: only index.php is reachable here.
+# Contact form and private inbox endpoints: only index.php and inbox.php are reachable here.
 DirectoryIndex index.php
 Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(data|\.) - [F,L]
+  RewriteRule ^(data|\.|inbox-key) - [F,L]
 </IfModule>
-<FilesMatch "\.(json|key|lock|tmp)$">
+<FilesMatch "(\.(json|key|lock|tmp)$|^inbox-key)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
