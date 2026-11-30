@@ -11,3 +11,6 @@ contact-api/data/*
 # /workspace/business/.contact-inbox-key on the box). Never commit it.
 inbox-key.txt
 .contact-inbox-key
+
+# ntfy topic lives in lime-contact-data on the host, never in the repo.
+ntfy.conf
