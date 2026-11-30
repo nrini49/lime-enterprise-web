@@ -1262,26 +1262,30 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.doesNotMatch(text, /paper-trading API|no self-serve download|practice mode|dry run/i);
 });
 
-// 2026-11-30: lighthouse / rotating-focus copy. Watch-only read; no tickers, no
-// "scoreboard", no "best opportunity", no every-dashboard claim. Today's "Cash, on
+// 2026-11-30: lighthouse / rotating-focus copy. No tickers, no "scoreboard", no
+// "best opportunity", no every-dashboard claim, and no public limit language
+// (owner, via Lt. Dan: no "watch-only", no "trades only"). Today's "Cash, on
 // watch" read belongs on the dated blog post, not on these evergreen pages.
-test('wording: the lighthouse is a watch-only read, with no tickers or scoreboard', () => {
+test('wording: the lighthouse copy is confident, with no tickers, scoreboard or limit language', () => {
   const homeLine = norm($('.lighthouse-line').text());
   assert.match(homeLine, /The turning lighthouse in our logo is Rosie/);
   assert.match(homeLine, /to read where the strength is right now/);
   assert.match(homeLine, /How the lighthouse turns/);
   const text = norm($('section#lighthouse').text());
   assert.match(text, /The turning lighthouse in our logo is Rosie/);
-  assert.match(text, /to read where the strength is right now/);
-  assert.match(text, /It['\u2019]s a watch-only read\. Today Rosie places trades only in stocks and ETFs/);
-  assert.match(text, /part of Rosie['\u2019]s dashboard/);
-  assert.match(text, /never moves money or picks trades on its own/);
+  assert.match(text, /to read where the strength is right now, and she turns her focus there/);
+  assert.match(text, /The read lives right on Rosie['\u2019]s dashboard, so you always see where she['\u2019]s looking/);
   assert.match(text, /When nothing leads, she waits/);
   assert.doesNotMatch(text, /\b(SPY|QQQ|IBIT|UUP|GLD|USO|TLT)\b/);
-  assert.doesNotMatch(text + ' ' + homeLine, /scoreboard/i);
-  assert.doesNotMatch(text + ' ' + homeLine, /best opportunity/i);
-  assert.doesNotMatch(text + ' ' + homeLine, /every dashboard/i);
-  assert.doesNotMatch(text + ' ' + homeLine, /Cash, on watch/i);
+  const hay = text + ' ' + homeLine;
+  assert.doesNotMatch(hay, /scoreboard/i);
+  assert.doesNotMatch(hay, /best opportunity/i);
+  assert.doesNotMatch(hay, /every dashboard/i);
+  assert.doesNotMatch(hay, /Cash, on watch/i);
+  assert.doesNotMatch(hay, /watch-only/i);
+  assert.doesNotMatch(hay, /places trades only/i);
+  assert.doesNotMatch(hay, /never moves money/i);
+  assert.doesNotMatch(hay, /picks trades on its own/i);
 });
 
 // 2026-11-22 (owner, t1983u): "use the phrase rule-based once, and that's it. Less is more."
