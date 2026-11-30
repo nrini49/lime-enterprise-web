@@ -1,0 +1,202 @@
+/**
+ * Sales page body for /indicators/. Copy comes from data/indicators-offer.json.
+ * Gift markup is rendered only when offer.showGift is true. Checkout hrefs come
+ * from src/indicator-checkout.mjs; empty URLs open a mail to contact@.
+ */
+import { NEW_WINDOW } from './site.mjs';
+import { INDICATOR_CHECKOUT, checkoutHref } from './indicator-checkout.mjs';
+
+const esc = (s) =>
+  String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+const checkoutAttrs = (url, key) => {
+  const href = checkoutHref(url, key);
+  const external = /^(https?:)?\/\//i.test(href);
+  return `href="${esc(href)}"${external ? NEW_WINDOW : ''}`;
+};
+
+function renderPlans(offer) {
+  return offer.plans
+    .map((plan) => {
+      const url = INDICATOR_CHECKOUT[plan.checkoutKey];
+      return `
+            <article class="panel plan-card" data-plan="${esc(plan.id)}">
+              <div class="panel__head">
+                <p class="label">${esc(plan.label)}</p>
+              </div>
+              <p class="price-hero">
+                <span class="price-hero__amount">${esc(plan.price)}</span>
+                <span class="price-hero__term">${esc(plan.period)}</span>
+              </p>
+              <p class="panel__note">${esc(plan.note)}</p>
+              <p class="btn-row"><a class="btn btn--primary" ${checkoutAttrs(url, plan.checkoutKey)} data-checkout="${esc(plan.id)}">${esc(plan.button)}</a></p>
+            </article>`;
+    })
+    .join('');
+}
+
+function renderGift(offer) {
+  if (!offer.showGift) return '';
+  const url = INDICATOR_CHECKOUT.gift;
+  const paras = offer.gift.body.map((p) => `<p>${esc(p)}</p>`).join('\n            ');
+  return `
+      <section class="section" id="gift" aria-labelledby="gift-title" data-gift>
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Give a year</p>
+            <h2 id="gift-title">${esc(offer.gift.heading)}</h2>
+            ${paras}
+          </div>
+          <p class="btn-row"><a class="btn btn--ghost" ${checkoutAttrs(url, "gift")} data-checkout="gift">${esc(offer.gift.button)}</a></p>
+        </div>
+      </section>`;
+}
+
+function renderFaq(offer) {
+  const items = [...offer.faq];
+  if (offer.showGift) {
+    const afterCancel = items.findIndex((item) => item.q === 'Can I cancel?');
+    const at = afterCancel === -1 ? items.length : afterCancel + 1;
+    items.splice(at, 0, offer.giftFaq);
+  }
+  return items
+    .map(
+      (item) => `
+            <div class="faq__item">
+              <h3 class="faq__q">${esc(item.q)}</h3>
+              <p class="faq__a">${esc(item.a)}</p>
+            </div>`,
+    )
+    .join('');
+}
+
+
+function renderTermsLine(offer) {
+  if (!offer.termsLine || !offer.termsHref) return '';
+  const linkText = offer.termsLinkText || 'terms';
+  const i = offer.termsLine.indexOf(linkText);
+  if (i === -1) return `          <p class="plan-terms">${esc(offer.termsLine)}</p>`;
+  const before = offer.termsLine.slice(0, i);
+  const after = offer.termsLine.slice(i + linkText.length);
+  return `          <p class="plan-terms">${esc(before)}<a href="${esc(offer.termsHref)}">${esc(linkText)}</a>${esc(after)}</p>`;
+}
+
+export function renderIndicatorConfirmation(copy) {
+  const paras = copy.body.map((p) => `<p>${esc(p)}</p>`).join('\n            ');
+  return `
+      <section class="section legal-page" aria-labelledby="page-title" data-confirm>
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">LIME indicator bundle</p>
+            <h1 id="page-title">${esc(copy.heading)}</h1>
+            ${paras}
+            <p class="plan-terms">Cancel, refund, and related rules are in the <a href="/terms/#indicators">terms</a>.</p>
+          </div>
+          <p class="btn-row">
+            <a class="btn btn--primary" href="/indicators/">Back to the indicator bundle</a>
+            <a class="btn btn--ghost" href="#contact">Call or email Lime Signalworks</a>
+          </p>
+        </div>
+      </section>
+`;
+}
+
+export function renderIndicatorsOffer(offer) {
+  const tools = offer.tools
+    .map(
+      (tool) => `
+            <li class="artwork">
+              <h3>${esc(tool.name)}</h3>
+              <p>${esc(tool.text)}</p>
+              ${tool.href ? `<p><a href="${esc(tool.href)}"${NEW_WINDOW}>${esc(tool.linkLabel || 'View on TradingView')}</a></p>` : ''}
+            </li>`,
+    )
+    .join('');
+  const steps = (offer.showGift ? offer.accessStepsWithGift : offer.accessSteps)
+    .map((step, i) => `
+            <li>
+              <p class="label">Step ${i + 1}</p>
+              <p>${esc(step)}</p>
+            </li>`)
+    .join('');
+  const close = offer.showGift ? offer.closeWithGift : offer.close;
+
+  return `
+      <section class="section" id="bundle" aria-labelledby="bundle-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">What you get</p>
+            <h2 id="bundle-title">What you get</h2>
+            <p>${esc(offer.opening)}</p>
+            <p>${esc(offer.bundleIntro)}</p>
+          </div>
+          <ul class="gallery gallery--offer">
+            ${tools}
+          </ul>
+          <p>${esc(offer.sourceNote)}</p>
+        </div>
+      </section>
+      <section class="section" id="plans" aria-labelledby="plans-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Price</p>
+            <h2 id="plans-title">Price</h2>
+          </div>
+          <div class="plan-grid">
+            ${renderPlans(offer)}
+          </div>
+            ${renderTermsLine(offer)}
+          <p>${esc(offer.rosieIncluded)}</p>
+        </div>
+      </section>${renderGift(offer)}
+      <section class="section" id="access" aria-labelledby="access-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Access</p>
+            <h2 id="access-title">${esc(offer.accessHeading)}</h2>
+          </div>
+          <ol class="stages">
+            ${steps}
+          </ol>
+          <p data-plan-limits>${esc(offer.accessNote)}</p>
+        </div>
+      </section>
+      <section class="section" id="rosie-upsell" aria-labelledby="rosie-upsell-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Rosie</p>
+            <h2 id="rosie-upsell-title">${esc(offer.rosieHeading)}</h2>
+            <p>${esc(offer.rosieBody)}</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--cta" id="close" aria-labelledby="close-title">
+        <div class="shell">
+          <div class="section__head">
+            <h2 id="close-title">Choose a plan</h2>
+            <p>${esc(close)}</p>
+          </div>
+          <p class="btn-row cta-final__row">
+            <a class="btn btn--primary" href="#plans">Choose a plan</a>
+            <a class="btn btn--ghost" href="#contact">Call or email Lime Signalworks</a>
+          </p>
+          <p class="offer-risk" data-risk-note>${esc(offer.risk)}</p>
+        </div>
+      </section>
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Questions</p>
+            <h2 id="faq-title">Questions</h2>
+          </div>
+          <div class="faq" data-faq>
+            ${renderFaq(offer)}
+          </div>
+        </div>
+      </section>
+`;
+}

@@ -1,0 +1,159 @@
+/**
+ * LIME indicator sales page at /indicators/.
+ * Gift copy stays in source and is not rendered until showGift is true.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import * as cheerio from 'cheerio';
+import { INDICATOR_CHECKOUT, INDICATOR_CHECKOUT_MAILTO, checkoutHref } from '../src/indicator-checkout.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const offer = JSON.parse(readFileSync(path.join(root, 'data/indicators-offer.json'), 'utf8'));
+const html = readFileSync(path.join(root, 'indicators/index.html'), 'utf8');
+const $ = cheerio.load(html);
+const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+const visible = () => {
+  const clone = cheerio.load(html);
+  clone('script, style, .sr-only').remove();
+  return norm(clone('body').text());
+};
+const PLAN_LIMITS =
+  'Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.';
+
+test('indicators: the sales page is built and is in the shared menu', () => {
+  assert.equal(offer.showGift, false, 'gift stays hidden until checkout works');
+  assert.ok(existsSync(path.join(root, 'indicators/index.html')));
+  assert.equal($('h1').length, 1);
+  assert.equal(norm($('h1').text()), offer.heading);
+  const nav = $('.masthead__nav a')
+    .map((_, el) => ({ text: norm($(el).text()), href: $(el).attr('href'), current: $(el).attr('aria-current') || null }))
+    .get();
+  assert.equal(nav.find((l) => l.text === 'Indicators').current, 'page');
+  assert.equal(nav.find((l) => l.text === 'Indicators').href, '#main');
+  assert.ok(nav.some((l) => l.text === 'Home' && l.href === '/'));
+});
+
+test('indicators: three published scripts, exact titles, and the plan-limits line', () => {
+  const text = visible();
+  for (const name of [
+    'LIME Sniper',
+    'LIME 4 Exhaustion™ + Stretch + Rubber Band',
+    'LIME 6 Notify™',
+  ]) {
+    assert.ok(text.includes(name), `missing script title: ${name}`);
+  }
+  assert.match(text, /It checks the daily trend and SPY\/QQQ first, then marks 5-minute entries, a stop area and a first target by clear written rules/);
+  assert.match(text, /Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart/);
+  assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
+  assert.match(text, /Stretch and Rubber Band are daily readings/);
+  assert.match(text, /does not draw marks on the chart/);
+  assert.doesNotMatch(text, /\bREADY\b|\bAIM\b|\bFIRE\b/);
+  assert.equal(norm($('[data-plan-limits]').text()).includes(PLAN_LIMITS), true);
+  assert.ok(text.includes(PLAN_LIMITS));
+  assert.match(text, /\$49/);
+  assert.match(text, /\$399/);
+  assert.match(text, /Cancel any time/);
+  assert.match(text, /32% off/);
+  assert.match(text, /\$3,300/);
+  assert.match(text, /\$147/);
+  assert.match(text, /trades by her own written rules, with a stop on every position/);
+});
+
+test('indicators: exactly one soft risk statement, and no leftover canon breaks', () => {
+  const text = visible();
+  assert.equal($('[data-risk-note]').length, 1);
+  assert.match(norm($('[data-risk-note]').text()), /Trading carries risk/);
+  assert.doesNotMatch(text, /coming soon|not yet available|\bbeta\b|in development|\bpaper\b|Color Weather|weather colour|mentor/i);
+  assert.doesNotMatch(text, /not a promise|promise of results|win[- ]rate|profit/i);
+  assert.doesNotMatch(text, /\bfive (tools|scripts|indicators)\b/i);
+});
+
+test('indicators: the gift section is in source but not rendered', () => {
+  const text = visible();
+  assert.equal($('[data-gift]').length, 0);
+  assert.doesNotMatch(text, /\bgift\b/i);
+  assert.ok(offer.gift.body.join(' ').includes("They don't need a TradingView username yet"));
+  const email = readFileSync(path.join(root, 'docs/indicator-gift-claim-email.md'), 'utf8');
+  assert.match(email, /Someone gave you a year of the LIME indicator bundle/);
+  assert.ok(email.includes(PLAN_LIMITS.replace('Works best', 'Works best') ) || email.toLowerCase().includes('works best on tradingview essential'));
+  assert.ok(!text.includes('Someone gave you a year'), 'claim email is not on the page');
+});
+
+test('indicators: checkout buttons use the configurable URLs, and there is no form', () => {
+  assert.equal($('form, input, textarea, select').length, 0);
+  const monthly = $('[data-checkout="monthly"]');
+  const yearly = $('[data-checkout="yearly"]');
+  assert.equal(monthly.length, 1);
+  assert.equal(yearly.length, 1);
+  assert.equal(monthly.attr('href'), checkoutHref(INDICATOR_CHECKOUT.monthly, 'monthly'));
+  assert.equal(yearly.attr('href'), checkoutHref(INDICATOR_CHECKOUT.yearly, 'yearly'));
+  assert.equal(monthly.attr('href'), INDICATOR_CHECKOUT_MAILTO.monthly);
+  assert.equal(yearly.attr('href'), INDICATOR_CHECKOUT_MAILTO.yearly);
+  assert.match(monthly.attr('href'), /^mailto:contact@limesignalworks\.com\?subject=/);
+  assert.match(decodeURIComponent(monthly.attr('href')), /LIME Indicators monthly \$49/);
+  assert.match(decodeURIComponent(yearly.attr('href')), /LIME Indicators yearly \$399/);
+  assert.equal($('[data-checkout="gift"]').length, 0);
+  assert.doesNotMatch(norm(monthly.text() + ' ' + yearly.text()), /buy now/i);
+  assert.equal(monthly.attr('target') || null, null);
+  assert.equal(yearly.attr('target') || null, null);
+});
+
+test('indicators: plan picker copy, terms link, and no on-site checkout form', () => {
+  assert.equal(norm($('[data-checkout="monthly"]').text()), 'Pay $49 a month');
+  assert.equal(norm($('[data-checkout="yearly"]').text()), 'Pay $399 for a year');
+  const terms = $('.plan-terms a[href="/terms/#indicators"]');
+  assert.equal(terms.length, 1);
+  assert.equal(norm(terms.text()), 'terms');
+  assert.match(norm(terms.parent().text()), /By continuing, you agree to the terms/);
+  assert.equal($('form, input, textarea, select, [type="checkbox"]').length, 0);
+});
+
+test('indicators: confirmation pages exist, and gift-thanks is not linked from the sales page', () => {
+  assert.ok(existsSync(path.join(root, 'indicators/thanks/index.html')));
+  assert.ok(existsSync(path.join(root, 'indicators/gift-thanks/index.html')));
+  const thanks = cheerio.load(readFileSync(path.join(root, 'indicators/thanks/index.html'), 'utf8'));
+  const giftThanks = cheerio.load(readFileSync(path.join(root, 'indicators/gift-thanks/index.html'), 'utf8'));
+  assert.match(norm(thanks('h1').text()), /You’re in\. We’re adding your access today\./);
+  assert.match(norm(giftThanks('h1').text()), /Your gift is ready to be claimed\./);
+  assert.equal(thanks('a[href="/terms/#indicators"]').length, 1);
+  assert.equal($('a[href="/indicators/gift-thanks/"], a[href*="gift-thanks"]').length, 0);
+  assert.doesNotMatch(visible(), /Your gift is ready to be claimed/);
+  assert.equal(thanks('meta[name="robots"]').attr('content'), 'noindex, nofollow');
+  const emails = readFileSync(path.join(root, 'docs/indicator-emails.md'), 'utf8');
+  assert.match(emails, /Your LIME indicator access is being added today/);
+  assert.match(emails, /Someone gave you a year of the LIME indicator bundle/);
+  assert.match(emails, /Your LIME gift is still unclaimed/);
+  assert.ok(emails.includes(PLAN_LIMITS.replace('Works best', 'work best')) || /work best on TradingView Essential/i.test(emails));
+});
+
+test('indicators: checkout has three Payment Link constants', () => {
+  assert.deepEqual(Object.keys(INDICATOR_CHECKOUT).sort(), ['gift', 'monthly', 'yearly']);
+  assert.equal(INDICATOR_CHECKOUT.monthly, '');
+  assert.equal(INDICATOR_CHECKOUT.yearly, '');
+  assert.equal(INDICATOR_CHECKOUT.gift, '');
+});
+
+test('indicators: LIME Sniper links to its live TradingView listing, and the others do not', () => {
+  const sniperUrl = 'https://www.tradingview.com/script/6cXoOnUg-LIME-Sniper/';
+  const sniperLink = $('a[href="' + sniperUrl + '"]');
+  assert.equal(sniperLink.length, 1);
+  assert.equal(norm(sniperLink.text()), 'View LIME Sniper on TradingView');
+  assert.equal(sniperLink.attr('target'), '_blank');
+  assert.match(String(sniperLink.attr('rel') || ''), /noopener/);
+  assert.equal($('a[href*="tradingview.com/script/"]').length, 1);
+  const cards = $('.gallery--offer .artwork').toArray().map((el) => ({
+    name: norm($(el).find('h3').first().text()),
+    scripts: $(el).find('a[href*="tradingview.com/script/"]').length,
+  }));
+  const sniper = cards.find((c) => c.name === 'LIME Sniper');
+  assert.ok(sniper, 'Sniper card is present');
+  assert.equal(sniper.scripts, 1);
+  for (const name of ['LIME 4 Exhaustion™ + Stretch + Rubber Band', 'LIME 6 Notify™', 'Harbor Now']) {
+    const card = cards.find((c) => c.name === name);
+    assert.ok(card, 'missing card: ' + name);
+    assert.equal(card.scripts, 0, name + ' must not have a script URL yet');
+  }
+});

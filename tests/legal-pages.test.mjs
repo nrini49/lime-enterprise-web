@@ -20,6 +20,7 @@ const words = (s) => norm(s).split(' ').filter(Boolean);
 const menuFiles = [
   'index.html',
   'how-rosie-works/index.html',
+  'indicators/index.html',
   'harbor-now/index.html',
   'blog/index.html',
   '404.html',

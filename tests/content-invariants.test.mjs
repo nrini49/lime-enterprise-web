@@ -304,6 +304,7 @@ test('data: the section order and the page each section sits on', () => {
     [
       ['home', 'Home', '/'],
       ['how-rosie-works', 'How Rosie Works', '/how-rosie-works/'],
+      ['indicators', 'Indicators', '/indicators/'],
       ['harbor', 'Harbor Now', '/harbor-now/'],
       ['blog', 'Blog', '/blog/'],
     ],
@@ -381,13 +382,14 @@ test('dom: every section in the order is rendered and labelled', () => {
   }
 });
 
-test('dom: the masthead menu links the four pages, Home marked as the current page', () => {
+test('dom: the masthead menu links the site pages, Home marked as the current page', () => {
   const navLinks = $('.masthead__nav a');
   assert.deepEqual(
     navLinks.map((_, el) => [norm($(el).text()), $(el).attr('href'), $(el).attr('aria-current') || null]).get(),
     [
       ['Home', '#main', 'page'],
       ['How Rosie Works', '/how-rosie-works/', null],
+      ['Indicators', '/indicators/', null],
       ['Harbor Now', '/harbor-now/', null],
       ['Blog', '/blog/', null],
     ].flat(),
@@ -1388,6 +1390,9 @@ function customerFacingFiles() {
   const files = [
     'index.html',
     'how-rosie-works/index.html',
+    'indicators/index.html',
+    'indicators/thanks/index.html',
+    'indicators/gift-thanks/index.html',
     'blog/index.html',
     'blog/moderate/index.html',
     'privacy/index.html',

@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 /**
- * Build step: render data/homepage.json into the static four-page site (2026-11-22).
+ * Build step: render data/homepage.json into the static site.
  * data/homepage.json is the single source of truth for canonical strings, the pages, the
  * section order (and which page each section sits on), the market-report example,
  * pricing, the indicators, and the start cards. src/template.html holds every section's
  * markup once; this script places each section on its page:
  *   index.html                 Home
  *   how-rosie-works/index.html How Rosie Works
+ *   indicators/index.html      LIME indicator sales page (data/indicators-offer.json)
+ *   indicators/thanks/         Confirmation after a monthly or yearly purchase
+ *   indicators/gift-thanks/    Confirmation after a gift purchase
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
  *   blog/<slug>/index.html     One page per daily post (data/blog.json posts with "page": true)
@@ -21,6 +24,7 @@ import path from 'node:path';
 import { buildHarbor } from './harbor.mjs';
 import { siteNav, brandLink, legalNav, NEW_WINDOW as SITE_NEW_WINDOW } from './site.mjs';
 import { renderBody } from './blog-post.mjs';
+import { renderIndicatorsOffer, renderIndicatorConfirmation } from './indicators-page.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -611,6 +615,10 @@ async function main() {
       .join('');
     if (pg.heading) body = renderPageHead(pg, videosFor(pg.id)) + body;
     if (pg.id === 'blog') body += renderBlog(blog.posts);
+    if (pg.id === 'indicators') {
+      const offer = JSON.parse(await readFile(path.join(root, 'data', 'indicators-offer.json'), 'utf8'));
+      body += renderIndicatorsOffer(offer);
+    }
     body = linkAcross(body, pg.id);
 
     let after = shellAfter;
@@ -621,7 +629,7 @@ async function main() {
       .replaceAll('{{BRAND_LINK}}', brandLink(pg.id))
       .replaceAll('{{NAV}}', siteNav(pages, pg.id));
 
-    assertSectionOrder(out, ids);
+    if (pg.id !== 'indicators') assertSectionOrder(out, ids);
     assertUniqueIds(out);
     assertAnchorsResolve(out);
     assertSingleH1(out, pg.file);
@@ -729,6 +737,40 @@ async function main() {
       .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
       .replaceAll('{{BRAND_LINK}}', 'href="/"')
       .replaceAll('{{NAV}}', siteNav(pages, null));
+    assertSingleH1(out, page.file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, page.file)), { recursive: true });
+    await writeFile(path.join(root, page.file), out, 'utf8');
+    console.log(`built ${page.file}`);
+  }
+
+  const offer = JSON.parse(await readFile(path.join(root, 'data', 'indicators-offer.json'), 'utf8'));
+  const confirmPages = [
+    {
+      file: 'indicators/thanks/index.html',
+      title: 'You’re in — Lime Signalworks',
+      description: 'Thank you. Your LIME indicator access is being added today.',
+      copy: offer.confirmation.member,
+    },
+    {
+      file: 'indicators/gift-thanks/index.html',
+      title: 'Your gift is ready — Lime Signalworks',
+      description: 'Thank you. Your LIME indicator gift is ready to be claimed.',
+      copy: offer.confirmation.gift,
+    },
+  ];
+  for (const page of confirmPages) {
+    const body = linkAcross(renderIndicatorConfirmation(page.copy), 'indicators');
+    const out = (shellBefore + body + '\n    ' + shellAfter)
+      .replaceAll('{{PAGE_TITLE}}', esc(page.title))
+      .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
+      .replaceAll('{{BRAND_LINK}}', brandLink(null))
+      .replaceAll('{{NAV}}', siteNav(pages, null))
+      .replace(
+        '<meta name="robots" content="index, follow" />',
+        '<meta name="robots" content="noindex, nofollow" />',
+      );
     assertSingleH1(out, page.file);
     assertUniqueIds(out);
     assertAnchorsResolve(out);
