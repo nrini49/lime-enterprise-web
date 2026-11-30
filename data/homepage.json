@@ -29,56 +29,24 @@
       },
       "library": [
         {
-          "youtubeId": "5utNNpUwppA",
-          "title": "Stop Gambling — Start Guardrails",
-          "duration": "1:18",
+          "youtubeId": "G7WIsoKyC1E",
+          "title": "The Steady Hand",
+          "duration": "15:11",
+          "pages": [
+            "home"
+          ]
+        },
+        {
+          "youtubeId": "pBUAwrPCVLQ",
+          "title": "At the Helm",
+          "duration": "15:17",
           "pages": [
             "home",
             "how-rosie-works"
           ]
-        },
-        {
-          "youtubeId": "vv_kziBPwOI",
-          "title": "Stop Guessing the Market — Read the Weather",
-          "duration": "9:23",
-          "pages": [
-            "how-rosie-works"
-          ]
-        },
-        {
-          "youtubeId": "iuUHE499z1I",
-          "title": "Trade Calm — Master the Lime Pilot Board",
-          "duration": "5:57",
-          "pages": [
-            "how-rosie-works"
-          ]
-        },
-        {
-          "youtubeId": "Ml9IbfF0j5E",
-          "title": "Investing Without the Chaos",
-          "duration": "1:32",
-          "pages": [
-            "home-rules"
-          ]
-        },
-        {
-          "youtubeId": "TNlWIQySd8U",
-          "title": "Tame the Sharks Inside First",
-          "duration": "3:41",
-          "pages": [
-            "home-story"
-          ]
-        },
-        {
-          "youtubeId": "4O7ONwgFTP4",
-          "title": "Reality Is Code: 15 Principles You Were Not Taught",
-          "duration": "3:23",
-          "pages": [
-            "home-story"
-          ]
         }
       ],
-      "_libraryComment": "2026-11-22: videos from the old GoDaddy site that still play on YouTube (checked by oEmbed and the watch page). Titles are YouTube's own (the double space YouTube shows is the original dash). Shown as self-hosted thumbnails (assets/img/video/<id>.jpg) that link to YouTube in a new window: no embedded player, no autoplay, nothing loaded from YouTube until clicked. Dropped: 7obTu4_94_o 'Invest Calmly  Lime's Safety Suit for Everyone' (plays, but its title uses a retired Site 1 term the site's wording rules exclude), hL9z3sYCj4Y 'Stop Guessing  Start LIME Alerts Today' (promotes the old LIME alerts product), DGT_0Xje1ks 'Oil Squeeze, Clean Signals  Friday Harbor' (dated market commentary about the old daily email), Vimeo 1178552708 'grok logo video' (16-second logo loop). 2026-11-22 (owner t1998u): three more on Home. 'pages' may also name a Home slot: home-rules (beside Rosie's rules) or home-story (beside the story). Ml9IbfF0j5E is shown as 'Investing Without the Chaos' (YouTube title 'Investing Without the Chaos  Lime's Safety'; the tail is dropped, owner dislikes 'Safety Suit' wording). TNlWIQySd8U 'Tame the Sharks Inside First'. 4O7ONwgFTP4 'Reality Is Code: 15 Principles You Were Not Taught' (YouTube: 'Reality Is Code  15 Principles You Were not Taught'). All three checked playable and embeddable on 2026-11-22."
+      "_libraryComment": "2026-11-30: the sales pages show The Steady Hand (G7WIsoKyC1E) and At the Helm (pBUAwrPCVLQ). Home carries both, Steady Hand first, At the Helm second. How Rosie Works carries At the Helm. Titles are the plain video names. Shown as self-hosted thumbnails (assets/img/video/<id>.jpg) that link to YouTube in a new window: no embedded player, no autoplay, nothing loaded from YouTube until clicked. The previous library, including two spiritual pieces, was removed from every page."
     },
     "_aboutResultsComment": "2026-11-29: one soft results note, and only there: the About results section on /terms/#about-results, linked from the footer. Repeated disclaimers, paper/practice status talk, and not-a-promise lines stay off customer-facing pages.",
     "_ruleBasedComment": "2026-11-22 (owner, t1983u): the phrase 'rule-based' appears exactly once on the site, in Rosie's introduction just below the Home opener. Less is more."
