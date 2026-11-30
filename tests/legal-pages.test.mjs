@@ -153,11 +153,13 @@ test('legal: truthful product facts, no people, no profit promises, Schwab befor
   assert.ok(schwab !== -1 && ib !== -1, 'brokers are named');
   assert.ok(schwab < ib, 'Schwab is listed before Interactive Brokers');
 
-  // Contact stays in the existing footer; these pages do not add a second mailto.
+  // Contact stays in the existing footer. The contact@ mailbox is not in the
+  // footer until it works, so these pages have no mailto.
   for (const file of ['privacy/index.html', 'terms/index.html']) {
     const $ = load(file);
-    assert.equal($('a[href^="mailto:"]').length, 1, `${file} keeps a single mailto, in the footer`);
+    assert.equal($('a[href^="mailto:"]').length, 0, `${file} has no mailto while the mailbox is down`);
     assert.equal($('main a[href^="mailto:"]').length, 0);
+    assert.equal($('footer [data-contact-phone]').length, 1, `${file} keeps the footer telephone link`);
     $('a[href^="http"]').each((_, el) => {
       const href = $(el).attr('href');
       assert.ok($(el).attr('target') === '_blank' && /\bnoopener\b/.test($(el).attr('rel') || ''), `external link must open in a new window: ${href}`);
