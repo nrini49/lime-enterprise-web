@@ -1,7 +1,7 @@
 /**
  * Sales page body for /indicators/. Copy comes from data/indicators-offer.json.
  * Gift markup is rendered only when offer.showGift is true. Checkout hrefs come
- * from src/indicator-checkout.mjs; empty URLs open a mail to contact@.
+ * from src/indicator-checkout.mjs; empty URLs go to /#contact until the mailbox works.
  */
 import { NEW_WINDOW } from './site.mjs';
 import { INDICATOR_CHECKOUT, checkoutHref } from './indicator-checkout.mjs';

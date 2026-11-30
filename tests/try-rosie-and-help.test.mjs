@@ -1,7 +1,7 @@
 /**
  * Public Rosie download at /try-rosie/ and help at /help/.
  * Not in the main menu. Both carry the installer and a prominent setup-help
- * callout (own Schwab or Interactive Brokers connection; mailto subject
+ * callout (own Schwab or Interactive Brokers connection; contact link
  * "Help me set up Rosie"). Practice mode is the approved wording.
  */
 import test from 'node:test';
@@ -10,7 +10,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
-import { ROSIE_INSTALLER_HREF, SETUP_HELP_MAILTO, SETUP_HELP_SUBJECT } from '../src/rosie-installer.mjs';
+import { ROSIE_INSTALLER_HREF, SETUP_HELP_HREF, SETUP_HELP_SUBJECT } from '../src/rosie-installer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const installerUrl =
@@ -50,10 +50,7 @@ test('try-rosie and help: built, indexable, and not in the main menu', () => {
 test('try-rosie and help: installer sits with a prominent Schwab or IB setup-help callout', () => {
   assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
   assert.equal(SETUP_HELP_SUBJECT, 'Help me set up Rosie');
-  assert.equal(
-    SETUP_HELP_MAILTO,
-    'mailto:contact@limesignalworks.com?subject=' + encodeURIComponent(SETUP_HELP_SUBJECT),
-  );
+  assert.equal(SETUP_HELP_HREF, '/#contact');
   for (const p of pages) {
     const $ = load(p.file);
     const download = $(`${p.marker} [data-installer="download"]`);
@@ -72,14 +69,13 @@ test('try-rosie and help: installer sits with a prominent Schwab or IB setup-hel
     const text = norm(help.text());
     assert.match(text, /Setup needs your own Schwab or Interactive Brokers connection/);
     assert.match(text, /We’ll help you set it up/);
-    assert.match(text, /email contact@limesignalworks\.com/);
+    assert.match(text, /call or write to us/);
     const mails = help.find('[data-setup-help-mail]');
-    assert.ok(mails.length >= 1, `${p.file} has a setup-help mailto`);
+    assert.ok(mails.length >= 1, `${p.file} has a setup-help contact link`);
     mails.each((_, el) => {
       const href = $(el).attr('href');
-      assert.equal(href, SETUP_HELP_MAILTO, `${p.file} setup mailto uses the agreed subject`);
+      assert.equal(href, SETUP_HELP_HREF, `${p.file} setup help goes to /#contact`);
       assert.equal($(el).attr('target') || null, null);
-      assert.match(decodeURIComponent(href), /subject=Help me set up Rosie/);
     });
   }
 });

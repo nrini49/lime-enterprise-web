@@ -8,7 +8,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
-import { INDICATOR_CHECKOUT, INDICATOR_CHECKOUT_MAILTO, checkoutHref } from '../src/indicator-checkout.mjs';
+import { INDICATOR_CHECKOUT, INDICATOR_CONTACT_HREF, checkoutHref } from '../src/indicator-checkout.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const offer = JSON.parse(readFileSync(path.join(root, 'data/indicators-offer.json'), 'utf8'));
@@ -90,14 +90,10 @@ test('indicators: checkout buttons use the configurable URLs, and there is no fo
   assert.equal(yearly.length, 1);
   assert.equal(monthly.attr('href'), checkoutHref(INDICATOR_CHECKOUT.monthly, 'monthly'));
   assert.equal(yearly.attr('href'), checkoutHref(INDICATOR_CHECKOUT.yearly, 'yearly'));
-  assert.equal(monthly.attr('href'), INDICATOR_CHECKOUT_MAILTO.monthly);
-  assert.equal(yearly.attr('href'), INDICATOR_CHECKOUT_MAILTO.yearly);
-  assert.match(monthly.attr('href'), /^mailto:contact@limesignalworks\.com\?subject=/);
-  assert.match(decodeURIComponent(monthly.attr('href')), /LIME Indicators monthly \$49/);
-  assert.match(decodeURIComponent(yearly.attr('href')), /LIME Indicators yearly \$399/);
-  assert.match(decodeURIComponent(monthly.attr('href')), /Please include your TradingView username so we can add your access/);
-  assert.match(decodeURIComponent(yearly.attr('href')), /Please include your TradingView username so we can add your access/);
-  assert.doesNotMatch(decodeURIComponent(INDICATOR_CHECKOUT_MAILTO.gift), /TradingView username/);
+  assert.equal(monthly.attr('href'), INDICATOR_CONTACT_HREF);
+  assert.equal(yearly.attr('href'), INDICATOR_CONTACT_HREF);
+  assert.equal(INDICATOR_CONTACT_HREF, '/#contact');
+  assert.equal(checkoutHref('', 'gift'), '/#contact');
   assert.equal($('[data-checkout="gift"]').length, 0);
   assert.doesNotMatch(norm(monthly.text() + ' ' + yearly.text()), /buy now/i);
   assert.equal(monthly.attr('target') || null, null);

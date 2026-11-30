@@ -15,13 +15,7 @@ const esc = (s) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-const PC_CODE_MAILTO =
-  'mailto:contact@limesignalworks.com?subject=' +
-  encodeURIComponent('Rosie PC code') +
-  '&body=' +
-  encodeURIComponent(
-    'Hello,\n\nPlease use this to prepare my Rosie licence.\n\nPC code:\nName:\nOrder email:\nModules bought:\n\nThank you.\n',
-  );
+const PC_CODE_HREF = '/#contact';
 
 export function renderRosieThankYou() {
   return `
@@ -54,7 +48,7 @@ export function renderRosieThankYou() {
               <li>Click <strong>Continue</strong> in the Rosie window. Setup takes about 45 minutes, with long quiet stretches. That is normal. Keep the window open.</li>
               <li>Answer the setup questions and choose your broker, Schwab or Interactive Brokers. Rosie then opens in practice mode.</li>
             </ol>
-            <p>If Windows blocks the file and there is no “Run anyway” button, stop there. Do not change your security settings. Write to us at <a href="mailto:contact@limesignalworks.com">contact@limesignalworks.com</a> and we will help.</p>
+            <p>If Windows blocks the file and there is no “Run anyway” button, stop there. Do not change your security settings. <a href="/#contact">Call or write to us</a> and we will help.</p>
           </div>
 
           <div class="section__head" id="pc-code">
@@ -63,10 +57,10 @@ export function renderRosieThankYou() {
             <ol>
               <li>Sign in to Rosie. On the dashboard, find the box that shows <strong>This PC</strong> and a short code.</li>
               <li>Click <strong>Copy</strong>.</li>
-              <li>Use the button below. It opens an email to us with the right subject. Paste the code, and add your name, the email you used when you ordered, and what you bought.</li>
+              <li>Use the button below to reach us. Call or write, and include the code, your name, the email you used when you ordered, and what you bought.</li>
             </ol>
             <p class="btn-row">
-              <a class="btn btn--primary" href="${esc(PC_CODE_MAILTO)}" data-pc-code-mail>Email your PC code</a>
+              <a class="btn btn--primary" href="${esc(PC_CODE_HREF)}" data-pc-code-mail>Send us your PC code</a>
             </p>
           </div>
 
