@@ -12,6 +12,7 @@ Allow: /
 Disallow: /rosie-demo/
 Disallow: /rosie-demo-schwab/
 Disallow: /blog/moderate/
+Disallow: /harbor-now/_blog/
 Disallow: /buy-rosie/thank-you/
 Disallow: /indicators/thanks/
 Disallow: /indicators/gift-thanks/

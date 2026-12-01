@@ -252,7 +252,11 @@ node scripts/publish-blog.mjs --from /workspace/blog --push      # publish: buil
 - It publishes only when `reviews/<name>.md` starts with `APPROVED`, its date is today or
   earlier (New York), its slug is new, and it passes the copy rules in `src/blog-post.mjs`
   (no profit promises, no unfinished-product wording, no private indicator name).
-- The push to `main` deploys GitHub Pages: live at `https://business.limesignalworks.com/blog/<slug>/`
-  in about a minute. On the GoDaddy host, `.htaccess` sends a `/blog/<slug>/` that is not there
-  yet to that address. Daily posts do not take comments (comments need the PHP host).
+- One blog, on www (2026-12-01): the push to `main` runs `.github/workflows/blog-www.yml`. It uploads
+  `blog/` and `sitemap.xml` over FTPS into `harbor-now/_blog/` on the GoDaddy host, and the www
+  `.htaccess` serves that copy at `https://www.limesignalworks.com/blog/<slug>/`, `/blog/` and
+  `/sitemap.xml` (internal rewrite, no redirect). No cPanel upload is needed for a post.
+- The same workflow deploys GitHub Pages for business.limesignalworks.com (Pages source: GitHub
+  Actions). `scripts/business-pages.mjs` turns every business `/blog/...` page into a redirect page
+  (meta refresh + canonical + `location.replace`) to the matching www page once that page is live. Daily posts do not take comments (comments need the PHP host).
 - Tests: `tests/blog-daily.test.mjs`.

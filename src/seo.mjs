@@ -1,7 +1,7 @@
 /**
  * Canonical, Open Graph, Twitter, and JSON-LD tags for every page.
  * All public URLs point at https://www.limesignalworks.com, including pages
- * also served on business.limesignalworks.com.
+ * also served on business.limesignalworks.com (whose blog pages redirect to www).
  */
 import { FACEBOOK_PAGE_URL } from './site.mjs';
 

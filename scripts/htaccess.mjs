@@ -65,12 +65,17 @@ ErrorDocument 404 /404.html
   # /data/harbor/* is a 302 to /harbor-now/, and must sit above the /data/ block.
 ${rules}
 
-  # Daily blog posts (2026-11-29) go live every morning on GitHub Pages at
-  # business.limesignalworks.com/blog/<slug>/ with no cPanel upload. A post page that is
-  # not on this host yet is sent there, so a www link to a new post always works.
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^blog/([a-z0-9]+(-[a-z0-9]+)*)/?$ https://business.limesignalworks.com/blog/$1/ [R=302,L]
+  # One blog, on www (2026-12-01). The daily publisher's GitHub Action uploads the built
+  # blog/ folder and sitemap.xml over FTPS into harbor-now/_blog/ (the only folder its FTP
+  # login can write). These internal rewrites serve that fresher copy at the normal www
+  # addresses (/blog/, /blog/<slug>/, /sitemap.xml) with no redirect. If the uploaded copy
+  # is missing, the files from the last cPanel upload are served as before.
+  RewriteCond %{DOCUMENT_ROOT}/harbor-now/_blog/index.html -f
+  RewriteRule ^blog/?$ /harbor-now/_blog/index.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/harbor-now/_blog/$1/index.html -f
+  RewriteRule ^blog/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ /harbor-now/_blog/$1/index.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/harbor-now/_blog/sitemap.xml -f
+  RewriteRule ^sitemap\\.xml$ /harbor-now/_blog/sitemap.xml [L]
 
   # If the whole repo is uploaded by mistake, do not serve source or internals.
   RewriteRule ^(data|src|tests|scripts|node_modules)(/|$) - [F,L]
