@@ -1,0 +1,57 @@
+/* Harbor Now page graphics (weather, range meter, week strip).
+   Loaded only on Harbor pages from /harbor-now/harbor-graphics.css so a
+   harbor-now/ FTPS upload can take them live without a full site package. */
+
+.hn-figure {
+  margin: var(--space-5) 0 var(--space-2);
+  padding: 0;
+  border: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hn-figure picture,
+.hn-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background-color: #0a131c;
+}
+
+.hn-figure figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  max-width: 48rem;
+}
+
+/* Keep a grid or flex parent from stretching the page to the image's intrinsic width. */
+.hn-guide__list > li,
+.hn-key__list > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* On a narrow phone the range meter and week strip stay readable
+   by scrolling sideways inside the figure, not the page. */
+@media (max-width: 40rem) {
+  .hn-figure {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hn-figure img {
+    width: 32rem;
+    max-width: none;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hn-figure {
+    scroll-behavior: auto;
+  }
+}

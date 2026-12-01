@@ -10,10 +10,13 @@
  * Output:
  *   harbor-now/index.html          latest edition + archive list
  *   harbor-now/<date>/index.html   one page per edition (close, plus midday and wrap-up when present)
+ *   harbor-now/graphics/           weather, range meter and week-strip images (copied from assets/img/harbor/)
+ *   harbor-now/harbor-graphics.css copied from assets/css/harbor-graphics.css
  */
 import { siteNav, brandLink, blogStrip, legalNav } from './site.mjs';
-import { readFile, writeFile, readdir, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir, rm, cp } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as harborCalendar from './harbor-calendar.mjs';
 import { seoHead, pageGraph } from './seo.mjs';
 
@@ -193,8 +196,11 @@ function renderKey(g, k = HARBOR_KEY) {
     e.id === 'harbor'
       ? `<a href="/how-rosie-works/#evidence">${esc(e.term)}</a>`
       : esc(e.term);
-  const entries = g.entries.map((e) => `
-              <div><dt>${esc(cap1(e.image))} <span class="hn-key__term">${termHtml(e)}</span></dt><dd>${esc(e.meaning)}</dd></div>`).join('');
+  const entries = g.entries.map((e) => {
+    const graphic = e.id === 'weather' ? renderGraphic('weather') : '';
+    return `
+              <div><dt>${esc(cap1(e.image))} <span class="hn-key__term">${termHtml(e)}</span></dt><dd>${esc(e.meaning)}</dd>${graphic}</div>`;
+  }).join('');
   return `<div class="hn-guide hn-key" id="how-to-read" data-harbor-key>
             <h2 class="hn-h">${esc(k.heading)}</h2>
             <p>${esc(k.intro)}</p>
@@ -257,6 +263,104 @@ export function checkGuide(g = HARBOR_GUIDE) {
   if (pluralVoice(text)) throw new HarborVoiceError('Harbor guide says "we/our/us"; Rosie says "I"');
 }
 
+/* ---------- Harbor page graphics (2026-12-01) ----------
+ * Three illustrative panels Noal approved for the Harbor Now page: weather
+ * (calm / choppy / stormy), the four-fund range meter (midday and close),
+ * and the five-day week strip. They are fixed pictures with an "Example"
+ * mark already in the artwork, never live readings. Weather sits in the
+ * "How to read" key, beside the weather glossary entry (every Harbor page).
+ * The range meter and week strip sit in "How to use Harbor Now well", after
+ * "Four funds, side by side" and "A week tells a story" (index only).
+ * Files live in assets/ and are copied into harbor-now/ at build time so the
+ * Harbor FTPS upload (which can write only harbor-now/) can take them live.
+ */
+const GRAPHICS_DIR = '/harbor-now/graphics';
+export const HARBOR_GRAPHICS = {
+  weather: {
+    id: 'weather',
+    habit: null,
+    glossaryId: 'weather',
+    anchor: 'harbor-weather',
+    file: 'harbor-weather',
+    width: 1080,
+    height: 720,
+    alt:
+      'Harbor weather, an example: three cards labeled Calm, Choppy and Stormy. Calm is highlighted and marked Today.',
+    caption:
+      'How I picture the weather: calm, choppy or stormy. The day marked Today is an example.',
+  },
+  range: {
+    id: 'range',
+    habit: 'Four funds, side by side.',
+    glossaryId: null,
+    anchor: 'range-meter',
+    file: 'range-meter',
+    width: 1080,
+    height: 860,
+    alt:
+      'Range meter, an example: four bars for the S&P 500, Nasdaq 100, small caps and the Dow, each with a 12:30 midday mark and a 4:30 close mark along the day\'s range, from near the bottom to near the top.',
+    caption:
+      'How I picture each fund\'s place in the day\'s range, from near the bottom to near the top, at midday and at the close. The marks are an example.',
+  },
+  week: {
+    id: 'week',
+    habit: 'A week tells a story.',
+    glossaryId: null,
+    anchor: 'week-strip',
+    file: 'week-strip',
+    width: 1080,
+    height: 680,
+    alt:
+      'This week in the harbor, an example of five days at a glance: Monday calm, Tuesday calm, Wednesday choppy, Thursday stormy, and Friday calm and marked Today.',
+    caption:
+      'Five days of harbor weather at a glance. The week shown is an example.',
+  },
+};
+
+export const graphicsText = (graphics = HARBOR_GRAPHICS) =>
+  Object.values(graphics).flatMap((g) => [g.alt, g.caption]).join(' ');
+
+/** Fails the build if a graphic's alt or caption reads as advice or slips into "we". */
+export function checkGraphics(graphics = HARBOR_GRAPHICS) {
+  const text = graphicsText(graphics);
+  const hits = adviceHits(text);
+  if (hits.length) throw new HarborVoiceError(`Harbor graphics read as advice: ${hits.join(', ')}`);
+  if (pluralVoice(text)) throw new HarborVoiceError('Harbor graphics say "we/our/us"; Rosie says "I"');
+}
+
+function renderGraphic(id, graphics = HARBOR_GRAPHICS) {
+  const g = graphics[id];
+  if (!g) throw new Error(`unknown Harbor graphic: ${id}`);
+  const png = `${GRAPHICS_DIR}/${g.file}.png`;
+  const webp = `${GRAPHICS_DIR}/${g.file}.webp`;
+  return `
+            <figure class="hn-figure" id="${esc(g.anchor)}">
+              <picture>
+                <source type="image/webp" srcset="${esc(webp)}" />
+                <img src="${esc(png)}" width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>${esc(g.caption)}</figcaption>
+            </figure>`;
+}
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+/** Copy the graphics and their CSS into harbor-now/ (wiped at the start of each build). */
+async function copyHarborGraphics(outDir) {
+  const srcImg = path.join(REPO_ROOT, 'assets', 'img', 'harbor');
+  const destImg = path.join(outDir, 'graphics');
+  await mkdir(destImg, { recursive: true });
+  for (const g of Object.values(HARBOR_GRAPHICS)) {
+    for (const ext of ['png', 'webp']) {
+      await cp(path.join(srcImg, `${g.file}.${ext}`), path.join(destImg, `${g.file}.${ext}`));
+    }
+  }
+  await cp(
+    path.join(REPO_ROOT, 'assets', 'css', 'harbor-graphics.css'),
+    path.join(outDir, 'harbor-graphics.css'),
+  );
+}
+
 /**
  * The optional "how to use Harbor Now" video link. Rendered only when
  * canonical.videos.harborHowTo.url holds a real URL; until then nothing shows.
@@ -269,9 +373,15 @@ function guideVideo(canonical) {
 }
 
 function renderGuide(canonical, g = HARBOR_GUIDE) {
+  const byHabit = Object.fromEntries(
+    Object.entries(HARBOR_GRAPHICS).filter(([, x]) => x.habit).map(([id, x]) => [x.habit, id]),
+  );
   const items = g.habits
-    .map(([title, body]) => `
-              <li><strong>${esc(title)}</strong> ${esc(body)}</li>`)
+    .map(([title, body]) => {
+      const graphic = byHabit[title] ? renderGraphic(byHabit[title]) : '';
+      return `
+              <li><strong>${esc(title)}</strong> ${esc(body)}${graphic}</li>`;
+    })
     .join('');
   return `<div class="hn-guide" id="how-to-use" data-harbor-guide>
             <h2 class="hn-h">${esc(g.heading)}</h2>
@@ -706,6 +816,7 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/harbor-now/harbor-graphics.css" />
   </head>
   <body class="hn">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -793,6 +904,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   if (!pages) throw new Error('buildHarbor needs the site pages for the shared menu');
   checkCanon();
   checkGuide();
+  checkGraphics();
   const glossary = await loadGlossary();
   checkKey(glossary);
   const editions = await loadEditions(root);
@@ -812,6 +924,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   await writeFile(path.join(out, 'fresh.js'), buildFreshScript(cal), 'utf8');
+  await copyHarborGraphics(out);
 
   const newestFirst = [...editions].reverse();
   const archive = newestFirst

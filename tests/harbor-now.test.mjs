@@ -541,3 +541,62 @@ test('harbor guide: the index carries the reading guide, six habits, no advice, 
     assert.equal(load(`harbor-now/${d}/index.html`)('[data-harbor-guide]').length, 0, `${d}: guide only on the index`);
   }
 });
+
+/* ---------- Harbor page graphics (2026-12-01) ---------- */
+
+test('harbor graphics: weather, range meter and week strip sit in their sections, with sizes, lazy-load and copied files', async () => {
+  const { HARBOR_GRAPHICS, graphicsText, checkGraphics } = await import('../src/harbor.mjs');
+  assert.deepEqual(adviceHits(graphicsText()), []);
+  assert.doesNotThrow(() => checkGraphics());
+  assert.doesNotMatch(graphicsText(), /sample|demo|\bbeta\b|tastytrade|futures|\bIB\b|Vercel|Redis/i);
+
+  const expected = {
+    weather: { page: 'key', anchor: 'harbor-weather', file: 'harbor-weather', width: '1080', height: '720' },
+    range: { page: 'guide', anchor: 'range-meter', file: 'range-meter', width: '1080', height: '860' },
+    week: { page: 'guide', anchor: 'week-strip', file: 'week-strip', width: '1080', height: '680' },
+  };
+  assert.deepEqual(Object.keys(HARBOR_GRAPHICS).sort(), Object.keys(expected).sort());
+
+  const $index = load('harbor-now/index.html');
+  assert.equal($index('link[href="/harbor-now/harbor-graphics.css"]').length, 1, 'index loads the graphics stylesheet');
+
+  for (const [id, want] of Object.entries(expected)) {
+    const g = HARBOR_GRAPHICS[id];
+    assert.equal(g.anchor, want.anchor);
+    assert.equal(g.file, want.file);
+    const fig = $index(`#${want.anchor}`);
+    assert.equal(fig.length, 1, `index has #${want.anchor}`);
+    assert.equal(fig.is('figure'), true);
+    const img = fig.find('img');
+    assert.equal(img.attr('src'), `/harbor-now/graphics/${want.file}.png`);
+    assert.equal(img.attr('width'), want.width);
+    assert.equal(img.attr('height'), want.height);
+    assert.equal(img.attr('loading'), 'lazy');
+    assert.equal(img.attr('decoding'), 'async');
+    assert.ok((img.attr('alt') || '').length > 40, `${id} has a descriptive alt`);
+    assert.doesNotMatch(img.attr('alt'), /sample|demo|\bbeta\b/i);
+    assert.equal(fig.find('source[type="image/webp"]').attr('srcset'), `/harbor-now/graphics/${want.file}.webp`);
+    assert.match(norm(fig.find('figcaption').text()), /example/i);
+    const parent = want.page === 'key' ? fig.closest('[data-harbor-key]') : fig.closest('[data-harbor-guide]');
+    assert.equal(parent.length, 1, `${id} sits in the ${want.page} section`);
+    for (const ext of ['png', 'webp']) {
+      const built = path.join(root, 'harbor-now', 'graphics', `${want.file}.${ext}`);
+      const src = path.join(root, 'assets', 'img', 'harbor', `${want.file}.${ext}`);
+      assert.ok(existsSync(src), `missing source ${src}`);
+      assert.ok(existsSync(built), `missing built ${built}`);
+    }
+  }
+
+  assert.ok(existsSync(path.join(root, 'harbor-now', 'harbor-graphics.css')));
+  assert.ok(existsSync(path.join(root, 'assets', 'css', 'harbor-graphics.css')));
+
+  // Weather belongs on every Harbor page (the reading key). Range and week
+  // belong only on the index (the "how to use" guide).
+  for (const d of dates) {
+    const $ = load(`harbor-now/${d}/index.html`);
+    assert.equal($('#harbor-weather').length, 1, `${d} has the weather graphic`);
+    assert.equal($('#range-meter').length, 0, `${d} has no range meter`);
+    assert.equal($('#week-strip').length, 0, `${d} has no week strip`);
+    assert.equal($('link[href="/harbor-now/harbor-graphics.css"]').length, 1, `${d} loads the graphics stylesheet`);
+  }
+});
