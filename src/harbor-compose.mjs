@@ -84,7 +84,7 @@ export function analyze(series, date) {
     colour = a8 && a21 && a50 ? 'green' : !a8 && a21 && a50 ? 'amber' : !a21 && a50 ? 'yellow' : !a50 && (a21 || a8) ? 'orange' : 'red';
   }
   const back = c.length > RS_LOOKBACK ? c[c.length - 1 - RS_LOOKBACK] : null;
-  return { p: (last / prev - 1) * 100, rising, colour, ret: back ? (last / back - 1) * 100 : null };
+  return { p: (last / prev - 1) * 100, rising, colour, ret: back ? (last / back - 1) * 100 : null, aboveLong: e50 != null ? last >= e50 : null };
 }
 
 const dir = (p) => (p >= FLAT ? 1 : p <= -FLAT ? -1 : 0);
@@ -317,6 +317,298 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
       hot_sector: hot.etf,
       sector_rank: ranked.map((x) => x.etf),
       legs: { tide: leg1, hot_sector: leg2, names: leg3 },
+    },
+  };
+}
+
+
+/* ---------- midday update and 4:30 wrap-up (words only, no prices, no periods) ---------- */
+
+export const MIDDAY_SCHEMA = 'rosie-midday-v1';
+export const WRAPUP_SCHEMA = 'rosie-wrapup-v1';
+
+function glossaryImg(glossary) {
+  const gl = Object.fromEntries((glossary?.entries || []).map((e) => [e.id, e]));
+  for (const id of ['tide', 'trend_line', 'weather', 'hot_sector', 'crosscurrent', 'line_up']) {
+    if (!gl[id]) throw new Error(`data/harbor-glossary.json has no "${id}" entry`);
+  }
+  const used = new Set();
+  const img = (id, text = gl[id].image, bracket = gl[id].inline) => {
+    if (used.has(id)) return text;
+    used.add(id);
+    return `${text} (${bracket})`;
+  };
+  return { gl, img };
+}
+
+/** Where last sits in [low, high]: top, mid, or bottom. */
+export function rangeSeat(last, high, low) {
+  if (![last, high, low].every(Number.isFinite)) return null;
+  if (high <= low) return 'mid';
+  const pos = (last - low) / (high - low);
+  if (pos >= 2 / 3) return 'top';
+  if (pos <= 1 / 3) return 'bottom';
+  return 'mid';
+}
+
+/** Short seat words: "near the top", "mid-range", "near the bottom". */
+export function rangeShort(seat) {
+  if (seat === 'top') return 'near the top';
+  if (seat === 'bottom') return 'near the bottom';
+  return 'mid-range';
+}
+
+export function skyWord(vp) {
+  return vp >= 3 ? 'turned stormy' : vp >= 0.5 ? 'turned choppy' : vp <= -3 ? 'turned much calmer' : vp <= -0.5 ? 'turned calmer' : 'stayed steady';
+}
+
+export function skyAdj(vp) {
+  return vp >= 3 ? 'stormy' : vp >= 0.5 ? 'choppy' : vp <= -3 ? 'much calmer' : vp <= -0.5 ? 'calmer' : 'steady';
+}
+
+const rowBar = (x) => (Array.isArray(x) ? { d: x[0], c: x[1] } : { ...x });
+
+/** Overlay session lasts onto daily history so analyze() can read the session so far. */
+export function withSessionLast(series, date, session = {}) {
+  const out = { ...series };
+  for (const [sym, bar] of Object.entries(session)) {
+    if (!bar || !Number.isFinite(bar.c)) continue;
+    const prior = closesUpTo(series[sym], date).filter((r) => r.d !== date);
+    out[sym] = [...prior, { d: date, c: bar.c, o: bar.o, h: bar.h, l: bar.l }];
+  }
+  return out;
+}
+
+/** Today's open/high/low/last for a symbol, from the session map or the daily row. */
+export function barFor(series, date, session, symbol) {
+  const s = session?.[symbol];
+  if (s && Number.isFinite(s.c)) return s;
+  const rows = (series?.[symbol] || []).map(rowBar).filter((r) => r.d === date);
+  return rows.at(-1) || null;
+}
+
+export function sessionFromSeries(series, date, symbols) {
+  const session = {};
+  const missing = [];
+  for (const s of symbols) {
+    const bar = barFor(series, date, null, s);
+    if (bar && Number.isFinite(bar.c) && Number.isFinite(bar.o) && Number.isFinite(bar.h) && Number.isFinite(bar.l)) {
+      session[s] = { o: bar.o, h: bar.h, l: bar.l, c: bar.c };
+    } else missing.push(s);
+  }
+  return { session, missing };
+}
+
+export function lightsRead({ date, series, config, sectors, session }) {
+  const use = session ? withSessionLast(series, date, session) : series;
+  const funds = config.index_funds.map((f) => ({ ...f, a: analyze(use[f.symbol], date) }));
+  const missingFunds = funds.filter((f) => !f.a).map((f) => f.symbol);
+  if (missingFunds.length) throw new Error(`missing closes for index funds: ${missingFunds.join(', ')}`);
+  const vix = analyze(use['^VIX'], date);
+  if (!vix) throw new Error('missing VIX closes');
+  const spy = funds.find((f) => f.symbol === 'SPY').a;
+  const ranked = rankSectors(use, date, config);
+  if (ranked.length < config.sector_funds.length - 2) {
+    throw new Error(`sector funds missing: only ${ranked.length} of ${config.sector_funds.length}`);
+  }
+  const hot = ranked[0];
+  const cool = ranked.at(-1);
+  const risingFunds = funds.filter((f) => f.a.rising);
+  const tide =
+    risingFunds.length === funds.length ? 'rising' : spy.rising && risingFunds.length >= 2 ? 'mixed' : risingFunds.length === 0 ? 'falling' : 'mixed';
+  const leg1 = tide === 'rising' ? 'yes' : tide === 'mixed' && spy.rising ? 'partly' : 'no';
+  const leg2 = hot.a.rising && leg1 !== 'no' ? 'yes' : 'no';
+  const divergence = hot.a.rising && leg1 === 'no';
+  const cands = sectorCandidates(hot.etf, sectors, config)
+    .map((s) => ({ s, a: analyze(use[s], date) }))
+    .filter((x) => x.a && x.a.rising)
+    .map((x) => ({ ...x, sc: score(x.a, spy) }))
+    .filter((x) => x.sc > 0);
+  const w1set = new Set(config.watchlist_i.symbols);
+  const byScore = (x, y) => y.sc - x.sc || x.s.localeCompare(y.s);
+  const fromW1 = cands.filter((x) => w1set.has(x.s)).sort(byScore);
+  const others = cands.filter((x) => !w1set.has(x.s)).sort(byScore);
+  const top = [...fromW1, ...others].slice(0, TOP_NAMES);
+  const leg3 = top.length && leg2 === 'yes' ? 'yes' : 'no';
+  const hotName = sectors?.sectors?.[hot.etf]?.name || hot.etf;
+  const coolName = sectors?.sectors?.[cool.etf]?.name || cool.etf;
+  const legsYes = [leg1, leg2, leg3].filter((l) => l === 'yes').length;
+  return { funds, vix, spy, ranked, hot, cool, hotName, coolName, risingFunds, tide, leg1, leg2, leg3, legsYes, divergence, top, use };
+}
+
+function lightsWord(n) {
+  return n === 3 ? 'all three' : n === 0 ? 'none of the three' : `${['none', 'one', 'two'][n]} of three`;
+}
+
+function fundRangeLine(funds, series, date, session, label) {
+  const parts = funds.map((f) => {
+    const bar = barFor(series, date, session, f.symbol);
+    if (!bar || !Number.isFinite(bar.h) || !Number.isFinite(bar.l) || !Number.isFinite(bar.c)) {
+      throw new Error(`missing range for ${f.symbol}`);
+    }
+    return `${f.symbol} ${rangeShort(rangeSeat(bar.c, bar.h, bar.l))}`;
+  });
+  return `${label}: ${parts.join(', ')}`;
+}
+
+/**
+ * Four-line midday section: tide, weather, lights with the hot sector, and the four funds' ranges.
+ * Words only: no prices, no periods, no "what to watch" line.
+ */
+export function composeMidday({ date, series, session, config, sectors, glossary, source = '' }) {
+  const { gl, img } = glossaryImg(glossary);
+  const read = lightsRead({ date, series, config, sectors, session });
+  const { funds, tide, risingFunds, hot, hotName, leg1, legsYes, divergence } = read;
+
+  const tideLine = {
+    rising: () => `${img('tide', 'Tide')}: rising so far, all four index funds above rising ${img('trend_line', 'trend lines')}`,
+    mixed: () => `${img('tide', 'Tide')}: mixed so far, only ${listWords(risingFunds.map((f) => f.symbol)) || 'none'} above rising ${img('trend_line', 'trend lines')}`,
+    falling: () => `${img('tide', 'Tide')}: going out so far, none of the four index funds above a rising ${img('trend_line', 'trend line')}`,
+  }[tide]();
+
+  const vixBar = barFor(series, date, session, '^VIX');
+  if (!vixBar || !Number.isFinite(vixBar.o) || !Number.isFinite(vixBar.c) || vixBar.o <= 0) {
+    throw new Error('missing VIX open and last for the midday weather');
+  }
+  const vp = (vixBar.c / vixBar.o - 1) * 100;
+  const weatherLine = `${cap(img('weather'))} ${skyWord(vp)} from the open`;
+
+  const verdict =
+    legsYes === 3 ? 'all three of my lights so far' : `${['none', 'one', 'two', 'all three'][legsYes]} of my three lights so far`;
+  let sectorBit;
+  if (divergence) {
+    sectorBit = `${img('hot_sector')} ${hotName}, rising while the tide goes out, ${img('crosscurrent')}`;
+  } else if (hot.a.rising) {
+    sectorBit = `${img('hot_sector')} ${hotName}, rising with the tide`;
+  } else {
+    sectorBit = `${img('hot_sector')} ${hotName}, not above a rising trend line`;
+  }
+  const lightsLine = `Line-up: ${verdict} (lining up: ${gl.line_up.inline}), with ${sectorBit}`;
+
+  const rangeLine = fundRangeLine(funds, series, date, session, 'Morning range');
+
+  return {
+    schema: MIDDAY_SCHEMA,
+    data_level: 'words',
+    heading: 'Update, 12:30 PM ET',
+    tide: tideLine,
+    weather: weatherLine,
+    lights: lightsLine,
+    range: rangeLine,
+    _sources: {
+      generator: 'scripts/harbor-daily.mjs --midday (src/harbor-compose.mjs)',
+      data: source,
+      hot_sector: hot.etf,
+      hot_sector_name: hotName,
+      sector_rank: read.ranked.map((x) => x.etf),
+      legs: { tide: read.leg1, hot_sector: read.leg2, names: read.leg3 },
+      legs_yes: legsYes,
+      tide,
+      sky: skyAdj(vp),
+      vix_from_open: vp,
+    },
+  };
+}
+
+/** Plain-text operator email from a midday edition. Built only; never sent here. */
+export function middayEmailText(raw) {
+  return [
+    'Subject: Harbor Now, 12:30 update',
+    '',
+    'From Rosie',
+    '',
+    raw.heading || 'Update, 12:30 PM ET',
+    '',
+    raw.tide,
+    raw.weather,
+    raw.lights,
+    raw.range,
+    '',
+  ].join('\n');
+}
+
+/**
+ * Three-line close wrap-up: tide versus midday, weather and lights, then the day's ranges.
+ * Words only. When the midday file is missing, the lines describe the close alone.
+ */
+export function composeWrapup({ date, series, session, config, sectors, glossary, midday = null, source = '' }) {
+  const { img } = glossaryImg(glossary);
+  const read = lightsRead({ date, series, config, sectors, session });
+  const { funds, tide, risingFunds, hotName, legsYes } = read;
+  const mid = midday?._sources || null;
+
+  const rising = listWords(risingFunds.map((f) => f.symbol)) || 'none';
+  const notRising = listWords(funds.filter((f) => !f.a.rising).map((f) => f.symbol));
+  const tideDetail =
+    tide === 'rising'
+      ? 'all four index funds finished above rising trend lines'
+      : tide === 'falling'
+        ? 'none of the four index funds finished above a rising trend line'
+        : `${rising} finished above rising trend lines, ${notRising} did not`;
+  const tideNow = tide === 'falling' ? 'going out' : tide;
+  let tideLine;
+  if (!mid) {
+    tideLine = `${cap(img('tide'))} was ${tideNow} at the close: ${tideDetail}`;
+  } else if (mid.tide === tide) {
+    tideLine = `${cap(img('tide'))} was still ${tideNow} at the close, same as at midday: ${tideDetail}`;
+  } else {
+    const was = mid.tide === 'falling' ? 'a tide going out' : `a ${mid.tide} tide`;
+    tideLine = `${cap(img('tide'))} was ${tideNow} at the close, after ${was}: ${tideDetail}`;
+  }
+
+  const vixBar = barFor(series, date, session, '^VIX');
+  if (!vixBar || !Number.isFinite(vixBar.c)) throw new Error('missing VIX close for the wrap-up');
+  let weatherBit;
+  if (!mid || mid.vix_from_open == null || !Number.isFinite(vixBar.o) || vixBar.o <= 0) {
+    weatherBit = `${img('weather')} ${skyWord(read.vix.p)}`;
+  } else {
+    const midLast = vixBar.o * (1 + mid.vix_from_open / 100);
+    const vp = midLast > 0 ? (vixBar.c / midLast - 1) * 100 : read.vix.p;
+    if (skyAdj(vp) === mid.sky) {
+      weatherBit = `${img('weather')} was still ${mid.sky} at the close, as at midday`;
+    } else {
+      weatherBit = `${img('weather')} ${skyWord(vp)} into the close, after a ${mid.sky} midday`;
+    }
+  }
+
+  const nowLights = lightsWord(legsYes);
+  let lightsBit;
+  if (!mid) {
+    lightsBit = `the lights were ${nowLights}, with ${hotName} the leading sector`;
+  } else {
+    const midLights = lightsWord(mid.legs_yes);
+    const sameLights = mid.legs_yes === legsYes;
+    const sameHot = mid.hot_sector_name === hotName;
+    if (sameLights && sameHot) {
+      lightsBit = `the lights were still ${nowLights}, with ${hotName} still the leading sector`;
+    } else if (sameLights) {
+      lightsBit = `the lights were still ${nowLights}, with ${hotName} the leading sector after ${mid.hot_sector_name} at midday`;
+    } else if (sameHot) {
+      lightsBit = `the lights were ${nowLights} at the close, after ${midLights} at midday, with ${hotName} still the leading sector`;
+    } else {
+      lightsBit = `the lights were ${nowLights} at the close, after ${midLights} at midday, with ${hotName} the leading sector after ${mid.hot_sector_name}`;
+    }
+  }
+
+  const comboLine = `${cap(weatherBit)}, and ${lightsBit}`;
+  const rangeLine = fundRangeLine(funds, series, date, session, 'Full-day range');
+
+  return {
+    schema: WRAPUP_SCHEMA,
+    data_level: 'words',
+    heading: 'Wrap-up, 4:30 PM ET',
+    tide: tideLine,
+    weather_lights: comboLine,
+    range: rangeLine,
+    _sources: {
+      generator: 'scripts/harbor-daily.mjs (wrap-up, src/harbor-compose.mjs)',
+      data: source,
+      hot_sector: read.hot.etf,
+      hot_sector_name: hotName,
+      legs: { tide: read.leg1, hot_sector: read.leg2, names: read.leg3 },
+      legs_yes: legsYes,
+      tide,
+      compared_to_midday: Boolean(mid),
     },
   };
 }

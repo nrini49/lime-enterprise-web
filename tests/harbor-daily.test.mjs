@@ -5,16 +5,16 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, mkdirSync, cpSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, cpSync, writeFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
-import { compose, analyze, shareWord, moveWord, roughPct, SCHEMA } from '../src/harbor-compose.mjs';
+import { compose, composeMidday, composeWrapup, middayEmailText, analyze, shareWord, moveWord, roughPct, rangeSeat, rangeShort, SCHEMA, MIDDAY_SCHEMA, WRAPUP_SCHEMA } from '../src/harbor-compose.mjs';
 import { isTradingDay, prevTradingDay, expectedEditionDate, tradingDaysLate } from '../src/harbor-calendar.mjs';
-import { publicEdition, buildHarbor, buildFreshScript, checkKey, DROPPED_FIELDS, VOICE_DIR } from '../src/harbor.mjs';
+import { publicEdition, publicMidday, publicWrapup, buildHarbor, buildFreshScript, checkKey, DROPPED_FIELDS, VOICE_DIR } from '../src/harbor.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), 'utf8'));
@@ -352,4 +352,264 @@ test('daily: the title, the verdict bullet and the three lights always agree', (
     const named = /^Top names inside: (?!none)/.test(raw.lead[3]);
     if (/no name in it/.test(raw.title)) assert.ok(!named, `seed ${seed}: title says no name but bullet names some`);
   }
+});
+
+
+/* ---------- midday update and 4:30 wrap-up ---------- */
+
+/** Add open/high/low on the session day so range and weather can be read in words. */
+function withSessionBars(series, date, { vixFromOpen = 0, seats = {} } = {}) {
+  const out = {};
+  for (const [s, rows] of Object.entries(series)) {
+    out[s] = rows.map((r) => {
+      if (r.d !== date) return { ...r };
+      const c = r.c;
+      const want = seats[s];
+      let o = c, h = c * 1.012, l = c * 0.988;
+      if (want === 'top') {
+        l = c * 0.985;
+        h = c * 1.002;
+        o = l * 1.002;
+      } else if (want === 'bottom') {
+        h = c * 1.015;
+        l = c * 0.998;
+        o = h * 0.998;
+      }
+      if (s === '^VIX') o = vixFromOpen === 0 ? c : c / (1 + vixFromOpen / 100);
+      return { ...r, o, h, l };
+    });
+  }
+  return out;
+}
+
+const sessionSeats = { SPY: 'top', QQQ: 'bottom', DIA: 'mid', IWM: 'top' };
+const makeMidday = (series, opts = {}) => {
+  const dated = withSessionBars(series, DATE, { vixFromOpen: 2, seats: sessionSeats, ...opts });
+  return { dated, raw: composeMidday({ date: DATE, series: dated, session: null, config, sectors, glossary, source: 'test' }) };
+};
+const middayText = (raw) => [raw.tide, raw.weather, raw.lights, raw.range].join('\n');
+const wrapupText = (raw) => [raw.tide, raw.weather_lights, raw.range].join('\n');
+const noPeriodsOrPrices = (s) => {
+  assert.doesNotMatch(s, /\d/, `digits in words-only line: ${s}`);
+  assert.doesNotMatch(s, /50-day|50-session|\b\d+-day\b|\b\d+-session\b|period/i, s);
+};
+
+test('midday: four short lines, words only, no watch-ahead line, and the voice gates pass', () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const { raw } = makeMidday(syntheticSeries(seed, { vol: seed % 5 === 0 ? 0.2 : 1.8 }));
+    assert.equal(raw.schema, MIDDAY_SCHEMA);
+    assert.equal(raw.data_level, 'words');
+    const lines = [raw.tide, raw.weather, raw.lights, raw.range];
+    assert.equal(lines.length, 4);
+    assert.ok(!('next' in raw) && !('spy_trend' in raw));
+    const text = middayText(raw);
+    noPeriodsOrPrices(text);
+    assert.doesNotMatch(text, /\b(watch|waiting|should|must|you|your|profit|forecast|predict)\b/i);
+    publicMidday(DATE, raw); // throws if advice or "we"
+    assert.match(raw.tide, /^Tide \(index trend\): /);
+    assert.match(raw.weather, /^The weather \(calm or stormy, per VIX\) /);
+    assert.match(raw.lights, /^Line-up: .+, with /);
+    assert.match(raw.range, /^Morning range: SPY .+, QQQ .+, DIA .+, IWM /);
+    assert.match(raw.range, /near the top|mid-range|near the bottom/);
+  }
+});
+
+test('midday: range seats and weather versus the open are described in words', () => {
+  const series = syntheticSeries(11, { vol: 0.3, drift: (s) => (s === '^VIX' ? -0.5 : 0.4) });
+  const { raw } = makeMidday(series, { vixFromOpen: 2, seats: sessionSeats });
+  assert.match(raw.range, /SPY near the top/);
+  assert.match(raw.range, /QQQ near the bottom/);
+  assert.match(raw.range, /DIA mid-range/);
+  assert.match(raw.range, /IWM near the top/);
+  assert.match(raw.weather, /turned choppy from the open/);
+  const calm = makeMidday(series, { vixFromOpen: -2, seats: sessionSeats }).raw;
+  assert.match(calm.weather, /turned calmer from the open/);
+  assert.equal(rangeShort(rangeSeat(10, 10, 9)), 'near the top');
+  assert.equal(rangeShort(rangeSeat(9, 10, 9)), 'near the bottom');
+  assert.equal(rangeShort(rangeSeat(9.5, 10, 9)), 'mid-range');
+});
+
+test('midday: the operator email is the same four lines and is not a send step', () => {
+  const { raw } = makeMidday(syntheticSeries(11, { vol: 0.3 }));
+  const email = middayEmailText(raw);
+  assert.match(email, /^Subject: Harbor Now, 12:30 update/m);
+  assert.match(email, /^From Rosie/m);
+  assert.match(email, /Update, 12:30 PM ET/);
+  for (const line of [raw.tide, raw.weather, raw.lights, raw.range]) assert.ok(email.includes(line));
+  assert.doesNotMatch(email, /\b(send|sent|mail to)\b/i);
+  noPeriodsOrPrices([raw.tide, raw.weather, raw.lights, raw.range].join('\n'));
+});
+
+test('wrap-up: three lines, words only, compares with midday when present', () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const series = withSessionBars(syntheticSeries(seed, { vol: seed % 4 ? 1.8 : 0.3 }), DATE, {
+      vixFromOpen: seed % 2 ? 2 : -2,
+      seats: sessionSeats,
+    });
+    const midday = composeMidday({ date: DATE, series, config, sectors, glossary, source: 'test' });
+    const wrap = composeWrapup({ date: DATE, series, config, sectors, glossary, midday, source: 'test' });
+    assert.equal(wrap.schema, WRAPUP_SCHEMA);
+    const lines = [wrap.tide, wrap.weather_lights, wrap.range];
+    assert.equal(lines.length, 3);
+    const text = wrapupText(wrap);
+    noPeriodsOrPrices(text);
+    assert.doesNotMatch(text, /\b(watch|should|must|you|your|profit|forecast|predict)\b/i);
+    publicWrapup(DATE, wrap);
+    assert.match(wrap.tide, /at the close/);
+    assert.match(wrap.weather_lights, /leading sector/);
+    assert.match(wrap.range, /^Full-day range: SPY .+, QQQ .+, DIA .+, IWM /);
+    assert.equal(wrap._sources.compared_to_midday, true);
+  }
+});
+
+test('wrap-up: without a midday file the three lines still describe the close, and still pass the gates', () => {
+  const series = withSessionBars(syntheticSeries(11, { vol: 0.3 }), DATE, { vixFromOpen: -1, seats: sessionSeats });
+  const wrap = composeWrapup({ date: DATE, series, config, sectors, glossary, midday: null, source: 'test' });
+  assert.equal([wrap.tide, wrap.weather_lights, wrap.range].length, 3);
+  assert.doesNotMatch(wrapupText(wrap), /midday/);
+  noPeriodsOrPrices(wrapupText(wrap));
+  publicWrapup(DATE, wrap);
+  assert.equal(wrap._sources.compared_to_midday, false);
+});
+
+test('render: the dated page and the index keep the 12:30 section and add the 4:30 wrap-up; no account P/L', async () => {
+  const { canonical, pages } = readJson('data/homepage.json');
+  const tmp = mkdtempSync(path.join(tmpdir(), 'harbor-midday-'));
+  mkdirSync(path.join(tmp, 'data', 'harbor'), { recursive: true });
+  cpSync(path.join(root, 'data', 'harbor'), path.join(tmp, 'data', 'harbor'), { recursive: true });
+  cpSync(path.join(root, VOICE_DIR), path.join(tmp, VOICE_DIR), { recursive: true });
+  const series = withSessionBars(syntheticSeries(11, { vol: 0.3 }), DATE, { vixFromOpen: 2, seats: sessionSeats });
+  const mid = composeMidday({ date: DATE, series, config, sectors, glossary, source: 'test' });
+  const wrap = composeWrapup({ date: DATE, series, config, sectors, glossary, midday: mid, source: 'test' });
+  writeFileSync(path.join(tmp, 'data', 'harbor', `${DATE}.midday.json`), JSON.stringify(mid));
+  writeFileSync(path.join(tmp, 'data', 'harbor', `${DATE}.wrapup.json`), JSON.stringify(wrap));
+  await buildHarbor(tmp, canonical, { pages });
+  for (const rel of [`harbor-now/${DATE}/index.html`]) {
+    const $ = cheerio.load(readFileSync(path.join(tmp, rel), 'utf8'));
+    const midEl = $('[data-harbor-midday]');
+    const wrapEl = $('[data-harbor-wrapup]');
+    assert.equal(midEl.length, 1, `${rel}: midday section`);
+    assert.equal(wrapEl.length, 1, `${rel}: wrap-up section`);
+    assert.equal(midEl.find('li').length, 4, `${rel}: four midday lines`);
+    assert.equal(wrapEl.children('p').length, 3, `${rel}: three wrap-up lines`);
+    assert.match(midEl.find('.label').text(), /Update, 12:30 PM ET/);
+    assert.match(wrapEl.find('.label').text(), /Wrap-up, 4:30 PM ET/);
+    const text = midEl.text() + wrapEl.text();
+    assert.doesNotMatch(text, /\d{1,3}\.\d/);
+    assert.doesNotMatch(text, /50-day|50-session|P\/L|profit|account/i);
+    assert.ok(midEl.index() < wrapEl.index(), `${rel}: midday precedes wrap-up`);
+  }
+  const latestClose = readdirSync(path.join(tmp, 'data', 'harbor'))
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.data\.json$/.test(f))
+    .map((f) => f.slice(0, 10))
+    .sort()
+    .at(-1);
+  writeFileSync(path.join(tmp, 'data', 'harbor', `${latestClose}.midday.json`), JSON.stringify(mid));
+  writeFileSync(path.join(tmp, 'data', 'harbor', `${latestClose}.wrapup.json`), JSON.stringify(wrap));
+  await buildHarbor(tmp, canonical, { pages });
+  const $i = cheerio.load(readFileSync(path.join(tmp, 'harbor-now', 'index.html'), 'utf8'));
+  assert.equal($i('[data-harbor-midday]').length, 1, 'index shows the midday section on the latest close');
+  assert.equal($i('[data-harbor-wrapup]').length, 1, 'index shows the wrap-up on the latest close');
+  assert.equal($i('[data-harbor-fresh]').attr('data-latest'), latestClose);
+});
+
+test('render: a midday-only date gets its own page and appears on the index, while freshness keys off the close', async () => {
+  const { canonical, pages } = readJson('data/homepage.json');
+  const tmp = mkdtempSync(path.join(tmpdir(), 'harbor-midday-only-'));
+  mkdirSync(path.join(tmp, 'data', 'harbor'), { recursive: true });
+  cpSync(path.join(root, 'data', 'harbor'), path.join(tmp, 'data', 'harbor'), { recursive: true });
+  cpSync(path.join(root, VOICE_DIR), path.join(tmp, VOICE_DIR), { recursive: true });
+  const next = '2026-11-30';
+  const series = withSessionBars(syntheticSeries(11, { vol: 0.3 }), DATE, { vixFromOpen: 1, seats: sessionSeats });
+  // Re-stamp the last bar onto 2026-11-30 for a later midday-only day.
+  const shifted = {};
+  for (const [s, rows] of Object.entries(series)) {
+    shifted[s] = rows.map((r) => (r.d === DATE ? { ...r, d: next } : r));
+  }
+  const mid = composeMidday({ date: next, series: shifted, config, sectors, glossary, source: 'test' });
+  writeFileSync(path.join(tmp, 'data', 'harbor', `${next}.midday.json`), JSON.stringify(mid));
+  await buildHarbor(tmp, canonical, { pages });
+  const page = path.join(tmp, 'harbor-now', next, 'index.html');
+  assert.ok(existsSyncFile(page), 'midday-only dated page');
+  const $p = cheerio.load(readFileSync(page, 'utf8'));
+  assert.equal($p('[data-harbor-midday]').length, 1);
+  assert.equal($p('[data-harbor-wrapup]').length, 0);
+  assert.equal($p('[data-harbor-table]').length, 0, 'no close table before the close edition');
+  assert.equal($p('[data-harbor-fresh]').attr('data-latest'), '2026-11-27', 'freshness uses the latest close, not midday');
+  const $i = cheerio.load(readFileSync(path.join(tmp, 'harbor-now', 'index.html'), 'utf8'));
+  assert.ok($i('[data-harbor-midday]').text().includes('Tide') || $i('body').text().includes('12:30'));
+  assert.equal($i('[data-harbor-fresh]').attr('data-latest'), '2026-11-27');
+});
+
+test('publisher: --midday skips weekends and holidays, and skips scheduled runs before 12:15 PM ET', () => {
+  for (const [date, why] of [['2026-11-26', 'Thanksgiving'], ['2026-11-28', 'weekend']]) {
+    const r = spawnSync(process.execPath, [path.join(root, 'scripts', 'harbor-daily.mjs'), '--midday', `--date=${date}`, '--dry-run'], { encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' } });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, new RegExp(`skip: ${date} is not a trading day: .*${why}`));
+  }
+  const out = path.join(mkdtempSync(path.join(tmpdir(), 'harbor-midday-skip-')), 'github-output');
+  const r = spawnSync(
+    process.execPath,
+    [path.join(root, 'scripts', 'harbor-daily.mjs'), '--midday', '--scheduled', '--date=2026-11-30', '--dry-run'],
+    {
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        GITHUB_OUTPUT: out,
+        GITHUB_STEP_SUMMARY: '',
+        HARBOR_NOW_TODAY: '2026-11-30',
+        HARBOR_NOW_MINUTES: String(12 * 60),
+      },
+    },
+  );
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  assert.match(r.stdout, /skip: scheduled run before 12:15 PM ET/);
+  assert.match(readFileSync(out, 'utf8'), /status=skipped/);
+});
+
+test('publisher: a midday dry run writes the json and the email file, never a close edition', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'harbor-midday-pub-'));
+  const cache = path.join(dir, 'cache.json');
+  const series = withSessionBars(syntheticSeries(11, { vol: 0.3 }), DATE, { vixFromOpen: 2, seats: sessionSeats });
+  writeFileSync(cache, JSON.stringify({ source: 'test cache', series }));
+  const out = path.join(dir, `${DATE}.midday.json`);
+  const r = spawnSync(
+    process.execPath,
+    [path.join(root, 'scripts', 'harbor-daily.mjs'), '--midday', `--date=${DATE}`, '--dry-run', `--cache=${cache}`, `--out=${out}`],
+    { encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' } },
+  );
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  assert.match(r.stdout, /DRY RUN: wrote/);
+  const mid = JSON.parse(readFileSync(out, 'utf8'));
+  assert.equal(mid.schema, MIDDAY_SCHEMA);
+  const email = readFileSync(path.join(dir, `${DATE}.midday-email.txt`), 'utf8');
+  assert.match(email, /Subject: Harbor Now, 12:30 update/);
+  assert.ok(email.includes(mid.tide));
+  assert.equal(existsSyncFile(path.join(dir, `${DATE}.data.json`)), false);
+});
+
+function existsSyncFile(f) {
+  try {
+    readFileSync(f);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+test('workflow: weekday 12:30 PM ET crons, midday flag, dry run by default, no mail send, only harbor-now/ uploaded', () => {
+  const wf = readFileSync(path.join(root, '.github', 'workflows', 'harbor-midday.yml'), 'utf8');
+  assert.match(wf, /cron: '30 16 \* \* 1-5'/);
+  assert.match(wf, /cron: '30 17 \* \* 1-5'/);
+  assert.match(wf, /workflow_dispatch:/);
+  assert.match(wf, /dry_run:[\s\S]*?default: true/);
+  assert.match(wf, /vars\.HARBOR_DRY_RUN == 'false' && 'false' \|\| 'true'/);
+  assert.match(wf, /--midday/);
+  assert.doesNotMatch(wf, /sendmail|nodemailer|\bsmtp\b|mailgun|\bamazon ses\b/i);
+  assert.match(wf, /mirror --reverse --only-newer --verbose harbor-now /);
+  assert.doesNotMatch(wf, /--delete/);
+  assert.match(wf, /ftp:ssl-force true/);
+  assert.match(wf, /--env-password/);
+  assert.doesNotMatch(wf, /echo[^\n]*\$\{?\{?\s*(secrets\.|\w*PASSWORD)/);
+  for (const s of ['HARBOR_FTP_HOST', 'HARBOR_FTP_USER', 'HARBOR_FTP_PASSWORD']) assert.match(wf, new RegExp(`secrets\\.${s}\\b`));
 });

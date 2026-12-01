@@ -9,7 +9,7 @@
  *
  * Output:
  *   harbor-now/index.html          latest edition + archive list
- *   harbor-now/<date>/index.html   one page per edition
+ *   harbor-now/<date>/index.html   one page per edition (close, plus midday and wrap-up when present)
  */
 import { siteNav, brandLink, blogStrip, legalNav } from './site.mjs';
 import { readFile, writeFile, readdir, mkdir, rm } from 'node:fs/promises';
@@ -394,6 +394,33 @@ export function publicEdition(date, raw, voice = EMPTY_VOICE) {
   return ed;
 }
 
+/** Allowlisted 12:30 update. Four short lines, words only. */
+export function publicMidday(date, raw, voice = EMPTY_VOICE) {
+  const { speak, finish } = voiceFor(`${date} midday`, voice);
+  const ed = {
+    heading: 'Update, 12:30 PM ET',
+    tide: speak('midday tide', raw.tide),
+    weather: speak('midday weather', raw.weather),
+    lights: speak('midday lights', raw.lights),
+    range: speak('midday range', raw.range),
+  };
+  finish();
+  return ed;
+}
+
+/** Allowlisted 4:30 wrap-up. Three short lines, words only. */
+export function publicWrapup(date, raw, voice = EMPTY_VOICE) {
+  const { speak, finish } = voiceFor(`${date} wrap-up`, voice);
+  const ed = {
+    heading: 'Wrap-up, 4:30 PM ET',
+    tide: speak('wrap-up tide', raw.tide),
+    weather_lights: speak('wrap-up weather and lights', raw.weather_lights),
+    range: speak('wrap-up range', raw.range),
+  };
+  finish();
+  return ed;
+}
+
 /* ---------- dates ---------- */
 
 const asUtc = (iso) => new Date(`${iso}T00:00:00Z`);
@@ -533,6 +560,39 @@ function renderTable(ed) {
                 </tbody>
               </table>
             </div>`;
+}
+
+function renderMidday(md) {
+  if (!md) return '';
+  return `
+          <section class="panel hn-panel hn-update" data-harbor-midday>
+            <div class="panel__head">
+              <p class="label">${esc(md.heading)}</p>
+            </div>
+            <ul class="ticks hn-list">
+              <li>${esc(md.tide)}</li>
+              <li>${esc(md.weather)}</li>
+              <li>${esc(md.lights)}</li>
+              <li>${esc(md.range)}</li>
+            </ul>
+          </section>`;
+}
+
+function renderWrapup(w) {
+  if (!w) return '';
+  return `
+          <section class="panel hn-panel hn-wrapup" data-harbor-wrapup>
+            <div class="panel__head">
+              <p class="label">${esc(w.heading)}</p>
+            </div>
+            <p>${esc(w.tide)}</p>
+            <p>${esc(w.weather_lights)}</p>
+            <p>${esc(w.range)}</p>
+          </section>`;
+}
+
+function extrasFor(date, midByDate, wrapByDate) {
+  return renderMidday(midByDate[date]) + renderWrapup(wrapByDate[date]);
 }
 
 function renderEditionBody(ed, headingLevel = 'h1') {
@@ -708,6 +768,27 @@ export async function loadEditions(root) {
   return editions; // oldest first
 }
 
+async function loadSidecar(root, kind, project) {
+  const dir = path.join(root, 'data', 'harbor');
+  let names;
+  try {
+    names = await readdir(dir);
+  } catch (e) {
+    if (e.code === 'ENOENT') return {};
+    throw e;
+  }
+  const re = new RegExp(`^(\\d{4}-\\d{2}-\\d{2})\\.${kind}\\.json$`);
+  const out = {};
+  for (const f of names) {
+    const m = f.match(re);
+    if (!m) continue;
+    const date = m[1];
+    const raw = JSON.parse(await readFile(path.join(dir, f), 'utf8'));
+    out[date] = project(date, raw);
+  }
+  return out;
+}
+
 export async function buildHarbor(root, canonical, { pages, harborSections = '', blogPosts = [] } = {}) {
   if (!pages) throw new Error('buildHarbor needs the site pages for the shared menu');
   checkCanon();
@@ -716,7 +797,12 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   checkKey(glossary);
   const editions = await loadEditions(root);
   if (!editions.length) throw new Error('no Harbor Now editions in data/harbor/');
+  const midByDate = await loadSidecar(root, 'midday', publicMidday);
+  const wrapByDate = await loadSidecar(root, 'wrapup', publicWrapup);
   const latest = editions[editions.length - 1];
+  const middayOnly = Object.keys(midByDate)
+    .filter((d) => !editions.some((e) => e.date === d))
+    .sort();
   // The calm "resume soon" line shows until the daily publisher's first edition exists.
   const resume = !editions.some((e) => e.schema);
   // The NYSE calendar is part of the code (copied from Rosie), so it is read from this repo
@@ -743,8 +829,16 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
-          <p class="label hn-latest-label">Latest edition</p>
-          ${renderEditionBody(latest, 'h2')}
+          ${middayOnly
+            .filter((d) => d > latest.date)
+            .map(
+              (d) => `<p class="label hn-latest-label">Update, 12:30 PM ET · ${esc(prettyDate(d))}</p>
+          ${renderMidday(midByDate[d])}
+          <p class="anchor-row"><a class="btn btn--primary" href="/harbor-now/${d}/">Open the ${esc(prettyDate(d))} update</a></p>
+          `,
+            )
+            .join('')}<p class="label hn-latest-label">Latest edition</p>
+          ${renderEditionBody(latest, 'h2')}${extrasFor(latest.date, midByDate, wrapByDate)}
           <p class="anchor-row"><a class="btn btn--primary" href="/harbor-now/${latest.date}/">Open the ${esc(prettyDate(latest.date))} edition</a></p>
           ${renderKey(glossary)}
           ${renderGuide(canonical)}
@@ -785,7 +879,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
-          ${renderEditionBody(ed, 'h1')}
+          ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate)}
           ${renderKey(glossary)}
           <details class="hn-canon">
             <summary>Rosie Canon Rules (reference, unchanged day to day)</summary>
@@ -809,6 +903,34 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
       'utf8',
     );
   }
+  for (const date of middayOnly) {
+    const md = midByDate[date];
+    const body = `          <div class="hn-head">
+            <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
+            <p class="label voice-tag" data-voice-tag>From Rosie</p>
+            ${freshness(latest.date, resume)}
+          </div>
+          ${notice()}
+          ${renderMidday(md)}
+          ${renderKey(glossary)}
+          <p class="anchor-row hn-pager">
+            <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
+          </p>`;
+    await mkdir(path.join(out, date), { recursive: true });
+    await writeFile(
+      path.join(out, date, 'index.html'),
+      page({
+        title: `Harbor Now — ${prettyDate(date)} | Lime Signalworks`,
+        description: `Harbor Now midday update for ${longDate(date)}.`,
+        canonicalPath: `/harbor-now/${date}/`,
+        body,
+        canonical,
+        pages,
+      }),
+      'utf8',
+    );
+  }
+
   const now = harborCalendar.nyClock(new Date());
   const late = harborCalendar.tradingDaysLate(
     latest.date,

@@ -1,30 +1,44 @@
 #!/usr/bin/env node
 /**
- * Harbor Now daily publisher: writes one edition for one NYSE close.
+ * Harbor Now daily publisher: the after-close edition, plus a 12:30 midday update.
  *
  *   node scripts/harbor-daily.mjs [--date=YYYY-MM-DD] [--dry-run] [--scheduled]
  *                                 [--data-level=words|pct] [--force] [--out=FILE]
+ *                                 [--midday]
  *
- *   --date        the close to describe (default: today in New York)
- *   --dry-run     write the edition to dist/harbor-dry-run/ (or --out), never to
- *                 data/harbor/. Also on when HARBOR_DRY_RUN is not "false".
- *   --scheduled   a cron run: skip quietly before 5:15 PM New York time (the
- *                 workflow has one cron for EST and one for EDT). When the
- *                 edition already exists, leave the commentary and report
- *                 status "upload" so the later cron can still send newer files.
- *   --data-level  override data/harbor-config.json for this run.
+ *   --date        the session to describe (default: today in New York)
+ *   --midday      write the 12:30 update (YYYY-MM-DD.midday.json and the operator
+ *                 email text file). Without this flag, write the after-close edition
+ *                 and, when a midday file is present, the 4:30 wrap-up.
+ *   --dry-run     write to dist/harbor-dry-run/ (or --out), never to data/harbor/.
+ *                 Also on when HARBOR_DRY_RUN is not "false".
+ *   --scheduled   a cron run: skip quietly before 12:15 PM ET on --midday runs, or
+ *                 before 5:15 PM ET on close runs (each workflow has one cron for
+ *                 EST and one for EDT). When the close edition already exists, leave
+ *                 the commentary and report status "upload" so the later cron can
+ *                 still send newer files.
+ *   --data-level  override data/harbor-config.json for this run (close edition only;
+ *                 midday and wrap-up stay words-only).
  *
  * It skips (exit 0) on weekends and NYSE holidays (data/market-calendar.json),
  * fails (exit 1) when data is missing, and always runs the Harbor voice gates
- * (src/harbor.mjs publicEdition) on what it wrote. A plain-text preview goes to
- * stdout and, in GitHub Actions, to the job summary. Nothing is uploaded here.
+ * on what it wrote. A plain-text preview goes to stdout and, in GitHub Actions,
+ * to the job summary. Nothing is uploaded or emailed here.
  */
 import { readFile, writeFile, mkdir, appendFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compose, rankSectors, sectorCandidates } from '../src/harbor-compose.mjs';
+import {
+  compose,
+  composeMidday,
+  composeWrapup,
+  middayEmailText,
+  rankSectors,
+  sectorCandidates,
+  sessionFromSeries,
+} from '../src/harbor-compose.mjs';
 import { isTradingDay, nyClock, calendarWarning } from '../src/harbor-calendar.mjs';
-import { publicEdition, longDate, HARBOR_NOTICE } from '../src/harbor.mjs';
+import { publicEdition, publicMidday, publicWrapup, longDate, HARBOR_NOTICE } from '../src/harbor.mjs';
 import { fetchSeries, chooseProvider } from './harbor-data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,6 +57,20 @@ async function summary(text) {
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, text + '\n');
 }
 const exists = (p) => access(p).then(() => true, () => false);
+
+/** New York clock, overridable in the test suite via HARBOR_NOW_TODAY and HARBOR_NOW_MINUTES. */
+export function publisherClock() {
+  if (process.env.HARBOR_NOW_TODAY && process.env.HARBOR_NOW_MINUTES != null && process.env.HARBOR_NOW_MINUTES !== '') {
+    return { iso: process.env.HARBOR_NOW_TODAY, minutes: Number(process.env.HARBOR_NOW_MINUTES) };
+  }
+  return nyClock(new Date());
+}
+
+function dryDir(date) {
+  const custom = typeof args.out === 'string' ? path.resolve(args.out) : null;
+  if (custom) return path.dirname(custom);
+  return path.join(root, 'dist', 'harbor-dry-run');
+}
 
 /** Plain-text preview of what the page will show (after the voice gates). */
 export function previewText(date, raw) {
@@ -67,14 +95,37 @@ export function previewText(date, raw) {
   return lines.join('\n');
 }
 
+export function previewMidday(raw) {
+  const ed = publicMidday('preview', raw);
+  return [raw.heading || 'Update, 12:30 PM ET', ed.tide, ed.weather, ed.lights, ed.range].join('\n');
+}
+
+export function previewWrapup(raw) {
+  const ed = publicWrapup('preview', raw);
+  return [raw.heading || 'Wrap-up, 4:30 PM ET', ed.tide, ed.weather_lights, ed.range].join('\n');
+}
+
+async function loadJson(rel) {
+  return JSON.parse(await readFile(path.join(root, rel), 'utf8'));
+}
+
+async function writeJson(file, obj) {
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, JSON.stringify(obj, null, 2) + '\n', 'utf8');
+}
+
 async function main() {
-  const now = nyClock(new Date());
+  const now = publisherClock();
   const date = typeof args.date === 'string' ? args.date : now.iso;
   const dry = Boolean(args['dry-run']) || (process.env.HARBOR_DRY_RUN ?? 'true') !== 'false';
-  const cal = JSON.parse(await readFile(path.join(root, 'data', 'market-calendar.json'), 'utf8'));
-  const config = JSON.parse(await readFile(path.join(root, 'data', 'harbor-config.json'), 'utf8'));
+  const midday = Boolean(args.midday);
+  const cal = await loadJson('data/market-calendar.json');
+  const config = await loadJson('data/harbor-config.json');
   const dataLevel = typeof args['data-level'] === 'string' ? args['data-level'] : process.env.HARBOR_DATA_LEVEL || config.data_level;
-  const target = path.join(root, 'data', 'harbor', `${date}.data.json`);
+  const closeTarget = path.join(root, 'data', 'harbor', `${date}.data.json`);
+  const middayTarget = path.join(root, 'data', 'harbor', `${date}.midday.json`);
+  const wrapupTarget = path.join(root, 'data', 'harbor', `${date}.wrapup.json`);
+  const emailTarget = path.join(root, 'data', 'harbor', `${date}.midday-email.txt`);
 
   const warn = calendarWarning(date, cal);
   if (warn) console.warn(`warning: ${warn}`);
@@ -85,14 +136,21 @@ async function main() {
     await output({ status: 'skipped', date, reason: why });
     return;
   }
-  if (args.scheduled && date === now.iso && now.minutes < 17 * 60 + 15) {
-    console.log('skip: scheduled run before 5:15 PM New York time (the other cron covers today)');
-    await output({ status: 'skipped', date, reason: 'before 5:15 PM ET' });
+  const early = midday ? 12 * 60 + 15 : 17 * 60 + 15;
+  const earlyLabel = midday ? 'before 12:15 PM ET' : 'before 5:15 PM ET';
+  if (args.scheduled && date === now.iso && now.minutes < early) {
+    console.log(`skip: scheduled run ${earlyLabel} (the other cron covers today)`);
+    await output({ status: 'skipped', date, reason: earlyLabel });
     return;
   }
-  if (!dry && !args.force && (await exists(target))) {
+  if (!midday && !dry && !args.force && (await exists(closeTarget))) {
     console.log(`edition exists: data/harbor/${date}.data.json — commentary stays; newer Harbor files can still upload`);
     await output({ status: 'upload', date, reason: 'edition exists' });
+    return;
+  }
+  if (midday && !dry && !args.force && (await exists(middayTarget))) {
+    console.log(`midday edition exists: data/harbor/${date}.midday.json — commentary stays; newer Harbor files can still upload`);
+    await output({ status: 'upload', date, reason: 'midday edition exists' });
     return;
   }
 
@@ -106,7 +164,9 @@ async function main() {
       ...config.watchlist_ii.symbols,
     ]),
   ].filter((s) => !never.has(s));
-  const provider = chooseProvider(config.provider);
+  // Midday needs today's in-session bar (open, high, low, last). Tiingo end-of-day
+  // often does not have that bar yet, so midday always reads Yahoo.
+  const provider = midday ? 'yahoo' : chooseProvider(config.provider);
   // --cache=FILE (local testing only): reuse fetched closes instead of asking the provider again.
   const cacheFile = typeof args.cache === 'string' ? path.resolve(args.cache) : null;
   const cached = cacheFile && (await exists(cacheFile)) ? JSON.parse(await readFile(cacheFile, 'utf8')) : null;
@@ -137,17 +197,62 @@ async function main() {
   if (missing.length) console.warn(`note: no closes for ${missing.join(', ')}; left out of today's reads`);
   if (cacheFile && !cached) await writeFile(cacheFile, JSON.stringify({ source: first.source, series }), 'utf8');
 
-  const glossary = JSON.parse(await readFile(path.join(root, 'data', 'harbor-glossary.json'), 'utf8'));
+  const glossary = await loadJson('data/harbor-glossary.json');
+  const neededSession = [...config.index_funds.map((f) => f.symbol), '^VIX'];
+  const fromSeries = sessionFromSeries(series, date, neededSession);
+
+  if (midday) {
+    if (fromSeries.missing.length) {
+      throw new Error(`no ${date} open/high/low/last for ${fromSeries.missing.join(', ')} (needed for the midday range and weather)`);
+    }
+    const raw = composeMidday({ date, series, session: fromSeries.session, config, sectors, glossary, source: first.source });
+    const text = previewMidday(raw);
+    const email = middayEmailText(raw);
+    const outDir = dry ? dryDir(date) : path.join(root, 'data', 'harbor');
+    const out = dry && typeof args.out === 'string' ? path.resolve(args.out) : path.join(outDir, `${date}.midday.json`);
+    const emailOut = path.join(path.dirname(out), `${date}.midday-email.txt`);
+    await writeJson(out, raw);
+    await writeFile(emailOut, email.endsWith('\n') ? email : email + '\n', 'utf8');
+    console.log(`${dry ? 'DRY RUN: wrote' : 'wrote'} ${path.relative(root, out)} and ${path.relative(root, emailOut)} (${first.source})\n`);
+    console.log(text);
+    await summary(`### Harbor Now midday ${date}${dry ? ' (dry run, not published)' : ''}\n\n\`\`\`\n${text}\n\`\`\``);
+    await output({ status: dry ? 'dry-run' : 'written', date, file: path.relative(root, out) });
+    return;
+  }
+
   const raw = compose({ date, series, config, sectors, glossary, dataLevel, source: first.source });
   const text = previewText(date, raw); // throws HarborVoiceError if any line reads as advice
   const out = dry
     ? path.resolve(typeof args.out === 'string' ? args.out : path.join(root, 'dist', 'harbor-dry-run', `${date}.data.json`))
-    : target;
-  await mkdir(path.dirname(out), { recursive: true });
-  await writeFile(out, JSON.stringify(raw, null, 2) + '\n', 'utf8');
+    : closeTarget;
+  await writeJson(out, raw);
+
+  const middayFile = dry ? path.join(path.dirname(out), `${date}.midday.json`) : middayTarget;
+  const middayRaw = (await exists(middayFile)) ? JSON.parse(await readFile(middayFile, 'utf8')) : null;
+  let wrapNote = '';
+  if (fromSeries.missing.length && middayRaw) {
+    console.warn(`note: no full-day range for ${fromSeries.missing.join(', ')}; wrap-up skipped`);
+  } else if (!fromSeries.missing.length) {
+    const wrap = composeWrapup({
+      date,
+      series,
+      session: fromSeries.session,
+      config,
+      sectors,
+      glossary,
+      midday: middayRaw,
+      source: first.source,
+    });
+    const wrapOut = path.join(path.dirname(out), `${date}.wrapup.json`);
+    const wrapText = previewWrapup(wrap);
+    await writeJson(wrapOut, wrap);
+    wrapNote = `\n\n${wrapText}`;
+    console.log(`${dry ? 'DRY RUN: wrote' : 'wrote'} ${path.relative(root, wrapOut)}`);
+  }
+
   console.log(`${dry ? 'DRY RUN: wrote' : 'wrote'} ${path.relative(root, out)} (data level: ${dataLevel}, ${first.source})\n`);
-  console.log(text);
-  await summary(`### Harbor Now ${date}${dry ? ' (dry run, not published)' : ''}\n\n\`\`\`\n${text}\n\`\`\``);
+  console.log(text + wrapNote);
+  await summary(`### Harbor Now ${date}${dry ? ' (dry run, not published)' : ''}\n\n\`\`\`\n${text}${wrapNote}\n\`\`\``);
   await output({ status: dry ? 'dry-run' : 'written', date, file: path.relative(root, out) });
 }
 
