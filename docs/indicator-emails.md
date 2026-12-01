@@ -20,7 +20,7 @@ live at /terms/#indicators.
 
 Hello [buyer name],
 
-Thank you for joining the Sniper Pack.
+Thank you for joining Harbor Light.
 
 Your payment is in, and we’re adding the TradingView username you gave us — [TradingView username] — to all three invite-only scripts the same day: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.
 
@@ -32,7 +32,7 @@ These tools are built for stocks and ETFs. LIME Sniper checks the daily trend an
 
 If you chose monthly, you can cancel any time and you’ll keep access until the end of the period you’ve already paid. If you chose yearly, your twelve months start the day we add your access.
 
-If you later become a Rosie member, this same Sniper Pack is included with Rosie. Rosie trades by her own written rules, with a stop on every position.
+If you later become a Rosie member, Harbor Light is included with Rosie. Rosie trades by her own written rules, with a stop on every position.
 
 These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care. Cancel, refund, and related rules are at https://www.limesignalworks.com/terms/#indicators.
 
@@ -43,13 +43,13 @@ LIME Signalworks
 
 ## Gift claim email (to the recipient)
 
-**Subject:** Someone gave you a year of the Sniper Pack
+**Subject:** Someone gave you a year of Harbor Light
 
 Hello [recipient name],
 
 [If a gift note was added, place it here as a short quoted note, introduced by: A note from [giver name]:]
 
-Someone gave you a year of the Sniper Pack. To claim it, reply with your TradingView username. If you don't have a TradingView account yet, you can make a free one at tradingview.com first. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll add your access the same day you reply, and your 12 months start then. This gift can be claimed for six months from purchase.
+Someone gave you a year of Harbor Light. To claim it, reply with your TradingView username. If you don't have a TradingView account yet, you can make a free one at tradingview.com first. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll add your access the same day you reply, and your 12 months start then. This gift can be claimed for six months from purchase.
 
 How to find your TradingView username: log in at tradingview.com, click your profile picture in the top-right corner, and open your profile. Your username is the name on that page, and also the last part of the address: tradingview.com/u/YourUsername. Send us that exact username, not your email address.
 
@@ -66,7 +66,7 @@ LIME Signalworks
 
 Hello [buyer name],
 
-Six months have passed, and the year of the Sniper Pack you gave to [recipient name] has not been claimed.
+Six months have passed, and the year of Harbor Light you gave to [recipient name] has not been claimed.
 
 If you’d like to offer it to a new recipient, reply with their name and email. We’ll send a new claim email, and their 12 months will start the day they claim.
 
@@ -77,6 +77,6 @@ LIME Signalworks
 
 ## Sales-page gift wording (for when the gift flag is turned on)
 
-Give a year of the Sniper Pack. At checkout, enter your recipient's name and email and add a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.
+Give a year of Harbor Light. At checkout, enter your recipient's name and email and add a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.
 
-This gift is the Sniper Pack for one year, at the same $559 yearly price. It does not include Rosie.
+This gift is Harbor Light for one year, at the same $559 yearly price. It does not include Rosie.

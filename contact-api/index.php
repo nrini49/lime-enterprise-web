@@ -23,7 +23,7 @@ const LF_MIN_ELAPSED_MS = 3000;
 const LF_RATE_SHORT = array(5, 600);
 const LF_RATE_DAY = array(20, 86400);
 const LF_GLOBAL_DAY = 200;
-const LF_PACKS = array('sniper', 'weather', 'harbor', 'rosie', 'question');
+const LF_PACKS = array('light', 'heavy', 'sniper', 'weather', 'harbor', 'rosie', 'question');
 const LF_PLANS = array('monthly', 'yearly');
 
 function lf_data_dir() {

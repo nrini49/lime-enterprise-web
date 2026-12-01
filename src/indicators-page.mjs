@@ -158,13 +158,13 @@ export function renderIndicatorConfirmation(copy) {
       <section class="section legal-page" aria-labelledby="page-title" data-confirm>
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Sniper Pack</p>
+            <p class="label rule-after">Indicators</p>
             <h1 id="page-title">${esc(copy.heading)}</h1>
             ${paras}
             <p class="plan-terms">Cancel, refund, and related rules are in the <a href="/terms/#indicators">terms</a>.</p>
           </div>
           <p class="btn-row">
-            <a class="btn btn--primary" href="/indicators/">Back to the Sniper Pack</a>
+            <a class="btn btn--primary" href="/indicators/">Back to the indicators</a>
             <a class="btn btn--ghost" href="#contact">Call or email Lime Signalworks</a>
           </p>
         </div>
