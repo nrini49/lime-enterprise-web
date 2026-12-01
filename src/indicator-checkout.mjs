@@ -1,5 +1,5 @@
 /**
- * Checkout URLs for the Sniper Pack on /indicators/.
+ * Checkout URLs for the indicator packs on /indicators/.
  *
  * The processor is Stripe Payment Links (no monthly fee). Jenny and Noal
  * are finishing the Stripe setup. Do not create the Stripe account from
@@ -24,6 +24,10 @@ export const INDICATOR_CHECKOUT = {
   monthly: '',
   yearly: '',
   gift: '',
+  'weather-monthly': '',
+  'weather-yearly': '',
+  'harbor-monthly': '',
+  'harbor-yearly': '',
 };
 
 export const INDICATOR_CONTACT_HREF = '/#contact';
@@ -32,6 +36,10 @@ export const INDICATOR_CONTACT_HREF = '/#contact';
 export const CONTACT_PREFILL = {
   monthly: { pack: 'sniper', plan: 'monthly' },
   yearly: { pack: 'sniper', plan: 'yearly' },
+  'weather-monthly': { pack: 'weather', plan: 'monthly' },
+  'weather-yearly': { pack: 'weather', plan: 'yearly' },
+  'harbor-monthly': { pack: 'harbor', plan: 'monthly' },
+  'harbor-yearly': { pack: 'harbor', plan: 'yearly' },
 };
 
 /** A /?pack=&plan=#contact link, or /#contact when the key has no pack/plan. */
