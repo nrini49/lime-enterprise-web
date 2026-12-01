@@ -14,6 +14,29 @@
       ]
     },
     {
+      "id": "what-a-protective-stop-is",
+      "date": "2026-12-01",
+      "title": "What a protective stop is, in plain words",
+      "author": "Lime Signalworks",
+      "summary": "A protective stop is an order at your broker that can close a trade if the price falls to a level you chose. Why Rosie places one on every position.",
+      "url": "/blog/what-a-protective-stop-is/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "If you have never placed a trade, the word “stop” may sound like a red light. In the market, a protective stop is something kinder and more practical: an instruction you give your broker in advance.",
+        "Here is the idea in one picture. You buy a stock or an ETF, which is a fund that holds a basket of stocks. You also tell your broker, “If the price falls to this level, please close the position.” That second instruction is the protective stop. You chose the level while you were thinking clearly, not in the middle of a surprise.",
+        "It is a bit like a seat belt. A seat belt does not keep the road from being wet. It does not promise a perfect trip. It simply limits how far a bump can throw you. A protective stop does the same kind of ordinary work for a trade. It does not make a loss impossible. It is there so a loss does not have to run on and on while you are at lunch, in the car, or asleep.",
+        "Two details matter, and both are simple.",
+        "First, the stop lives at your broker, not only on a screen in your house. That means it can keep working even if your computer is switched off. You do not have to be watching the price for the instruction to be in place.",
+        "Second, the stop is not a promise of an exact price. In a calm market, a close near the level you chose is common. In a fast market, the fill can come a little below that level, because prices can jump over the number you picked. The stop is still doing its job: it is trying to get you out. It just cannot freeze the market in place.",
+        "Rosie Keelwise places a protective stop on every position. She carries your written rules on your own computer, in your own Schwab account. Every buy goes out with that protection already attached. You do not have to remember it in the moment, because it is part of the way she is built.",
+        "You stay in charge. You supervise Rosie. You can halt her. The stops already at the broker stay in place, so the protection is not pulled away just because you asked her to pause.",
+        "If you are new, you do not need a technical vocabulary to use this idea. You only need to know that a trade without a planned exit is a trade that depends on your nerves. A protective stop is the exit you already chose, written down and sent to the firm that holds your account.",
+        "That is why we talk about it so often, in plain words, and without drama. It is not a trick, and it is not a promise. It is one of the simplest ways to treat a position with care.",
+        "You can read more, in the same plain language, on [How Rosie Works](https://www.limesignalworks.com/how-rosie-works/). If you’d like to meet Rosie yourself: $1 for the first month (then $183.33 × 18, or $3,300 paid in full). [Call or write to us](https://www.limesignalworks.com/#contact), or start at [limesignalworks.com](https://www.limesignalworks.com/)."
+      ]
+    },
+    {
       "id": "two-new-videos-what-rosie-is",
       "date": "2026-11-30",
       "title": "Two new videos: what Rosie is, and how to drive her",
