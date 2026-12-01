@@ -106,6 +106,12 @@
     var empty = el('p', { className: 'comment-empty', text: 'No comments yet. Yours can be the first.' });
     var holder = section.querySelector('[data-comments-app]');
     holder.textContent = '';
+    // Collapsed panels (2026-12-01): the list in one, the form in the other.
+    var countNode = section.querySelector('[data-comment-count]');
+    var listPanel = section.querySelector('[data-comments-panel]');
+    var formPanel = section.querySelector('[data-comment-form-panel]');
+    var formHolder = section.querySelector('[data-comment-form-holder]');
+    function setCount(n) { if (countNode) countNode.textContent = '(' + n + ')'; }
 
     function render(c) {
       var mine = !!keyFor(c.id);
@@ -162,6 +168,7 @@
       var current = holder.querySelector('[data-comment-list], .comment-empty');
       var next = comments.length ? list : empty;
       if (current) current.replaceWith(next); else holder.insertBefore(next, holder.firstChild);
+      setCount(comments.length);
     }
 
     // The new-comment form.
@@ -175,7 +182,7 @@
     var submit = el('button', { type: 'submit', className: 'comment-form__submit', text: 'Post comment' });
     var msg = el('p', { className: 'comment-form__status', role: 'status' });
     var form = el('form', { className: 'comment-form', novalidate: '', 'data-comment-form': '' }, [
-      el('h4', { className: 'comment-form__title', text: 'Add a comment' }),
+      formHolder ? null : el('h4', { className: 'comment-form__title', text: 'Add a comment' }),
       field('Name shown with your comment', nameInput, 'A first name or nickname is fine. No email needed.'),
       field('Your comment', bodyInput, 'Plain text. You can edit or delete it later from this browser.'),
       trapWrap,
@@ -199,6 +206,7 @@
         bodyInput.value = '';
         submit.disabled = false;
         status(msg, 'Posted. You can edit or delete it from this browser.', 'ok');
+        if (listPanel) listPanel.open = true;
         load();
       }, function (e) { submit.disabled = false; status(msg, e.message, 'error'); });
     });
@@ -208,8 +216,9 @@
     }
 
     holder.appendChild(empty);
-    holder.appendChild(form);
+    if (formHolder) { formHolder.appendChild(form); formPanel.hidden = false; } else holder.appendChild(form);
     load().catch(function () {
+      if (formPanel) formPanel.hidden = true;
       holder.textContent = '';
       holder.appendChild(el('p', { className: 'comment-empty', text: 'Comments could not load just now. Please try again later.' }));
     });

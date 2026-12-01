@@ -27,7 +27,17 @@ test('comments: every full post has a comments section with rules and the not-ad
   for (const p of full) {
     const sec = $(`[data-blog-post="${p.id}"] [data-comments="${p.id}"]`);
     assert.equal(sec.length, 1, `${p.id} has a comments section`);
-    assert.equal(norm(sec.find('h4').text()), 'Comments');
+    // 2026-12-01 (Noal): the list and the form each sit in a panel that starts closed.
+    const listPanel = sec.find('details[data-comments-panel]');
+    const formPanel = sec.find('details[data-comment-form-panel]');
+    assert.equal(listPanel.length, 1, `${p.id} has a Comments panel`);
+    assert.equal(formPanel.length, 1, `${p.id} has an Add a comment panel`);
+    assert.equal(listPanel.attr('open'), undefined, 'Comments panel starts closed');
+    assert.equal(formPanel.attr('open'), undefined, 'Add a comment panel starts closed');
+    assert.equal(norm(listPanel.find('summary .comments__title').text()), 'Comments');
+    assert.equal(norm(formPanel.find('summary .comments__title').text()), 'Add a comment');
+    assert.equal(formPanel.find('[data-comment-form-holder]').length, 1);
+    assert.equal(listPanel.find('[data-comment-rules]').length, 1);
     assert.match(norm(sec.find('[data-comment-rules]').text()), /^Comment rules: be kind, stay on topic, no ads/);
     assert.match(norm(sec.find('[data-comment-rules]').text()), /never post account numbers, keys or passwords/);
     assert.equal(

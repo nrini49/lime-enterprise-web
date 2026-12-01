@@ -392,13 +392,23 @@ export const COMMENT_RULES =
 export const COMMENT_NOTICE =
   'General market education from Lime Signalworks, shared for learning. Your own plan and choices are always yours.';
 function renderComments(p) {
+  // 2026-12-01 (Noal): the comment list and the "Add a comment" form each sit in their own
+  // panel, closed by default, so the post itself is not pushed down the page.
   return `<section class="comments" aria-labelledby="${esc(p.id)}-comments-title" data-comments="${esc(p.id)}">
-                  <h4 id="${esc(p.id)}-comments-title" class="comments__title">Comments</h4>
-                  <p class="comments__rules" data-comment-rules>${esc(COMMENT_RULES)}</p>
-                  <p class="comments__notice" data-comment-notice>${esc(COMMENT_NOTICE)}</p>
-                  <div class="comments__app" data-comments-app aria-live="polite">
-                    <p class="comment-empty">Comments need JavaScript turned on in your browser.</p>
-                  </div>
+                  <details class="comments__panel" data-comments-panel>
+                    <summary class="comments__summary"><span id="${esc(p.id)}-comments-title" class="comments__title">Comments</span> <span class="comments__count" data-comment-count></span></summary>
+                    <div class="comments__panel-body">
+                      <p class="comments__rules" data-comment-rules>${esc(COMMENT_RULES)}</p>
+                      <p class="comments__notice" data-comment-notice>${esc(COMMENT_NOTICE)}</p>
+                      <div class="comments__app" data-comments-app aria-live="polite">
+                        <p class="comment-empty">Comments need JavaScript turned on in your browser.</p>
+                      </div>
+                    </div>
+                  </details>
+                  <details class="comments__panel" data-comment-form-panel hidden>
+                    <summary class="comments__summary"><span class="comments__title">Add a comment</span></summary>
+                    <div class="comments__panel-body" data-comment-form-holder></div>
+                  </details>
                 </section>`;
 }
 
