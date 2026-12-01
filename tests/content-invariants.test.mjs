@@ -53,7 +53,7 @@ const CONTACT_TEL_HREF = 'tel:+13802000288';
 const CONTACT_PHONE_DISPLAY = '+1 380-200-0288';
 const CONTACT_ADDRESS = '2722 Erie Ave, Suite 219, Cincinnati, OH 45208';
 const HOME_DESCRIPTION =
-  'Rosie Keelwise is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every position, while you supervise. Your first month is $1.';
+  'Rosie Keelwise is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.';
 const ABOUT_RESULTS =
   'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; Lime Signalworks offers general education and tools, not personal advice on what to buy.';
 
@@ -725,7 +725,7 @@ test('dom: the header carries the lighthouse logo left and Rosie\'s portrait rig
 
 const ROSIE_INTRO =
   "Hi, I'm Rosie Keelwise, a rule-based trading assistant. I help you place trades under the risk rules you set, and I attach one " +
-  'broker-held stop to every buy. This guide walks you through your first days with me, in plain ' +
+  'broker-held stop to every buy I make. This guide walks you through your first days with me, in plain ' +
   'language.';
 // The introduction ends at "in plain language." The one results note lives on Terms.
 
@@ -1492,6 +1492,8 @@ test('wording: customer-facing pages keep the canon and one About results note',
       assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
     }
     assert.doesNotMatch(text, /Options and futures add-on|Cryptocurrency and forex/i, `${file} keeps an old module grouping`);
+    // 2026-12-01: a protective stop is only on stock and ETF buys Rosie makes, not on every position.
+    assert.doesNotMatch(text, /on every position/i, `${file} claims a protective stop on every position`);
   }
   assert.equal(copies, 1, 'the About results statement appears only on Terms');
   const home = cheerio.load(readPage('index.html'));
