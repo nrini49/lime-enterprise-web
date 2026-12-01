@@ -59,7 +59,7 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   assert.match(text, /32% off/);
   assert.match(text, /\$3,300/);
   assert.match(text, /\$207/);
-  assert.match(text, /trades by her own written rules, with a stop on every position/);
+  assert.match(text, /trades by her own written rules, with a protective stop at your broker on every buy she makes/);
 });
 
 test('indicators: exactly one soft risk statement, and no leftover canon breaks', () => {
@@ -201,7 +201,7 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
   const pointer = $('[data-rosie-pointer]');
   assert.equal(pointer.length, 1);
   assert.match(norm(pointer.text()), /without sitting at a screen/);
-  assert.match(norm(pointer.text()), /trades by her own written rules, with a stop on every position/);
+  assert.match(norm(pointer.text()), /trades by her own written rules, with a protective stop at your broker on every buy she makes/);
   const rosieLink = pointer.find('a[href="/how-rosie-works/"]');
   assert.equal(rosieLink.length, 1);
   assert.equal(norm(rosieLink.text()), 'Rosie');

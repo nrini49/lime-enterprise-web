@@ -89,7 +89,7 @@
   ],
   "accessNote": "You will need a TradingView account. Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
   "rosieHeading": "When you are ready for Rosie",
-  "rosieBody": "When you are ready for a trading operator who trades by her own written rules, with a stop on every position, you can step up to Rosie. If you start Rosie within 12 months, we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300, and Rosie includes Harbor Light. Cancel the indicator plan any time.",
+  "rosieBody": "When you are ready for a trading operator who trades by her own written rules, with a protective stop at your broker on every buy she makes, you can step up to Rosie. If you start Rosie within 12 months, we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300, and Rosie includes Harbor Light. Cancel the indicator plan any time.",
   "close": "If you want these chart tools on your own charts, choose a pack above. If you have a question first, write us and we will answer it plainly.",
   "closeWithGift": "If you want these chart tools on your own charts, choose a pack above, or give a year of Harbor Light as a gift. If you have a question first, write us and we will answer it plainly.",
   "risk": "These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care.",
@@ -104,7 +104,7 @@
     },
     {
       "q": "Do I need Rosie?",
-      "a": "No. This membership is for traders who want the chart tools only. If you'd rather have the rules followed for you, without sitting at a screen, Rosie is a separate product. She trades by her own written rules, with a stop on every position."
+      "a": "No. This membership is for traders who want the chart tools only. If you'd rather have the rules followed for you, without sitting at a screen, Rosie is a separate product. She trades by her own written rules, with a protective stop at your broker on every buy she makes."
     },
     {
       "q": "Do I need a paid TradingView plan?",
@@ -120,7 +120,7 @@
     },
     {
       "q": "What if I want Rosie later?",
-      "a": "Rosie is a separate product. She trades by her own written rules, with a stop on every position. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes Harbor Light."
+      "a": "Rosie is a separate product. She trades by her own written rules, with a protective stop at your broker on every buy she makes. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes Harbor Light."
     },
     {
       "q": "Do these tools place trades?",
@@ -164,7 +164,7 @@
     "linkText": "Harbor Now daily market note"
   },
   "rosiePointer": {
-    "text": "If you'd rather have the rules followed for you, without sitting at a screen, see Rosie. She trades by her own written rules, with a stop on every position.",
+    "text": "If you'd rather have the rules followed for you, without sitting at a screen, see Rosie. She trades by her own written rules, with a protective stop at your broker on every buy she makes.",
     "href": "/how-rosie-works/",
     "linkText": "Rosie"
   },

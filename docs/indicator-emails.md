@@ -32,7 +32,7 @@ These tools are built for stocks and ETFs. LIME Sniper checks the daily trend an
 
 If you chose monthly, you can cancel any time and you’ll keep access until the end of the period you’ve already paid. If you chose yearly, your twelve months start the day we add your access.
 
-If you later become a Rosie member, Harbor Light is included with Rosie. Rosie trades by her own written rules, with a stop on every position.
+If you later become a Rosie member, Harbor Light is included with Rosie. Rosie trades by her own written rules, with a protective stop at your broker on every buy she makes.
 
 These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care. Cancel, refund, and related rules are at https://www.limesignalworks.com/terms/#indicators.
 
