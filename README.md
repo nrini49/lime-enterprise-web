@@ -122,6 +122,15 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
   **Dry run is the default**: nothing is committed or uploaded until the repository variable
   `HARBOR_DRY_RUN` is `false`. Try it locally: `node scripts/harbor-daily.mjs --dry-run
   [--date=YYYY-MM-DD] [--data-level=pct]`.
+- **Midday update and 4:30 wrap-up.** `.github/workflows/harbor-midday.yml` runs weekdays at
+  12:30 PM New York time (two crons for EST/EDT; the script skips before 12:15 PM ET) and
+  writes `data/harbor/<date>.midday.json` plus a plain-text operator email file
+  (`<date>.midday-email.txt`). The email is built only; nothing is sent. The dated page and
+  `/harbor-now/` gain a four-line "Update, 12:30 PM ET" section (tide, weather, lights with
+  the hot sector, and the four funds' ranges in words). The after-close job keeps that
+  section and adds a three-line "Wrap-up, 4:30 PM ET" in `<date>.wrapup.json`, comparing the
+  close with midday. Both sections stay words-only: no prices and no periods. Try it locally:
+  `node scripts/harbor-daily.mjs --midday --dry-run [--date=YYYY-MM-DD]`.
 - **Three-way convergence.** Each daily edition leads with whether my three lights line up: (1) the
   tide, the four index funds above rising trend lines; (2) the hot sector, the strongest of the 11
   SPDR sector funds plus SMH against SPY (`data/sector-members.json`, copied from Rosie's

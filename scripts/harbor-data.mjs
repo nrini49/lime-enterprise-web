@@ -41,10 +41,20 @@ export async function yahooSeries(symbol) {
   const j = await getJson(url);
   const r = j?.chart?.result?.[0];
   if (!r?.timestamp) return null;
-  const closes = r.indicators?.quote?.[0]?.close || [];
+  const q = r.indicators?.quote?.[0] || {};
+  const closes = q.close || [];
+  const opens = q.open || [];
+  const highs = q.high || [];
+  const lows = q.low || [];
   const out = [];
   r.timestamp.forEach((t, i) => {
-    if (closes[i] != null) out.push({ d: nyDate(t), c: closes[i] });
+    if (closes[i] != null) {
+      const row = { d: nyDate(t), c: closes[i] };
+      if (opens[i] != null) row.o = opens[i];
+      if (highs[i] != null) row.h = highs[i];
+      if (lows[i] != null) row.l = lows[i];
+      out.push(row);
+    }
   });
   return out;
 }
@@ -55,7 +65,13 @@ export async function tiingoSeries(symbol, date, token) {
   const url = `https://api.tiingo.com/tiingo/daily/${encodeURIComponent(symbol.toLowerCase())}/prices?startDate=${start}&endDate=${date}&token=${encodeURIComponent(token)}`;
   const rows = await getJson(url);
   if (!Array.isArray(rows)) return null;
-  return rows.map((x) => ({ d: String(x.date).slice(0, 10), c: x.close }));
+  return rows.map((x) => {
+    const row = { d: String(x.date).slice(0, 10), c: x.close };
+    if (x.open != null) row.o = x.open;
+    if (x.high != null) row.h = x.high;
+    if (x.low != null) row.l = x.low;
+    return row;
+  });
 }
 
 export function chooseProvider(setting = 'auto', env = process.env) {

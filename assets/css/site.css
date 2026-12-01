@@ -2011,6 +2011,15 @@ html {
   max-width: 52rem;
 }
 
+.hn-update,
+.hn-wrapup {
+  margin-top: var(--space-6);
+}
+
+.hn-wrapup p {
+  margin: var(--space-2) 0;
+}
+
 .hn-title {
   font-family: var(--font-display);
   font-size: var(--text-lg);
