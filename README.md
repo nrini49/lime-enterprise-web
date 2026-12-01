@@ -148,6 +148,12 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
   bracket the plain meaning the first time an image appears, and every page renders the fixed
   "How to read Harbor Now" key (`#how-to-read`) from the same file. The build runs the voice gates
   over the glossary too.
+- **Page graphics (2026-12-01).** Three illustrative panels — Harbor weather, the range meter,
+  and the week strip — sit on `/harbor-now/`. Weather is in the "How to read" key (`#harbor-weather`);
+  the range meter and week strip are in "How to use Harbor Now well" (`#range-meter`, `#week-strip`).
+  Source files are `assets/img/harbor/` and `assets/css/harbor-graphics.css`; the build copies them
+  into `harbor-now/graphics/` and `harbor-now/harbor-graphics.css` so the Harbor FTPS upload can
+  take them live. Each panel is marked Example in the artwork and is not a live reading.
 - Freshness: `harbor-now/fresh.js` (generated from `src/harbor-calendar.mjs`) fills a hidden note
   in the browser: soft at 1–2 missed trading days, clear at 3+. Until the first daily edition, a
   calm "Daily editions resume soon" line shows instead.
