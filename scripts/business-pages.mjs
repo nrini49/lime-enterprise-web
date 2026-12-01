@@ -15,7 +15,7 @@
  *
  * Used by .github/workflows/blog-www.yml. Prints one line per blog page: REDIRECT or KEEP.
  */
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { SITE_ORIGIN } from '../src/seo.mjs';
@@ -61,13 +61,11 @@ async function live(url, test) {
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-await cp(root, out, {
-  recursive: true,
-  filter: (src) => {
-    const rel = path.relative(root, src);
-    return !rel || !SKIP.has(rel.split(path.sep)[0]);
-  },
-});
+// Copy each top-level entry (out may sit inside the repo, which cp of the root would refuse).
+for (const name of await readdir(root)) {
+  if (SKIP.has(name) || path.join(root, name) === out) continue;
+  await cp(path.join(root, name), path.join(out, name), { recursive: true });
+}
 await writeFile(path.join(out, '.nojekyll'), '');
 
 const { posts } = JSON.parse(await readFile(path.join(root, 'data', 'blog.json'), 'utf8'));

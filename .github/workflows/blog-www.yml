@@ -77,8 +77,10 @@ jobs:
           node-version: 22
       - name: Build the business copy (blog pages redirect to www once live)
         run: |
+          set -o pipefail
           sleep 20
           node scripts/business-pages.mjs _business | tee -a "$GITHUB_STEP_SUMMARY"
+          test -f _business/index.html && test -f _business/CNAME
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
