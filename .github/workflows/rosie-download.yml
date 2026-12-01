@@ -1,0 +1,142 @@
+# Rosie one-click update file -> https://www.limesignalworks.com/download/Rosie-Update.exe
+#
+# This branch (rosie-download) holds only this workflow and download/: Rosie-Update.exe and
+# Rosie-Update.exe.sha256. It never merges into main, so the website build and GitHub Pages
+# never see the 46 MB file. Keep it to one commit (amend + force-push for each new version)
+# so old builds do not pile up in the repository.
+#
+# On push it checks the file against its .sha256, uploads both over FTPS into
+# harbor-now/_download/ with the same Harbor FTP login the blog and Harbor Now jobs use, then
+# downloads the public link and checks the hash again. The www .htaccess maps
+# /download/Rosie-Update.exe(.sha256) to that folder.
+#
+# There is no paths: filter on purpose: this is an orphan branch with a single root commit,
+# and a path filter can skip the run on amend + force-push. Any push to this branch should
+# run. To take the file off www without uploading a replacement, use workflow_dispatch with
+# remove=true.
+name: Rosie download to www
+
+on:
+  push:
+    branches: [rosie-download]
+  workflow_dispatch:
+    inputs:
+      remove:
+        description: 'Delete the file from www instead of uploading'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rosie-download
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the file against its SHA-256
+        if: ${{ github.event.inputs.remove != 'true' }}
+        run: |
+          cd download
+          test -f Rosie-Update.exe && test -f Rosie-Update.exe.sha256
+          size=$(stat -c %s Rosie-Update.exe)
+          test "$size" -gt 1000000 || { echo "::error::Rosie-Update.exe is too small ($size bytes)"; exit 1; }
+          head -c 2 Rosie-Update.exe | grep -q MZ || { echo "::error::not a Windows program"; exit 1; }
+          want=$(awk '{print tolower($1); exit}' Rosie-Update.exe.sha256)
+          got=$(sha256sum Rosie-Update.exe | awk '{print $1}')
+          test "$want" = "$got" || { echo "::error::SHA-256 mismatch: file $got, .sha256 $want"; exit 1; }
+          echo "SHA256=$got" >> "$GITHUB_ENV"
+          printf '%s\n' \
+            '<Files "Rosie-Update.exe">' \
+            '  ForceType application/octet-stream' \
+            '</Files>' \
+            '<IfModule mod_headers.c>' \
+            '  <Files "Rosie-Update.exe">' \
+            '    Header set Content-Disposition "attachment; filename=Rosie-Update.exe"' \
+            '  </Files>' \
+            '  Header set Cache-Control "no-cache"' \
+            '  Header set X-Content-Type-Options "nosniff"' \
+            '</IfModule>' \
+            'Options -Indexes' > .htaccess
+
+      - name: Upload to www (FTPS, harbor-now/_download/)
+        if: ${{ github.event.inputs.remove != 'true' }}
+        env:
+          FTP_HOST: ${{ secrets.HARBOR_FTP_HOST }}
+          FTP_USER: ${{ secrets.HARBOR_FTP_USER }}
+          FTP_DIR: ${{ secrets.HARBOR_FTP_DIR }}
+          FTP_VERIFY_CERT: ${{ vars.BLOG_FTP_VERIFY_CERT || 'no' }}
+          LFTP_PASSWORD: ${{ secrets.HARBOR_FTP_PASSWORD }} # read by lftp --env-password
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::FTP secrets are not set; nothing was uploaded."
+            exit 1
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          TARGET="${FTP_DIR%/}/_download"
+          # Upload the program under a temporary name, then rename, so nobody downloads half a file.
+          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 60; mkdir -p -f $TARGET; cd $TARGET; put download/.htaccess -o .htaccess; put download/Rosie-Update.exe -o Rosie-Update.exe.part; mv Rosie-Update.exe.part Rosie-Update.exe; put download/Rosie-Update.exe.sha256 -o Rosie-Update.exe.sha256; bye" \
+            -u "$FTP_USER" --env-password "$FTP_HOST"
+
+      - name: Check the public link
+        if: ${{ github.event.inputs.remove != 'true' }}
+        run: |
+          for url in https://www.limesignalworks.com/download/Rosie-Update.exe \
+                     https://www.limesignalworks.com/harbor-now/_download/Rosie-Update.exe; do
+            if curl -fsSL --retry 3 -o /tmp/r.exe "$url"; then
+              got=$(sha256sum /tmp/r.exe | awk '{print $1}')
+              if [ "$got" = "$SHA256" ]; then
+                echo "Live and matching: $url ($SHA256)" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              echo "::warning::$url served a different file ($got)"
+            else
+              echo "::warning::$url is not reachable yet"
+            fi
+          done
+          echo "::error::Neither link serves the uploaded file."
+          exit 1
+
+      - name: Delete the file from www (FTPS, harbor-now/_download/)
+        if: ${{ github.event.inputs.remove == 'true' }}
+        env:
+          FTP_HOST: ${{ secrets.HARBOR_FTP_HOST }}
+          FTP_USER: ${{ secrets.HARBOR_FTP_USER }}
+          FTP_DIR: ${{ secrets.HARBOR_FTP_DIR }}
+          FTP_VERIFY_CERT: ${{ vars.BLOG_FTP_VERIFY_CERT || 'no' }}
+          LFTP_PASSWORD: ${{ secrets.HARBOR_FTP_PASSWORD }} # read by lftp --env-password
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::FTP secrets are not set; nothing was deleted."
+            exit 1
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          TARGET="${FTP_DIR%/}/_download"
+          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 60; cd $TARGET; rm -f Rosie-Update.exe Rosie-Update.exe.part Rosie-Update.exe.sha256; bye" \
+            -u "$FTP_USER" --env-password "$FTP_HOST"
+
+      - name: Confirm the public link is gone
+        if: ${{ github.event.inputs.remove == 'true' }}
+        run: |
+          fail=0
+          for url in https://www.limesignalworks.com/download/Rosie-Update.exe \
+                     https://www.limesignalworks.com/harbor-now/_download/Rosie-Update.exe \
+                     https://www.limesignalworks.com/download/Rosie-Update.exe.sha256 \
+                     https://www.limesignalworks.com/harbor-now/_download/Rosie-Update.exe.sha256; do
+            code=$(curl -sS -o /tmp/gone -w '%{http_code}' --max-time 30 "$url" || true)
+            # 404 is the expected empty state. A 200 of a file would leave a stale download up.
+            if [ "$code" = "200" ]; then
+              echo "::error::$url still returns HTTP 200"
+              fail=1
+            else
+              echo "Gone or not served as a file: $url (HTTP $code)"
+              echo "Gone or not served as a file: $url (HTTP $code)" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          exit $fail
