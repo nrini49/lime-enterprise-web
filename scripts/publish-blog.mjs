@@ -2,8 +2,10 @@
 /**
  * Publish the day's approved blog posts (2026-11-29). No sign-in to any host is needed:
  * the post is added to data/blog.json, the site is rebuilt, the blog checks run, and with
- * --push the change is committed and pushed to main, which GitHub Pages serves at
- * https://business.limesignalworks.com/blog/ within a couple of minutes.
+ * --push the change is committed and pushed to main. The push runs the "Blog to www" GitHub
+ * Action (.github/workflows/blog-www.yml), which uploads blog/ to the www host so the post is
+ * live at https://www.limesignalworks.com/blog/<slug>/ within a couple of minutes, and points
+ * the old business.limesignalworks.com blog addresses at it.
  *
  *   node scripts/publish-blog.mjs --from /workspace/blog              # check + build only
  *   node scripts/publish-blog.mjs --from /workspace/blog --push       # ... then commit, push, archive
@@ -42,7 +44,7 @@ const push = Boolean(opt('push'));
 const dryRun = Boolean(opt('dry-run'));
 const forceApproved = Boolean(opt('force-approved'));
 const today = String(opt('today') || new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }));
-const LIVE_BASE = 'https://business.limesignalworks.com';
+const LIVE_BASE = 'https://www.limesignalworks.com';
 
 // A fixed identity for the publisher's commits (and for a rebase after a rejected push).
 const GIT_ENV = {
