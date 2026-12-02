@@ -48,7 +48,7 @@ test('try-rosie and help: built, indexable, and not in the main menu', () => {
   }
 });
 
-test('try-rosie and help: installer sits with a prominent Schwab setup-help callout', () => {
+test('try-rosie and help: installer sits with a prominent setup-help callout', () => {
   assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
   assert.equal(SETUP_HELP_SUBJECT, 'Help me set up Rosie');
   assert.equal(SETUP_HELP_HREF, '/#contact');

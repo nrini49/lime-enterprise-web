@@ -222,8 +222,8 @@ npm run serve           # serve the repo root on http://localhost:4173
   anchors, each rendered exactly once, plus "By appointment." The footer also has a contact form
   that takes a name, email, message, pack, plan, and an optional TradingView username.
 - **Rosie speaks in her own first person** (queen-with-a-sense-of-humor voice, 2026-10-29) everywhere
-  except Noal's credited blocks. Schwab is presented as working for
-  stocks and ETFs, the standard offering, which is included. Module 2 (options and crypto ETFs)
+  except Noal's credited blocks. Schwab and tastytrade are presented as the brokers Rosie works with,
+  for stocks and ETFs, the standard offering, which is included. Module 2 (options and crypto ETFs)
   and module 3 (futures and forex) are described by what they do, with no add-on prices;
   they are not flagged "Coming" and do not say "Not live yet". Nothing is labelled "in development", "beta" or "preview",
   and the Rosie hero (`#demo`) shows only what is live.
