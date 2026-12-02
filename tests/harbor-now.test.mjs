@@ -95,8 +95,8 @@ test('harbor: a News-to-Sectors brief renders on the index and its dated page, w
     const text = norm(brief.text());
     assert.match(text, /News to Sectors — Wed, Dec 2/);
     assert.match(text, /Typically up: Energy has typically gone up about 2 percent that day, about 9 out of 10 times/);
-    assert.match(text, /Most other sectors and the S&P 500 have typically finished a little higher, about 6 out of 10 times/);
-    assert.match(text, /Airlines were about a coin flip, finishing higher about 5 out of 10 times/);
+    assert.match(text, /Most other sectors and the S&P 500 have typically finished a little higher, about 6 out of 10 times, with Real Estate and airlines about a coin flip/);
+    assert.match(text, /Real Estate and airlines were about a coin flip. Airlines finished higher about 5 out of 10 times/);
     assert.doesNotMatch(text, /Typically down: Airlines/);
     assert.match(text, /Typically up: Health Care has typically finished a little higher on Fed hike days, about 6 out of 10 times/);
     assert.match(text, /On days the Fed has raised rates, the S&P 500 has typically finished a little lower, going up about 4 out of 10 times/);
@@ -105,7 +105,7 @@ test('harbor: a News-to-Sectors brief renders on the index and its dated page, w
     assert.match(text, /On monthly jobs-report days, the S&P 500 has typically been only a little changed, finishing higher about 6 out of 10 times/);
     assert.match(text, /There is no measured count yet for this kind of headline/);
     assert.doesNotMatch(text, /Typically down: Information Technology has typically gone down/);
-    assert.match(text, /Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&P 500 typically a little higher/);
+    assert.match(text, /Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&P 500 typically a little higher, with Real Estate and airlines about a coin flip/);
     assert.match(text, /general education note/);
     assert.match(text, /History, not advice/);
     assert.equal(brief.find('.hn-brief__bottom').length, 1, `${label} has a bottom line`);
