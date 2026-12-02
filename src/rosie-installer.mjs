@@ -30,13 +30,13 @@ export function renderInstallerButton() {
 
 /**
  * Prominent callout to sit directly under the download button.
- * Setup needs the visitor's own Schwab connection;
+ * Setup needs the visitor's own Schwab or tastytrade connection;
  * the link goes to the site contact block until the mailbox works.
  */
 export function renderSetupHelp() {
   return `<div class="setup-help" data-setup-help>
               <p class="setup-help__title">We’ll help you set it up</p>
-              <p>Setup needs your own Schwab connection. We’ll help you set it up, just <a href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>call or write to us</a>.</p>
+              <p>Setup needs your own Schwab or tastytrade connection. We’ll help you set it up, just <a href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>call or write to us</a>.</p>
               <p class="btn-row">
                 <a class="btn btn--ghost" href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>Call or write to set up Rosie</a>
               </p>

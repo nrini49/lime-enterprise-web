@@ -338,10 +338,10 @@ const renderedStrings = (d) => {
   return out;
 };
 
-/** Reader-facing Harbor text: the edition, the canon, the page copy. Legal disclaimers excluded. */
+/** Reader-facing Harbor text: the edition, the canon, the page copy. Legal disclaimers and the shared twin-site footer line excluded. */
 const harborText = ($) => {
   const c = cheerio.load($.html());
-  c('script, style, [data-harbor-notice], .foot__disclaimer').remove();
+  c('script, style, [data-harbor-notice], .foot__disclaimer, .foot__twin').remove();
   return norm(c('body').text());
 };
 
