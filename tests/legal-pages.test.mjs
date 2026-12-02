@@ -94,6 +94,45 @@ test('legal: footer links appear on every built page, including Harbor editions 
   }
 });
 
+const TWIN_SITE_LINE =
+  "You're in the right place. keelwisetrading.com and limesignalworks.com carry the same pages, and LIME Signalworks is the flagship behind them.";
+
+function builtSitePages() {
+  const files = [
+    'index.html',
+    'how-rosie-works/index.html',
+    'indicators/index.html',
+    'indicators/thanks/index.html',
+    'indicators/gift-thanks/index.html',
+    'harbor-now/index.html',
+    'blog/index.html',
+    '404.html',
+    'privacy/index.html',
+    'terms/index.html',
+    'try-rosie/index.html',
+    'help/index.html',
+    'buy-rosie/thank-you/index.html',
+  ];
+  for (const dir of ['harbor-now', 'blog']) {
+    for (const d of readdirSync(path.join(root, dir))) {
+      if (existsSync(path.join(root, dir, d, 'index.html'))) files.push(`${dir}/${d}/index.html`);
+    }
+  }
+  return files;
+}
+
+test('legal: every built site page carries the twin-site footer line as plain text, not links', () => {
+  for (const file of builtSitePages()) {
+    const $ = load(file);
+    const line = $('footer .foot__twin');
+    assert.equal(line.length, 1, `${file} has one twin-site footer line`);
+    assert.equal(norm(line.text()), TWIN_SITE_LINE, `${file} twin-site wording`);
+    assert.equal(line.find('a').length, 0, `${file} does not link the twin-site domains`);
+    assert.equal($('footer a[href*="keelwisetrading.com"]').length, 0, `${file} has no keelwisetrading.com link`);
+    assert.equal($('footer a[href*="limesignalworks.com"]').length, 0, `${file} has no limesignalworks.com link`);
+  }
+});
+
 test('legal: the footer has the Facebook Page link on every built page except Harbor Now, and no Instagram placeholder', () => {
   const facebook = 'https://www.facebook.com/profile.php?id=61596691006977';
   const harbor = ['harbor-now/index.html'];

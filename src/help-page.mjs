@@ -3,7 +3,7 @@ import { renderInstallerButton, renderSetupHelp } from './rosie-installer.mjs';
 /**
  * Public help page at /help/.
  * Install steps, practice mode, the PC code, and how to reach us.
- * Setup needs the visitor's own Schwab connection;
+ * Setup needs the visitor's own Schwab or tastytrade connection;
  * the setup-help link sits next to the download button. No "free month",
  * "free trial", "paper", "beta", or "coming soon".
  */
@@ -14,13 +14,13 @@ export function renderRosieHelp() {
           <div class="section__head">
             <p class="label rule-after">Lime Signalworks</p>
             <h1 id="page-title">Help with Rosie</h1>
-            <p>Install steps, practice mode, and how to reach us. Setup needs your own Schwab connection. We’ll help you set it up.</p>
+            <p>Install steps, practice mode, and how to reach us. Setup needs your own Schwab or tastytrade connection. We’ll help you set it up.</p>
           </div>
 
           <div class="section__head" id="download">
             <p class="label rule-after">01 · Download</p>
             <h2>Get the installer</h2>
-            <p>Download the Rosie installer zip to this Windows PC. It is one file, about 48 MB, and it covers Schwab. You will set up Schwab during setup.</p>
+            <p>Download the Rosie installer zip to this Windows PC. It is one file, about 48 MB. You will set up Schwab or tastytrade during setup.</p>
             ${renderInstallerButton()}
             ${renderSetupHelp()}
           </div>
@@ -33,7 +33,7 @@ export function renderRosieHelp() {
               <li>In the new folder you will see <strong>START HERE</strong>, a short guide called <strong>What you will see</strong>, and a folder named <strong>Rosie files</strong>. Double-click <strong>START HERE</strong>.</li>
               <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. If it only asks “Do you want to run this file?”, click <strong>Run</strong>.</li>
               <li>Click <strong>Continue</strong> in the Rosie window. Setup takes about 45 minutes, with long quiet stretches. That is normal. Keep the window open.</li>
-              <li>Answer the setup questions and set up Schwab. Rosie then opens in practice mode.</li>
+              <li>Answer the setup questions and set up Schwab or tastytrade. Rosie then opens in practice mode.</li>
             </ol>
             <p>If Windows blocks the file and there is no “Run anyway” button, stop there. Do not change your security settings. <a href="/#contact">Call or write to us</a> and we will help.</p>
           </div>
@@ -56,6 +56,7 @@ export function renderRosieHelp() {
               <li>Several accounts under one login can run together on that computer. They all appear in TRADING IN, and Rosie can trade two at once.</li>
               <li>If someone else in your household has their own accounts, use their own login, ideally on their own computer.</li>
             </ul>
+            <p>If you use tastytrade, connect your tastytrade account during setup.</p>
           </div>
 
           <div class="section__head" id="faq">

@@ -698,7 +698,7 @@ test('dom: the opening names Schwab and tastytrade in Rosie\'s voice, then a sup
       'I work with Schwab and tastytrade, so orders go to your own account.',
     ),
   );
-  assert.match(text, /walk you through Rosie on your computer, with Schwab/);
+  assert.match(text, /walk you through Rosie on your computer, with Schwab and tastytrade/);
   assert.match(text, /Real-money orders begin when you turn them on/);
   for (const other of [/tradestation/i, /webull/i, /alpaca/i, /next on my list/i, /\bbeta\b/i, /coming soon/i, /paper/i, /practice mode/i, /dry run/i]) {
     assert.doesNotMatch(text, other);

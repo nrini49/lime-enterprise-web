@@ -1464,7 +1464,8 @@ html {
 }
 
 .foot__note,
-.foot__disclaimer {
+.foot__disclaimer,
+.foot__twin {
   margin-top: var(--space-4);
   max-width: 60ch;
 }
