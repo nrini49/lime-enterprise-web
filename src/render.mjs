@@ -394,9 +394,14 @@ export const COMMENT_NOTICE =
 function renderComments(p) {
   // 2026-12-01 (Noal): the comment list and the "Add a comment" form each sit in their own
   // panel, closed by default, so the post itself is not pushed down the page.
+  // "Add a comment" comes first; the comments panel is titled "Comments & Rules".
   return `<section class="comments" aria-labelledby="${esc(p.id)}-comments-title" data-comments="${esc(p.id)}">
+                  <details class="comments__panel" data-comment-form-panel hidden>
+                    <summary class="comments__summary"><span class="comments__title">Add a comment</span></summary>
+                    <div class="comments__panel-body" data-comment-form-holder></div>
+                  </details>
                   <details class="comments__panel" data-comments-panel>
-                    <summary class="comments__summary"><span id="${esc(p.id)}-comments-title" class="comments__title">Comments</span> <span class="comments__count" data-comment-count></span></summary>
+                    <summary class="comments__summary"><span id="${esc(p.id)}-comments-title" class="comments__title">Comments &amp; Rules</span> <span class="comments__count" data-comment-count></span></summary>
                     <div class="comments__panel-body">
                       <p class="comments__rules" data-comment-rules>${esc(COMMENT_RULES)}</p>
                       <p class="comments__notice" data-comment-notice>${esc(COMMENT_NOTICE)}</p>
@@ -404,10 +409,6 @@ function renderComments(p) {
                         <p class="comment-empty">Comments need JavaScript turned on in your browser.</p>
                       </div>
                     </div>
-                  </details>
-                  <details class="comments__panel" data-comment-form-panel hidden>
-                    <summary class="comments__summary"><span class="comments__title">Add a comment</span></summary>
-                    <div class="comments__panel-body" data-comment-form-holder></div>
                   </details>
                 </section>`;
 }
