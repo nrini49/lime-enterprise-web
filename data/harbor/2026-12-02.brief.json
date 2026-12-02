@@ -5,9 +5,9 @@
   "items": [
     {
       "news": "Oil is near $96 a barrel after mine strikes on tankers in the Strait of Hormuz.",
-      "up": "Energy has typically gone up about 2 percent that day, about 9 out of 10 times. Most other sectors and the S&P 500 have typically finished a little higher, about 6 out of 10 times",
+      "up": "Energy has typically gone up about 2 percent that day, about 9 out of 10 times. Most other sectors and the S&P 500 have typically finished a little higher, about 6 out of 10 times, with Real Estate and airlines about a coin flip",
       "down": "",
-      "reason": "These figures are from days since 2010 when the price of oil jumped 4 percent or more. A threat to supply through a tight shipping lane generally raises the oil price, so energy producers typically move higher. Airlines were about a coin flip, finishing higher about 5 out of 10 times."
+      "reason": "These figures are from days since 2010 when the price of oil jumped 4 percent or more. A threat to supply through a tight shipping lane generally raises the oil price, so energy producers typically move higher. Real Estate and airlines were about a coin flip. Airlines finished higher about 5 out of 10 times."
     },
     {
       "news": "A Fed rate hike is widely expected on December 9, and the 10-year yield is above 5%.",
@@ -23,11 +23,11 @@
     },
     {
       "news": "Taken together, higher oil, higher yields, and a soft tape in Information Technology are the dominant cross-currents.",
-      "up": "Energy has typically gone up about 2 percent on big oil-up days, about 9 out of 10 times. Most other sectors and the S&P 500 have typically finished a little higher on those days, about 6 out of 10 times. Health Care has typically finished a little higher on Fed hike days, about 6 out of 10 times",
+      "up": "Energy has typically gone up about 2 percent on big oil-up days, about 9 out of 10 times. Most other sectors and the S&P 500 have typically finished a little higher on those days, about 6 out of 10 times, with Real Estate and airlines about a coin flip. Health Care has typically finished a little higher on Fed hike days, about 6 out of 10 times",
       "down": "On the December 9 Fed hike day itself, Real Estate, Utilities, and Information Technology have typically finished a little lower, up only about 4 out of 10 times",
       "reason": "Private payrolls came in close to forecast, and this map stays the same. Friday's official jobs report is the next data point that could change the Fed map. On monthly jobs-report days, the S&P 500 has typically been only a little changed, finishing higher about 6 out of 10 times."
     }
   ],
-  "bottom_line": "Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&P 500 typically a little higher.",
+  "bottom_line": "Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&P 500 typically a little higher, with Real Estate and airlines about a coin flip.",
   "note": "This is a general education note on how different kinds of news have typically shown up in market sectors, not a prediction and not a recommendation to take any position. It is background, alongside an operator's own charts, plan, and judgment. History, not advice."
 }
