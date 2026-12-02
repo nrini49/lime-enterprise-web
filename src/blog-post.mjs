@@ -42,7 +42,7 @@ export const COPY_RULES = [
   [/\bin development\b/i, '"in development"'],
   [/\bcoming soon\b/i, '"coming soon"'],
   [/\bnot yet available\b/i, '"not yet available"'],
-  [/\bcolou?r[\s-]*weather\b/i, 'the private indicator name'],
+  [/(?<!\bKW )colou?r[\s-]*weather\b/i, 'Color Weather without the KW name'],
   [/\bweather[\s-]*colou?r\b/i, 'the private indicator name'],
   [/\bguarantee(d|s)?\b/i, 'a guarantee (no profit promises)'],
   [/\brisk[\s-]*free\b/i, '"risk-free" (no profit promises)'],

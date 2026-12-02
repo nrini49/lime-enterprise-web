@@ -62,9 +62,13 @@ export async function collectSitemapEntries({ root, posts = [] }) {
     entries.push({ loc: p.url, lastmod: p.date });
   }
   const harborDir = path.join(root, 'data', 'harbor');
-  const files = (await readdir(harborDir)).filter((f) => /^\d{4}-\d{2}-\d{2}\.data\.json$/.test(f)).sort();
-  for (const f of files) {
-    const date = f.slice(0, 10);
+  const files = await readdir(harborDir);
+  const dates = [...new Set(
+    files
+      .filter((f) => /^\d{4}-\d{2}-\d{2}\.(data|midday|brief)\.json$/.test(f))
+      .map((f) => f.slice(0, 10)),
+  )].sort();
+  for (const date of dates) {
     entries.push({ loc: `/harbor-now/${date}/`, lastmod: date });
   }
   return entries;

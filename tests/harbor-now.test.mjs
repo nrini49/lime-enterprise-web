@@ -74,8 +74,36 @@ test('harbor: the index and every archive date have a built page', () => {
   for (const d of dates) {
     assert.ok(existsSync(path.join(root, `harbor-now/${d}/index.html`)), `missing page for ${d}`);
   }
-  const built = readdirSync(path.join(root, 'harbor-now')).filter((f) => /^\d{4}-/.test(f));
-  assert.deepEqual(built.sort(), dates, 'no page without a data file, no data file without a page');
+  const built = readdirSync(path.join(root, 'harbor-now')).filter((f) => /^\d{4}-/.test(f)).sort();
+  for (const d of dates) {
+    assert.ok(built.includes(d), `no page without a close edition: ${d}`);
+  }
+  const sidecarDates = readdirSync(dataDir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.(midday|brief)\.json$/.test(f))
+    .map((f) => f.slice(0, 10));
+  for (const d of built) {
+    assert.ok(dates.includes(d) || sidecarDates.includes(d), `page without a data or sidecar file: ${d}`);
+  }
+});
+
+test('harbor: a News-to-Sectors brief renders on the index and its dated page, with no tickers', () => {
+  const $index = load('harbor-now/index.html');
+  const $page = load('harbor-now/2026-12-02/index.html');
+  for (const [label, $] of [['index', $index], ['dated page', $page]]) {
+    const brief = $('[data-harbor-brief]');
+    assert.equal(brief.length, 1, `${label} has one brief`);
+    const text = norm(brief.text());
+    assert.match(text, /News to Sectors — Wed, Dec 2/);
+    assert.match(text, /Typically up: Energy has typically gone up/);
+    assert.match(text, /Typically down: Fuel-heavy Industrials and Consumer Discretionary have typically gone down/);
+    assert.match(text, /Typically up: Financials have typically gone up/);
+    assert.match(text, /Typically down: Information Technology has typically gone down/);
+    assert.match(text, /general education note/);
+    assert.doesNotMatch(text, /\b(XLE|XLI|XLY|XLF|XLK|XLU|XLRE|SPY|QQQ)\b/);
+    assert.doesNotMatch(text, /\b(helps|weighs on|often helps)\b/i);
+  }
+  assert.equal($index('[data-harbor-brief]').attr('id'), 'news-to-sectors');
+  assert.ok(existsSync(path.join(root, 'harbor-now/2026-12-02/index.html')));
 });
 
 test('harbor: the index lists every edition, newest first, each linking to its page', () => {
@@ -341,7 +369,7 @@ const renderedStrings = (d) => {
 /** Reader-facing Harbor text: the edition, the canon, the page copy. Legal disclaimers and the shared twin-site footer line excluded. */
 const harborText = ($) => {
   const c = cheerio.load($.html());
-  c('script, style, [data-harbor-notice], .foot__disclaimer, .foot__twin').remove();
+  c('script, style, [data-harbor-notice], .foot__disclaimer, .foot__twin, .blog-strip, [data-blog-strip-posts]').remove();
   return norm(c('body').text());
 };
 

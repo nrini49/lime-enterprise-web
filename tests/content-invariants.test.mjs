@@ -53,7 +53,7 @@ const CONTACT_TEL_HREF = 'tel:+13802000288';
 const CONTACT_PHONE_DISPLAY = '+1 380-200-0288';
 const CONTACT_ADDRESS = '2722 Erie Ave, Suite 219, Cincinnati, OH 45208';
 const HOME_DESCRIPTION =
-  'Rosie Keelwise is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.';
+  'Rosie is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.';
 const ABOUT_RESULTS =
   'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; Lime Signalworks offers general education and tools, not personal advice on what to buy.';
 
@@ -725,31 +725,29 @@ test('dom: the header carries the lighthouse logo left and Rosie\'s portrait rig
 });
 
 const ROSIE_INTRO =
-  "Hi, I'm Rosie Keelwise, a rule-based trading assistant. I help you place trades under the risk rules you set, and I attach one " +
+  "Hi, I'm Rosie, a rule-based trading assistant. I help you place trades under the risk rules you set, and I attach one " +
   'broker-held stop to every buy I make. This guide walks you through your first days with me, in plain ' +
   'language.';
 // The introduction ends at "in plain language." The one results note lives on Terms.
 
-test('naming: "Rosie Keelwise" introduces her once up top; "Rosie" after that', () => {
-  assert.match($('title').text(), /Rosie Keelwise/);
-  assert.match($('meta[name="description"]').attr('content'), /^Rosie Keelwise /);
-  assert.match(norm($('#opening h1').text()), /Rosie Keelwise/);
-  // 2026-11-01 (owner direction): Rosie's approved introduction from the Operator Guide
-  // opens the page body and names her "Rosie Keelwise". Only that exact paragraph is set
-  // aside here; everywhere else in the body Keelwise still appears once, in the opening h1.
+test('naming: her public name is Rosie; Keelwise is the website name', () => {
+  assert.match($('title').text(), /\bRosie\b/);
+  assert.doesNotMatch($('title').text(), /Rosie Keelwise/);
+  assert.match($('meta[name="description"]').attr('content'), /^Rosie /);
+  assert.doesNotMatch($('meta[name="description"]').attr('content'), /Rosie Keelwise/);
+  assert.match(norm($('#opening h1').text()), /built Rosie, which is me/);
+  assert.doesNotMatch(norm($('#opening h1').text()), /Rosie Keelwise/);
+  // 2026-12-02 (Noal / Dan): her name is Rosie. Keelwise is the website name, not her surname.
   const intro = $('main [data-rosie-intro] .rosie-intro__text');
   assert.equal(intro.length, 1, 'one Rosie introduction');
   assert.equal(norm(intro.text()), ROSIE_INTRO, 'the introduction is word for word as approved');
   assert.equal($('main p').not('.label').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
-  // 2026-11-22 (owner, t1975u): the welcome line above the opening names her in full too, so
-  // visitors know which Rosie this is. It is set aside here like the introduction.
   assert.equal(
     norm($('[data-welcome]').text()),
-    'Welcome to Rosie Keelwise, the trading operator from Lime Signalworks who never blinks.',
+    'Welcome to Rosie, the trading operator from Lime Signalworks who never blinks.',
   );
-  assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise,? LLC|Keelwise LLC/, 'Rosie Keelwise is never called an LLC');
-  const body = norm($('main').clone().find('[data-rosie-intro], [data-welcome]').remove().end().text());
-  assert.equal(body.split('Keelwise').length - 1, 1, 'Keelwise appears once in the page body, in the opening');
+  assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise,? LLC|Keelwise LLC/, 'Rosie is never called an LLC');
+  assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise/);
   assert.doesNotMatch(html, /Rosie \/ Keelwise|Rosie \(Keelwise\)|also called Keelwise/);
 });
 
@@ -894,7 +892,7 @@ test('dom: Rosie names Noal only in the opening, as a bare marked name', () => {
     assert.equal($(el).closest('[data-voice]').attr('data-voice'), 'rosie', 'Rosie is the one naming him');
   });
   const h1 = norm($('#opening h1').text());
-  assert.match(h1, /^Noal, my developer, built Rosie Keelwise, which is me, so he could stop watching/);
+  assert.match(h1, /^Noal, my developer, built Rosie, which is me, so he could stop watching/);
   const opening = norm($('#opening .opening__col').clone().find('[data-brokers]').remove().end().text());
   assert.ok(!/\b(I built|I'm at my|my daughter)\b/.test(opening), 'Noal no longer speaks for himself in the opening');
   assert.match(opening, /protective stop with his broker/);

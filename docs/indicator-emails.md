@@ -22,13 +22,13 @@ Hello [buyer name],
 
 Thank you for joining Harbor Light.
 
-Your payment is in, and we’re adding the TradingView username you gave us — [TradingView username] — to all three invite-only scripts the same day: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™.
+Your payment is in, and we’re adding the TradingView username you gave us — [TradingView username] — to all three invite-only scripts the same day: KW Sniper™, KW Exhaustion™ + Rubber Band™, and KW Notify™.
 
 When that’s done, open a chart in TradingView, choose Indicators, and look under Invite-only Scripts.
 
 The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.
 
-These tools are built for stocks and ETFs. LIME Sniper checks the daily trend and SPY/QQQ first, then marks 5-minute entries, a stop area and a first target by clear written rules. Its daily trend filters use the last completed daily bar; its entries trigger on the 5-minute chart. LIME 6 Notify™ sends named BUY, EXIT, and TRIM alerts; it does not draw marks on the chart.
+These tools are built for stocks and ETFs. KW Sniper™ checks the daily trend and SPY/QQQ first, then marks 5-minute entries, a stop area and a first target by clear written rules. Its daily trend filters use the last completed daily bar; its entries trigger on the 5-minute chart. KW Notify™ sends named BUY, EXIT, and TRIM alerts; it does not draw marks on the chart.
 
 If you chose monthly, you can cancel any time and you’ll keep access until the end of the period you’ve already paid. If you chose yearly, your twelve months start the day we add your access.
 
@@ -53,7 +53,7 @@ Someone gave you a year of Harbor Light. To claim it, reply with your TradingVie
 
 How to find your TradingView username: log in at tradingview.com, click your profile picture in the top-right corner, and open your profile. Your username is the name on that page, and also the last part of the address: tradingview.com/u/YourUsername. Send us that exact username, not your email address.
 
-The gift is access to all three invite-only scripts together: LIME Sniper, LIME 4 Exhaustion™ + Stretch + Rubber Band, and LIME 6 Notify™. It does not include Rosie.
+The gift is access to all three invite-only scripts together: KW Sniper™, KW Exhaustion™ + Rubber Band™, and KW Notify™. It does not include Rosie.
 
 These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care.
 

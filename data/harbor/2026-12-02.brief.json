@@ -1,0 +1,32 @@
+{
+  "schema": "harbor-brief-v1",
+  "date": "2026-12-02",
+  "heading": "News to Sectors \u2014 Wed, Dec 2",
+  "items": [
+    {
+      "news": "Oil is near $96 a barrel after mine strikes on tankers in the Strait of Hormuz.",
+      "up": "Energy has typically gone up",
+      "down": "Fuel-heavy Industrials and Consumer Discretionary have typically gone down",
+      "reason": "A threat to supply through a shipping chokepoint raises the oil price, so energy producers generally move higher and fuel-heavy businesses and households face higher costs."
+    },
+    {
+      "news": "A Fed rate hike is widely expected on December 9, and the 10-year yield is above 5%.",
+      "up": "Financials have typically gone up",
+      "down": "Real Estate, Utilities, and Information Technology have typically gone down",
+      "reason": "Higher expected borrowing costs and bond yields generally press high-debt, high-dividend, and long-duration sectors, while Financials typically go up when the yield curve steepens. The Real Estate and Utilities pattern is generally the more consistent of those; the Financials move is less consistent."
+    },
+    {
+      "news": "Political scrutiny of the chip trade is in the headlines.",
+      "up": "None at the sector level from this headline",
+      "down": "Information Technology has typically gone down",
+      "reason": "Restrictive chip-policy news typically shows up first as Information Technology going down, and the broad market can move with it because that sector is a large share of the index. Later follow-through is generally less consistent, and political testimony has typically faded unless a concrete rule change follows."
+    },
+    {
+      "news": "Taken together, higher oil, higher yields, and a soft tape in Information Technology are the dominant cross-currents.",
+      "up": "Energy has typically gone up. Financials have typically gone up when the yield curve stays steeper. Consumer Staples and Health Care have generally stayed steadier if the session turns cautious",
+      "down": "Real Estate, Utilities, Information Technology, fuel-heavy Industrials, and Consumer Discretionary have typically gone down",
+      "reason": "Private payrolls came in close to forecast, and this map stays the same. Friday's official jobs report is the next data point that could change the Fed map."
+    }
+  ],
+  "note": "This is a general education note on how different kinds of news have typically shown up in market sectors, not a prediction and not a recommendation to take any position. It is background, alongside an operator's own charts, plan, and judgment."
+}
