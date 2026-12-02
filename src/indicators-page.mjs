@@ -190,6 +190,7 @@ export function renderIndicatorsOffer(offer) {
             <p class="label rule-after">What you get</p>
             <h2 id="bundle-title">What you get</h2>
             <p>${esc(offer.opening)}</p>
+${renderLinkedLine(offer.openingInvite, '', 'data-opening-invite')}
             <p>${esc(offer.bundleIntro)}</p>
           </div>
           ${hasPacks ? '' : `<ul class="gallery gallery--offer">

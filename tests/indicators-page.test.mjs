@@ -62,6 +62,28 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   assert.match(text, /trades by her own written rules, with a protective stop at your broker on every buy she makes/);
 });
 
+test('indicators: What you get says the indicators do not trade, and invites Rosie', () => {
+  const bundle = $('#bundle .section__head');
+  assert.match(norm(bundle.text()), /Choose Harbor Light or Harbor Heavy/);
+  const invite = $('[data-opening-invite]');
+  assert.equal(invite.length, 1);
+  assert.equal(
+    norm(invite.text()),
+    "The indicators read the water and mark the moment. They don't place trades. Rosie does that, automatically, by your written rules. Pair them with Rosie and let her take the helm.",
+  );
+  const link = invite.find('a[href="/try-rosie/"]');
+  assert.equal(link.length, 1);
+  assert.equal(norm(link.text()), 'Pair them with Rosie');
+  assert.equal(link.attr('target') || null, null);
+  const faq = $('.faq__item').filter((_, el) => norm($(el).find('.faq__q').text()) === 'Do these tools place trades?');
+  assert.equal(faq.length, 1);
+  assert.equal(
+    norm(faq.find('.faq__a').text()),
+    "No. The indicators mark and alert on your TradingView chart. They don't place trades. Rosie does that, automatically, by your written rules.",
+  );
+  assert.doesNotMatch(visible(), /they do not place trades/i);
+});
+
 test('indicators: exactly one soft risk statement, and no leftover canon breaks', () => {
   const text = visible();
   assert.equal($('[data-risk-note]').length, 1);
