@@ -39,16 +39,16 @@ test('indicators: the sales page is built and is in the shared menu', () => {
 test('indicators: three published scripts, exact titles, and the plan-limits line', () => {
   const text = visible();
   for (const name of [
-    'LIME Sniper',
-    'LIME 4 Exhaustion™ + Stretch + Rubber Band',
-    'LIME 6 Notify™',
+    'KW Sniper™',
+    'KW Exhaustion™ + Rubber Band™',
+    'KW Notify™',
   ]) {
     assert.ok(text.includes(name), `missing script title: ${name}`);
   }
   assert.match(text, /A shares tool that checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a first target, by written rules/);
   assert.match(text, /Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart/);
   assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
-  assert.match(text, /Stretch and Rubber Band are daily readings/);
+  assert.match(text, /Rubber Band is a daily reading/);
   assert.match(text, /does not draw marks on the chart/);
   assert.doesNotMatch(text, /\bREADY\b|\bAIM\b|\bFIRE\b/);
   assert.equal(norm($('[data-plan-limits]').text()).includes(PLAN_LIMITS), true);
@@ -88,7 +88,7 @@ test('indicators: exactly one soft risk statement, and no leftover canon breaks'
   const text = visible();
   assert.equal($('[data-risk-note]').length, 1);
   assert.match(norm($('[data-risk-note]').text()), /Trading carries risk/);
-  assert.doesNotMatch(text, /coming soon|not yet available|\bbeta\b|in development|\bpaper\b|Color Weather|weather colour|mentor/i);
+  assert.doesNotMatch(text, /coming soon|not yet available|\bbeta\b|in development|\bpaper\b|weather colour|mentor/i);
   assert.doesNotMatch(text, /not a promise|promise of results|win[- ]rate|profit/i);
   assert.doesNotMatch(text, /\bfive (tools|scripts|indicators)\b/i);
 });
@@ -173,11 +173,13 @@ test('indicators: checkout has three Payment Link constants', () => {
   assert.equal(INDICATOR_CHECKOUT.gift, '');
 });
 
-test('indicators: all three live scripts link to their TradingView listings', () => {
+test('indicators: live scripts link to their TradingView listings', () => {
   const listings = [
-    ['https://www.tradingview.com/script/6cXoOnUg-LIME-Sniper/', 'View LIME Sniper on TradingView'],
-    ['https://www.tradingview.com/script/hWjgmcys-LIME-4-Exhaustion-Stretch-Rubber-Band/', 'View LIME 4 on TradingView'],
-    ['https://www.tradingview.com/script/WnKnJiYe-LIME-6-Notify/', 'View LIME 6 Notify on TradingView'],
+    ['https://www.tradingview.com/script/x0W4VIOU-KW-Sniper/', 'View KW Sniper™ on TradingView'],
+    ['https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/', 'View KW Exhaustion™ + Rubber Band™ on TradingView'],
+    ['https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/', 'View KW Notify™ on TradingView'],
+    ['https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/', 'View KW Color Weather™ on TradingView'],
+    ['https://www.tradingview.com/script/duN9Rvjz-KW-ScalpAlert/', 'View KW ScalpAlert+™ on TradingView'],
   ];
   assert.equal($('a[href*="tradingview.com/script/"]').length, listings.length);
   for (const [url, label] of listings) {
@@ -192,14 +194,14 @@ test('indicators: all three live scripts link to their TradingView listings', ()
     scripts: $(el).find('a[href*="tradingview.com/script/"]').length,
   }));
   assert.deepEqual(cards.map((c) => c.name), [
-    'LIME Weather',
-    'LIME Sniper',
-    'LIME 4 Exhaustion™ + Stretch + Rubber Band',
-    'LIME 6 Notify™',
-    'LIME Scalp Watch',
-    'Swing+',
+    'KW Color Weather™',
+    'KW Sniper™',
+    'KW Exhaustion™ + Rubber Band™',
+    'KW Notify™',
+    'KW ScalpAlert+™',
+    'KW Swing+™',
   ]);
-  const withUrl = new Set(['LIME Sniper', 'LIME 4 Exhaustion™ + Stretch + Rubber Band', 'LIME 6 Notify™']);
+  const withUrl = new Set(['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™ + Rubber Band™', 'KW Notify™', 'KW ScalpAlert+™']);
   for (const card of cards) {
     if (withUrl.has(card.name)) assert.equal(card.scripts, 1, card.name + ' needs its script URL');
     else assert.equal(card.scripts, 0, card.name + ' has no public listing URL yet');
@@ -237,9 +239,9 @@ test('indicators: Harbor Light and Harbor Heavy are offered, and the page never 
   assert.doesNotMatch(text, /Sniper Pack/);
   assert.doesNotMatch(text, /Weather Pack/);
   assert.doesNotMatch(text, /The Harbor Set/);
-  assert.match(text, /LIME Weather/);
-  assert.match(text, /LIME Scalp Watch/);
-  assert.match(text, /Swing\+/);
+  assert.match(text, /KW Color Weather™/);
+  assert.match(text, /KW ScalpAlert\+™/);
+  assert.match(text, /KW Swing\+™/);
   assert.doesNotMatch(text, /\bseven\b/i);
   assert.equal($('[data-pack="light"]').length, 1);
   assert.equal($('[data-pack="heavy"]').length, 1);

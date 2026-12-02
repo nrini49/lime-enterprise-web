@@ -9,7 +9,7 @@
  *
  * Output:
  *   harbor-now/index.html          latest edition + archive list
- *   harbor-now/<date>/index.html   one page per edition (close, plus midday and wrap-up when present)
+ *   harbor-now/<date>/index.html   one page per edition (close, plus midday, wrap-up, and News-to-Sectors brief when present)
  *   harbor-now/graphics/           weather, range meter and week-strip images (copied from assets/img/harbor/)
  *   harbor-now/harbor-graphics.css copied from assets/css/harbor-graphics.css
  */
@@ -638,6 +638,23 @@ export function publicWrapup(date, raw, voice = EMPTY_VOICE) {
   return ed;
 }
 
+/** Operator News-to-Sectors brief. Plain public copy; not run through Rosie voice rewrites. */
+export function publicBrief(date, raw) {
+  const items = (raw.items || []).map((it) => ({
+    news: String(it.news || '').trim(),
+    up: String(it.up || '').trim(),
+    down: String(it.down || '').trim(),
+    reason: String(it.reason || '').trim(),
+  })).filter((it) => it.news);
+  if (!items.length) throw new Error(`Harbor brief ${date} has no items`);
+  return {
+    heading: raw.heading || `News to Sectors — ${prettyDate(date)}`,
+    date,
+    items,
+    note: String(raw.note || '').trim(),
+  };
+}
+
 /* ---------- dates ---------- */
 
 const asUtc = (iso) => new Date(`${iso}T00:00:00Z`);
@@ -808,8 +825,33 @@ function renderWrapup(w) {
           </section>`;
 }
 
-function extrasFor(date, midByDate, wrapByDate) {
-  return renderMidday(midByDate[date]) + renderWrapup(wrapByDate[date]);
+function renderBrief(b) {
+  if (!b) return '';
+  const items = b.items
+    .map(
+      (it) => `
+            <li>
+              <p>${esc(it.news)}</p>
+              <p>Typically up: ${esc(it.up)}</p>
+              <p>Typically down: ${esc(it.down)}</p>
+              ${it.reason ? `<p>${esc(it.reason)}</p>` : ''}
+            </li>`,
+    )
+    .join('');
+  const note = b.note ? `<p>${esc(b.note)}</p>` : '';
+  return `
+          <section class="panel hn-panel hn-brief" id="news-to-sectors" data-harbor-brief>
+            <div class="panel__head">
+              <p class="label">${esc(b.heading)}</p>
+            </div>
+            <ul class="ticks hn-list">${items}
+            </ul>
+            ${note}
+          </section>`;
+}
+
+function extrasFor(date, midByDate, wrapByDate, briefByDate = {}) {
+  return renderBrief(briefByDate[date]) + renderMidday(midByDate[date]) + renderWrapup(wrapByDate[date]);
 }
 
 function renderEditionBody(ed, headingLevel = 'h1') {
@@ -1062,10 +1104,15 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   if (!editions.length) throw new Error('no Harbor Now editions in data/harbor/');
   const midByDate = await loadSidecar(root, 'midday', publicMidday);
   const wrapByDate = await loadSidecar(root, 'wrapup', publicWrapup);
+  const briefByDate = await loadSidecar(root, 'brief', publicBrief);
   const latest = editions[editions.length - 1];
   const middayOnly = Object.keys(midByDate)
     .filter((d) => !editions.some((e) => e.date === d))
     .sort();
+  const briefOnly = Object.keys(briefByDate)
+    .filter((d) => !editions.some((e) => e.date === d) && !midByDate[d])
+    .sort();
+  const sidecarOnly = [...new Set([...middayOnly, ...briefOnly])].sort();
   // The calm "resume soon" line shows until the daily publisher's first edition exists.
   const resume = !editions.some((e) => e.schema);
   // The NYSE calendar is part of the code (copied from Rosie), so it is read from this repo
@@ -1094,6 +1141,11 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
+          ${Object.keys(briefByDate)
+            .filter((d) => d > latest.date)
+            .sort()
+            .map((d) => renderBrief(briefByDate[d]))
+            .join('')}
           ${middayOnly
             .filter((d) => d > latest.date)
             .map(
@@ -1106,7 +1158,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             attrs: ' data-harbor-latest',
             summary: '<p class="label hn-latest-label">Latest edition</p>',
             teaser: esc(weatherTeaser(latest)),
-            body: `${renderEditionBody(latest, 'h2')}${extrasFor(latest.date, midByDate, wrapByDate)}`,
+            body: `${renderEditionBody(latest, 'h2')}${extrasFor(latest.date, midByDate, wrapByDate, briefByDate)}`,
           })}
           ${renderKey(glossary)}
           ${renderGuide(canonical)}
@@ -1153,7 +1205,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
-          ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate)}
+          ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}
           ${renderKey(glossary)}
           ${foldPanel({
             className: 'hn-canon',
@@ -1186,6 +1238,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
+          ${renderBrief(briefByDate[date])}
           ${renderMidday(md)}
           ${renderKey(glossary)}
           <p class="anchor-row hn-pager">
@@ -1197,6 +1250,32 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
       page({
         title: `Harbor Now — ${prettyDate(date)} | Lime Signalworks`,
         description: `Harbor Now midday update for ${longDate(date)}.`,
+        canonicalPath: `/harbor-now/${date}/`,
+        body,
+        canonical,
+        pages,
+      }),
+      'utf8',
+    );
+  }
+  for (const date of briefOnly) {
+    const body = `          <div class="hn-head">
+            <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
+            <p class="label voice-tag" data-voice-tag>From Rosie</p>
+            ${freshness(latest.date, resume)}
+          </div>
+          ${notice()}
+          ${renderBrief(briefByDate[date])}
+          ${renderKey(glossary)}
+          <p class="anchor-row hn-pager">
+            <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
+          </p>`;
+    await mkdir(path.join(out, date), { recursive: true });
+    await writeFile(
+      path.join(out, date, 'index.html'),
+      page({
+        title: `Harbor Now — ${prettyDate(date)} | Lime Signalworks`,
+        description: `News to Sectors brief for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
         canonical,

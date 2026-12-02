@@ -11,7 +11,7 @@ export function renderTryRosie() {
       <section class="section legal-page" aria-labelledby="page-title" data-try-rosie>
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Rosie Keelwise</p>
+            <p class="label rule-after">Rosie</p>
             <h1 id="page-title">Try Rosie on your computer</h1>
             <p>Meet Rosie on your Windows PC. Same Rosie, same rules, same dashboard. She starts in practice mode, and real-money orders begin when you turn them on.</p>
           </div>

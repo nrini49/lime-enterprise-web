@@ -89,14 +89,14 @@ test('seo: blog posts are articles with BlogPosting and both VideoObjects', () =
 
 test('seo: Rosie and indicator pages carry SoftwareApplication; Home includes the on-page $1 offer', () => {
   const home = JSON.parse(load('index.html')('script[type="application/ld+json"]').text());
-  const rosie = home['@graph'].find((n) => n['@type'] === 'SoftwareApplication' && n.name === 'Rosie Keelwise');
+  const rosie = home['@graph'].find((n) => n['@type'] === 'SoftwareApplication' && n.name === 'Rosie');
   assert.equal(rosie.operatingSystem, 'Windows');
   assert.equal(rosie.offers.price, '1.00');
   assert.match(rosie.offers.description, /\$183\.33/);
 
   const how = JSON.parse(load('how-rosie-works/index.html')('script[type="application/ld+json"]').text());
   const howApp = how['@graph'].find((n) => n['@type'] === 'SoftwareApplication');
-  assert.equal(howApp.name, 'Rosie Keelwise');
+  assert.equal(howApp.name, 'Rosie');
   assert.equal(howApp.offers, undefined);
 
   const ind = JSON.parse(load('indicators/index.html')('script[type="application/ld+json"]').text());
@@ -172,9 +172,12 @@ test('seo: robots.txt allows public pages, lists the sitemap, and the sitemap co
 test('seo: How Rosie Works lists the three live scripts and drops the old names', () => {
   const html = read('how-rosie-works/index.html');
   assert.match(html, /Three TradingView indicators/);
-  assert.match(html, /LIME Sniper/);
-  assert.match(html, /LIME 4/);
-  assert.match(html, /LIME 6 Notify/);
+  assert.match(html, /KW Sniper™/);
+  assert.match(html, /KW Exhaustion™ \+ Rubber Band™/);
+  assert.match(html, /KW Notify™/);
+  assert.doesNotMatch(html, /LIME Sniper/);
+  assert.doesNotMatch(html, /LIME 4/);
+  assert.doesNotMatch(html, /LIME 6 Notify/);
   assert.doesNotMatch(html, /StopWatcher/);
   assert.doesNotMatch(html, /Filter Stack/);
   assert.doesNotMatch(html, /Four TradingView/);

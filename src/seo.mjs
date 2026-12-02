@@ -80,7 +80,7 @@ export function videoObjectJsonLd(video, description) {
 export function rosieApplicationJsonLd({ url, description, offers } = {}) {
   const app = {
     '@type': 'SoftwareApplication',
-    name: 'Rosie Keelwise',
+    name: 'Rosie',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Windows',
     url: url || `${SITE_ORIGIN}/`,
@@ -110,12 +110,12 @@ export function indicatorsApplicationJsonLd() {
   return [
     indicatorApp(
       'Harbor Light',
-      'Harbor Light for TradingView: LIME Weather, LIME Sniper, and LIME 4.',
+      'Harbor Light for TradingView: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + Rubber Band™.',
       monthYear('69.00', '559.00'),
     ),
     indicatorApp(
       'Harbor Heavy',
-      'Harbor Heavy is all six scripts: Harbor Light plus LIME Notify, LIME Scalp Watch, and Swing+.',
+      'Harbor Heavy is all six scripts: Harbor Light plus KW Notify™, KW ScalpAlert+™, and KW Swing+™.',
       monthYear('99.00', '799.00'),
     ),
   ];
