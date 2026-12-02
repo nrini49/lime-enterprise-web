@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- data-theme is set in the markup so the dark palette is the default on first paint
+     (no flash of light), even with JavaScript disabled and whatever the operating
+     system prefers. The toggle switches to light for the current page view. -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Opening your Schwab or tastytrade account — Lime Signalworks</title>
+    <meta
+      name="description"
+      content="Welcome. This guide walks you through opening your own account at Schwab or tastytrade, in your own name."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.limesignalworks.com/guides/opening-your-account/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lime Signalworks" />
+    <meta property="og:title" content="Opening your Schwab or tastytrade account — Lime Signalworks" />
+    <meta property="og:description" content="Welcome. This guide walks you through opening your own account at Schwab or tastytrade, in your own name." />
+    <meta property="og:url" content="https://www.limesignalworks.com/guides/opening-your-account/" />
+    <meta property="og:image" content="https://www.limesignalworks.com/assets/img/rosie-portrait.png?v=20261202" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Opening your Schwab or tastytrade account — Lime Signalworks" />
+    <meta name="twitter:description" content="Welcome. This guide walks you through opening your own account at Schwab or tastytrade, in your own name." />
+    <meta name="twitter:image" content="https://www.limesignalworks.com/assets/img/rosie-portrait.png?v=20261202" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Lime Signalworks LLC","url":"https://www.limesignalworks.com/","logo":"https://www.limesignalworks.com/assets/img/lighthouse-poster.png","sameAs":["https://www.facebook.com/profile.php?id=61596691006977"],"email":"contact@limesignalworks.com","telephone":"+1-380-200-0288","address":{"@type":"PostalAddress","streetAddress":"2722 Erie Ave, Suite 219","addressLocality":"Cincinnati","addressRegion":"OH","postalCode":"45208","addressCountry":"US"}}]}</script>
+    <!-- Declares dark as the default rendering scheme so a light operating system does
+         not paint the canvas or form controls light before the stylesheet applies. The
+         light palette is reached only through the toggle, via the color-scheme property. -->
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1416" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f6b45'/%3E%3Cg stroke='%23f4f6f4' stroke-width='2.5' fill='none' stroke-linecap='square'%3E%3Cpath d='M6 21l7-7 5 5 8-8'/%3E%3Cpath d='M6 26h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <!-- Self-hosted OFL 1.1 typefaces. No external font service is contacted. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/inter-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/archivo-latin.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- E1 — header and primary call to action -->
+    <header class="masthead">
+      <div class="shell masthead__inner">
+        <!-- Header logos (2026-11-01), the same two as the Rosie Operator Workstation header:
+             the lighthouse mark on the left and Rosie's portrait on the right, equal squares
+             (92px wide screens, 56px tablets, 48px phones, as on the workstation). The
+             lighthouse is the workstation's own looping video; it shows its first frame as a
+             still poster and only plays when app.js starts it (never under reduced motion). -->
+        <video
+          class="masthead__logo masthead__lighthouse"
+          src="/assets/img/lighthouse-loop.mp4"
+          poster="/assets/img/lighthouse-poster.png"
+          width="92"
+          height="92"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          role="img"
+          aria-label="Lime Signalworks logo: a lighthouse shining over the sea"
+          data-header-logo="lighthouse"
+        ></video>
+        <a class="brand" href="/">
+          <span class="brand__name"
+            >Lime Signalworks<span class="brand__unit" data-site-unit>LIME Enterprise</span></span
+          >
+        </a>
+
+        <nav class="masthead__nav" aria-label="Site pages"><a href="/" data-page-link="home">Home</a>
+          <a href="/how-rosie-works/" data-page-link="how-rosie-works">How Rosie Works</a>
+          <a href="/indicators/" data-page-link="indicators">Indicators</a>
+          <a href="/harbor-now/" data-page-link="harbor">Harbor Now</a>
+          <a href="/blog/" data-page-link="blog">Blog</a></nav>
+
+        <img
+          class="masthead__logo masthead__rosie"
+          src="/assets/img/rosie-portrait.png?v=20261202"
+          width="92"
+          height="92"
+          alt="Rosie: a line-art portrait of a woman beside a small multicolored bar chart"
+          data-header-logo="rosie"
+        />
+
+        <!-- The theme toggle is created by assets/js/app.js, the same script that makes it
+             work. It is deliberately absent from the served markup so that a visitor with
+             JavaScript disabled is never shown a control that cannot do anything. -->
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section legal-page" aria-labelledby="page-title" data-guide="opening-your-account">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Lime Signalworks</p>
+          </div>
+          <div class="prose">
+            <h1 id="page-title">Opening your Schwab or tastytrade account</h1>
+            <p>Welcome. This guide walks you through opening your own account at Schwab or tastytrade, in your own name.</p>
+            <p>That account belongs to you. You keep the keys. When the account is open and funded, you can connect Rosie.</p>
+            <p>Take it one small step at a time. There is no rush.</p>
+            <hr />
+            <h2>Before you begin</h2>
+            <p>Have these nearby. You will type them only on the broker's own website:</p>
+            <ul><li>Your full name and home address</li><li>Your Social Security number</li><li>A government ID, such as a driver's license</li><li>A little about your work (or that you are retired)</li><li>The login for the bank account you will use to move money over</li></ul>
+            <p><strong>Your password stays with you.</strong> You will type your Schwab or tastytrade password only on that broker's own site. LIME Signalworks never asks for your broker password, and we never keep it.</p>
+            <hr />
+            <h2>Keep it simple</h2>
+            <p>Please open a <strong>plain individual cash brokerage account</strong>, or an IRA if you'd like to use retirement money.</p>
+            <p>That means:</p>
+            <ul><li>An account in your name only</li><li>A cash account (or IRA), which uses the money you put in, not borrowed money</li></ul>
+            <p>When you sign up, <strong>make sure options buying is turned on.</strong> It's good to have in place for later, as your account grows:</p>
+            <ul><li><strong>Schwab:</strong> ask for <strong>Level 1, &quot;Purchasing Options.&quot;</strong> This one matters. If you skip it, Schwab gives you Level 0, which can't buy options.</li><li><strong>tastytrade:</strong> a cash account already lets you buy options, so there's nothing extra to ask for.</li></ul>
+            <p>Leave margin (that's borrowing) and futures off. Those wait until the account holds about $5,000.</p>
+            <p>There is no fee to open this kind of account at Schwab or at tastytrade, and neither one requires a minimum deposit to open it. You will want to add money before Rosie can work with the account.</p>
+            <hr />
+            <h2>If you choose Schwab</h2>
+            <p><strong>Official start page:</strong> <a href="https://www.schwab.com/open-an-account" target="_blank" rel="noopener noreferrer">https://www.schwab.com/open-an-account</a></p>
+            <p>Or go straight to Schwab's Individual Brokerage application: <a href="https://onboard.schwab.com/retail/frontdoor.html?account=S1&amp;channel=CWP&amp;registrationType=Individual" target="_blank" rel="noopener noreferrer">https://onboard.schwab.com/retail/frontdoor.html?account=S1&amp;channel=CWP&amp;registrationType=Individual</a></p>
+            <p>Schwab says the online application takes about 10 minutes. Most accounts are approved within minutes. Once it is approved, you can start moving money over.</p>
+            <ol><li>Open Schwab's official start page, linked above.</li><li>Choose <strong>Individual Brokerage</strong>.</li><li>Fill in your name, address, Social Security number, ID, work details, and the other questions Schwab asks.</li><li>When you get to account features, keep it a regular cash account (or IRA). For options, choose <strong>Level 1, &quot;Purchasing Options.&quot;</strong> Leave margin and futures off.</li><li>Create your Schwab login (your username and password). Remember that password for yourself. Do not send it to LIME Signalworks.</li><li>Wait for Schwab to approve the account. This is often very quick. If Schwab needs anything else, they will tell you.</li><li>On Schwab's site, link your bank and start a regular bank transfer into your new account.</li></ol>
+            <p><strong>How long the money takes:</strong> Schwab says many electronic deposits can be used the same day. A bank transfer (Schwab calls this MoneyLink) may take up to three business days to fully clear. In some cases a hold can last up to five business days. That's normal. Just give it a little time.</p>
+            <hr />
+            <h2>If you choose tastytrade</h2>
+            <p><strong>Official application:</strong> <a href="https://open.tastytrade.com/signup" target="_blank" rel="noopener noreferrer">https://open.tastytrade.com/signup</a></p>
+            <p>You can also read about account types first at <a href="https://tastytrade.com/accounts/" target="_blank" rel="noopener noreferrer">https://tastytrade.com/accounts/</a>.</p>
+            <p>tastytrade will review your application and email you when that review is done.</p>
+            <ol><li>Open tastytrade's official application, linked above.</li><li>Create your tastytrade login with your email and a password. Remember that password for yourself. Do not send it to LIME Signalworks.</li><li>Choose an <strong>individual cash</strong> account, in your name only. Options buying comes with it, so there's nothing extra to ask for.<ul><li>Opening an IRA instead? tastytrade IRAs start with &quot;limited margin&quot; switched on. Just email accounts@tastytrade.com and ask them to make it a cash IRA.</li></ul></li><li>Fill in the information tastytrade asks for. This usually includes your name, address, and other details they need to verify who you are. Have your Social Security number and a little about your work nearby.</li><li>If tastytrade needs a closer look, they may email you and ask for a photo of your ID, a document with your Social Security number, or a recent bill that shows your address. Reply to their email if that happens.</li><li>Watch for tastytrade's follow-up email saying your account is ready.</li><li>Sign in at tastytrade. Go to <strong>My Money</strong>, then <strong>Deposits</strong>, then <strong>Bank Transfer</strong>, and link your bank.</li></ol>
+            <p><strong>How long the money takes:</strong> If tastytrade can connect to your bank right away, up to $10,000 of a transfer may be ready to use immediately. If they send two tiny test deposits first, those usually arrive in 1 to 3 business days. After you confirm those little amounts, a transfer is usually ready in about four business days.</p>
+            <hr />
+            <h2>Next step: connect Rosie</h2>
+            <p>Once your account is open and the money has arrived, you are ready to connect Rosie. You will do this when Rosie is set up on your computer. You will still type any password only on the broker's own site.</p>
+            <h3>If you opened a Schwab account</h3>
+            <p>Connect Rosie to your Schwab account. You will sign in on Schwab's own page and allow Rosie.</p>
+            <p>After that, Schwab asks you to sign Rosie back in about once a week. It takes about two minutes, and you do not need to restart Rosie.</p>
+            <p><strong>Next step: your weekly Schwab sign-in.</strong> We'll show you the weekly sign-in when Rosie is set up on your computer.</p>
+            <h3>If you opened a tastytrade account</h3>
+            <p>Connect Rosie to your tastytrade account <strong>one time</strong>. After that, Rosie renews the connection on her own. You do not need a weekly sign-in.</p>
+            <p>We'll walk you through that one-time connection when Rosie is set up on your computer. You will type any tastytrade password only on tastytrade's own site. LIME Signalworks never asks for or keeps it.</p>
+            <p>You can skip the weekly sign-in card. That card is only for Schwab.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- E12 — footer -->
+    <footer class="foot">
+      <div class="shell foot__grid">
+        <div>
+          <p class="label">Lime Signalworks LLC · LIME Enterprise</p>
+          <p class="foot__note">
+            Rosie is a product of Lime Signalworks LLC. Lime Signalworks also offers the
+            <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report, Harbor Now, is published on this
+            site.
+          </p>
+          <p class="foot__harbor"><a class="anchor-link" href="/harbor-now/" data-harbor-link>Daily market report</a></p>
+          <!-- Contact is the footer block at #contact. Telephone works; the contact@ mailbox is not in this block until it works. The form takes pack, plan and an optional TradingView username. -->
+          <div class="contact" id="contact" data-contact>
+            <p class="contact__line">Telephone: <a class="contact__link" href="tel:+13802000288" data-contact-phone>+1 380-200-0288</a> · Office: 2722 Erie Ave, Suite 219, Cincinnati, OH 45208 · By appointment.</p>
+            
+            <form class="contact-form" data-contact-form action="/contact-api/index.php" method="post">
+              <p class="contact-form__intro">Send a message and we will get back to you. If you are writing about a pack, choose it and add your TradingView username so we can set up access.</p>
+              <p class="contact-form__field">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-pack">What is this about?</label>
+                <select id="contact-pack" name="pack"><option value="">Please choose</option><option value="light">Harbor Light</option><option value="heavy">Harbor Heavy</option><option value="rosie">Rosie</option><option value="question">A question</option></select>
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-plan">Plan</label>
+                <select id="contact-plan" name="plan"><option value="">No plan yet</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-tradingview">TradingView username <span class="contact-form__optional">(optional)</span></label>
+                <input id="contact-tradingview" name="tradingview" type="text" autocomplete="username" maxlength="64">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" required maxlength="4000" rows="6"></textarea>
+              </p>
+              <p class="contact-form__trap" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </p>
+              <p class="contact-form__buttons">
+                <button type="submit" class="btn btn--primary">Send message</button>
+              </p>
+              <p class="contact-form__status" role="status" data-contact-status></p>
+            </form>
+          </div>
+          <p class="foot__disclaimer" data-footer-disclaimer>General market education from Lime Signalworks, shared for learning. Trading carries risk, including the loss of money. Your own plan and choices are always yours.</p>
+          <p class="foot__twin">You're in the right place. keelwisetrading.com and limesignalworks.com carry the same pages, and LIME Signalworks is the flagship behind them.</p>
+          <p class="foot__copyright">© 2026 Lime Signalworks LLC.</p>
+          <nav class="foot__support" aria-label="Help">
+            <a href="/help/">Help</a>
+            <a href="/try-rosie/">Download Rosie</a>
+          </nav>
+          <nav class="foot__legal" aria-label="Legal">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Use</a>
+            <a href="/terms/#about-results">About results</a>
+          </nav>
+          <nav class="foot__social" aria-label="Social">
+            <a href="https://www.facebook.com/profile.php?id=61596691006977" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/contact-form.js" defer></script>
+  </body>
+</html>

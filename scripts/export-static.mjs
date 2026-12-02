@@ -25,6 +25,7 @@ const SHIP = [
   'buy-rosie',
   'try-rosie',
   'help',
+  'guides',
   'harbor-now',
   'blog',
   'privacy',
