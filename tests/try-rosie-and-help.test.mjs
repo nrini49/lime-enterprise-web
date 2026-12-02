@@ -1,7 +1,7 @@
 /**
  * Public Rosie download at /try-rosie/ and help at /help/.
  * Not in the main menu. Both carry the installer and a prominent setup-help
- * callout (own Schwab connection; contact link
+ * callout (own Schwab or tastytrade connection; contact link
  * "Help me set up Rosie"). Practice mode is the approved wording.
  */
 import test from 'node:test';
@@ -48,7 +48,7 @@ test('try-rosie and help: built, indexable, and not in the main menu', () => {
   }
 });
 
-test('try-rosie and help: installer sits with a prominent Schwab setup-help callout', () => {
+test('try-rosie and help: installer sits with a prominent setup-help callout', () => {
   assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
   assert.equal(SETUP_HELP_SUBJECT, 'Help me set up Rosie');
   assert.equal(SETUP_HELP_HREF, '/#contact');
@@ -68,7 +68,7 @@ test('try-rosie and help: installer sits with a prominent Schwab setup-help call
     assert.equal(buttonParent.next().is(help), true, `${p.file}: setup help sits directly under the download button`);
 
     const text = norm(help.text());
-    assert.match(text, /Setup needs your own Schwab connection/);
+    assert.match(text, /Setup needs your own Schwab or tastytrade connection/);
     assert.match(text, /We’ll help you set it up/);
     assert.match(text, /call or write to us/);
     const mails = help.find('[data-setup-help-mail]');

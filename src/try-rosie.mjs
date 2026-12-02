@@ -2,8 +2,8 @@ import { renderInstallerButton, renderSetupHelp } from './rosie-installer.mjs';
 
 /**
  * Public download page at /try-rosie/.
- * Rosie starts in practice mode. Setup needs the visitor's own Schwab
- * connection; we help you set it up. No "free month",
+ * Rosie starts in practice mode. Setup needs the visitor's own Schwab or
+ * tastytrade connection; we help you set it up. No "free month",
  * "free trial", "paper", "beta", or "coming soon".
  */
 export function renderTryRosie() {
@@ -19,7 +19,7 @@ export function renderTryRosie() {
           <div class="section__head" id="download">
             <p class="label rule-after">Download</p>
             <h2>Get the installer</h2>
-            <p>The installer is one file, about 48 MB, and it covers Schwab. You will set up Schwab during setup.</p>
+            <p>The installer is one file, about 48 MB. You will set up Schwab or tastytrade during setup.</p>
             ${renderInstallerButton()}
             ${renderSetupHelp()}
           </div>

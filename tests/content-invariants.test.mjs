@@ -685,24 +685,25 @@ test('dom: the tour button is in the opening and the demo, from the one video co
   assert.equal($('a[data-video="harbor-how-to"]').length, 0);
 });
 
-test('dom: the opening names Schwab in Rosie\'s voice, then a supervised walkthrough', () => {
+test('dom: the opening names Schwab and tastytrade in Rosie\'s voice, then a supervised walkthrough', () => {
   const note = $('#opening [data-brokers]');
   assert.equal(note.length, 1);
   assert.equal(note.attr('data-voice'), 'rosie');
   const text = norm(note.text());
   assert.match(text, /Schwab/);
+  assert.match(text, /tastytrade/);
   assert.doesNotMatch(text, /Interactive Brokers|\bIBKR\b|\bIB\b/);
   assert.ok(
     text.includes(
-      'I work with Schwab, through their public trading API, so orders go to your own account.',
+      'I work with Schwab and tastytrade, so orders go to your own account.',
     ),
   );
-  assert.match(text, /walk you through Rosie on your computer, with Schwab/);
+  assert.match(text, /walk you through Rosie on your computer, with Schwab and tastytrade/);
   assert.match(text, /Real-money orders begin when you turn them on/);
-  for (const other of [/tastytrade/i, /tradestation/i, /webull/i, /alpaca/i, /next on my list/i, /\bbeta\b/i, /coming soon/i, /paper/i, /practice mode/i, /dry run/i]) {
+  for (const other of [/tradestation/i, /webull/i, /alpaca/i, /next on my list/i, /\bbeta\b/i, /coming soon/i, /paper/i, /practice mode/i, /dry run/i]) {
     assert.doesNotMatch(text, other);
   }
-  assert.doesNotMatch(visibleText() + ' ' + metadataText(), /tastytrade|thinkorswim|tradestation|webull|alpaca/i);
+  assert.doesNotMatch(visibleText() + ' ' + metadataText(), /thinkorswim|tradestation|webull|alpaca/i);
 });
 
 test('dom: the header carries the lighthouse logo left and Rosie\'s portrait right', () => {
@@ -811,6 +812,7 @@ test('voice: no beta or in-development wording for the brokers, and a clean hero
   // once, in the opening (see the naming test). The demo says "Rosie".
   assert.ok(/\bRosie\b/.test(hero) && !/Keelwise/.test(hero), 'the demo headline area says "Rosie"');
   assert.ok(/schwab/i.test(hero), 'the hero names Schwab');
+  assert.ok(/tastytrade/i.test(hero), 'the hero names tastytrade');
   assert.ok(!/interactive brokers/i.test(hero) && !/\bIBKR\b/.test(hero) && !/\bIB\b/.test(hero), 'the hero does not name Interactive Brokers');
 });
 

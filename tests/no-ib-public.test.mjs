@@ -1,7 +1,7 @@
 /**
- * Public site copy must not name Interactive Brokers (or IB/IBKR/TWS),
- * tastytrade, or thinkorswim. Schwab is the only broker named, for stocks
- * and ETFs, with no wording about future brokers.
+ * Public site copy must not name Interactive Brokers (or IB/IBKR/TWS)
+ * or thinkorswim. Schwab and tastytrade may be named, always with
+ * tastytrade in lowercase, and with no wording about other brokers.
  * Public pages and source must also not name Vercel, Redis, or Upstash.
  */
 import test from 'node:test';
@@ -12,7 +12,7 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const FORBIDDEN_NAMES = /Interactive Brokers|\bIBKR\b|\bIB Gateway\b|interactivebrokers|tastytrade|thinkorswim|vercel\.app|\bvercel\b|\bupstash\b|\bredis\b/gi;
+const FORBIDDEN_NAMES = /Interactive Brokers|\bIBKR\b|\bIB Gateway\b|interactivebrokers|thinkorswim|vercel\.app|\bvercel\b|\bupstash\b|\bredis\b/gi;
 const FORBIDDEN_TICKER = /\bIB\b|\bTWS\b/g;
 
 const SKIP_DIRS = new Set([
@@ -60,7 +60,7 @@ function hitsIn(text, file) {
   return found;
 }
 
-test('public pages, data, and source have no IB, tastytrade, thinkorswim, Vercel, Redis, or Upstash', () => {
+test('public pages, data, and source have no IB, thinkorswim, Vercel, Redis, or Upstash', () => {
   const files = walk(root).filter((p) => {
     const rel = path.relative(root, p);
     // README is public-ish docs in the repo; include it.

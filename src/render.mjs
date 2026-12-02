@@ -918,14 +918,14 @@ async function main() {
     {
       file: 'try-rosie/index.html',
       title: 'Try Rosie on your computer — Lime Signalworks',
-      description: 'Download Rosie and run her in practice mode on your Windows PC. Setup needs your own Schwab connection; we will help you set it up.',
+      description: 'Download Rosie and run her in practice mode on your Windows PC. Setup needs your own Schwab or tastytrade connection; we will help you set it up.',
       body: renderTryRosie(),
       marker: 'try-rosie',
     },
     {
       file: 'help/index.html',
       title: 'Help with Rosie — Lime Signalworks',
-      description: 'Install Rosie, send your PC code, and get help setting up your Schwab connection.',
+      description: 'Install Rosie, send your PC code, and get help setting up your Schwab or tastytrade connection.',
       body: renderRosieHelp(),
       marker: 'rosie-help',
     },

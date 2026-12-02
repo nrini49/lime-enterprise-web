@@ -134,7 +134,7 @@ test('legal: the footer has the Facebook Page link on every built page except Ha
   }
 });
 
-test('legal: truthful product facts, no people, no profit promises, Schwab is named', () => {
+test('legal: truthful product facts, no people, no profit promises, Schwab and tastytrade are named', () => {
   const privacy = norm(load('privacy/index.html')('main').text());
   const terms = norm(load('terms/index.html')('main').text());
   const both = `${privacy} ${terms}`;
@@ -193,6 +193,7 @@ test('legal: truthful product facts, no people, no profit promises, Schwab is na
 
   const schwab = both.toLowerCase().indexOf('schwab');
   assert.ok(schwab !== -1, 'Schwab is named');
+  assert.ok(both.toLowerCase().includes('tastytrade'), 'tastytrade is named');
   assert.ok(!both.toLowerCase().includes('interactive brokers'), 'Interactive Brokers is not named');
   assert.doesNotMatch(both, /\bIBKR\b|\bIB Gateway\b|\bIB\b/);
 
