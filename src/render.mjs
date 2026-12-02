@@ -31,6 +31,7 @@ import { renderIndicatorsOffer, renderIndicatorConfirmation } from './indicators
 import { renderRosieThankYou } from './buy-rosie-thank-you.mjs';
 import { renderTryRosie } from './try-rosie.mjs';
 import { renderRosieHelp } from './help-page.mjs';
+import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION } from './opening-account-guide.mjs';
 import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
@@ -948,6 +949,25 @@ async function main() {
     await mkdir(path.dirname(path.join(root, page.file)), { recursive: true });
     await writeFile(path.join(root, page.file), out, 'utf8');
     console.log(`built ${page.file}`);
+  }
+
+  {
+    const file = GUIDE_FILE;
+    const body = linkAcross(renderOpeningAccountGuide(root), 'opening-account-guide');
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(GUIDE_TITLE))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(GUIDE_DESCRIPTION))
+        .replaceAll('{{BRAND_LINK}}', brandLink(null))
+        .replaceAll('{{NAV}}', siteNav(pages, null)),
+      { path: GUIDE_PATH, title: GUIDE_TITLE, description: GUIDE_DESCRIPTION, contact: canonical.contact },
+    );
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    console.log(`built ${file}`);
   }
 
   const sitemap = await writeRobotsAndSitemap(root, { posts: blog.posts });
