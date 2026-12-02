@@ -1,0 +1,22 @@
+{
+  "schema": "rosie-wrapup-v1",
+  "data_level": "words",
+  "heading": "Wrap-up, 4:30 PM ET",
+  "tide": "The tide (index trend) was rising at the close: all four index funds finished above rising trend lines",
+  "weather_lights": "The weather (calm or stormy, per the swell) turned much calmer, and the lights were all three, with Communication Services the leading sector",
+  "range": "Full-day range: SPY near the top, QQQ near the top, DIA near the top, IWM near the top",
+  "_sources": {
+    "generator": "scripts/harbor-daily.mjs (wrap-up, src/harbor-compose.mjs)",
+    "data": "Yahoo Finance public chart data (end-of-day closes)",
+    "hot_sector": "XLC",
+    "hot_sector_name": "Communication Services",
+    "legs": {
+      "tide": "yes",
+      "hot_sector": "yes",
+      "names": "yes"
+    },
+    "legs_yes": 3,
+    "tide": "rising",
+    "compared_to_midday": false
+  }
+}

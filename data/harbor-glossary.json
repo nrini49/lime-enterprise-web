@@ -4,30 +4,30 @@
     {
       "id": "harbor",
       "image": "the harbor",
-      "inline": "my written rules",
-      "meaning": "Where I start every day: my written trading rules and protective stops. Harbor Now is my daily report from there.",
+      "inline": "the Harbor rules",
+      "meaning": "Where the operator starts every day: the Harbor rules and protective stops. Harbor Now is the daily report from there.",
       "term": "Trading plan and risk rules"
     },
     {
       "id": "tide",
       "image": "the tide",
       "inline": "index trend",
-      "meaning": "The direction the whole market is moving, read from the four main index funds (SPY, QQQ, DIA, IWM). The tide is rising when all four close above rising trend lines, mixed when only some do, and going out when none do.",
+      "meaning": "The direction the whole market is moving, read from the four main index funds (the broad market, big tech, the industrials, and small boats). The tide is rising when all four close above rising trend lines, mixed when only some do, and going out when none do.",
       "term": "Market trend (broad indexes)"
     },
     {
       "id": "trend_line",
       "image": "the trend line",
       "inline": "a smoothed average",
-      "meaning": "A smoothed average of recent closing prices. A name is rising, in my reading, when it closes above its trend line and that line is pointing up.",
+      "meaning": "A smoothed average of recent closing prices. A name is rising, in the Harbor rules, when it closes above its trend line and that line is pointing up.",
       "term": "Moving average (exponential)"
     },
     {
       "id": "weather",
       "image": "the weather",
-      "inline": "calm or stormy, per VIX",
-      "meaning": "How calm or stormy price swings are. Calm means VIX, the market's fear gauge, eased. Choppy means it rose. Stormy means it jumped. The weather describes the mood of the day; it predicts nothing.",
-      "term": "Volatility (VIX)"
+      "inline": "calm or stormy, per the swell",
+      "meaning": "How calm or stormy price swings are. Calm means the swell, the market's fear gauge, eased. Choppy means it rose. Stormy means it jumped. The weather describes the mood of the day; it predicts nothing.",
+      "term": "The swell (volatility)"
     },
     {
       "id": "wind",
@@ -39,8 +39,8 @@
     {
       "id": "hot_sector",
       "image": "the hot sector",
-      "inline": "strongest vs SPY",
-      "meaning": "The one of the eleven sector funds (plus semiconductors) that has been strongest against SPY over recent sessions and today. The coolest sector is the weakest one.",
+      "inline": "strongest vs the broad market",
+      "meaning": "The one of the eleven sector funds (plus semiconductors) that has been strongest against the broad market over recent sessions and today. The coolest sector is the weakest one.",
       "term": "Sector relative strength leader"
     },
     {
@@ -53,8 +53,8 @@
     {
       "id": "line_up",
       "image": "the lights line up",
-      "inline": "my three signals agree",
-      "meaning": "Sailors enter a harbor by lining up two lights on shore. My three lights are the tide rising, the hot sector rising with it, and the strongest names inside that sector rising too. When all three point the same way, I say they line up.",
+      "inline": "Rosie's signals agree",
+      "meaning": "Sailors enter a harbor by lining up two lights on shore. Rosie's three lights are the tide rising, the hot sector rising with it, and the strongest names inside that sector rising too. When all three point the same way, the lights line up.",
       "term": "Signal convergence"
     },
     {

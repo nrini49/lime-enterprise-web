@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import { compose, composeMidday, composeWrapup, middayEmailText, analyze, shareWord, moveWord, roughPct, rangeSeat, rangeShort, SCHEMA, MIDDAY_SCHEMA, WRAPUP_SCHEMA } from '../src/harbor-compose.mjs';
-import { isTradingDay, prevTradingDay, expectedEditionDate, tradingDaysLate } from '../src/harbor-calendar.mjs';
+import { isTradingDay, prevTradingDay, expectedEditionDate, tradingDaysLate, addDays } from '../src/harbor-calendar.mjs';
 import { publicEdition, publicMidday, publicWrapup, buildHarbor, buildFreshScript, checkKey, DROPPED_FIELDS, VOICE_DIR } from '../src/harbor.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -81,9 +81,9 @@ test('daily: the edition leads with whether the three lights line up, and the le
   // Everything climbing steadily: tide rising, hot sector rising, names rising -> all three.
   const up = make(syntheticSeries(11, { vol: 0.3, drift: (s) => (s === '^VIX' ? -0.5 : 0.4 + (s.length % 3) * 0.15) }));
   assert.equal(up.lead.length, 4, 'four opening bullets');
-  assert.match(up.lead[0], /^Line-up: all three of my lights today \(lining up: my three signals agree\)$/);
+  assert.match(up.lead[0], /^Line-up: all three of Rosie\'s lights today \(lining up: Rosie\'s signals agree\)$/);
   assert.match(up.lead[1], /^Tide \(index trend\): rising, /);
-  assert.match(up.lead[2], /^Hot sector \(strongest vs SPY\): .+, rising with the tide$/);
+  assert.match(up.lead[2], /^Hot sector \(strongest vs the broad market\): .+, rising with the tide$/);
   assert.match(up.lead[3], /^Top names inside: .+, rising and stronger than SPY$/);
   assert.match(up.title, /^All three line up: indexes rising, .+ leading, .+ strongest inside it$/);
   assert.equal(up._sources.legs.tide, 'yes');
@@ -92,8 +92,8 @@ test('daily: the edition leads with whether the three lights line up, and the le
   const cross = make(syntheticSeries(12, { vol: 0.3, drift: (s) => (s === 'XLU' ? 0.8 : s === '^VIX' ? 0.5 : -0.5) }));
   assert.equal(cross._sources.hot_sector, 'XLU');
   assert.match(cross.title, /^No line-up: Utilities rising while the indexes are not$/);
-  assert.match(cross.lead[2], /^Hot sector \(strongest vs SPY\): Utilities, rising while the tide goes out, a crosscurrent \(a sector moving against the tide\)$/);
-  assert.match(cross.lead[0], /^Line-up: none of my three lights today/);
+  assert.match(cross.lead[2], /^Hot sector \(strongest vs the broad market\): Utilities, rising while the tide goes out, a crosscurrent \(a sector moving against the tide\)$/);
+  assert.match(cross.lead[0], /^Line-up: none of Rosie's three lights today/);
   assert.match(cross.lead[1], /^Tide \(index trend\): going out, /);
 });
 
@@ -129,7 +129,7 @@ test('glossary: one image per trading term, each with an inline meaning, a full 
   assert.equal(new Set(images).size, images.length);
   assert.equal(new Set(glossary.entries.map((e) => e.term)).size, glossary.entries.length);
   const byTerm = Object.fromEntries(glossary.entries.map((e) => [e.term, e.image]));
-  assert.equal(byTerm['Volatility (VIX)'], 'the weather');
+  assert.equal(byTerm['The swell (volatility)'], 'the weather');
   assert.equal(byTerm.Resistance, 'a headwind');
   assert.equal(byTerm.Support, 'an anchorage');
   assert.equal(byTerm['Market trend (broad indexes)'], 'the tide');
@@ -174,7 +174,7 @@ test('daily: only Rosie\'s lists and sector funds; no news, no XRP; Watchlist II
 
 test('daily: Rosie speaks in the first person, describes, and promises nothing', () => {
   const ed = publicEdition(DATE, fixture('words'));
-  assert.match(ed.lead[0], /\bmy three lights\b/);
+  assert.match(ed.lead[0], /\bRosie's three lights\b/);
   const said = editionText(ed).replace('not a survey or a forecast', '');
   assert.doesNotMatch(said, /\b(will|guarantee|expect|forecast(s|ed)?|predict|profit|win(s|ning)?|benefit|promising)\b/i);
 });
@@ -250,7 +250,7 @@ test('freshness: the browser note is hidden when current, soft at one trading da
   assert.equal(runFresh('2026-11-25', '2026-11-27T01:00:00Z').hidden, true);
 });
 
-test('render: a words edition shows no price columns; a pct edition shows only the rounded change; heading is "My watchlists"', async () => {
+test('render: a words edition shows no price columns; a pct edition shows only the rounded change; heading is "The operator\'s watch lists"', async () => {
   const { canonical, pages } = readJson('data/homepage.json');
   for (const lvl of ['words', 'pct']) {
     const tmp = mkdtempSync(path.join(tmpdir(), 'harbor-daily-'));
@@ -263,7 +263,7 @@ test('render: a words edition shows no price columns; a pct edition shows only t
     const heads = $('[data-harbor-table] thead th').map((_, e) => $(e).text().trim()).get();
     assert.deepEqual(heads, lvl === 'words' ? ['Fund and how it closed'] : ['Fund', 'Change']);
     assert.equal($('[data-harbor-table] tbody tr').length, 4);
-    assert.equal($('h2.hn-h').filter((_, e) => $(e).text() === 'My watchlists').length, 1);
+    assert.equal($('h2.hn-h').filter((_, e) => $(e).text() === "The operator's watch lists").length, 1);
     assert.equal($('[data-harbor-lead] li').length, 4, 'the opening is four bullets');
     assert.equal($('.hn-panel .hn-tag').length, 0, 'no run-on paragraph above the bullets');
     assert.equal($('[data-harbor-convergence] li').length, 3, 'the three lights');
@@ -333,7 +333,8 @@ test('daily: the opening is four short bullets, each one idea, never a run-on', 
       ['Line-up: ', 'Tide', 'Hot sector', 'Top names inside: '].forEach((p, i) => assert.ok(ed.lead[i].startsWith(p), `seed ${seed}: bullet ${i + 1} is "${p}"`));
       for (const b of ed.lead) {
         assert.ok(!/\. [A-Z]/.test(b), `seed ${seed}: one sentence per bullet: ${b}`);
-        assert.ok(b.split(/\s+/).length <= 22, `seed ${seed}: bullet too long: ${b}`);
+        // 24: Dan's wording turns SPY into 'the broad market' (two extra words).
+        assert.ok(b.split(/\s+/).length <= 24, `seed ${seed}: bullet too long: ${b}`);
       }
     }
   }
@@ -345,7 +346,7 @@ test('daily: the title, the verdict bullet and the three lights always agree', (
     const raw = make(syntheticSeries(seed, { vol: seed % 3 ? 1.8 : 0.4 }));
     const legs = Object.values(raw._sources.legs);
     const n = legs.filter((l) => l === 'yes').length;
-    assert.ok(raw.lead[0].includes(`${words[n]} of my three lights`) || (n === 3 && raw.lead[0].includes('all three of my lights')), `seed ${seed}: verdict ${raw.lead[0]} vs ${legs}`);
+    assert.ok(raw.lead[0].includes(`${words[n]} of Rosie's three lights`) || (n === 3 && raw.lead[0].includes("all three of Rosie's lights")), `seed ${seed}: verdict ${raw.lead[0]} vs ${legs}`);
     const lead = { 3: /^All three/, 2: /^Two of three/, 1: /^One of three/, 0: /^No line-up/ }[n];
     assert.match(raw.title, lead, `seed ${seed}: title "${raw.title}" vs legs ${legs}`);
     if (raw._sources.legs.names === 'yes') assert.doesNotMatch(raw.title, /no name in it/, `seed ${seed}`);
@@ -407,7 +408,7 @@ test('midday: four short lines, words only, no watch-ahead line, and the voice g
     assert.doesNotMatch(text, /\b(watch|waiting|should|must|you|your|profit|forecast|predict)\b/i);
     publicMidday(DATE, raw); // throws if advice or "we"
     assert.match(raw.tide, /^Tide \(index trend\): /);
-    assert.match(raw.weather, /^The weather \(calm or stormy, per VIX\) /);
+    assert.match(raw.weather, /^The weather \(calm or stormy, per the swell\) /);
     assert.match(raw.lights, /^Line-up: .+, with /);
     assert.match(raw.range, /^Morning range: SPY .+, QQQ .+, DIA .+, IWM /);
     assert.match(raw.range, /near the top|mid-range|near the bottom/);
@@ -519,9 +520,15 @@ test('render: a midday-only date gets its own page and appears on the index, whi
   mkdirSync(path.join(tmp, 'data', 'harbor'), { recursive: true });
   cpSync(path.join(root, 'data', 'harbor'), path.join(tmp, 'data', 'harbor'), { recursive: true });
   cpSync(path.join(root, VOICE_DIR), path.join(tmp, VOICE_DIR), { recursive: true });
-  const next = '2026-11-30';
+  const latestClose = readdirSync(path.join(tmp, 'data', 'harbor'))
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.data\.json$/.test(f))
+    .map((f) => f.slice(0, 10))
+    .sort()
+    .at(-1);
+  let next = addDays(latestClose, 1);
+  while (!isTradingDay(next, cal)) next = addDays(next, 1);
   const series = withSessionBars(syntheticSeries(11, { vol: 0.3 }), DATE, { vixFromOpen: 1, seats: sessionSeats });
-  // Re-stamp the last bar onto 2026-11-30 for a later midday-only day.
+  // Re-stamp the last bar onto the next trading day for a later midday-only session.
   const shifted = {};
   for (const [s, rows] of Object.entries(series)) {
     shifted[s] = rows.map((r) => (r.d === DATE ? { ...r, d: next } : r));
@@ -535,10 +542,10 @@ test('render: a midday-only date gets its own page and appears on the index, whi
   assert.equal($p('[data-harbor-midday]').length, 1);
   assert.equal($p('[data-harbor-wrapup]').length, 0);
   assert.equal($p('[data-harbor-table]').length, 0, 'no close table before the close edition');
-  assert.equal($p('[data-harbor-fresh]').attr('data-latest'), '2026-11-27', 'freshness uses the latest close, not midday');
+  assert.equal($p('[data-harbor-fresh]').attr('data-latest'), latestClose, 'freshness uses the latest close, not midday');
   const $i = cheerio.load(readFileSync(path.join(tmp, 'harbor-now', 'index.html'), 'utf8'));
   assert.ok($i('[data-harbor-midday]').text().includes('Tide') || $i('body').text().includes('12:30'));
-  assert.equal($i('[data-harbor-fresh]').attr('data-latest'), '2026-11-27');
+  assert.equal($i('[data-harbor-fresh]').attr('data-latest'), latestClose);
 });
 
 test('publisher: --midday skips weekends and holidays, and skips scheduled runs before 12:15 PM ET', () => {

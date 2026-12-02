@@ -26,6 +26,8 @@ import {
   CANON_REWRITTEN,
   canonLines,
   pluralVoice,
+  crewWording,
+  tickerWords,
 } from '../src/harbor.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -93,13 +95,15 @@ test('harbor: the latest edition is featured with its date shown clearly', () =>
   assert.equal(norm($('.hn-title').first().text()), voiced(latest).title);
 });
 
-test('harbor: every page carries the exact notice, visible and not collapsed', () => {
+test('harbor: every page carries the exact notice, in a collapsed panel', () => {
   for (const rel of pages) {
     const $ = load(rel);
     const n = $('[data-harbor-notice]');
     assert.equal(n.length, 1, `${rel}: exactly one notice block`);
-    assert.equal(norm(n.find('p').text()), HARBOR_NOTICE, `${rel}: notice wording`);
-    assert.equal(n.closest('details, dialog, [hidden], .sr-only, [aria-hidden]').length, 0, `${rel}: notice is visible`);
+    assert.equal(n.is('details.hn-fold'), true, `${rel}: notice is a folded panel`);
+    assert.equal(n.attr('open'), undefined, `${rel}: notice starts collapsed`);
+    assert.equal(norm(n.find('.hn-fold__inner p').text()), HARBOR_NOTICE, `${rel}: notice wording`);
+    assert.ok(n.find('.hn-fold__teaser').text().length > 0, `${rel}: notice has a teaser`);
     assert.equal(n.closest('main').length, 1, `${rel}: notice sits in the main content`);
     // It comes before the report content.
     const order = $('main').find('[data-harbor-notice], [data-harbor-table]').map((_, el) => $(el).is('[data-harbor-notice]')).get();
@@ -123,7 +127,7 @@ test('harbor: each edition page shows its own date and its market table', () => 
     assert.equal(norm(stamp.text()), longDate(d));
     assert.ok($('title').text().includes(prettyDate(d)), `${d}: title names the date`);
     assert.equal($('h1').length, 1, `${d}: one h1`);
-    const syms = $('[data-harbor-table] tbody th .sym').map((_, el) => $(el).text()).get();
+    const syms = $('[data-harbor-table] tbody th .sym').map((_, el) => $(el).attr('data-symbol') || $(el).text()).get();
     assert.deepEqual(syms, ['SPY', 'QQQ', 'DIA', 'IWM'], `${d}: market table`);
     const r = raw(d);
     const text = visible($);
@@ -394,7 +398,8 @@ test('voice: rewritten text is what renders, and the stance originals do not', (
   for (const d of dates) {
     const text = visible(load(`harbor-now/${d}/index.html`));
     for (const [src, out] of Object.entries(voice(d).rewrites)) {
-      assert.ok(text.includes(out), `${d}: rewrite not rendered: ${out}`);
+      const rendered = tickerWords(crewWording(out));
+      assert.ok(text.includes(rendered), `${d}: rewrite not rendered: ${rendered}`);
       assert.ok(!text.includes(src), `${d}: original still rendered: ${src}`);
     }
   }
@@ -501,7 +506,7 @@ test('voice: every Harbor page says whose "I" it is, with a "From Rosie" tag', (
     assert.equal(norm(tag.text()), 'From Rosie');
   }
   assert.ok(
-    norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()).startsWith('My dated, plain-language read'),
+    norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()).startsWith('Our after-the-close read of the market'),
   );
 });
 
@@ -540,6 +545,61 @@ test('harbor guide: the index carries the reading guide, six habits, no advice, 
   for (const d of dates) {
     assert.equal(load(`harbor-now/${d}/index.html`)('[data-harbor-guide]').length, 0, `${d}: guide only on the index`);
   }
+});
+
+/* ---------- folded panels and crew voice (2026-12-01) ---------- */
+
+test('harbor: index panels start collapsed, carry a teaser, and the redundant edition button is gone', () => {
+  const $ = load('harbor-now/index.html');
+  assert.equal($('a.btn--primary').filter((_, el) => /Open the .+ edition/i.test($(el).text())).length, 0);
+  const folds = [
+    ['[data-harbor-notice]', 'Please read'],
+    ['[data-harbor-latest]', 'Latest edition'],
+    ['[data-harbor-key]', 'How to read Harbor Now'],
+    ['[data-harbor-guide]', 'How to use Harbor Now well'],
+    ['[data-harbor-archive-panel]', 'Archive'],
+    ['#market-report details.hn-fold', 'LIME Signal Market Situation Report'],
+  ];
+  for (const [sel, heading] of folds) {
+    const el = $(sel).first();
+    assert.equal(el.length, 1, `${sel} is present`);
+    assert.equal(el.is('details.hn-fold'), true, `${sel} is a details panel`);
+    assert.equal(el.attr('open'), undefined, `${sel} starts collapsed`);
+    assert.match(norm(el.find('summary').text()), new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), `${sel} heading`);
+    assert.ok(norm(el.find('.hn-fold__teaser').text()).length > 8, `${sel} has a teaser`);
+  }
+});
+
+test('harbor: the situation report uses the latest edition, with no example or stale date', async () => {
+  const { SITUATION_HEADING, SITUATION_TEASER, longDate } = await import('../src/harbor.mjs');
+  const $ = load('harbor-now/index.html');
+  const section = $('#market-report');
+  assert.equal(norm(section.find('#market-report-title').text()), SITUATION_HEADING);
+  const latest = dates.at(-1);
+  assert.equal(section.find('[data-report-asof] time').attr('datetime'), latest);
+  assert.equal(norm(section.find('[data-report-asof] time').text()), longDate(latest));
+  assert.equal(norm(section.find('.hn-fold__teaser').text()), SITUATION_TEASER);
+  const text = norm(section.text()).toLowerCase();
+  for (const word of ['example', 'sample', 'not real-time', 'july 23']) {
+    assert.ok(!text.includes(word), `situation report still says "${word}"`);
+  }
+  const tableSyms = section.find('[data-harbor-table] .sym').map((_, el) => $(el).attr('data-symbol')).get();
+  assert.deepEqual(tableSyms, ['SPY', 'QQQ', 'DIA', 'IWM']);
+});
+
+test('harbor: framing has no first-person "my" and no ticker symbols', () => {
+  const $ = load('harbor-now/index.html');
+  const frame = norm([
+    $('.hn-head').text(),
+    $('[data-harbor-notice]').text(),
+    $('[data-harbor-key]').text(),
+    $('[data-harbor-guide]').text(),
+    $('#market-report .hn-fold__teaser, #market-report #market-report-title, #market-report [data-report-asof]').text(),
+  ].join(' '));
+  assert.doesNotMatch(frame, /\bmy\b/i);
+  assert.doesNotMatch(frame, /\b(SPY|QQQ|DIA|IWM|VIX)\b/);
+  assert.match(norm($('.hn-head > p:not(.label)').first().text()), /the swell/);
+  assert.match(norm($('[data-harbor-guide] .hn-fold__inner').text() || $('[data-harbor-guide]').text()), /Harbor Now is the after-the-close read of the market/);
 });
 
 /* ---------- Harbor page graphics (2026-12-01) ---------- */

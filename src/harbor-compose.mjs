@@ -222,8 +222,8 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
   const nWord = ['none', 'one', 'two', 'all three'][legsYes];
   used.add('line_up'); // the line-up image is defined right here, in the first bullet
   const verdict = legsYes === 3
-    ? `Line-up: all three of my lights today (lining up: ${gl.line_up.inline})`
-    : `Line-up: ${nWord} of my three lights today (lining up: ${gl.line_up.inline})`;
+    ? `Line-up: all three of Rosie's lights today (lining up: ${gl.line_up.inline})`
+    : `Line-up: ${nWord} of Rosie's three lights today (lining up: ${gl.line_up.inline})`;
   // Functions, so only the chosen bullet spends the first-use definitions.
   const tideBullet = {
     rising: () => `${img('tide', 'Tide')}: rising, all four index funds above rising ${img('trend_line', 'trend lines')}`,
@@ -237,7 +237,7 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
       : `${img('hot_sector', 'Hot sector')}: ${hotName}, not above a rising trend line`;
   const namesBullet = top.length
     ? `Top names inside: ${topWords}, rising and stronger than SPY`
-    : `Top names inside: none on my lists both rising and stronger than SPY`;
+    : `Top names inside: none on the operator's lists both rising and stronger than SPY`;
   const lead = [verdict, tideBullet, sectorBullet, namesBullet];
   // tag stays a one-line summary for anything that reads a single string.
   const tag = `${verdict}.`;
@@ -246,17 +246,17 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
   const status = (l) => (l === 'yes' ? 'Lined up' : l === 'partly' ? 'Partly lined up' : 'Not lined up');
   const convergence = {
     summary: legsYes === 3
-      ? 'The tide, the hot sector and its strongest names all point the same way today. This is the line-up my rules look for.'
-      : `Today ${['none', 'one', 'two'][legsYes]} of the three ${legsYes === 1 ? 'points' : 'point'} the same way. My rules look for all three together.`,
+      ? 'The tide, the hot sector and its strongest names all point the same way today. This is the line-up the Harbor rules look for.'
+      : `Today ${['none', 'one', 'two'][legsYes]} of the three ${legsYes === 1 ? 'points' : 'point'} the same way. The Harbor rules look for all three together.`,
     items: [
       `${status(leg1)}: the tide. ${leg1 === 'yes' ? 'All four index funds closed above rising trend lines' : tide === 'falling' ? 'None of the four index funds closed above a rising trend line' : `${listWords(risingFunds.map((f) => f.symbol))} closed above rising trend lines, ${listWords(funds.filter((f) => !f.a.rising).map((f) => f.symbol))} did not`}.`,
       `${status(leg2)}: the hot sector. ${hotName} (${hot.etf}) leads the sector funds against SPY${pct ? ` and moved ${about(hot.a.p)} ${hot.a.p >= 0 ? 'up' : 'down'}` : ''}, ${trendWords(hot.a)}${divergence ? ', while the indexes are not rising' : ''}.`,
-      `${status(leg3)}: the strongest names. ${top.length ? `${topWords} ${top.length === 1 ? 'is' : 'are'} rising and stronger than SPY inside ${hotName}` : `No ${hotName} name on my lists is both rising and stronger than SPY`}${top.length && leg2 !== 'yes' ? ', though the sector itself is not lined up' : ''}.`,
+      `${status(leg3)}: the strongest names. ${top.length ? `${topWords} ${top.length === 1 ? 'is' : 'are'} rising and stronger than SPY inside ${hotName}` : `No ${hotName} name on the operator's lists is both rising and stronger than SPY`}${top.length && leg2 !== 'yes' ? ', though the sector itself is not lined up' : ''}.`,
     ],
   };
 
   // ---- index fund rows ----
-  const colourWords = { green: 'above my short, middle and long trend lines, the middle one not pointing up', amber: 'dipped below my short trend line, longer ones intact', yellow: 'below my middle trend line, above the long one', orange: 'below my long trend line', red: 'below my short, middle and long trend lines' };
+  const colourWords = { green: 'above the short, middle and long trend lines, the middle one not pointing up', amber: 'dipped below the short trend line, longer ones intact', yellow: 'below the middle trend line, above the long one', orange: 'below the long trend line', red: 'below the short, middle and long trend lines' };
   const weather = {};
   for (const f of funds) {
     const parts = [cap(moveWord(f.a.p)) + (pct ? `, ${about(f.a.p)}` : '') + ' on the day'];
@@ -290,7 +290,7 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
   const allRising = all.filter((a) => a.rising).length / (all.length || 1);
   weather.sentiment = {
     label: allRising >= 0.6 ? 'Firm' : allRising <= 0.35 ? 'Soft' : 'Mixed',
-    qualifier: 'my own read of how many names on my Watchlist I and Watchlist II sit above rising trend lines, not a survey or a forecast',
+    qualifier: "the crew's read of how many names on the operator's Watchlist I and Watchlist II sit above rising trend lines, not a survey or a forecast",
   };
 
   const count = (k, n) => (pct ? ` (${k} of ${n})` : '');
@@ -298,8 +298,8 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
   const w2r = w2.filter((a) => a.rising).length;
   const cluster = [
     `Coolest sector: ${coolName} (${cool.etf}), weakest of the sector funds against SPY${pct ? `, ${roughPct(cool.a.p)} on the day` : ''}`,
-    `Watchlist I, the names my rules allow me to trade: ${shareWord(w1r, w1.length)} sit above rising trend lines${count(w1r, w1.length)}`,
-    `Watchlist II, the candidates I am still measuring: ${shareWord(w2r, w2.length)} sit above rising trend lines${count(w2r, w2.length)}`,
+    `Watchlist I, the names the Harbor rules allow the operator to trade: ${shareWord(w1r, w1.length)} sit above rising trend lines${count(w1r, w1.length)}`,
+    `Watchlist II, the candidates still being measured: ${shareWord(w2r, w2.length)} sit above rising trend lines${count(w2r, w2.length)}`,
   ];
 
   return {
@@ -474,7 +474,7 @@ export function composeMidday({ date, series, session, config, sectors, glossary
   const weatherLine = `${cap(img('weather'))} ${skyWord(vp)} from the open`;
 
   const verdict =
-    legsYes === 3 ? 'all three of my lights so far' : `${['none', 'one', 'two', 'all three'][legsYes]} of my three lights so far`;
+    legsYes === 3 ? "all three of Rosie's lights so far" : `${['none', 'one', 'two', 'all three'][legsYes]} of Rosie's three lights so far`;
   let sectorBit;
   if (divergence) {
     sectorBit = `${img('hot_sector')} ${hotName}, rising while the tide goes out, ${img('crosscurrent')}`;
