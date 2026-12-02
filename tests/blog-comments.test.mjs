@@ -30,12 +30,13 @@ test('comments: every full post has a comments section with rules and the not-ad
     // 2026-12-01 (Noal): the list and the form each sit in a panel that starts closed.
     const listPanel = sec.find('details[data-comments-panel]');
     const formPanel = sec.find('details[data-comment-form-panel]');
-    assert.equal(listPanel.length, 1, `${p.id} has a Comments panel`);
+    assert.equal(listPanel.length, 1, `${p.id} has a Comments & Rules panel`);
     assert.equal(formPanel.length, 1, `${p.id} has an Add a comment panel`);
-    assert.equal(listPanel.attr('open'), undefined, 'Comments panel starts closed');
+    assert.equal(listPanel.attr('open'), undefined, 'Comments & Rules panel starts closed');
     assert.equal(formPanel.attr('open'), undefined, 'Add a comment panel starts closed');
-    assert.equal(norm(listPanel.find('summary .comments__title').text()), 'Comments');
+    assert.equal(norm(listPanel.find('summary .comments__title').text()), 'Comments & Rules');
     assert.equal(norm(formPanel.find('summary .comments__title').text()), 'Add a comment');
+    assert.ok(formPanel.index() < listPanel.index(), `${p.id}: Add a comment is above the Comments & Rules panel`);
     assert.equal(formPanel.find('[data-comment-form-holder]').length, 1);
     assert.equal(listPanel.find('[data-comment-rules]').length, 1);
     assert.match(norm(sec.find('[data-comment-rules]').text()), /^Comment rules: be kind, stay on topic, no ads/);
