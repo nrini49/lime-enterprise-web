@@ -83,8 +83,9 @@ export function publicClusterLine(line) {
 /**
  * Editions were written with stance lines ("Protect first, wait for…", "no chase", "a day to
  * hold discipline"). The public pages describe the day instead: what it looked and felt like
- * from Rosie's seat, in her own first person ("I", "my seat", "to me"; 2026-10-28 owner
- * decision). The shared Harbor notice is general education, with no company "we". Source JSON is never edited; rewrites live in
+ * from the crew's seat (2026-12-01 owner decision): no first-person "my" on the page.
+ * Wording names a subject — Rosie, the Harbor rules, the operator, or the crew.
+ * The shared Harbor notice is general education. Source JSON is never edited; rewrites live in
  * data/harbor-voice/<date>.json:
  *
  *   { "rewrites":    { "<exact source text>": "<rendered text>" },
@@ -131,11 +132,107 @@ export const ADVICE_BANNED = [
 ];
 
 /**
- * Rosie speaks for herself: a rendered line may say "I", "my" or "me", never the team's "we",
- * "our" or "us" (lowercase "us" only, so the country "US" is not caught).
+ * Edition rewrites still must not slip into "we" or "us" (lowercase "us" only, so the
+ * country "US" is not caught). Framing may say "our" for the crew's read (2026-12-01).
  */
-export const PLURAL_VOICE = /\b(?:[Ww]e|[Ww]e're|[Ww]e’re|[Ww]e've|[Ww]e’ve|[Ww]e'll|[Ww]e’ll|[Oo]ur|[Oo]urs|us)\b/;
+export const PLURAL_VOICE = /\b(?:[Ww]e|[Ww]e're|[Ww]e’re|[Ww]e've|[Ww]e’ve|[Ww]e'll|[Ww]e’ll|us)\b/;
 export const pluralVoice = (s) => PLURAL_VOICE.test(neutral(s));
+
+/**
+ * Recast first-person "my"/"I" lines into named subjects, without editing source JSON.
+ * Longer phrases first, so "my Watchlist I and Watchlist II" is not split too early.
+ */
+export function crewWording(s) {
+  if (s == null || s === '') return s;
+  let t = String(s);
+  const swaps = [
+    [/Where my signals line up/g, "Where Rosie's signals line up"],
+    [/all three of my lights/gi, "all three of Rosie's lights"],
+    [/of my three lights/gi, "of Rosie's three lights"],
+    [/of my lights/gi, "of Rosie's lights"],
+    [/my three signals/gi, "Rosie's signals"],
+    [/My watchlists/g, "The operator's watch lists"],
+    [/My watch lists/g, "The operator's watch lists"],
+    [/my watchlists/g, "the operator's watch lists"],
+    [/my watch lists/g, "the operator's watch lists"],
+    [/my Watchlist I and Watchlist II/g, "the operator's Watchlist I and Watchlist II"],
+    [/my Watchlist I/g, "the operator's Watchlist I"],
+    [/my Watchlist II/g, "the operator's Watchlist II"],
+    [/name on my lists/g, "name on the operator's lists"],
+    [/none on my lists/g, "none on the operator's lists"],
+    [/on my lists/g, "on the operator's lists"],
+    [/This is the line-up my rules look for/g, "This is the line-up the Harbor rules look for"],
+    [/My rules look for all three together/g, "The Harbor rules look for all three together"],
+    [/my rules allow me to trade/g, "the Harbor rules allow the operator to trade"],
+    [/my trading rules/g, "the Harbor rules"],
+    [/my rules/g, "the Harbor rules"],
+    [/My rules/g, "The Harbor rules"],
+    [/my own read/g, "the crew's read"],
+    [/the candidates I am still measuring/g, "the candidates still being measured"],
+    [/above my short, middle and long trend lines/g, "above the short, middle and long trend lines"],
+    [/below my short, middle and long trend lines/g, "below the short, middle and long trend lines"],
+    [/dipped below my short trend line/g, "dipped below the short trend line"],
+    [/below my short trend line/g, "below the short trend line"],
+    [/below my middle trend line/g, "below the middle trend line"],
+    [/below my long trend line/g, "below the long trend line"],
+    [/above my /g, "above the "],
+    [/below my /g, "below the "],
+    [/and my Operator Workstation/g, "and the operator's Workstation"],
+    [/my Operator Workstation/g, "the operator's Workstation"],
+  ];
+  for (const [re, to] of swaps) t = t.replace(re, to);
+  return t;
+}
+
+/** A Harbor panel that starts closed and opens on click, tap, or (on fine pointers) hover.
+ * The summary always shows a short teaser, so the page speed-reads while panels stay shut.
+ * Expanding animates the body downward; content above the panel does not jump.
+ */
+function foldPanel({ className = '', attrs = '', summary, teaser = '', body, id = '' }) {
+  const idAttr = id ? ` id="${id}"` : '';
+  const tease = teaser ? `<p class="hn-fold__teaser">${teaser}</p>` : '';
+  return `<details class="hn-fold${className ? ` ${className}` : ''}"${idAttr}${attrs}>
+            <summary>${summary}${tease}</summary>
+            <div class="hn-fold__body"><div class="hn-fold__inner">
+            ${body}
+            </div></div>
+          </details>`;
+}
+
+/** Plain-language names for the four funds and the swell, used in public framing and tables. */
+export const TICKER_WORDS = [
+  [/\bSPY, QQQ, DIA and IWM\b/g, 'the broad market, big tech, the industrials, and small boats'],
+  [/\bSPY, QQQ and DIA\b/g, 'the broad market, big tech and the industrials'],
+  [/\bQQQ, DIA and IWM\b/g, 'big tech, the industrials and small boats'],
+  [/\bSPY, QQQ, DIA\b/g, 'the broad market, big tech, the industrials'],
+  [/\bSPY\b/g, 'the broad market'],
+  [/\bQQQ\b/g, 'big tech'],
+  [/\bDIA\b/g, 'the industrials'],
+  [/\bIWM\b/g, 'small boats'],
+  [/\bVIX\b/g, 'the swell'],
+];
+
+export function tickerWords(s) {
+  if (s == null || s === '') return s;
+  let t = String(s);
+  for (const [re, to] of TICKER_WORDS) t = t.replace(re, to);
+  return t;
+}
+
+/** A one-line weather teaser from the latest edition, shown on a collapsed panel. */
+export function weatherTeaser(ed) {
+  const v = String(ed?.volatility || '').toLowerCase();
+  if (/stormy/.test(v)) return "Today's weather: heavy weather";
+  if (/choppy/.test(v)) return "Today's weather: steady seas, light chop";
+  if (/much calmer/.test(v)) return "Today's weather: steady seas";
+  if (/calmer/.test(v)) return "Today's weather: easing seas";
+  if (/steady/.test(v)) return "Today's weather: steady seas, light chop";
+  return "Today's weather: the weather of the day";
+}
+
+export const SITUATION_HEADING = 'LIME Signal Market Situation Report';
+export const SITUATION_TEASER =
+  'The Lime Signalworks market situation report is a plain-language summary of conditions, written after the close and dated.';
 
 export const looksDirective = (s) => DIRECTIVE_VOCAB.test(neutral(s));
 export const adviceHits = (s) => ADVICE_BANNED.filter((r) => r.test(neutral(s))).map(String);
@@ -151,18 +248,18 @@ export class HarborVoiceError extends Error {}
 export const HARBOR_KEY = {
   heading: 'How to read Harbor Now',
   intro:
-    'Harbor Now is my plain-language tour of how my trading rules read the day. I use a few sea and ' +
-    'weather images because they are easier to picture than chart terms. Each one means exactly one ' +
+    'Harbor Now is a plain-language tour of how the Harbor rules read the day. A few sea and ' +
+    'weather images make the picture easier than chart terms. Each one means exactly one ' +
     'thing, listed below, and each edition explains an image in brackets the first time it appears.',
-  lightsHeading: 'The three lights I line up',
+  lightsHeading: 'The three lights the Harbor rules line up',
   lights: [
-    ['The tide.', 'The four main index funds (SPY, QQQ, DIA, IWM). The tide is rising when all four close above rising trend lines.'],
-    ['The hot sector.', 'The sector fund strongest against SPY over recent sessions and today, and whether it is rising with the tide.'],
-    ['The strongest names inside it.', 'Names in that sector, from my Watchlist I first, that are rising and stronger than SPY.'],
+    ['The tide.', 'The broad market, big tech, the industrials, and small boats. The tide is rising when all four close above rising trend lines.'],
+    ['The hot sector.', 'The sector fund strongest against the tide over recent sessions and today, and whether it is rising with the tide.'],
+    ['The strongest names inside it.', "Names in that sector, from the operator's Watchlist I first, that are rising and stronger than the tide."],
   ],
   lightsClose:
-    'When all three point the same way, I say the lights line up. That is a description of the day, not a signal to trade.',
-  glossaryHeading: 'The images I use, and what they mean',
+    'When all three point the same way, the lights line up. That is a description of the day, not a signal to trade.',
+  glossaryHeading: 'The images in each edition, and what they mean',
 };
 
 export async function loadGlossary() {
@@ -186,7 +283,7 @@ export function checkKey(g, k = HARBOR_KEY) {
   const text = keyText(g, k);
   const hits = adviceHits(text);
   if (hits.length) throw new HarborVoiceError(`Harbor key reads as advice: ${hits.join(', ')}`);
-  if (pluralVoice(text)) throw new HarborVoiceError('Harbor key says "we/our/us"; Rosie says "I"');
+  if (pluralVoice(text)) throw new HarborVoiceError('Harbor key says "we/us"');
 }
 
 function renderKey(g, k = HARBOR_KEY) {
@@ -201,32 +298,37 @@ function renderKey(g, k = HARBOR_KEY) {
     return `
               <div><dt>${esc(cap1(e.image))} <span class="hn-key__term">${termHtml(e)}</span></dt><dd>${esc(e.meaning)}</dd>${graphic}</div>`;
   }).join('');
-  return `<div class="hn-guide hn-key" id="how-to-read" data-harbor-key>
-            <h2 class="hn-h">${esc(k.heading)}</h2>
-            <p>${esc(k.intro)}</p>
+  return foldPanel({
+    className: 'hn-guide hn-key',
+    id: 'how-to-read',
+    attrs: ' data-harbor-key',
+    summary: `<h2 class="hn-h">${esc(k.heading)}</h2>`,
+    teaser: 'The tide, the lights, and the weather of the day.',
+    body: `<p>${esc(k.intro)}</p>
             <h3 class="hn-key__h">${esc(k.lightsHeading)}</h3>
             <ol class="hn-guide__list">${lights}
             </ol>
             <p>${esc(k.lightsClose)}</p>
             <h3 class="hn-key__h">${esc(k.glossaryHeading)}</h3>
             <dl class="hn-wx hn-key__list" data-harbor-glossary>${entries}
-            </dl>
-          </div>`;
+            </dl>`,
+  });
 }
 const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 /* ---------- "How to use Harbor Now well" (2026-11-01) ---------- */
 
 /**
- * A short reading guide on the Harbor Now index, in Rosie's first person. It is about how
- * to READ the report, never about what to do in the market, and it goes through the same
- * advice gate as the editions (ADVICE_BANNED, no "we/our/us"): buildHarbor fails if a line
- * slips. The stale date is not written here; the page's own restart note shows it.
+ * A short reading guide on the Harbor Now index. It is about how to READ the report, never
+ * about what to do in the market, and it goes through the same advice gate as the editions
+ * (ADVICE_BANNED, no "we/us"): buildHarbor fails if a line slips. The stale date is not
+ * written here; the page's own restart note shows it. First-person "my" is recast to a
+ * named subject (2026-12-01).
  */
 export const HARBOR_GUIDE = {
   heading: 'How to use Harbor Now well',
   intro:
-    'Harbor Now is my dated, after-the-close read of the market. It describes conditions. ' +
+    'Harbor Now is the after-the-close read of the market. It describes conditions. ' +
     'It is a lighthouse, not a steering wheel. These six habits make it read best.',
   habits: [
     ['The date comes first.',
@@ -234,17 +336,17 @@ export const HARBOR_GUIDE = {
       'news. When the newest edition is more than a few days old, the page says so right at the top.'],
     ['Mood before numbers.',
       'The headline and its one-line summary give the shape of the day in a single breath: broad ' +
-      'green, broad red, mixed, calm or jumpy. I take in the mood before any single figure.'],
+      'green, broad red, mixed, calm or jumpy. Take in the weather of the day before any single figure.'],
     ['Four funds, side by side.',
-      'SPY, QQQ, DIA and IWM together show whether a move was broad or narrow. One green fund among ' +
+      'The broad market, big tech, the industrials, and small boats, side by side, show whether a move was broad or narrow. One green fund among ' +
       'four red ones is a narrow day, and the report says so plainly.'],
     ['Volatility is the room temperature.',
-      'VIX rising or easing shows how nervous the market felt. It colours the day; it predicts nothing.'],
+      'The swell rising or easing shows how nervous the market felt. It colours the day; it predicts nothing.'],
     ['A week tells a story.',
       'One edition is a snapshot. Five in a row, from the archive, show whether calm is settling in ' +
       'or jitters are building.'],
     ['Context for the rules, never a signal.',
-      'Harbor Now sits beside the written rules and my Operator Workstation as background. It is ' +
+      "Harbor Now sits beside the written rules and the operator's Workstation as background. It is " +
       'never a signal to trade. The decisions belong to the person who owns the account.'],
   ],
   close:
@@ -260,7 +362,7 @@ export function checkGuide(g = HARBOR_GUIDE) {
   const text = guideText(g);
   const hits = adviceHits(text);
   if (hits.length) throw new HarborVoiceError(`Harbor guide reads as advice: ${hits.join(', ')}`);
-  if (pluralVoice(text)) throw new HarborVoiceError('Harbor guide says "we/our/us"; Rosie says "I"');
+  if (pluralVoice(text)) throw new HarborVoiceError('Harbor guide says "we/us"');
 }
 
 /* ---------- Harbor page graphics (2026-12-01) ----------
@@ -287,7 +389,7 @@ export const HARBOR_GRAPHICS = {
     alt:
       'Harbor weather, an example: three cards labeled Calm, Choppy and Stormy. Calm is highlighted and marked Today.',
     caption:
-      'How I picture the weather: calm, choppy or stormy. The day marked Today is an example.',
+      'The weather as calm, choppy or stormy. The day marked Today is an example.',
   },
   range: {
     id: 'range',
@@ -300,7 +402,7 @@ export const HARBOR_GRAPHICS = {
     alt:
       'Range meter, an example: four bars for the S&P 500, Nasdaq 100, small caps and the Dow, each with a 12:30 midday mark and a 4:30 close mark along the day\'s range, from near the bottom to near the top.',
     caption:
-      'How I picture each fund\'s place in the day\'s range, from near the bottom to near the top, at midday and at the close. The marks are an example.',
+      'Each fund\'s place in the day\'s range, from near the bottom to near the top, at midday and at the close. The marks are an example.',
   },
   week: {
     id: 'week',
@@ -383,13 +485,17 @@ function renderGuide(canonical, g = HARBOR_GUIDE) {
               <li><strong>${esc(title)}</strong> ${esc(body)}${graphic}</li>`;
     })
     .join('');
-  return `<div class="hn-guide" id="how-to-use" data-harbor-guide>
-            <h2 class="hn-h">${esc(g.heading)}</h2>
-            <p>${esc(g.intro)}</p>
+  return foldPanel({
+    className: 'hn-guide',
+    id: 'how-to-use',
+    attrs: ' data-harbor-guide',
+    summary: `<h2 class="hn-h">${esc(g.heading)}</h2>`,
+    teaser: esc(g.intro.split('.')[0] + '.'),
+    body: `<p>${esc(g.intro)}</p>
             <ol class="hn-guide__list">${items}
             </ol>
-            <p class="hn-guide__close">${esc(g.close)}</p>${guideVideo(canonical)}
-          </div>`;
+            <p class="hn-guide__close">${esc(g.close)}</p>${guideVideo(canonical)}`,
+  });
 }
 
 const EMPTY_VOICE = Object.freeze({ rewrites: {}, descriptive: [] });
@@ -431,9 +537,10 @@ export function voiceFor(date, voice = EMPTY_VOICE) {
         else unknown.push(`${field}: "${out}"`);
       }
     }
+    out = tickerWords(crewWording(out));
     const hits = adviceHits(out);
     if (hits.length) banned.push(`${field}: "${out}" (${hits.join(', ')})`);
-    if (pluralVoice(out)) plural.push(`${field}: "${out}"`);
+    if (pluralVoice(out) || /\bour\b/i.test(neutral(out))) plural.push(`${field}: "${out}"`);
     return scrub(out);
   };
   const finish = () => {
@@ -447,7 +554,7 @@ export function voiceFor(date, voice = EMPTY_VOICE) {
     if (banned.length) problems.push(`advice wording would render:\n    - ${banned.join('\n    - ')}`);
     if (plural.length) {
       problems.push(
-        `"we/our/us" would render; Rosie speaks as "I/my/me". Fix in ${file}:\n    - ${plural.join('\n    - ')}`,
+        `"we/our/us" would render. Fix in ${file}:\n    - ${plural.join('\n    - ')}`,
       );
     }
     const staleR = Object.keys(voice.rewrites).filter((k) => !usedRewrites.has(k));
@@ -552,8 +659,8 @@ const CANON = [
   ['Operator Logic', [
     'Rosie operates in this order: observe, classify, rank, propose, then execute only if allowed.',
     "Rosie's core verdict states are Enter, Watch, and Avoid.",
-    'Rosie judges each symbol relative to SPY market weather, not in isolation.',
-    'Symbols equal to or slightly stronger than SPY lean favorable for entry; weaker-than-SPY setups are lower quality.',
+    'Rosie judges each symbol relative to the broad market\'s weather, not in isolation.',
+    'Symbols equal to or slightly stronger than the broad market lean favorable for entry; setups weaker than the broad market are lower quality.',
   ]],
   ['Entry Rules', [
     'Blue progression is light blue to medium blue to dark blue. Weakness progression is yellow to orange to red-orange to red.',
@@ -572,7 +679,7 @@ const CANON = [
     'Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%.',
     'The daily stop follows the season: Conservative 2.5%, Normal 3.5%, Aggressive 5%.',
     'Total open risk follows the season: Conservative 4.5%, Normal 7.5%, Aggressive 10.5%.',
-    'A market safety switch moves Rosie to Conservative when SPY is below its 200-day average or VIX is above 25.',
+    'A market safety switch moves Rosie to Conservative when the broad market is below its 200-day average or the swell is above 25.',
     'The operator can always choose the mode.',
     'No trade is sent unless the route is intentionally armed by the operator.',
     'After each entry, Rosie creates or requires protective stop logic immediately, not as an afterthought.',
@@ -645,7 +752,7 @@ function renderTable(ed) {
     .map(
       (r) => `
                 <tr>
-                  <th scope="row"><span class="sym">${esc(r.symbol)}</span>
+                  <th scope="row"><span class="sym" data-symbol="${esc(r.symbol)}">${esc(tickerWords(r.symbol))}</span>
                     <span class="sym__name">${esc(r.name)}</span>
                     <span class="hn-read">${esc(r.read)}</span>
                   </th>${hasPrice ? `
@@ -708,7 +815,7 @@ function extrasFor(date, midByDate, wrapByDate) {
 function renderEditionBody(ed, headingLevel = 'h1') {
   const cluster = ed.cluster.length
     ? `
-          <h2 class="hn-h">${ed.schema ? 'My watchlists' : 'Cluster behavior'}</h2>
+          <h2 class="hn-h">${ed.schema ? "The operator's watch lists" : 'Cluster behavior'}</h2>
           <ul class="ticks hn-list" data-harbor-cluster>${ed.cluster.map((c) => `
             <li>${esc(c)}</li>`).join('')}
           </ul>`
@@ -716,7 +823,7 @@ function renderEditionBody(ed, headingLevel = 'h1') {
   const conv = ed.convergence
     ? `
           <div class="hn-conv" data-harbor-convergence>
-            <p class="label">Where my signals line up</p>
+            <p class="label">Where Rosie's signals line up</p>
             <p>${esc(ed.convergence.summary)}</p>
             <ul class="ticks hn-list">${ed.convergence.items.map((c) => `
               <li>${esc(c)}</li>`).join('')}
@@ -736,16 +843,19 @@ function renderEditionBody(ed, headingLevel = 'h1') {
             ${renderTable(ed)}
             <dl class="hn-wx">
               <div><dt>Sentiment</dt><dd><strong>${esc(ed.sentiment.label)}</strong> — ${esc(ed.sentiment.qualifier)}</dd></div>
-              <div><dt>Volatility (VIX)</dt><dd>${esc(ed.volatility)}</dd></div>
+              <div><dt>The swell</dt><dd>${esc(ed.volatility)}</dd></div>
               <div><dt>Tone</dt><dd>${esc(ed.tone)}</dd></div>
             </dl>
           </div>${cluster}`;
 }
 
-const notice = () => `<div class="notice hn-notice" data-harbor-notice>
-            <span class="label">Please read</span>
-            <p>${esc(HARBOR_NOTICE)}</p>
-          </div>`;
+const notice = () => foldPanel({
+  className: 'notice hn-notice',
+  attrs: ' data-harbor-notice',
+  summary: '<span class="label">Please read</span>',
+  teaser: esc(HARBOR_NOTICE.split('.')[0] + '.'),
+  body: `<p>${esc(HARBOR_NOTICE)}</p>`,
+});
 
 /* ---------- freshness (2026-11-25) ----------
  * A static page is not rebuilt when publishing stops, so a build-time "stale" check can
@@ -796,6 +906,45 @@ ${fns}
   el.hidden = false;
 })();
 `;
+}
+
+/** Open a folded panel when the visitor arrives on its hash (for example #archive). */
+export function buildFoldScript() {
+  return `/* Harbor Now folded panels. Open a panel when the URL hash points at it. */
+(function () {
+  'use strict';
+  function openHash() {
+    var id = location.hash.replace(/^#/, '');
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  openHash();
+  window.addEventListener('hashchange', openHash);
+})();
+`;
+}
+
+function renderSituationReport(ed) {
+  return `
+      <section class="section" id="market-report" aria-labelledby="market-report-title" data-voice="rosie">
+        <div class="shell">
+          ${foldPanel({
+            className: 'hn-situation-fold panel',
+            attrs: ' data-market-report',
+            summary: `<p class="label voice-tag" data-voice-tag>From Rosie</p>
+              <h2 id="market-report-title">${esc(SITUATION_HEADING)}</h2>
+              <p class="hn-fold__date" data-report-asof>Close of <time datetime="${ed.date}">${esc(longDate(ed.date))}</time></p>`,
+            teaser: esc(SITUATION_TEASER),
+            body: `${renderTable(ed)}
+            <dl class="hn-wx">
+              <div><dt>Sentiment</dt><dd><strong>${esc(ed.sentiment.label)}</strong> — ${esc(ed.sentiment.qualifier)}</dd></div>
+              <div><dt>The swell</dt><dd>${esc(ed.volatility)}</dd></div>
+              <div><dt>Weather of the day</dt><dd>${esc(ed.tone)}</dd></div>
+            </dl>`,
+          })}
+        </div>
+      </section>`;
 }
 
 function page({ title, description, canonicalPath, body, canonical, pages, current = false, after = '' }) {
@@ -855,6 +1004,7 @@ ${after}
     </footer>
     <script src="/assets/js/app.js" defer></script>
     <script src="/harbor-now/fresh.js" defer></script>
+    <script src="/harbor-now/fold.js" defer></script>
   </body>
 </html>
 `;
@@ -924,6 +1074,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   await writeFile(path.join(out, 'fresh.js'), buildFreshScript(cal), 'utf8');
+  await writeFile(path.join(out, 'fold.js'), buildFoldScript(), 'utf8');
   await copyHarborGraphics(out);
 
   const newestFirst = [...editions].reverse();
@@ -938,7 +1089,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <p class="label rule-after">Harbor Now · Daily market report</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h1 class="hn-h1">Harbor Now</h1>
-            <p>My dated, plain-language read of the market after the close: SPY, QQQ, DIA and IWM, sentiment, volatility and the tone of the day.</p>
+            <p>Our after-the-close read of the market: the pulse of the general market, its sentiment, the swell, and the weather of the day.</p>
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
@@ -947,18 +1098,27 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             .map(
               (d) => `<p class="label hn-latest-label">Update, 12:30 PM ET · ${esc(prettyDate(d))}</p>
           ${renderMidday(midByDate[d])}
-          <p class="anchor-row"><a class="btn btn--primary" href="/harbor-now/${d}/">Open the ${esc(prettyDate(d))} update</a></p>
           `,
             )
-            .join('')}<p class="label hn-latest-label">Latest edition</p>
-          ${renderEditionBody(latest, 'h2')}${extrasFor(latest.date, midByDate, wrapByDate)}
-          <p class="anchor-row"><a class="btn btn--primary" href="/harbor-now/${latest.date}/">Open the ${esc(prettyDate(latest.date))} edition</a></p>
+            .join('')}${foldPanel({
+            className: 'hn-latest-fold',
+            attrs: ' data-harbor-latest',
+            summary: '<p class="label hn-latest-label">Latest edition</p>',
+            teaser: esc(weatherTeaser(latest)),
+            body: `${renderEditionBody(latest, 'h2')}${extrasFor(latest.date, midByDate, wrapByDate)}`,
+          })}
           ${renderKey(glossary)}
           ${renderGuide(canonical)}
-          <h2 class="hn-h" id="archive">Archive</h2>
-          <p class="hn-count">${editions.length} editions, ${esc(prettyDate(editions[0].date))} to ${esc(prettyDate(latest.date))}.</p>
+          ${foldPanel({
+            className: 'hn-archive-fold',
+            id: 'archive',
+            attrs: ' data-harbor-archive-panel',
+            summary: '<h2 class="hn-h">Archive</h2>',
+            teaser: esc(`${editions.length} editions, ${prettyDate(editions[0].date)} to ${prettyDate(latest.date)}.`),
+            body: `<p class="hn-count">${editions.length} editions, ${esc(prettyDate(editions[0].date))} to ${esc(prettyDate(latest.date))}.</p>
           <ol class="hn-arch" reversed data-harbor-archive>${archive}
-          </ol>`;
+          </ol>`,
+          })}`;
 
   await writeFile(
     path.join(out, 'index.html'),
@@ -972,7 +1132,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
       current: true,
       // 2026-11-22: the homepage's market-report explainer moved here, and the
       // "Latest from the blog" strip closes the page.
-      after: harborSections + '\n' + blogStrip(blogPosts),
+      after: renderSituationReport(latest) + '\n' + blogStrip(blogPosts),
     }),
     'utf8',
   );
@@ -994,11 +1154,12 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
           ${notice()}
           ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate)}
           ${renderKey(glossary)}
-          <details class="hn-canon">
-            <summary>Rosie Canon Rules (reference, unchanged day to day)</summary>
-            <div class="hn-canon__inner">${renderCanon()}
-            </div>
-          </details>
+          ${foldPanel({
+            className: 'hn-canon',
+            summary: 'Rosie Canon Rules',
+            teaser: 'Reference rules, unchanged day to day.',
+            body: `<div class="hn-canon__inner">${renderCanon()}</div>`,
+          })}
           <p class="anchor-row hn-pager">
             ${pager}
           </p>`;

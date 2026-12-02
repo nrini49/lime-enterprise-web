@@ -331,15 +331,9 @@ test('dom: no retired price appears anywhere', () => {
   }
 });
 
-test('data: the market example carries figures and a dated as-of label', () => {
-  assert.match(marketReport.asOfLabel, /2026/, 'the example must be dated');
+test('data: the legacy marketReport sample stays in the data file but is not what the page shows', () => {
+  // 2026-12-01: the Harbor Now situation report is built from the latest edition, not this sample.
   assert.equal(marketReport.rows.length, 5);
-  for (const row of marketReport.rows) {
-    for (const field of ['symbol', 'name', 'last', 'change']) {
-      assert.ok(norm(String(row[field])).length > 0, `${row.symbol}.${field}`);
-    }
-    assert.match(row.change, /^[+-]/, `${row.symbol} change must be signed`);
-  }
 });
 
 test('data: preserved role and principle sources remain intact but unrendered', () => {
@@ -613,13 +607,19 @@ test('dom: the contact channels are the approved ones, rendered once each', () =
 
 /* ---------- market report freshness ---------- */
 
-test('dom: the market example is dated and carries a freshness caveat', () => {
-  assert.equal(norm($('[data-report-asof]').text()), marketReport.asOfLabel);
-  const caveat = norm($('[data-report-caveat]').text());
-  assert.ok(/example/i.test(caveat) && /not real-time/i.test(caveat), 'prominent dated caveat');
-  const notice = norm($('section#market-report .panel__note').first().text());
-  assert.ok(/not current market data/i.test(notice), 'the example is not presented as current');
+test('dom: the market situation report is the latest Harbor edition, not the July 23 sample', () => {
   const section = $('section#market-report');
+  assert.equal(section.length, 1);
+  assert.match(norm(section.find('#market-report-title').text()), /LIME Signal Market Situation Report/);
+  const asOf = section.find('[data-report-asof] time');
+  assert.ok(asOf.attr('datetime'), 'the report is dated from an edition');
+  assert.notEqual(asOf.attr('datetime'), '2026-07-23');
+  const text = norm(section.text()).toLowerCase();
+  for (const word of ['example', 'sample', 'not real-time', 'july 23']) {
+    assert.ok(!text.includes(word), `situation report still says "${word}"`);
+  }
+  assert.equal(section.find('[data-report-caveat]').length, 0);
+  assert.equal(section.find('.panel__note').length, 0);
   assert.equal(section.find('a[href]').length, 0, 'the report section adds no links');
 });
 
