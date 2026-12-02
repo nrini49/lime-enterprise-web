@@ -982,7 +982,7 @@ test('dom: accessibility scaffolding is present', () => {
   const images = $('img').not('a.video-card img');
   assert.deepEqual(
     [...new Set(images.map((_, el) => $(el).attr('src')).get())].sort(),
-    ['/assets/img/rosie-schwab-dashboard-preview.png', '/assets/img/rosie-portrait.png'].sort(),
+    ['/assets/img/rosie-schwab-dashboard-preview.png', '/assets/img/rosie-portrait.png?v=20261202'].sort(),
     'the product screenshot and the header portrait, nothing else',
   );
   images.each((_, el) => {
