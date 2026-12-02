@@ -98,7 +98,9 @@ test('harbor: a News-to-Sectors brief renders on the index and its dated page, w
     assert.match(text, /Typically down: Fuel-heavy Industrials and Consumer Discretionary have typically gone down/);
     assert.match(text, /Typically up: Financials have typically gone up/);
     assert.match(text, /Typically down: Information Technology has typically gone down/);
+    assert.match(text, /Bottom line: Energy typically up; Real Estate, Utilities, and Information Technology typically down; the S&P 500 generally mixed/);
     assert.match(text, /general education note/);
+    assert.equal(brief.find('.hn-brief__bottom').length, 1, `${label} has a bottom line`);
     assert.doesNotMatch(text, /\b(XLE|XLI|XLY|XLF|XLK|XLU|XLRE|SPY|QQQ)\b/);
     assert.doesNotMatch(text, /\b(helps|weighs on|often helps)\b/i);
   }

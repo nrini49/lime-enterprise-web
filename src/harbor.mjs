@@ -651,6 +651,7 @@ export function publicBrief(date, raw) {
     heading: raw.heading || `News to Sectors — ${prettyDate(date)}`,
     date,
     items,
+    bottom_line: String(raw.bottom_line || '').trim(),
     note: String(raw.note || '').trim(),
   };
 }
@@ -838,6 +839,7 @@ function renderBrief(b) {
             </li>`,
     )
     .join('');
+  const bottom = b.bottom_line ? `<p class="hn-brief__bottom">${esc(b.bottom_line)}</p>` : '';
   const note = b.note ? `<p>${esc(b.note)}</p>` : '';
   return `
           <section class="panel hn-panel hn-brief" id="news-to-sectors" data-harbor-brief>
@@ -846,6 +848,7 @@ function renderBrief(b) {
             </div>
             <ul class="ticks hn-list">${items}
             </ul>
+            ${bottom}
             ${note}
           </section>`;
 }
