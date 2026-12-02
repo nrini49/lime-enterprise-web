@@ -51,6 +51,10 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
       assert.deepEqual(rendered, ['bundle', 'plans', 'access', 'rosie-upsell', 'close', 'faq'], `${p.file}: sales sections`);
       continue;
     }
+    if (p.id === 'harbor' && rendered[0] === 'news-to-sectors') {
+      assert.deepEqual(rendered, ['news-to-sectors', ...expected], `${p.file}: sections`);
+      continue;
+    }
     assert.deepEqual(rendered, expected, `${p.file}: sections`);
   }
 });

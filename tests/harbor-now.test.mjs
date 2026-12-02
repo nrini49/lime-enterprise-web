@@ -94,11 +94,19 @@ test('harbor: a News-to-Sectors brief renders on the index and its dated page, w
     assert.equal(brief.length, 1, `${label} has one brief`);
     const text = norm(brief.text());
     assert.match(text, /News to Sectors — Wed, Dec 2/);
-    assert.match(text, /Typically up: Energy has typically gone up/);
-    assert.match(text, /Typically down: Fuel-heavy Industrials and Consumer Discretionary have typically gone down/);
-    assert.match(text, /Typically up: Financials have typically gone up/);
+    assert.match(text, /Typically up: Energy has typically gone up about 2 percent that day, about 9 out of 10 times/);
+    assert.match(text, /The S&P 500 has typically gone up too, about 6 out of 10 times/);
+    assert.match(text, /Typically down: Airlines, which use a lot of fuel, have typically finished a little lower, up only about 4 or 5 out of 10 times/);
+    assert.match(text, /Typically up: Health Care has typically finished a little higher on Fed hike days, about 6 out of 10 times/);
     assert.match(text, /Typically down: Information Technology has typically gone down/);
+    assert.match(text, /On days the Fed has raised rates, the S&P 500 has typically finished a little lower, going up about 4 out of 10 times/);
+    assert.match(text, /The day before the announcement, it has typically drifted a little higher, about 6 out of 10 times/);
+    assert.match(text, /On monthly jobs-report days, the S&P 500 has typically been only a little changed, finishing higher about 6 out of 10 times/);
+    assert.match(text, /There is no measured count yet for this kind of headline/);
+    assert.match(text, /Bottom line: Energy typically up; Real Estate, Utilities, and Information Technology typically down; the S&P 500 generally mixed/);
     assert.match(text, /general education note/);
+    assert.match(text, /History, not advice/);
+    assert.equal(brief.find('.hn-brief__bottom').length, 1, `${label} has a bottom line`);
     assert.doesNotMatch(text, /\b(XLE|XLI|XLY|XLF|XLK|XLU|XLRE|SPY|QQQ)\b/);
     assert.doesNotMatch(text, /\b(helps|weighs on|often helps)\b/i);
   }
