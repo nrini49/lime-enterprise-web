@@ -1,33 +1,33 @@
 {
   "schema": "harbor-brief-v1",
   "date": "2026-12-02",
-  "heading": "News to Sectors \u2014 Wed, Dec 2",
+  "heading": "News to Sectors — Wed, Dec 2",
   "items": [
     {
       "news": "Oil is near $96 a barrel after mine strikes on tankers in the Strait of Hormuz.",
-      "up": "Energy has typically gone up",
-      "down": "Fuel-heavy Industrials and Consumer Discretionary have typically gone down",
-      "reason": "A threat to supply through a shipping chokepoint raises the oil price, so energy producers generally move higher and fuel-heavy businesses and households face higher costs."
+      "up": "Energy has typically gone up about 2 percent that day, about 9 out of 10 times. The S&P 500 has typically gone up too, about 6 out of 10 times",
+      "down": "Airlines, which use a lot of fuel, have typically finished a little lower, up only about 4 or 5 out of 10 times",
+      "reason": "These figures are from days since 2010 when the price of oil jumped 4 percent or more. A threat to supply through a tight shipping lane generally raises the oil price, so energy producers typically move higher."
     },
     {
       "news": "A Fed rate hike is widely expected on December 9, and the 10-year yield is above 5%.",
-      "up": "Financials have typically gone up",
-      "down": "Real Estate, Utilities, and Information Technology have typically gone down",
-      "reason": "Higher expected borrowing costs and bond yields generally press high-debt, high-dividend, and long-duration sectors, while Financials typically go up when the yield curve steepens. The Real Estate and Utilities pattern is generally the more consistent of those; the Financials move is less consistent."
+      "up": "Health Care has typically finished a little higher on Fed hike days, about 6 out of 10 times",
+      "down": "Real Estate, Utilities, and Information Technology have typically finished a little lower, up only about 4 out of 10 times. Financials have typically finished lower too, up only about 3 out of 10 times",
+      "reason": "On days the Fed has raised rates, the S&P 500 has typically finished a little lower, going up about 4 out of 10 times. The day before the announcement, it has typically drifted a little higher, about 6 out of 10 times. That pattern is for the announcement day itself, December 9, and for the day before it."
     },
     {
       "news": "Political scrutiny of the chip trade is in the headlines.",
       "up": "None at the sector level from this headline",
       "down": "Information Technology has typically gone down",
-      "reason": "Restrictive chip-policy news typically shows up first as Information Technology going down, and the broad market can move with it because that sector is a large share of the index. Later follow-through is generally less consistent, and political testimony has typically faded unless a concrete rule change follows."
+      "reason": "Restrictive chip-policy news typically shows up first as Information Technology going down, and the broad market can move with it because that sector is a large share of the index. Later follow-through is generally less consistent, and political testimony has typically faded unless a concrete rule change follows. There is no measured count yet for this kind of headline."
     },
     {
       "news": "Taken together, higher oil, higher yields, and a soft tape in Information Technology are the dominant cross-currents.",
-      "up": "Energy has typically gone up. Financials have typically gone up when the yield curve stays steeper. Consumer Staples and Health Care have generally stayed steadier if the session turns cautious",
-      "down": "Real Estate, Utilities, Information Technology, fuel-heavy Industrials, and Consumer Discretionary have typically gone down",
-      "reason": "Private payrolls came in close to forecast, and this map stays the same. Friday's official jobs report is the next data point that could change the Fed map."
+      "up": "Energy has typically gone up about 2 percent on big oil-up days, about 9 out of 10 times. Health Care has typically finished a little higher on Fed hike days, about 6 out of 10 times",
+      "down": "Real Estate, Utilities, and Information Technology have typically finished a little lower on Fed hike days, up only about 4 out of 10 times",
+      "reason": "Private payrolls came in close to forecast, and this map stays the same. Friday's official jobs report is the next data point that could change the Fed map. On monthly jobs-report days, the S&P 500 has typically been only a little changed, finishing higher about 6 out of 10 times."
     }
   ],
   "bottom_line": "Bottom line: Energy typically up; Real Estate, Utilities, and Information Technology typically down; the S&P 500 generally mixed.",
-  "note": "This is a general education note on how different kinds of news have typically shown up in market sectors, not a prediction and not a recommendation to take any position. It is background, alongside an operator's own charts, plan, and judgment."
+  "note": "This is a general education note on how different kinds of news have typically shown up in market sectors, not a prediction and not a recommendation to take any position. It is background, alongside an operator's own charts, plan, and judgment. History, not advice."
 }
