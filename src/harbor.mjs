@@ -833,8 +833,8 @@ function renderBrief(b) {
       (it) => `
             <li>
               <p>${esc(it.news)}</p>
-              <p>Typically up: ${esc(it.up)}</p>
-              <p>Typically down: ${esc(it.down)}</p>
+              ${it.up ? `<p>Typically up: ${esc(it.up)}</p>` : ''}
+              ${it.down ? `<p>Typically down: ${esc(it.down)}</p>` : ''}
               ${it.reason ? `<p>${esc(it.reason)}</p>` : ''}
             </li>`,
     )
