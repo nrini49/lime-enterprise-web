@@ -50,7 +50,7 @@ export function blogStrip(posts) {
     : `<p class="blog-strip__empty" data-blog-strip-empty>No posts yet.</p>`;
   return `      <section class="section blog-strip" aria-labelledby="blog-strip-title" data-blog-strip>
         <div class="shell">
-          <p class="label rule-after">Lime Signalworks · Blog</p>
+          <p class="label rule-after">LIME Signalworks · Blog</p>
           <h2 class="hn-h blog-strip__title" id="blog-strip-title">Latest from the blog</h2>
           ${list}
           <p class="btn-row"><a class="btn btn--ghost" href="/blog/">Visit the blog</a></p>

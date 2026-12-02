@@ -41,7 +41,7 @@ export function redirectRule(r) {
 
 export function htaccessText(redirects) {
   const rules = [...new Set(redirects.map(redirectRule))].join('\n');
-  return `# Lime Signalworks — Apache rules for GoDaddy cPanel (Web Hosting Deluxe).
+  return `# LIME Signalworks — Apache rules for GoDaddy cPanel (Web Hosting Deluxe).
 # Path redirects are generated from scripts/redirects.json. Do not hand-edit the rule list;
 # change scripts/redirects.json and run \`npm run build\` (or node scripts/write-htaccess.mjs).
 

@@ -329,7 +329,7 @@ const renderVideoCards = (videos, cls = '') =>
         .map(
           (v) => `
               <li><a class="video-card" href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}"${NEW_WINDOW} data-video="${esc(v.youtubeId)}">
-                <span class="video-card__thumb"><img src="/assets/img/video/${esc(v.youtubeId)}.jpg" width="640" height="360" loading="lazy" decoding="async" alt="${esc(v.title)}: a Lime Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">${esc(v.duration)}</span></span>
+                <span class="video-card__thumb"><img src="/assets/img/video/${esc(v.youtubeId)}.jpg" width="640" height="360" loading="lazy" decoding="async" alt="${esc(v.title)}: a LIME Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">${esc(v.duration)}</span></span>
                 <span class="video-card__title">${esc(v.title)}<span class="sr-only"> (video on YouTube, opens in a new tab)</span></span>
               </a></li>`,
         )
@@ -391,7 +391,7 @@ const renderPageHead = (pg, videos) => `
 export const COMMENT_RULES =
   'Comment rules: be kind, stay on topic, no ads, and never post account numbers, keys or passwords. Comments are public, and the site owner may hide or remove any comment.';
 export const COMMENT_NOTICE =
-  'General market education from Lime Signalworks, shared for learning. Your own plan and choices are always yours.';
+  'General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.';
 function renderComments(p) {
   // 2026-12-01 (Noal): the comment list and the "Add a comment" form each sit in their own
   // panel, closed by default, so the post itself is not pushed down the page.
@@ -421,14 +421,14 @@ function renderComments(p) {
  * daily post ends with the same "Share your experience" link instead of a comment box.
  */
 export const POST_RISK_NOTE =
-  'General market education from Lime Signalworks, shared for learning. Trading carries risk, including the loss of money, and your own plan and choices are always yours.';
+  'General market education from LIME Signalworks, shared for learning. Trading carries risk, including the loss of money, and your own plan and choices are always yours.';
 function renderPostPage(p, library) {
   const fmtDate = (iso) =>
     new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return `
       <section class="section blog blog-single" aria-labelledby="post-title" data-blog-single="${esc(p.id)}">
         <div class="shell">
-          <p class="label rule-after"><a href="/blog/">Lime Signalworks · Blog</a></p>
+          <p class="label rule-after"><a href="/blog/">LIME Signalworks · Blog</a></p>
           <article class="blog-post blog-post--single" data-blog-post="${esc(p.id)}"${p.author === 'Noal' ? ' data-voice="noal"' : ''}>
             <p class="label blog-post__meta"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time> · By <span data-attribution>${esc(p.author)}</span></p>
             <h1 id="post-title" class="blog-post__title">${esc(p.title)}</h1>
@@ -480,7 +480,7 @@ function renderBlog(posts, library) {
     : `<div class="blog-empty" data-blog-empty>
             <p class="blog-empty__lead">No posts yet.</p>
             <p>Experiences, Tech Tips and comments will appear here as they are written.
-              Until then, you can <a href="#contact">call or email Lime Signalworks</a>.</p>
+              Until then, you can <a href="#contact">call or email LIME Signalworks</a>.</p>
           </div>`;
   return `
       <section class="section blog" aria-labelledby="blog-posts-title" data-blog>
@@ -523,7 +523,7 @@ function renderLegal(page, updated) {
   return `
       <div class="page-head" data-page-head="${esc(page.id)}">
         <div class="shell">
-          <p class="label rule-after">Lime Signalworks</p>
+          <p class="label rule-after">LIME Signalworks</p>
           <h1 class="page-head__title" id="page-title">${esc(page.heading)}</h1>
           <p class="page-head__lede">${esc(page.lede)}</p>
         </div>
@@ -550,7 +550,7 @@ function renderNotFound(pages) {
   return `
       <div class="page-head" data-page-head="not-found">
         <div class="shell">
-          <p class="label rule-after">Lime Signalworks</p>
+          <p class="label rule-after">LIME Signalworks</p>
           <div class="page-head__voice" data-voice="rosie">
             <span class="label voice-tag" data-voice-tag>From Rosie</span>
             <h1 class="page-head__title" id="page-title">This page isn&apos;t here</h1>
@@ -746,7 +746,7 @@ async function main() {
         </div>
       </section>
 `;
-  const modTitle = 'Comment moderation — Lime Signalworks';
+  const modTitle = 'Comment moderation — LIME Signalworks';
   const modDescription = 'Moderator page for blog comments.';
   const modOut = withSeo(
     (shellBefore + modBody + '\n    ' + withCommentsScript(shellAfter))
@@ -771,7 +771,7 @@ async function main() {
     if (p.url !== `/blog/${p.id}/`) throw new Error(`blog post ${p.id} must have url /blog/${p.id}/`);
     const body = linkAcross(renderPostPage(p, canonical.videos.library), 'blog');
     const file = `blog/${p.id}/index.html`;
-    const postTitle = `${p.title} — Lime Signalworks Blog`;
+    const postTitle = `${p.title} — LIME Signalworks Blog`;
     const postVideos = (canonical.videos.library || []).filter((v) => v.pages.includes('blog-top') || v.pages.includes('blog-bottom'));
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
@@ -817,8 +817,8 @@ async function main() {
   );
 
   const notFoundBody = renderNotFound(pages);
-  const notFoundTitle = 'Page not found — Lime Signalworks';
-  const notFoundDescription = 'This address is not a page on Lime Signalworks. The link may be old, or it may have been typed incorrectly.';
+  const notFoundTitle = 'Page not found — LIME Signalworks';
+  const notFoundDescription = 'This address is not a page on LIME Signalworks. The link may be old, or it may have been typed incorrectly.';
   let notFound = withSeo(
     (shellBefore + notFoundBody + '\n    ' + shellAfter)
       .replaceAll('{{PAGE_TITLE}}', notFoundTitle)
@@ -857,13 +857,13 @@ async function main() {
   const confirmPages = [
     {
       file: 'indicators/thanks/index.html',
-      title: 'You’re in — Lime Signalworks',
+      title: 'You’re in — LIME Signalworks',
       description: 'Thank you. Your LIME indicator access is being added today.',
       copy: offer.confirmation.member,
     },
     {
       file: 'indicators/gift-thanks/index.html',
-      title: 'Your gift is ready — Lime Signalworks',
+      title: 'Your gift is ready — LIME Signalworks',
       description: 'Thank you. Your LIME indicator gift is ready to be claimed.',
       copy: offer.confirmation.gift,
     },
@@ -893,7 +893,7 @@ async function main() {
   {
     const file = 'buy-rosie/thank-you/index.html';
     const body = linkAcross(renderRosieThankYou(), 'buy-rosie-thank-you');
-    const thanksTitle = 'You’re in — next steps for Rosie — Lime Signalworks';
+    const thanksTitle = 'You’re in — next steps for Rosie — LIME Signalworks';
     const thanksDescription = 'Thank you. Download the Rosie installer and send your PC code so we can prepare your licence.';
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
@@ -918,14 +918,14 @@ async function main() {
   const rosieSupportPages = [
     {
       file: 'try-rosie/index.html',
-      title: 'Try Rosie on your computer — Lime Signalworks',
+      title: 'Try Rosie on your computer — LIME Signalworks',
       description: 'Download Rosie and run her in practice mode on your Windows PC. Setup needs your own Schwab or tastytrade connection; we will help you set it up.',
       body: renderTryRosie(),
       marker: 'try-rosie',
     },
     {
       file: 'help/index.html',
-      title: 'Help with Rosie — Lime Signalworks',
+      title: 'Help with Rosie — LIME Signalworks',
       description: 'Install Rosie, send your PC code, and get help setting up your Schwab or tastytrade connection.',
       body: renderRosieHelp(),
       marker: 'rosie-help',

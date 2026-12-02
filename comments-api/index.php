@@ -1,6 +1,6 @@
 <?php
 /**
- * Lime Signalworks blog comments — one small PHP endpoint for GoDaddy cPanel hosting.
+ * LIME Signalworks blog comments — one small PHP endpoint for GoDaddy cPanel hosting.
  *
  * No database to create, no accounts, no third-party service. Comments are kept in a
  * JSON file in a private folder beside public_html (never served), with a file lock.

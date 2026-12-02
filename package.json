@@ -2,7 +2,7 @@
   "name": "lime-enterprise-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Lime Signalworks Enterprise (Site 2) \u2014 content integration preview. Static site generated from reviewed content data.",
+  "description": "LIME Signalworks Enterprise (Site 2) \u2014 content integration preview. Static site generated from reviewed content data.",
   "type": "module",
   "scripts": {
     "build": "node src/render.mjs && node scripts/write-htaccess.mjs",

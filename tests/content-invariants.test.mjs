@@ -53,9 +53,9 @@ const CONTACT_TEL_HREF = 'tel:+13802000288';
 const CONTACT_PHONE_DISPLAY = '+1 380-200-0288';
 const CONTACT_ADDRESS = '2722 Erie Ave, Suite 219, Cincinnati, OH 45208';
 const HOME_DESCRIPTION =
-  'Rosie is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.';
+  'Rosie is an automated trading operator from LIME Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.';
 const ABOUT_RESULTS =
-  'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; Lime Signalworks offers general education and tools, not personal advice on what to buy.';
+  'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy.';
 
 /**
  * Terms that must never appear in rendered output or metadata. The first block is the
@@ -591,7 +591,7 @@ test('dom: the contact channels are the approved ones, rendered once each', () =
   assert.equal($('[data-footer-disclaimer]').length, 1);
   assert.equal(
     norm($('[data-footer-disclaimer]').text()),
-    'General market education from Lime Signalworks, shared for learning. Trading carries risk, including the loss of money. Your own plan and choices are always yours.',
+    'General market education from LIME Signalworks, shared for learning. Trading carries risk, including the loss of money. Your own plan and choices are always yours.',
   );
   assert.equal(contact.email, CONTACT_EMAIL);
   assert.equal(contact.phoneHref, CONTACT_TEL_HREF);
@@ -715,7 +715,7 @@ test('dom: the header carries the lighthouse logo left and Rosie\'s portrait rig
   assert.equal(rosie.length, 1);
   assert.equal(kids[0], lighthouse[0], 'the lighthouse is first (left)');
   assert.equal(kids[kids.length - 1], rosie[0], 'Rosie is last in the markup (right, before the toggle)');
-  assert.equal(norm(inner.find('.brand__name').contents().first().text()), 'Lime Signalworks', 'brand text kept');
+  assert.equal(norm(inner.find('.brand__name').contents().first().text()), 'LIME Signalworks', 'brand text kept');
   assert.ok((lighthouse.attr('aria-label') || '').length > 20, 'the lighthouse has a text alternative');
   assert.equal(lighthouse.attr('autoplay'), undefined, 'no autoplay attribute (app.js starts it)');
   assert.ok(lighthouse.attr('poster'), 'a still poster for no-JS and reduced motion');
@@ -744,7 +744,7 @@ test('naming: her public name is Rosie; Keelwise is the website name', () => {
   assert.equal($('main p').not('.label').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome]').text()),
-    'Welcome to Rosie, the trading operator from Lime Signalworks who never blinks.',
+    'Welcome to Rosie, the trading operator from LIME Signalworks who never blinks.',
   );
   assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise,? LLC|Keelwise LLC/, 'Rosie is never called an LLC');
   assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise/);
@@ -972,7 +972,7 @@ test('dom: accessibility scaffolding is present', () => {
     const alt = $(el).attr('alt') || '';
     const title = norm($(el).closest('a').find('.video-card__title').clone().find('.sr-only').remove().end().text());
     assert.ok(alt.startsWith(`${title}:`), `video thumbnail alt starts with the title: ${alt}`);
-    assert.match(alt, /a Lime Signalworks video \(opens on YouTube\)$/, 'video thumbnails name the video');
+    assert.match(alt, /a LIME Signalworks video \(opens on YouTube\)$/, 'video thumbnails name the video');
 
     assert.match($(el).attr('src'), /^\/assets\/img\/video\/[\w-]+\.jpg$/, 'thumbnails are self-hosted');
     assert.ok(norm($(el).closest('a').text()).length > 10, 'the video link names the video');
@@ -1029,7 +1029,7 @@ test('dom: start cards are working in-page anchors, one per destination', () => 
 
 test('dom: the masthead names this unit "LIME Enterprise" and keeps the wordmark', () => {
   const brand = norm($('.brand').text());
-  assert.ok(brand.includes('Lime Signalworks'), 'the Lime Signalworks wordmark must remain');
+  assert.ok(brand.includes('LIME Signalworks'), 'the LIME Signalworks wordmark must remain');
   const unit = $('[data-site-unit]');
   assert.equal(unit.length, 1, 'exactly one unit label');
   assert.ok(

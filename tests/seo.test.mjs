@@ -40,7 +40,7 @@ function assertHead($, file, pathUrl, { article = false } = {}) {
   const canonical = `${SITE_ORIGIN}${pathUrl}`;
   assert.equal($('link[rel="canonical"]').attr('href'), canonical, `${file} canonical`);
   assert.equal($('meta[property="og:url"]').attr('content'), canonical, `${file} og:url`);
-  assert.equal($('meta[property="og:site_name"]').attr('content'), 'Lime Signalworks');
+  assert.equal($('meta[property="og:site_name"]').attr('content'), 'LIME Signalworks');
   assert.equal($('meta[property="og:title"]').attr('content'), $('title').text());
   assert.equal($('meta[property="og:description"]').attr('content'), $('meta[name="description"]').attr('content'));
   assert.equal($('meta[property="og:type"]').attr('content'), article ? 'article' : 'website');
@@ -183,7 +183,7 @@ test('seo: How Rosie Works lists the three live scripts and drops the old names'
   assert.doesNotMatch(html, /StopWatcher/);
   assert.doesNotMatch(html, /Filter Stack/);
   assert.doesNotMatch(html, /Four TradingView/);
-  assert.doesNotMatch(html, /five Lime Signalworks TradingView/);
+  assert.doesNotMatch(html, /five LIME Signalworks TradingView/);
   assert.doesNotMatch(html, /\bseven\b/i);
 });
 
@@ -196,7 +196,7 @@ test('seo: video cards have descriptive alt text', () => {
   assert.ok(alts.some((a) => a.startsWith('The Steady Hand:')));
   assert.ok(alts.some((a) => a.startsWith('At the Helm:')));
   for (const alt of alts) {
-    assert.match(alt, /a Lime Signalworks video \(opens on YouTube\)$/);
+    assert.match(alt, /a LIME Signalworks video \(opens on YouTube\)$/);
   }
 });
 

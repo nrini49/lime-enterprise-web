@@ -529,6 +529,11 @@ html {
 /* Phones: the word sits in the accessible name; the control stays a 44px icon so it
    shares the identity row instead of replacing the link row it removed. */
 @media (max-width: 27rem) {
+  /* All-caps LIME is a little wider than "Lime"; keep the wordmark on the
+     identity row with the logos and toggles so the header stays one row. */
+  html[data-nav-ready] .brand__name {
+    font-size: 1rem;
+  }
   html[data-nav-ready] .masthead__nav-toggle {
     width: 2.75rem;
     padding-inline: 0;

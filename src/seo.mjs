@@ -6,7 +6,7 @@
 import { FACEBOOK_PAGE_URL } from './site.mjs';
 
 export const SITE_ORIGIN = 'https://www.limesignalworks.com';
-export const SITE_NAME = 'Lime Signalworks';
+export const SITE_NAME = 'LIME Signalworks';
 export const DEFAULT_OG_PATH = '/assets/img/rosie-portrait.png?v=20261202';
 
 const esc = (s) =>
@@ -44,7 +44,7 @@ export function durationToIso(mmss) {
 export function organizationJsonLd(contact = {}, { social = true } = {}) {
   const org = {
     '@type': 'Organization',
-    name: 'Lime Signalworks LLC',
+    name: 'LIME Signalworks LLC',
     url: `${SITE_ORIGIN}/`,
     logo: absoluteUrl('/assets/img/lighthouse-poster.png'),
   };
@@ -68,7 +68,7 @@ export function videoObjectJsonLd(video, description) {
   const obj = {
     '@type': 'VideoObject',
     name: video.title,
-    description: description || `${video.title}, a Lime Signalworks video.`,
+    description: description || `${video.title}, a LIME Signalworks video.`,
     thumbnailUrl: videoThumbUrl(video.youtubeId),
     contentUrl: videoWatchUrl(video.youtubeId),
   };
@@ -129,7 +129,7 @@ export function blogPostingJsonLd({ title, description, date, author, url }) {
     datePublished: date,
     author: { '@type': 'Person', name: author || 'Noal' },
     mainEntityOfPage: absoluteUrl(url),
-    publisher: { '@type': 'Organization', name: 'Lime Signalworks LLC', url: `${SITE_ORIGIN}/` },
+    publisher: { '@type': 'Organization', name: 'LIME Signalworks LLC', url: `${SITE_ORIGIN}/` },
     url: absoluteUrl(url),
   };
 }
@@ -139,7 +139,7 @@ export function blogJsonLd() {
     '@type': 'Blog',
     name: `${SITE_NAME} Blog`,
     url: absoluteUrl('/blog/'),
-    publisher: { '@type': 'Organization', name: 'Lime Signalworks LLC', url: `${SITE_ORIGIN}/` },
+    publisher: { '@type': 'Organization', name: 'LIME Signalworks LLC', url: `${SITE_ORIGIN}/` },
   };
 }
 

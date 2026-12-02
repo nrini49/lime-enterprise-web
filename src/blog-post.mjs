@@ -9,7 +9,7 @@
  *   date: 2026-11-30
  *   summary: One or two plain sentences for the blog index and search results.
  *   slug: why-rules-beat-gut-feel
- *   author: Lime Signalworks        (optional; default "Lime Signalworks")
+ *   author: LIME Signalworks        (optional; default "LIME Signalworks")
  *   ---
  *   First paragraph...
  *
@@ -21,7 +21,7 @@
  * { "h2": "..." }, { "ul": [..] }, { "ol": [..] }, { "quote": "..." }.
  */
 
-export const DEFAULT_AUTHOR = 'Lime Signalworks';
+export const DEFAULT_AUTHOR = 'LIME Signalworks';
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
