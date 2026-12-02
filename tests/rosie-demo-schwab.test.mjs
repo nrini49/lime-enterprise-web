@@ -70,7 +70,10 @@ test('schwab demo: every position has one broker-held protective stop, never tra
 
 test('schwab demo: every local asset it references exists', () => {
   const refs = [...html.matchAll(/\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => u !== '/');
-  for (const r of refs) assert.ok(existsSync(path.join(demoDir, r)), `missing asset ${r}`);
+  for (const r of refs) {
+    const file = r.split('#')[0].split('?')[0];
+    assert.ok(existsSync(path.join(demoDir, file)), `missing asset ${r}`);
+  }
 });
 
 // 2026-11-23 (owner t2029u, reviewer feedback: "the trade ticket menu does not work"). The demo is

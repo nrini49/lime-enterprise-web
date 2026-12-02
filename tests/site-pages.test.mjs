@@ -93,7 +93,8 @@ test('site: assets are root-relative files that exist, with no host-specific pat
           continue;
         }
         assert.ok(v.startsWith('/'), `${p.file}: ${attr}="${v}" is root-relative`);
-        assert.ok(existsSync(path.join(root, v)), `${p.file}: ${v} exists`);
+        const file = v.split('#')[0].split('?')[0];
+        assert.ok(existsSync(path.join(root, file)), `${p.file}: ${v} exists`);
       }
     });
     assert.ok(!/\/_vercel|\/api\//.test(html), `${p.file}: no host-specific endpoints`);

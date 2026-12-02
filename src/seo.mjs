@@ -7,7 +7,7 @@ import { FACEBOOK_PAGE_URL } from './site.mjs';
 
 export const SITE_ORIGIN = 'https://www.limesignalworks.com';
 export const SITE_NAME = 'Lime Signalworks';
-export const DEFAULT_OG_PATH = '/assets/img/rosie-portrait.png';
+export const DEFAULT_OG_PATH = '/assets/img/rosie-portrait.png?v=20261202';
 
 const esc = (s) =>
   String(s)

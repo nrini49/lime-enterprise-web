@@ -77,6 +77,9 @@ test('demo: current layout panels are all present, Watchlist II included', () =>
 
 test('demo: every local asset it references exists', () => {
   const refs = [...html.matchAll(/\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => u !== '/');
-  assert.ok(refs.includes('static/lighthouse-loop.mp4'));
-  for (const r of refs) assert.ok(existsSync(path.join(demoDir, r)), `missing asset ${r}`);
+  assert.ok(refs.some((u) => u.split('?')[0] === 'static/lighthouse-loop.mp4'));
+  for (const r of refs) {
+    const file = r.split('#')[0].split('?')[0];
+    assert.ok(existsSync(path.join(demoDir, file)), `missing asset ${r}`);
+  }
 });

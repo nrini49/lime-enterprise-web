@@ -976,7 +976,7 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
           <span class="brand__name">Lime Signalworks<span class="brand__unit">LIME Enterprise</span></span>
         </a>
         <nav class="masthead__nav" aria-label="Site pages">${siteNav(pages, current ? 'harbor' : null)}</nav>
-        <img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png" width="92" height="92" alt="Rosie: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" />
+        <img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261202" width="92" height="92" alt="Rosie: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" />
       </div>
     </header>
     <main id="main">

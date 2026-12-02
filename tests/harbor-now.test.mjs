@@ -162,7 +162,7 @@ test('harbor: account, broker, mission, checklist and closing-line fields never 
     ]) {
       assert.ok(!word.test(text), `${d}: dropped material on the page: ${word}`);
     }
-    assert.ok(!/\bD?U\d{5,}\b|\b\d{7,}\b/.test(html), `${d}: account-number shape in the page`);
+    assert.ok(!/\bD?U\d{5,}\b|\b\d{7,}\b/.test(html.replace(/\?v=[^"'\s>]*/g, '')), `${d}: account-number shape in the page`);
   }
 });
 
@@ -247,7 +247,7 @@ test('harbor: no signup, form, capture or alerts promise on any page', () => {
 
 test('harbor: every link and asset on the pages resolves to a built file', () => {
   const resolve = (href) => {
-    const clean = href.split('#')[0];
+    const clean = href.split('#')[0].split('?')[0];
     const rel = clean.endsWith('/') ? `${clean}index.html` : clean;
     return path.join(root, rel.replace(/^\//, ''));
   };
