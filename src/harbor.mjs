@@ -8,12 +8,22 @@
  * left out and why.
  *
  * Output:
- *   harbor-now/index.html          latest edition + archive list
- *   harbor-now/<date>/index.html   one page per edition (close, plus midday, wrap-up, and News-to-Sectors brief when present)
+ *   harbor-now/index.html          latest edition + today's in-harbor panel + archive list
+ *   harbor-now/<date>/index.html   one page per edition (close, plus midday, wrap-up, News-to-Sectors brief, and in-harbor editions when present)
  *   harbor-now/graphics/           weather, range meter and week-strip images (copied from assets/img/harbor/)
  *   harbor-now/harbor-graphics.css copied from assets/css/harbor-graphics.css
+ *   harbor-now/today-in-the-harbor/ finished Overnight / Midday / Today notes, copied from data/today-in-the-harbor/
  */
 import { siteNav, brandLink, blogStrip, legalNav } from './site.mjs';
+import {
+  loadInHarbor,
+  latestInHarborDate,
+  inHarborDates,
+  renderInHarborPanel,
+  renderInHarborArchiveLinks,
+  copyInHarborFiles,
+} from './harbor-in-harbor.mjs';
+import { HARBOR_MOTTO, renderHarborFeature, copyHarborFeatureCharts } from './harbor-feature.mjs';
 import { readFile, writeFile, readdir, mkdir, rm, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -1127,12 +1137,28 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   await writeFile(path.join(out, 'fresh.js'), buildFreshScript(cal), 'utf8');
   await writeFile(path.join(out, 'fold.js'), buildFoldScript(), 'utf8');
   await copyHarborGraphics(out);
+  await copyHarborFeatureCharts(out);
+  const inHarborByDate = await loadInHarbor(root);
+  await copyInHarborFiles(root, out);
+  const inHarborDate = latestInHarborDate(inHarborByDate);
 
-  const newestFirst = [...editions].reverse();
-  const archive = newestFirst
+  const editionsByDate = Object.fromEntries(editions.map((ed) => [ed.date, ed]));
+  const archiveDates = [...new Set([
+    ...editions.map((ed) => ed.date),
+    ...sidecarOnly,
+    ...inHarborDates(inHarborByDate),
+  ])].sort();
+  const archiveTitle = (date) => {
+    if (editionsByDate[date]) return editionsByDate[date].title;
+    if (briefByDate[date]) return briefByDate[date].heading;
+    if (midByDate[date]) return midByDate[date].heading || 'Update, 12:30 PM ET';
+    if (inHarborByDate[date]) return 'Today in the harbor';
+    return 'Harbor Now';
+  };
+  const archive = [...archiveDates].reverse()
     .map(
-      (ed) => `
-            <li><a href="/harbor-now/${ed.date}/"><time class="hn-arch__date" datetime="${ed.date}">${esc(shortDate(ed.date))}</time><span class="hn-arch__title">${esc(ed.title)}</span></a></li>`,
+      (date) => `
+            <li><a data-harbor-edition href="/harbor-now/${date}/"><time class="hn-arch__date" datetime="${date}">${esc(shortDate(date))}</time><span class="hn-arch__title">${esc(archiveTitle(date))}</span></a>${renderInHarborArchiveLinks(date, inHarborByDate)}</li>`,
     )
     .join('');
 
@@ -1140,6 +1166,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <p class="label rule-after">Harbor Now · Daily market report</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h1 class="hn-h1">Harbor Now</h1>
+            <p class="label hn-motto">${esc(HARBOR_MOTTO)}</p>
             <p>Our after-the-close read of the market: the pulse of the general market, its sentiment, the swell, and the weather of the day.</p>
             ${freshness(latest.date, resume)}
           </div>
@@ -1156,7 +1183,10 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
           ${renderMidday(midByDate[d])}
           `,
             )
-            .join('')}${foldPanel({
+            .join('')}
+          ${inHarborDate ? renderInHarborPanel(inHarborDate, inHarborByDate) : ''}
+          ${renderHarborFeature()}
+          ${foldPanel({
             className: 'hn-latest-fold',
             attrs: ' data-harbor-latest',
             summary: '<p class="label hn-latest-label">Latest edition</p>',
@@ -1208,7 +1238,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
-          ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}
+          ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}${renderInHarborPanel(ed.date, inHarborByDate)}
           ${renderKey(glossary)}
           ${foldPanel({
             className: 'hn-canon',
@@ -1242,7 +1272,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}
-          ${renderMidday(md)}
+          ${renderMidday(md)}${renderInHarborPanel(date, inHarborByDate)}
           ${renderKey(glossary)}
           <p class="anchor-row hn-pager">
             <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
@@ -1268,7 +1298,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
-          ${renderBrief(briefByDate[date])}
+          ${renderBrief(briefByDate[date])}${renderInHarborPanel(date, inHarborByDate)}
           ${renderKey(glossary)}
           <p class="anchor-row hn-pager">
             <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
@@ -1279,6 +1309,35 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
       page({
         title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
         description: `News to Sectors brief for ${longDate(date)}.`,
+        canonicalPath: `/harbor-now/${date}/`,
+        body,
+        canonical,
+        pages,
+      }),
+      'utf8',
+    );
+  }
+  const inHarborOnly = inHarborDates(inHarborByDate).filter(
+    (d) => !editions.some((e) => e.date === d) && !midByDate[d] && !briefByDate[d],
+  );
+  for (const date of inHarborOnly) {
+    const body = `          <div class="hn-head">
+            <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
+            <p class="label voice-tag" data-voice-tag>From Rosie</p>
+            ${freshness(latest.date, resume)}
+          </div>
+          ${notice()}
+          ${renderInHarborPanel(date, inHarborByDate)}
+          ${renderKey(glossary)}
+          <p class="anchor-row hn-pager">
+            <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
+          </p>`;
+    await mkdir(path.join(out, date), { recursive: true });
+    await writeFile(
+      path.join(out, date, 'index.html'),
+      page({
+        title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
+        description: `Today in the harbor for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
         canonical,

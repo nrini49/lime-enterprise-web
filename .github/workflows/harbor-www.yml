@@ -1,0 +1,53 @@
+# On every push to main that touches Harbor Now (including a finished
+# Overnight / Midday / Today-in-the-harbor edition), upload the baked
+# harbor-now/ folder over FTPS. Newer files only; nothing remote is deleted.
+# This is how a dropped edition file goes live without a cPanel upload.
+# The same secrets as the daily Harbor job and the blog-to-www job.
+#
+# The first time the panel HTML/CSS lands, this upload takes the page live
+# too, because index.html and harbor-graphics.css sit inside harbor-now/.
+name: Harbor Now to www
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'harbor-now/**'
+      - 'data/today-in-the-harbor/**'
+      - 'src/harbor.mjs'
+      - 'src/harbor-in-harbor.mjs'
+      - 'assets/css/harbor-graphics.css'
+      - 'assets/img/harbor/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: harbor-www
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Upload harbor-now/ to the website (FTPS)
+        env:
+          FTP_HOST: ${{ secrets.HARBOR_FTP_HOST }}
+          FTP_USER: ${{ secrets.HARBOR_FTP_USER }}
+          FTP_DIR: ${{ secrets.HARBOR_FTP_DIR }}
+          FTP_VERIFY_CERT: ${{ vars.HARBOR_FTP_VERIFY_CERT || 'yes' }}
+          LFTP_PASSWORD: ${{ secrets.HARBOR_FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::FTP secrets are not set; Harbor Now was not updated on www."
+            exit 1
+          fi
+          test -f harbor-now/index.html
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 30; mirror --reverse --only-newer --verbose harbor-now ${FTP_DIR:-/}; bye" \
+            -u "$FTP_USER" --env-password "$FTP_HOST"
+          echo "Uploaded harbor-now/ for ${GITHUB_SHA::7}." >> "$GITHUB_STEP_SUMMARY"

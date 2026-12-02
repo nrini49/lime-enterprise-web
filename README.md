@@ -109,6 +109,12 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
   chase, stay, hold, trim, buy, sell, add, keep, let, treat, …) with no entry, when advice wording
   would render, or when a voice entry no longer matches its edition. Add the rewrite, then rebuild.
 - `harbor-now/` — **generated artifact**, committed like `index.html`
+- **Today in the harbor (2026-12-02).** Three human-written editions a weekday, in time order, in a panel titled "Today in the harbor" that sits directly under today's Harbor Now brief, with the archive below. Empty slots stay hidden until their file arrives. Gump drops a finished markdown file in `data/today-in-the-harbor/`:
+  - `YYYY-MM-DD-overnight.md` — Overnight in the harbor (8:30 AM ET)
+  - `YYYY-MM-DD-midday.md` — Midday in the harbor (12:30 PM ET)
+  - `YYYY-MM-DD-rollup.md` — Today in the harbor (4:30 PM ET)
+  The build reads only those finished files (not drafts or `market-numbers/`), runs a public-copy check (no dollar amounts, no fund symbols, no "paper", tastytrade lowercase), bakes the notes into `/harbor-now/` and the day's dated page, lists each day's editions beside the archive entry, and copies the markdown into `harbor-now/today-in-the-harbor/` so the Harbor FTPS upload can take them live. Panel styles live in `assets/css/harbor-graphics.css` (copied to `harbor-now/harbor-graphics.css`). A push to `main` that touches these files uploads `harbor-now/` over FTPS (`.github/workflows/harbor-www.yml`); no cPanel upload is needed for the panel or a new edition.
+- **Harbor motto and feature (2026-12-02).** The index title is followed by the motto “The sea never lies.” in the existing eyebrow (`.label`) style. The Harbor Now feature “Where money goes when the market falls” sits under today's in-harbor panel, in the same panel style as a News-to-Sectors brief, with Gump's public copy word for word (LIME Signalworks). The lead chart `down-day-what-rose.png` was regenerated from Chocolate's study without inverse or volatility funds; `down-day-pattern-by-year.png` is unchanged. Both live in `assets/img/harbor/` and are copied to `harbor-now/graphics/`.
 - **Daily editions (2026-11-25).** `.github/workflows/harbor-daily.yml` runs weekdays at 5:30 PM
   New York time (two crons for EST/EDT), skips NYSE holidays (`data/market-calendar.json`, copied
   from Rosie's `market_calendar.py`), and runs `scripts/harbor-daily.mjs`: closes from

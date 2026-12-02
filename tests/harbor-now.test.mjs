@@ -81,8 +81,16 @@ test('harbor: the index and every archive date have a built page', () => {
   const sidecarDates = readdirSync(dataDir)
     .filter((f) => /^\d{4}-\d{2}-\d{2}\.(midday|brief)\.json$/.test(f))
     .map((f) => f.slice(0, 10));
+  const inHarborPageDates = existsSync(path.join(root, 'data', 'today-in-the-harbor'))
+    ? readdirSync(path.join(root, 'data', 'today-in-the-harbor'))
+        .filter((f) => /^\d{4}-\d{2}-\d{2}-(overnight|midday|rollup)\.md$/.test(f))
+        .map((f) => f.slice(0, 10))
+    : [];
   for (const d of built) {
-    assert.ok(dates.includes(d) || sidecarDates.includes(d), `page without a data or sidecar file: ${d}`);
+    assert.ok(
+      dates.includes(d) || sidecarDates.includes(d) || inHarborPageDates.includes(d),
+      `page without a data, sidecar or in-harbor file: ${d}`,
+    );
   }
 });
 
@@ -118,10 +126,19 @@ test('harbor: a News-to-Sectors brief renders on the index and its dated page, w
 
 test('harbor: the index lists every edition, newest first, each linking to its page', () => {
   const $ = load('harbor-now/index.html');
-  const hrefs = $('[data-harbor-archive] a')
+  const hrefs = $('[data-harbor-archive] a[data-harbor-edition]')
     .map((_, el) => $(el).attr('href'))
     .get();
-  assert.deepEqual(hrefs, [...dates].reverse().map((d) => `/harbor-now/${d}/`));
+  const inHarborDates = existsSync(path.join(root, 'data', 'today-in-the-harbor'))
+    ? readdirSync(path.join(root, 'data', 'today-in-the-harbor'))
+        .filter((f) => /^\d{4}-\d{2}-\d{2}-(overnight|midday|rollup)\.md$/.test(f))
+        .map((f) => f.slice(0, 10))
+    : [];
+  const sidecarDates = readdirSync(dataDir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.(midday|brief)\.json$/.test(f))
+    .map((f) => f.slice(0, 10));
+  const archiveDates = [...new Set([...dates, ...sidecarDates, ...inHarborDates])].sort();
+  assert.deepEqual(hrefs, [...archiveDates].reverse().map((d) => `/harbor-now/${d}/`));
 });
 
 test('harbor: the latest edition is featured with its date shown clearly', () => {
@@ -130,7 +147,7 @@ test('harbor: the latest edition is featured with its date shown clearly', () =>
   const stamp = $('[data-harbor-date] time');
   assert.equal(stamp.attr('datetime'), latest);
   assert.equal(norm(stamp.text()), longDate(latest));
-  assert.equal(norm($('.hn-title').first().text()), voiced(latest).title);
+  assert.equal(norm($('[data-harbor-latest] .hn-title').first().text()), voiced(latest).title);
 });
 
 test('harbor: every page carries the exact notice, in a collapsed panel', () => {
@@ -380,6 +397,10 @@ const renderedStrings = (d) => {
 const harborText = ($) => {
   const c = cheerio.load($.html());
   c('script, style, [data-harbor-notice], .foot__disclaimer, .foot__twin, .blog-strip, [data-blog-strip-posts]').remove();
+  // Human-written in-harbor editions and the Harbor feature have their own copy
+  // checks (no dollars, no fund symbols, word-for-word feature text). They are
+  // not Rosie templates, so the advice / "we" gates do not scan them.
+  c('[data-harbor-in-harbor], [data-harbor-feature]').remove();
   return norm(c('body').text());
 };
 
@@ -696,5 +717,133 @@ test('harbor graphics: weather, range meter and week strip sit in their sections
     assert.equal($('#range-meter').length, 0, `${d} has no range meter`);
     assert.equal($('#week-strip').length, 0, `${d} has no week strip`);
     assert.equal($('link[href="/harbor-now/harbor-graphics.css"]').length, 1, `${d} loads the graphics stylesheet`);
+  }
+});
+
+/* ---------- Today in the harbor (overnight, midday, 4:30 roll-up) ---------- */
+
+test('harbor: Today in the harbor sits under today\'s brief, with only filled slots, and archives keep each day\'s editions', async () => {
+  const { IN_HARBOR_SLOTS, loadInHarbor, latestInHarborDate, checkInHarborCopy, InHarborCopyError, publicMarkdown, renderMarkdown } = await import('../src/harbor-in-harbor.mjs');
+
+  const md = publicMarkdown(readFileSync(path.join(root, 'data/today-in-the-harbor/2026-12-02-rollup.md'), 'utf8'));
+  assert.match(md, /A quiet, careful market/);
+  assert.doesNotMatch(md, /SAMPLE|internal|Gump writes/);
+  assert.match(renderMarkdown(md), /<strong>The winds:<\/strong>/);
+  assert.doesNotThrow(() => checkInHarborCopy(md, '2026-12-02-rollup.md'));
+  assert.throws(() => checkInHarborCopy('Gold rose and SPY fell.', 'x.md'), InHarborCopyError);
+  assert.throws(() => checkInHarborCopy('The account is $500 higher.', 'x.md'), InHarborCopyError);
+  assert.throws(() => checkInHarborCopy('She ran it on paper first.', 'x.md'), InHarborCopyError);
+
+  const byDate = await loadInHarbor(root);
+  assert.equal(latestInHarborDate(byDate), '2026-12-02');
+  assert.deepEqual(Object.keys(byDate['2026-12-02'].slots), ['rollup']);
+
+  const $index = load('harbor-now/index.html');
+  const $page = load('harbor-now/2026-12-02/index.html');
+  for (const [label, $] of [['index', $index], ['dated page', $page]]) {
+    const panel = $('[data-harbor-in-harbor]');
+    assert.equal(panel.length, 1, `${label} has the Today in the harbor panel`);
+    assert.equal(panel.attr('id'), 'today-in-the-harbor');
+    assert.equal(panel.attr('data-date'), '2026-12-02');
+    assert.match(norm(panel.find('.panel__head .hn-title').first().text()), /Today in the harbor/);
+    assert.equal(panel.find('[data-harbor-slot]').length, 1, `${label} hides empty overnight and midday slots`);
+    const slot = panel.find('[data-harbor-slot="rollup"]');
+    assert.equal(slot.attr('id'), 'today-in-the-harbor-rollup');
+    assert.equal(norm(slot.find('.hn-in-harbor__name').text()), 'Today in the harbor');
+    assert.equal(norm(slot.find('.hn-in-harbor__time').text()), '4:30 PM ET');
+    assert.match(norm(slot.text()), /A quiet, careful market/);
+    assert.match(norm(slot.text()), /She stayed patient all day/);
+    assert.doesNotMatch(norm(slot.text()), /SAMPLE|Gump writes|\$\d|\bSPY\b/);
+    assert.equal(panel.find('[data-harbor-slot="overnight"]').length, 0);
+    assert.equal(panel.find('[data-harbor-slot="midday"]').length, 0);
+  }
+
+  // Index order: today's brief, then the in-harbor panel, then the latest-edition fold, with the archive after the reading guides.
+  const indexOrder = $index('main').find('[data-harbor-brief], [data-harbor-in-harbor], [data-harbor-feature], [data-harbor-latest], [data-harbor-key], [data-harbor-guide], [data-harbor-archive-panel]')
+    .map((_, el) => $index(el).is('[data-harbor-brief]') ? 'brief'
+      : $index(el).is('[data-harbor-in-harbor]') ? 'in-harbor'
+      : $index(el).is('[data-harbor-feature]') ? 'feature'
+      : $index(el).is('[data-harbor-latest]') ? 'latest'
+      : $index(el).is('[data-harbor-key]') ? 'key'
+      : $index(el).is('[data-harbor-guide]') ? 'guide'
+      : 'archive')
+    .get();
+  assert.deepEqual(indexOrder, ['brief', 'in-harbor', 'feature', 'latest', 'key', 'guide', 'archive']);
+
+  const arch = $index('[data-harbor-archive] li').has('a[data-harbor-edition][href="/harbor-now/2026-12-02/"]');
+  assert.equal(arch.length, 1, 'December 2 is in the archive');
+  const slotHrefs = arch.find('a.hn-arch__slot').map((_, el) => $index(el).attr('href')).get();
+  assert.deepEqual(slotHrefs, ['/harbor-now/2026-12-02/#today-in-the-harbor-rollup']);
+  assert.equal(norm(arch.find('a.hn-arch__slot').text()), 'Today in the harbor');
+
+  assert.ok(existsSync(path.join(root, 'harbor-now/today-in-the-harbor/2026-12-02-rollup.md')));
+  assert.equal(
+    $index('link[href="/harbor-now/harbor-graphics.css"]').length,
+    1,
+    'panel styles travel with the Harbor FTPS stylesheet',
+  );
+  assert.equal(IN_HARBOR_SLOTS.map((s) => `${s.file}|${s.time}`).join(','), 'overnight|8:30 AM ET,midday|12:30 PM ET,rollup|4:30 PM ET');
+});
+
+test('harbor: the motto sits under the Harbor Now title in eyebrow style', async () => {
+  const { HARBOR_MOTTO } = await import('../src/harbor-feature.mjs');
+  assert.equal(HARBOR_MOTTO, 'The sea never lies.');
+  const $ = load('harbor-now/index.html');
+  const title = $('h1.hn-h1');
+  assert.equal(norm(title.text()), 'Harbor Now');
+  const motto = title.next('p.hn-motto');
+  assert.equal(motto.length, 1);
+  assert.equal(motto.hasClass('label'), true, 'motto uses the existing eyebrow style');
+  assert.equal(norm(motto.text()), HARBOR_MOTTO);
+});
+
+test('harbor: Where money goes when the market falls is on the index, word for word, with no inverse or volatility funds', async () => {
+  const { FEATURE_TITLE, FEATURE_CHARTS, featurePublicText } = await import('../src/harbor-feature.mjs');
+  const $ = load('harbor-now/index.html');
+  const feature = $('[data-harbor-feature]');
+  assert.equal(feature.length, 1);
+  assert.equal(feature.attr('id'), 'where-money-goes');
+  assert.equal(norm(feature.find('.panel__head .label').text()), 'Harbor Now feature');
+  assert.equal(norm(feature.find('.hn-title').first().text()), FEATURE_TITLE);
+  assert.match(norm(feature.text()), /At LIME Signalworks we looked at every day since 2010/);
+  assert.doesNotMatch(feature.text(), /Lime Signalworks/);
+  assert.doesNotMatch(norm(feature.text()), /SAMPLE|Draft only|Place the chart|Gump/);
+
+  const visibleCopy = norm(
+    feature
+      .clone()
+      .find('figcaption, .panel__head')
+      .remove()
+      .end()
+      .text(),
+  );
+  const expected = norm(featurePublicText());
+  assert.equal(visibleCopy, expected, 'public copy is word for word');
+
+  const rose = feature.find('#down-day-what-rose img');
+  const yearly = feature.find('#down-day-pattern-by-year img');
+  assert.equal(rose.attr('src'), '/harbor-now/graphics/down-day-what-rose.png');
+  assert.equal(rose.attr('width'), String(FEATURE_CHARTS.rose.width));
+  assert.equal(rose.attr('height'), String(FEATURE_CHARTS.rose.height));
+  assert.equal(yearly.attr('src'), '/harbor-now/graphics/down-day-pattern-by-year.png');
+  // Lead chart sits after the intro, year chart at the end of "What usually rose"
+  const html = feature.html();
+  const introAt = html.indexOf('473 days in all');
+  const roseAt = html.indexOf('id="down-day-what-rose"');
+  const usuallyAt = html.indexOf('What usually rose');
+  const yearAt = html.indexOf('id="down-day-pattern-by-year"');
+  const didntAt = html.indexOf("What didn't help");
+  assert.ok(introAt < roseAt && roseAt < usuallyAt && usuallyAt < yearAt && yearAt < didntAt, 'charts sit in the marked spots');
+
+  const publicHay = [norm(feature.text()), FEATURE_CHARTS.rose.alt, FEATURE_CHARTS.rose.caption, FEATURE_CHARTS.yearly.alt, FEATURE_CHARTS.yearly.caption].join(' ');
+  assert.doesNotMatch(publicHay, /inverse|volatility|SQQQ|\bVXX\b|\bVIXY\b|\bSH\b/i);
+
+  for (const file of ['down-day-what-rose', 'down-day-pattern-by-year']) {
+    assert.ok(existsSync(path.join(root, 'assets/img/harbor', `${file}.png`)), `source ${file}.png`);
+    assert.ok(existsSync(path.join(root, 'harbor-now/graphics', `${file}.png`)), `built ${file}.png`);
+  }
+
+  for (const d of dates) {
+    assert.equal(load(`harbor-now/${d}/index.html`)('[data-harbor-feature]').length, 0, `${d}: feature only on the index`);
   }
 });
