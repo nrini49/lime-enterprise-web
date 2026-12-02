@@ -1,11 +1,11 @@
 {
   "_comment": "Public copy for /indicators/, from section 3 of the offer package, corrected with Chocolate's TradingView fact-check (tv-listing-factcheck.md). showGift must stay false until gift checkout actually works; gift fields stay in this file and are not rendered while it is false.",
   "showGift": false,
-  "title": "LIME Indicators — Lime Signalworks",
+  "title": "LIME Indicators — LIME Signalworks",
   "description": "Harbor Light and Harbor Heavy for TradingView. Sold separately from Rosie.",
-  "eyebrow": "Lime Signalworks · Indicators",
+  "eyebrow": "LIME Signalworks · Indicators",
   "heading": "The chart should feel alive.",
-  "lede": "Harbor Light and Harbor Heavy are Lime Signalworks chart tools for TradingView. They are sold separately from Rosie.",
+  "lede": "Harbor Light and Harbor Heavy are LIME Signalworks chart tools for TradingView. They are sold separately from Rosie.",
   "opening": "Choose Harbor Light or Harbor Heavy.",
   "openingInvite": {
     "text": "The indicators read the water and mark the moment. They don't place trades. Rosie does that, automatically, by your written rules. Pair them with Rosie and let her take the helm.",

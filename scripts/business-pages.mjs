@@ -34,7 +34,7 @@ export function redirectPage(url, title) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>${esc(title)} | Lime Signalworks</title>
+<title>${esc(title)} | LIME Signalworks</title>
 <link rel="canonical" href="${u}">
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=${u}">
@@ -42,7 +42,7 @@ export function redirectPage(url, title) {
 <script>location.replace(${JSON.stringify(url)} + location.hash);</script>
 </head>
 <body style="background:#0b0f0c;color:#e8efe9;font-family:system-ui,sans-serif;padding:2rem">
-<p>The Lime Signalworks blog lives at <a style="color:#a3e635" href="${u}">${u}</a>.</p>
+<p>The LIME Signalworks blog lives at <a style="color:#a3e635" href="${u}">${u}</a>.</p>
 </body>
 </html>
 `;

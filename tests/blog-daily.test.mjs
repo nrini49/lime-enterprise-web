@@ -47,7 +47,7 @@ test('blog-daily: a front-matter post becomes a data/blog.json entry with its ow
   assert.equal(p.url, '/blog/why-rules-beat-gut-feel/');
   assert.equal(p.page, true);
   assert.equal(p.pinned, false);
-  assert.equal(p.author, 'Lime Signalworks');
+  assert.equal(p.author, 'LIME Signalworks');
   assert.deepEqual(p.body[1], { h2: 'What a rule gives you' });
   assert.deepEqual(p.body[2], { ul: ['the same stop every time', 'a size you chose *before* the open'] });
   assert.deepEqual(p.body[4], { quote: 'Plan the trade, then trade the plan.' });
@@ -110,7 +110,7 @@ test('blog-daily: every daily post has its own page, an index entry, the risk no
     const $ = load(file);
     assert.equal($('h1').length, 1);
     assert.equal($('h1').text().trim(), p.title);
-    assert.equal($('title').text().trim(), `${p.title} — Lime Signalworks Blog`);
+    assert.equal($('title').text().trim(), `${p.title} — LIME Signalworks Blog`);
     assert.equal($('[data-risk-note]').length, 1);
     assert.equal($('[data-comments]').length, 0, 'daily posts do not take comments');
     assert.equal($('a[data-all-posts][href="/blog/"]').length, 1);

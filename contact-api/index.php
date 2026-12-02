@@ -1,6 +1,6 @@
 <?php
 /**
- * Lime Signalworks contact form — one small PHP endpoint for GoDaddy cPanel hosting.
+ * LIME Signalworks contact form — one small PHP endpoint for GoDaddy cPanel hosting.
  *
  * Messages are kept in a JSON file in a private folder beside public_html
  * (never served), with a file lock. After a successful save, a best-effort

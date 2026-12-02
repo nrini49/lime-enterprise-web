@@ -1,4 +1,4 @@
-# Lime Signalworks — LIME Enterprise (Site 2)
+# LIME Signalworks — LIME Enterprise (Site 2)
 
 Static site for limesignalworks.com, in four pages (split from the single homepage on
 2026-11-22) that share one masthead menu:
@@ -47,7 +47,7 @@ Posts shown in full on `/blog/` take reader comments. A commenter types a name a
 ## What this surface is
 
 A plain-language enterprise translation of what Site 1 offers, in the same informational order:
-what Lime Signalworks does, the daily market situation report, what is and is not committed to,
+what LIME Signalworks does, the daily market situation report, what is and is not committed to,
 the positioning, the free one-month evaluation, who it is for, where to start, planned pricing, the
 SPY Pipeline eligibility boundary, and how to begin.
 
@@ -218,7 +218,7 @@ npm run serve           # serve the repo root on http://localhost:4173
   real-time claim appears unnegated, and the section adds no links.
 - The SPY Pipeline section carries **no button and no link**, and no affiliate URL exists anywhere.
 - The footer carries the securities disclaimer verbatim, and the one working contact path: the
-  already-public Lime Signalworks email, telephone, and office address as real `mailto:` and `tel:`
+  already-public LIME Signalworks email, telephone, and office address as real `mailto:` and `tel:`
   anchors, each rendered exactly once, plus "By appointment." The footer also has a contact form
   that takes a name, email, message, pack, plan, and an optional TradingView username.
 - **Rosie speaks in her own first person** (queen-with-a-sense-of-humor voice, 2026-10-29) everywhere

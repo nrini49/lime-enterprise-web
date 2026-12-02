@@ -511,7 +511,7 @@ test('voice: a reviewed "descriptive" entry cannot let advice wording through, a
 test('voice: the Harbor notice is the shared education line', () => {
   assert.equal(
     HARBOR_NOTICE,
-    'General market education from Lime Signalworks, shared for learning. Your own plan and choices are always yours.',
+    'General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.',
   );
 });
 

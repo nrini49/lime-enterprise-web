@@ -21,7 +21,7 @@ import * as harborCalendar from './harbor-calendar.mjs';
 import { seoHead, pageGraph } from './seo.mjs';
 
 export const HARBOR_NOTICE =
-  'General market education from Lime Signalworks, shared for learning. Your own plan and choices are always yours.';
+  'General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.';
 
 /**
  * Fields in the source JSON that are deliberately NOT rendered on the public pages.
@@ -232,7 +232,7 @@ export function weatherTeaser(ed) {
 
 export const SITUATION_HEADING = 'LIME Signal Market Situation Report';
 export const SITUATION_TEASER =
-  'The Lime Signalworks market situation report is a plain-language summary of conditions, written after the close and dated.';
+  'The LIME Signalworks market situation report is a plain-language summary of conditions, written after the close and dated.';
 
 export const looksDirective = (s) => DIRECTIVE_VOCAB.test(neutral(s));
 export const adviceHits = (s) => ADVICE_BANNED.filter((r) => r.test(neutral(s))).map(String);
@@ -1016,9 +1016,9 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="shell masthead__inner">
-        <video class="masthead__logo masthead__lighthouse" src="/assets/img/lighthouse-loop.mp4" poster="/assets/img/lighthouse-poster.png" width="92" height="92" muted loop playsinline preload="metadata" role="img" aria-label="Lime Signalworks logo: a lighthouse shining over the sea" data-header-logo="lighthouse"></video>
+        <video class="masthead__logo masthead__lighthouse" src="/assets/img/lighthouse-loop.mp4" poster="/assets/img/lighthouse-poster.png" width="92" height="92" muted loop playsinline preload="metadata" role="img" aria-label="LIME Signalworks logo: a lighthouse shining over the sea" data-header-logo="lighthouse"></video>
         <a class="brand" ${brandLink('harbor')}>
-          <span class="brand__name">Lime Signalworks<span class="brand__unit">LIME Enterprise</span></span>
+          <span class="brand__name">LIME Signalworks<span class="brand__unit">LIME Enterprise</span></span>
         </a>
         <nav class="masthead__nav" aria-label="Site pages">${siteNav(pages, current ? 'harbor' : null)}</nav>
         <img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261202" width="92" height="92" alt="Rosie: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" />
@@ -1035,13 +1035,13 @@ ${after}
     <footer class="foot">
       <div class="shell foot__grid">
         <div>
-          <p class="label">Lime Signalworks LLC · LIME Enterprise</p>
-          <p class="foot__note">Harbor Now is the daily market report from Lime Signalworks: a dated, plain-language summary written after the close.</p>
+          <p class="label">LIME Signalworks LLC · LIME Enterprise</p>
+          <p class="foot__note">Harbor Now is the daily market report from LIME Signalworks: a dated, plain-language summary written after the close.</p>
           <p class="foot__harbor"><a class="anchor-link hn-foot-link" href="/">Back to the home page</a></p>
           <!-- Harbor pages carry no phone number (they must show no digit runs), so they link
                to the contact block on the home page. The one results note is the About results
                link in the legal nav, not a repeated disclaimer here. -->
-          <p class="foot__phone"><a class="anchor-link" href="/#contact">Call or email Lime Signalworks</a></p>
+          <p class="foot__phone"><a class="anchor-link" href="/#contact">Call or email LIME Signalworks</a></p>
           <p class="foot__twin">You're in the right place. keelwisetrading.com and limesignalworks.com carry the same pages, and LIME Signalworks is the flagship behind them.</p>
           <p class="foot__copyright">${esc(canonical.copyright)}</p>
           ${legalNav({ social: false })}
@@ -1179,8 +1179,8 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   await writeFile(
     path.join(out, 'index.html'),
     page({
-      title: 'Harbor Now — daily market report | Lime Signalworks',
-      description: `Harbor Now, the Lime Signalworks daily market report. Latest edition: ${prettyDate(latest.date)}.`,
+      title: 'Harbor Now — daily market report | LIME Signalworks',
+      description: `Harbor Now, the LIME Signalworks daily market report. Latest edition: ${prettyDate(latest.date)}.`,
       canonicalPath: '/harbor-now/',
       body: indexBody,
       canonical,
@@ -1223,7 +1223,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, ed.date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(ed.date)} | Lime Signalworks`,
+        title: `Harbor Now — ${prettyDate(ed.date)} | LIME Signalworks`,
         description: `Harbor Now for the close of ${longDate(ed.date)}: ${ed.title}`,
         canonicalPath: `/harbor-now/${ed.date}/`,
         body,
@@ -1251,7 +1251,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(date)} | Lime Signalworks`,
+        title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
         description: `Harbor Now midday update for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
@@ -1277,7 +1277,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(date)} | Lime Signalworks`,
+        title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
         description: `News to Sectors brief for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,

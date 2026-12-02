@@ -1,6 +1,6 @@
 <?php
 /**
- * Lime Signalworks contact inbox — read-only fetch of stored contact messages.
+ * LIME Signalworks contact inbox — read-only fetch of stored contact messages.
  *
  * GET inbox.php
  * GET inbox.php?since=<id or timestamp>

@@ -12,7 +12,7 @@ export function renderRosieHelp() {
       <section class="section legal-page" aria-labelledby="page-title" data-rosie-help>
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Lime Signalworks</p>
+            <p class="label rule-after">LIME Signalworks</p>
             <h1 id="page-title">Help with Rosie</h1>
             <p>Install steps, practice mode, and how to reach us. Setup needs your own Schwab or tastytrade connection. We’ll help you set it up.</p>
           </div>

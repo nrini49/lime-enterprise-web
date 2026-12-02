@@ -10,7 +10,7 @@ import path from 'node:path';
 
 export const GUIDE_FILE = 'guides/opening-your-account/index.html';
 export const GUIDE_PATH = '/guides/opening-your-account/';
-export const GUIDE_TITLE = 'Opening your Schwab or tastytrade account — Lime Signalworks';
+export const GUIDE_TITLE = 'Opening your Schwab or tastytrade account — LIME Signalworks';
 export const GUIDE_H1 = 'Opening your Schwab or tastytrade account';
 export const GUIDE_DESCRIPTION =
   'Welcome. This guide walks you through opening your own account at Schwab or tastytrade, in your own name.';
@@ -183,7 +183,7 @@ export function renderOpeningAccountGuide(root) {
       <section class="section legal-page" aria-labelledby="page-title" data-guide="opening-your-account">
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Lime Signalworks</p>
+            <p class="label rule-after">LIME Signalworks</p>
           </div>
           <div class="prose">
             ${body}

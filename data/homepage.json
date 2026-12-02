@@ -14,9 +14,9 @@
       "availability": "By appointment."
     },
     "evaluationTerm": "one month",
-    "copyright": "© 2026 Lime Signalworks LLC.",
+    "copyright": "© 2026 LIME Signalworks LLC.",
     "videos": {
-      "_comment": "The ONE place for video links. channelUrl is the existing Lime Signalworks YouTube channel. Each video's url stays null until a real video is published; while it is null, the tour button links to the channel with fallbackLabel, and the Harbor Now how-to link is not rendered at all, so visitors never see a broken or invented link. To go live, paste the real watch URL into url.",
+      "_comment": "The ONE place for video links. channelUrl is the existing LIME Signalworks YouTube channel. Each video's url stays null until a real video is published; while it is null, the tour button links to the channel with fallbackLabel, and the Harbor Now how-to link is not rendered at all, so visitors never see a broken or invented link. To go live, paste the real watch URL into url.",
       "channelUrl": "https://www.youtube.com/@noelrini3882",
       "tour": {
         "url": null,
@@ -60,7 +60,7 @@
       "path": "/",
       "file": "index.html",
       "title": "LIME Enterprise — Rosie, the automated trading operator who never blinks",
-      "description": "Rosie is an automated trading operator from Lime Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.",
+      "description": "Rosie is an automated trading operator from LIME Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.",
       "hero": {
         "display": [
           "I monitor your trades.",
@@ -90,9 +90,9 @@
       "nav": "How Rosie Works",
       "path": "/how-rosie-works/",
       "file": "how-rosie-works/index.html",
-      "title": "How Rosie Works — Lime Signalworks",
-      "description": "How Rosie works: the three steps, a protective stop at your broker on every buy she makes, the risk limits she keeps, the markets she handles, and the three Lime Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + Rubber Band™, and KW Notify™.",
-      "eyebrow": "Lime Signalworks · How Rosie Works",
+      "title": "How Rosie Works — LIME Signalworks",
+      "description": "How Rosie works: the three steps, a protective stop at your broker on every buy she makes, the risk limits she keeps, the markets she handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + Rubber Band™, and KW Notify™.",
+      "eyebrow": "LIME Signalworks · How Rosie Works",
       "heading": "How Rosie Works",
       "lede": "The watching, the sizing, the order entry and the protection: that’s my side of the room. You set the rules, and you stay in charge.",
       "ledeVoice": "rosie",
@@ -151,11 +151,11 @@
       "nav": "Indicators",
       "path": "/indicators/",
       "file": "indicators/index.html",
-      "title": "LIME Indicators — Lime Signalworks",
+      "title": "LIME Indicators — LIME Signalworks",
       "description": "Harbor Light and Harbor Heavy for TradingView. Sold separately from Rosie.",
-      "eyebrow": "Lime Signalworks · Indicators",
+      "eyebrow": "LIME Signalworks · Indicators",
       "heading": "The chart should feel alive.",
-      "lede": "Harbor Light and Harbor Heavy are Lime Signalworks chart tools for TradingView. They are sold separately from Rosie.",
+      "lede": "Harbor Light and Harbor Heavy are LIME Signalworks chart tools for TradingView. They are sold separately from Rosie.",
       "ctas": [
         {
           "label": "Choose a plan",
@@ -181,9 +181,9 @@
       "nav": "Blog",
       "path": "/blog/",
       "file": "blog/index.html",
-      "title": "Blog — Lime Signalworks",
-      "description": "The Lime Signalworks blog: experiences with Rosie, Tech Tips, and comments from readers.",
-      "eyebrow": "Lime Signalworks · Blog",
+      "title": "Blog — LIME Signalworks",
+      "description": "The LIME Signalworks blog: experiences with Rosie, Tech Tips, and comments from readers.",
+      "eyebrow": "LIME Signalworks · Blog",
       "heading": "Blog",
       "lede": "A place for experiences with Rosie, Tech Tips, and your comments."
     }
