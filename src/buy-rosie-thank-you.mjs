@@ -31,7 +31,7 @@ export function renderRosieThankYou() {
           <div class="section__head" id="download">
             <p class="label rule-after">01 · Download</p>
             <h2>Get the installer</h2>
-            <p>Download the Rosie installer zip to this Windows PC. It is one file, about 48 MB. You will set up Schwab or tastytrade during setup.</p>
+            <p>Download the Rosie installer zip to this Windows PC. It is one file, about 48 MB, and it covers Schwab. You will set up Schwab during setup.</p>
             <p class="btn-row">
               <a class="btn btn--primary" href="${esc(ROSIE_INSTALLER_HREF)}"${NEW_WINDOW} data-installer="download">Download the Rosie installer</a>
             </p>
@@ -46,7 +46,7 @@ export function renderRosieThankYou() {
               <li>In the new folder you will see <strong>START HERE</strong>, a short guide called <strong>What you will see</strong>, and a folder named <strong>Rosie files</strong>. Double-click <strong>START HERE</strong>.</li>
               <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. If it only asks “Do you want to run this file?”, click <strong>Run</strong>.</li>
               <li>Click <strong>Continue</strong> in the Rosie window. Setup takes about 45 minutes, with long quiet stretches. That is normal. Keep the window open.</li>
-              <li>Answer the setup questions and set up Schwab or tastytrade. Rosie then opens in practice mode.</li>
+              <li>Answer the setup questions and set up Schwab. Rosie then opens in practice mode.</li>
             </ol>
             <p>If Windows blocks the file and there is no “Run anyway” button, stop there. Do not change your security settings. <a href="/#contact">Call or write to us</a> and we will help.</p>
           </div>
