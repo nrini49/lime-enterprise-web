@@ -79,6 +79,29 @@ test('site: How Rosie Works jump list has five hooks, numbered in order, and no 
   assert.equal($how('[data-hooks] a[href*="indicators"]').length, 0);
 });
 
+test("site: Rosie's Rules body is wrapped in a hover-panel, with the heading and teaser still visible", () => {
+  const $how = load('how-rosie-works/index.html');
+  const section = $how('#rules');
+  const panel = section.find('.hover-panel');
+  assert.equal(panel.length, 1, '#rules contains one hover-panel');
+  assert.equal(panel.find('> .hover-panel__heading').length, 1);
+  assert.equal(panel.find('> .hover-panel__body').length, 1);
+  assert.equal(norm(section.find('#rules-title').text()), 'All my rules, in plain words');
+  assert.match(
+    norm(panel.find('> .hover-panel__heading').text()),
+    /The guardrails I follow on every order, with Schwab and tastytrade/,
+  );
+  assert.equal(panel.find('.hover-panel__heading #rules-title').length, 1);
+  assert.equal(panel.find('.hover-panel__body #rules-title').length, 0, 'heading stays outside the collapsed body');
+  assert.equal(panel.find('.hover-panel__body [data-rules="full"]').length, 1);
+  assert.equal(panel.find('.hover-panel__body #rules-who-sets').length, 1);
+  // The rule text stays in the document for SEO and no-JS readers.
+  assert.match(norm(panel.find('.hover-panel__body').text()), /A stop on every buy/);
+  const html = readFileSync(path.join(root, 'how-rosie-works/index.html'), 'utf8');
+  assert.match(html, /href="\/assets\/css\/hover-panel\.css"/);
+  assert.match(html, /src="\/assets\/js\/hover-panel\.js"/);
+});
+
 test('site: Home is the short page; How Rosie Works ends with Partners', () => {
   const words = (file) => norm(load(file)('main').text()).split(' ').length;
   const home = words('index.html');
