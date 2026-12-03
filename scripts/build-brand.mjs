@@ -62,6 +62,7 @@ for await (const file of walk(out)) {
   keep.length = 0;
   t = t.replace(/Rosie \(Keelwise\)/g, 'Rosie');
   if (brand.copyrightLine) t = t.split(brand.copyrightLine).join(hold(brand.copyrightLine));
+  for (const s of brand.protect || []) t = t.split(s).join(hold(s));
   const legal = brand.legalPages.includes(rel);
   if (legal) {
     for (const s of brand.legalInsertBefore) t = t.replace(s.replace(/^<p>/, '<p>'), (m) => `<p>${hold(brand.ownedLine)}</p>\n            ${m}`);
@@ -123,6 +124,7 @@ for await (const file of walk(out)) {
     if (stripped.length !== l.length) owned.push(rel);
     if (brand.copyrightLine) stripped = stripped.split(brand.copyrightLine).join('');
     for (const s of brand.legalKeep || []) stripped = stripped.split(s).join('');
+    for (const s of brand.protect || []) stripped = stripped.split(s).join('');
     const m = stripped.match(/lime ?signal ?works|limesignalworks/gi);
     if (m) hits.push(`${rel}:${i + 1}: ${m.length}x: ${l.trim().replace(/\s+/g, ' ').slice(0, 200)}`);
     const n = l.match(NEVER);

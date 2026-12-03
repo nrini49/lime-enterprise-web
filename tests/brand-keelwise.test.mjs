@@ -7,6 +7,7 @@ import path from 'node:path';
 
 const OWNED = 'Keelwise Trading is owned by LIME Signalworks LLC.';
 const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
+const PROTECT = ['harborcrew@limesignalworks.com'];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -28,6 +29,7 @@ test('keelwise build: every remaining LIME Signalworks mention is the owned-by l
     let t = readFileSync(f, 'utf8').split(OWNED).join('');
     t = t.split(COPYRIGHT).join('');
     for (const s of legalOk) t = t.split(s).join('');
+    for (const s of PROTECT) t = t.split(s).join('');
     assert.doesNotMatch(t, /lime ?signal ?works/i, `${f} still names LIME Signalworks`);
   }
 });
@@ -55,10 +57,12 @@ test('keelwise build: brand, domain and no never-words in public copy', () => {
   assert.match(home, /og:site_name" content="Keelwise Trading"/);
   assert.match(home, /rel="canonical" href="https:\/\/www\.keelwisetrading\.com\/"/);
   for (const f of textFiles) {
-    const t = readFileSync(f, 'utf8');
+    let t = readFileSync(f, 'utf8');
     assert.doesNotMatch(t, /\b(IBKR?|Interactive Brokers|Vercel|Redis|Cartel|Discord|Rechtman)\b/, f);
     assert.doesNotMatch(t, /Tastytrade|TastyTrade/, f);
+    for (const s of PROTECT) t = t.split(s).join('');
     assert.doesNotMatch(t, /limesignalworks/i, f);
+    assert.doesNotMatch(t, /harborcrew@keelwisetrading\.com/i, f);
   }
 });
 
@@ -98,4 +102,15 @@ test('keelwise build: brand artwork overrides the lighthouse and At the Helm thu
   const home = readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.doesNotMatch(home, /masthead__wordmark/);
   assert.match(home, /src="\/assets\/img\/lighthouse-loop\.mp4"/);
+});
+
+test('keelwise build: crew page keeps harborcrew@limesignalworks.com', () => {
+  const html = readFileSync(path.join(out, 'crew/index.html'), 'utf8');
+  assert.match(html, /Meet the crew behind Keelwise Trading/);
+  assert.match(html, /AI assistants he leads/);
+  assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 1);
+  assert.match(html, /Write to <a href="mailto:harborcrew@limesignalworks\.com">harborcrew@limesignalworks\.com<\/a>/);
+  assert.doesNotMatch(html, /contact@limesignalworks\.com/);
+  assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
+  assert.doesNotMatch(html, /Shrimp/);
 });

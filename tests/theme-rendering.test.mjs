@@ -670,7 +670,7 @@ test('rendered: the page menu and every anchor reach their target', async () => 
       const nav = await page.$$eval('.masthead__nav a', (els) =>
         els.map((el) => [el.textContent.trim(), el.getAttribute('href'), el.getAttribute('target')]),
       );
-      assert.equal(nav.length, 5, `${pg.label}: five page links`);
+      assert.equal(nav.length, 6, `${pg.label}: six page links`);
       for (const [text, href, target] of nav) {
         if (href === '#main') continue;
         assert.ok(href.startsWith('/') && href.endsWith('/'), `${pg.label}: ${text} links a page folder`);

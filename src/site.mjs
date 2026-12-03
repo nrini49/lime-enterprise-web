@@ -58,7 +58,7 @@ export function blogStrip(posts) {
       </section>`;
 }
 
-/** Footer links: Help and Download Rosie, then Privacy, Terms, and the one results note. Same window; not in the main menu. Facebook is the live social link and opens in a new window. Harbor Now pages omit it: those pages must not include digit runs or off-origin links, and the Page URL has a numeric id. */
+/** Footer links: Help, Download Rosie, and Crew, then Privacy, Terms, and the one results note. Same window; Crew is also in the main menu. Help and Download Rosie are not in the main menu. Facebook is the live social link and opens in a new window. Harbor Now pages omit it: those pages must not include digit runs or off-origin links, and the Page URL has a numeric id. */
 export function legalNav({ social = true } = {}) {
   const socialNav = social
     ? `
@@ -69,6 +69,7 @@ export function legalNav({ social = true } = {}) {
   return `<nav class="foot__support" aria-label="Help">
             <a href="/help/">Help</a>
             <a href="/try-rosie/">Download Rosie</a>
+            <a href="/crew/">Crew</a>
           </nav>
           <nav class="foot__legal" aria-label="Legal">
             <a href="/privacy/">Privacy Policy</a>

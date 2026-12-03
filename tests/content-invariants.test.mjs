@@ -309,6 +309,7 @@ test('data: the section order and the page each section sits on', () => {
       ['indicators', 'Indicators', '/indicators/'],
       ['harbor', 'Harbor Now', '/harbor-now/'],
       ['blog', 'Blog', '/blog/'],
+      ['crew', 'Crew', '/crew/'],
     ],
   );
 });
@@ -388,6 +389,7 @@ test('dom: the masthead menu links the site pages, Home marked as the current pa
       ['Indicators', '/indicators/', null],
       ['Harbor Now', '/harbor-now/', null],
       ['Blog', '/blog/', null],
+      ['Crew', '/crew/', null],
     ].flat(),
   );
 });

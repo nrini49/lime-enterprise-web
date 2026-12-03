@@ -3308,3 +3308,88 @@ html {
 .comments__count { color: var(--color-text-muted); font-size: var(--text-sm); }
 .comments__panel-body { padding: 0 var(--space-4) var(--space-4); }
 .comments__panel-body .comments__app { margin-top: var(--space-3); }
+
+/* ---------- Meet the Crew (/crew/) ---------- */
+
+.crew-page {
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.crew-page .section__head {
+  max-width: 46rem;
+}
+
+.crew__hero {
+  margin: var(--space-8) 0 var(--space-10);
+  max-width: 36rem;
+}
+
+.crew__hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.crew__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 44rem) {
+  .crew__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 68rem) {
+  .crew__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.crew-card {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.crew-card__patch {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  margin-inline: auto;
+  justify-self: center;
+}
+
+.crew-card h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: var(--space-3) 0 0;
+}
+
+.crew-card__rank {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.crew-card p:last-child {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.crew__close {
+  margin-top: var(--space-10);
+  max-width: 46rem;
+}

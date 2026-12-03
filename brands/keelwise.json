@@ -1,5 +1,5 @@
 {
-  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings between PROTECT markers are kept as written (the exact owned-by line, the copyright line, and the legal-entity spots on the privacy and terms pages).",
+  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings in protect, plus the owned-by line, the copyright line, and the legal-entity spots on the privacy and terms pages, are kept as written.",
   "id": "keelwise",
   "name": "Keelwise Trading",
   "domain": "keelwisetrading.com",
@@ -11,6 +11,9 @@
   "legalKeep": [
     "LIME Signalworks LLC makes Rosie",
     "trading software from LIME Signalworks LLC that runs on your own Windows PC"
+  ],
+  "protect": [
+    "harborcrew@limesignalworks.com"
   ],
   "rules": [
     [

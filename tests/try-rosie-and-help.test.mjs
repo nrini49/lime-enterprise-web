@@ -39,7 +39,7 @@ test('try-rosie and help: built, indexable, and not in the main menu', () => {
     const labels = $('.masthead__nav a')
       .map((_, el) => norm($(el).text()))
       .get();
-    assert.deepEqual(labels, ['Home', 'How Rosie Works', 'Indicators', 'Harbor Now', 'Blog']);
+    assert.deepEqual(labels, ['Home', 'How Rosie Works', 'Indicators', 'Harbor Now', 'Blog', 'Crew']);
     assert.equal($('.masthead__nav a[aria-current]').length, 0);
     assert.equal($('.masthead__nav a[href*="try-rosie"]').length, 0);
     assert.equal($('.masthead__nav a[href*="/help"]').length, 0);
@@ -99,7 +99,7 @@ test('try-rosie and help: practice mode, $1 first month, no free-trial or paper 
 });
 
 test('footer: Help and Download Rosie sit beside the legal links, on every menu page', () => {
-  for (const file of ['index.html', 'how-rosie-works/index.html', 'try-rosie/index.html', 'help/index.html']) {
+  for (const file of ['index.html', 'how-rosie-works/index.html', 'try-rosie/index.html', 'help/index.html', 'crew/index.html']) {
     const $ = load(file);
     const nav = $('footer .foot__support');
     assert.equal(nav.length, 1, `${file} has one support footer nav`);
@@ -114,6 +114,7 @@ test('footer: Help and Download Rosie sit beside the legal links, on every menu 
       [
         ['Help', '/help/', null],
         ['Download Rosie', '/try-rosie/', null],
+        ['Crew', '/crew/', null],
       ],
       `${file} footer support links`,
     );
