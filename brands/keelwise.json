@@ -124,6 +124,10 @@
     [
       "LIME green",
       "accent green"
+    ],
+    [
+      "Rosie-Setup-sc-2c72a3d_ib-d2d9f10-protected\\.zip",
+      "Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip"
     ]
   ],
   "legalInsertBefore": [
@@ -153,5 +157,10 @@
       "file": "assets/img/video/pBUAwrPCVLQ.jpg",
       "note": "YouTube thumbnail for 'At the Helm' shows 'Lime Signalworks LLC' in the dashboard header."
     }
-  ]
+  ],
+  "installerZip": {
+    "from": "Rosie-Setup-sc-2c72a3d_ib-d2d9f10-protected.zip",
+    "to": "Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip",
+    "note": "Keelwise build only: drop _ib from the public installer filename. The host must publish the same zip under this new name at /downloads/rosie/<hash>/. Do not change the limesignalworks.com download link or the Rosie installer/update chain."
+  }
 }

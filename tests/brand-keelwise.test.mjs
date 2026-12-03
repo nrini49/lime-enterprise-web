@@ -61,3 +61,14 @@ test('keelwise build: brand, domain and no never-words in public copy', () => {
     assert.doesNotMatch(t, /limesignalworks/i, f);
   }
 });
+
+test('keelwise build: installer zip name has no _ib', () => {
+  const NEW_ZIP = 'Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
+  let seen = 0;
+  for (const f of textFiles) {
+    const t = readFileSync(f, 'utf8');
+    assert.ok(!t.includes('_ib-'), `${path.relative(out, f)} still has _ib-`);
+    if (t.includes(NEW_ZIP)) seen += 1;
+  }
+  assert.ok(seen >= 3, `new installer filename should appear on try-rosie, help, and thank-you (saw ${seen})`);
+});
