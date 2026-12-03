@@ -436,7 +436,7 @@ export const HARBOR_GRAPHICS = {
     width: 1080,
     height: 860,
     alt:
-      'Range meter, an example: four bars for the S&P 500, Nasdaq 100, small caps and the Dow, each with a 12:30 PM ET midday mark and a 4:30 PM ET close mark along the day\'s range, from near the bottom to near the top.',
+      'Range meter, an example: three bars for the S&P 500, Nasdaq 100 and small caps, each with a 12:30 PM ET midday mark and a 4:30 PM ET close mark along the day\'s range, from near the bottom to near the top.',
     caption:
       'Each fund\'s place in the day\'s range, from near the bottom to near the top, at midday and at the close. The marks are an example.',
   },
