@@ -27,7 +27,7 @@ export function renderTryRosie() {
           <div class="section__head">
             <p class="label rule-after">Next</p>
             <h2>Install steps and going live</h2>
-            <p>The <a href="/help/">Help</a> page has the install steps, how to send your PC code, and what happens when you are ready for a licence.</p>
+            <p>The <a href="/help/">Help</a> page has the install steps, how to send your PC code, and what happens when you are ready for a license.</p>
             <p>When you are ready to buy, your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300).</p>
             <p class="btn-row">
               <a class="btn btn--ghost" href="/try-rosie/">Your first month for $1</a>

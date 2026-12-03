@@ -24,7 +24,7 @@
       "kind": "ghost"
     }
   ],
-  "bundleIntro": "Harbor Light is KW Color Weather™, KW Sniper™, and KW Exhaustion™ + Rubber Band™. Harbor Heavy is all six scripts: Harbor Light plus KW Notify™, KW ScalpAlert+™, and KW Swing+™.",
+  "bundleIntro": "Harbor Light is KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™. Harbor Heavy is all six scripts: Harbor Light plus KW Notify™, KW ScalpAlert+™, and KW Swing+™.",
   "tools": [
     {
       "name": "KW Sniper™",
@@ -33,17 +33,17 @@
       "linkLabel": "View KW Sniper™ on TradingView"
     },
     {
-      "name": "KW Exhaustion™ + Rubber Band™",
-      "text": "One script with two readings. Exhaustion is an oscillator in its own pane. Rubber Band is a daily reading, and its marks appear on price. Rubber Band is active when a tide filter is on (default: SPY’s daily close is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.",
+      "name": "KW Exhaustion™ + KW Rubber Band™",
+      "text": "One script with two readings. KW Exhaustion™ is an oscillator in its own pane. KW Rubber Band™ is a daily reading, and its marks appear on price. KW Rubber Band™ is active when a tide filter is on (default: the daily close of the main U.S. stock index is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.",
       "href": "https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/",
-      "linkLabel": "View KW Exhaustion™ + Rubber Band™ on TradingView"
+      "linkLabel": "View KW Exhaustion™ + KW Rubber Band™ on TradingView"
     },
     {
       "name": "KW Notify™",
-      "text": "The alert companion to Exhaustion. It packages the same exhaustion reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
+      "text": "The alert companion to KW Exhaustion™. It packages the same KW Exhaustion™ reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
       "href": "https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/",
       "linkLabel": "View KW Notify™ on TradingView",
-      "useLine": "Set the Notify alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
+      "useLine": "Set the KW Notify™ alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
     }
   ],
   "sourceNote": "You never see the script source. Access is added to your TradingView username after you pay.",
@@ -101,7 +101,7 @@
   "faq": [
     {
       "q": "What is in Harbor Light?",
-      "a": "Three invite-only scripts: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + Rubber Band™. Harbor Light includes the Harbor Now daily market note, a daily read on the market. Together the scripts cover Color Weather, Sniper, Exhaustion, and Rubber Band."
+      "a": "Three invite-only scripts: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™. Harbor Light includes the Harbor Now daily market note, a daily read on the market. Together the scripts cover KW Color Weather™, KW Sniper™, KW Exhaustion™, and KW Rubber Band™."
     },
     {
       "q": "What is in Harbor Heavy?",
@@ -177,7 +177,7 @@
     {
       "id": "light",
       "name": "Harbor Light",
-      "intro": "Harbor Light is the starter set: KW Color Weather™ reads the conditions, KW Exhaustion™ + Rubber Band™ shows when a move is tiring, and KW Sniper™ marks the entry. It is one membership for three invite-only TradingView scripts together: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + Rubber Band™.",
+      "intro": "Harbor Light is the starter set: KW Color Weather™ reads the conditions, KW Exhaustion™ + KW Rubber Band™ shows when a move is tiring, and KW Sniper™ marks the entry. It is one membership for three invite-only TradingView scripts together: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™.",
       "tools": [
         {
           "name": "KW Color Weather™",
@@ -192,10 +192,10 @@
           "linkLabel": "View KW Sniper™ on TradingView"
         },
         {
-          "name": "KW Exhaustion™ + Rubber Band™",
-          "text": "One script with two readings. Exhaustion is an oscillator in its own pane. Rubber Band is a daily reading, and its marks appear on price. Rubber Band is active when a tide filter is on (default: SPY’s daily close is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.",
+          "name": "KW Exhaustion™ + KW Rubber Band™",
+          "text": "One script with two readings. KW Exhaustion™ is an oscillator in its own pane. KW Rubber Band™ is a daily reading, and its marks appear on price. KW Rubber Band™ is active when a tide filter is on (default: the daily close of the main U.S. stock index is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.",
           "href": "https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/",
-          "linkLabel": "View KW Exhaustion™ + Rubber Band™ on TradingView"
+          "linkLabel": "View KW Exhaustion™ + KW Rubber Band™ on TradingView"
         }
       ],
       "showHarborBenefit": true,
@@ -228,10 +228,10 @@
       "tools": [
         {
           "name": "KW Notify™",
-          "text": "The alert companion to Exhaustion. It packages the same exhaustion reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
+          "text": "The alert companion to KW Exhaustion™. It packages the same KW Exhaustion™ reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
           "href": "https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/",
           "linkLabel": "View KW Notify™ on TradingView",
-          "useLine": "Set the Notify alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
+          "useLine": "Set the KW Notify™ alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
         },
         {
           "name": "KW ScalpAlert+™",

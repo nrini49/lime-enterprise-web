@@ -40,7 +40,7 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   const text = visible();
   for (const name of [
     'KW Sniper™',
-    'KW Exhaustion™ + Rubber Band™',
+    'KW Exhaustion™ + KW Rubber Band™',
     'KW Notify™',
   ]) {
     assert.ok(text.includes(name), `missing script title: ${name}`);
@@ -48,7 +48,7 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   assert.match(text, /A shares tool that checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a first target, by written rules/);
   assert.match(text, /Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart/);
   assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
-  assert.match(text, /Rubber Band is a daily reading/);
+  assert.match(text, /KW Rubber Band™ is a daily reading/);
   assert.match(text, /does not draw marks on the chart/);
   assert.doesNotMatch(text, /\bREADY\b|\bAIM\b|\bFIRE\b/);
   assert.equal(norm($('[data-plan-limits]').text()).includes(PLAN_LIMITS), true);
@@ -176,7 +176,7 @@ test('indicators: checkout has three Payment Link constants', () => {
 test('indicators: live scripts link to their TradingView listings', () => {
   const listings = [
     ['https://www.tradingview.com/script/x0W4VIOU-KW-Sniper/', 'View KW Sniper™ on TradingView'],
-    ['https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/', 'View KW Exhaustion™ + Rubber Band™ on TradingView'],
+    ['https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/', 'View KW Exhaustion™ + KW Rubber Band™ on TradingView'],
     ['https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/', 'View KW Notify™ on TradingView'],
     ['https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/', 'View KW Color Weather™ on TradingView'],
     ['https://www.tradingview.com/script/duN9Rvjz-KW-ScalpAlert/', 'View KW ScalpAlert+™ on TradingView'],
@@ -196,12 +196,12 @@ test('indicators: live scripts link to their TradingView listings', () => {
   assert.deepEqual(cards.map((c) => c.name), [
     'KW Color Weather™',
     'KW Sniper™',
-    'KW Exhaustion™ + Rubber Band™',
+    'KW Exhaustion™ + KW Rubber Band™',
     'KW Notify™',
     'KW ScalpAlert+™',
     'KW Swing+™',
   ]);
-  const withUrl = new Set(['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™ + Rubber Band™', 'KW Notify™', 'KW ScalpAlert+™']);
+  const withUrl = new Set(['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™ + KW Rubber Band™', 'KW Notify™', 'KW ScalpAlert+™']);
   for (const card of cards) {
     if (withUrl.has(card.name)) assert.equal(card.scripts, 1, card.name + ' needs its script URL');
     else assert.equal(card.scripts, 0, card.name + ' has no public listing URL yet');
@@ -211,7 +211,7 @@ test('indicators: live scripts link to their TradingView listings', () => {
 
 test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie pointer', () => {
   const text = visible();
-  assert.match(text, /Set the Notify alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires/);
+  assert.match(text, /Set the KW Notify™ alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires/);
   const harbor = $('[data-harbor-benefit]');
   assert.equal(harbor.length, 2);
   assert.match(norm(harbor.text()), /Includes the Harbor Now daily market note, a daily read on the market/);

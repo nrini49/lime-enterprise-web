@@ -45,8 +45,8 @@ test('buy-rosie thank-you: first month is $1, practice mode, no free trial wordi
   assert.match(text, /your first month is \$1/i);
   assert.match(text, /practice mode/);
   assert.match(text, /\$183\.33/);
-  assert.match(text, /If you paid in full, we will email that licence the same day we have your PC code/);
-  assert.match(text, /After your first \$183\.33 payment, we will email a signed licence the same day/);
+  assert.match(text, /If you paid in full, we will email that license the same day we have your PC code/);
+  assert.match(text, /After your first \$183\.33 payment, we will email a signed license the same day/);
   assert.match(text, /real-money orders (begin|only start) when you turn them on/i);
   assert.doesNotMatch(text, /free month|free trial|Try me free/i);
   assert.doesNotMatch(text, /\bpaper\b|\bbeta\b|\btesting\b|coming soon|not yet available/i);

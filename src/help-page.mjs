@@ -41,11 +41,11 @@ export function renderRosieHelp() {
           <div class="section__head" id="pc-code">
             <p class="label rule-after">03 · PC code</p>
             <h2>If you have bought Rosie</h2>
-            <p>After you sign in, the dashboard shows a box labelled <strong>This PC</strong> and a short code. If you have already bought Rosie, copy that code and send it to us so we can prepare your licence. Include your name, the email you used when you ordered, and what you bought.</p>
+            <p>After you sign in, the dashboard shows a box labeled <strong>This PC</strong> and a short code. If you have already bought Rosie, copy that code and send it to us so we can prepare your license. Include your name, the email you used when you ordered, and what you bought.</p>
             <p class="btn-row">
               <a class="btn btn--ghost" href="/#contact" data-pc-code-mail>Send us your PC code</a>
             </p>
-            <p>If you chose the monthly plan, Rosie stays in practice mode during your first month, which is $1. After your first $183.33 payment, we will email a signed licence the same day so you can turn on live trading if you choose. If you paid in full, we will email that licence the same day we have your PC code. Real-money orders only start when you turn them on.</p>
+            <p>If you chose the monthly plan, Rosie stays in practice mode during your first month, which is $1. After your first $183.33 payment, we will email a signed license the same day so you can turn on live trading if you choose. If you paid in full, we will email that license the same day we have your PC code. Real-money orders only start when you turn them on.</p>
           </div>
 
           <div class="section__head" id="schwab-login">
