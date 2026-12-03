@@ -31,7 +31,7 @@ keelwisetrading.com is built from this same source, so the two sites stay in syn
 - `npm run build:keelwise` (= `node scripts/build-brand.mjs keelwise [outDir]`, default
   `/workspace/keelwise-preview`) builds the site in a temporary copy, exports the normal static file set,
   then applies `brands/keelwise.json` to every text file: ordered find/replace rules (name, domain,
-  email, indicator names), the footer line "Keelwise Trading is owned by LIME Signalworks LLC.", the same
+  email, indicator names), the footer line "Keelwise Trading is a subsidiary of LIME Signalworks LLC.", the same
   line plus the kept legal-entity sentences on `/privacy/` and `/terms/`, and HTML comments removed.
   The committed limesignalworks.com output is never touched.
 - It re-shoots `assets/img/rosie-schwab-dashboard-preview.png` from the branded demo page, because the
