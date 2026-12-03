@@ -46,7 +46,7 @@ export function renderRosieHelp() {
               <li><strong>Monthly plan:</strong> practice mode for your first month, $1. After your first $183.33 payment, we email a signed license the same day.</li>
               <li><strong>Paid in full:</strong> we email your license the same day we have your PC code.</li>
             </ul>
-            <p>Real-money orders only start when you turn them on.</p>
+            <p>Real-money orders begin when you turn them on.</p>
           </div>
 
           <div class="section__head" id="schwab-login">

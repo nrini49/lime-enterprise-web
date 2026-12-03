@@ -1,6 +1,6 @@
 /**
  * Public Harbor Crew page at /harbor-crew/: patch story, the crew (first names and roles),
- * and the shirts that are coming soon (by note, no checkout).
+ * and the shirts (by note, no checkout).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -55,18 +55,21 @@ test('harbor-crew: the story walks the patch and says we rally around it', () =>
   assert.match(text, /We rally around this shield\. It’s what we live for/);
 });
 
-test('harbor-crew: shirts are coming soon for about $25, by note with size and color; no checkout', () => {
+test('harbor-crew: shirts are about $25, by note with size and color; no checkout', () => {
   const text = visible();
-  assert.match(text, /Harbor Crew shirts with the patch are coming soon, about \$25\. Want one\? Send a note to harborcrew@limesignalworks\.com with your shirt size and color\./);
+  assert.match(text, /Harbor Crew shirts with the patch are about \$25\. Want one\? Send a note to harborcrew@limesignalworks\.com with your shirt size and color\./);
   assert.doesNotMatch(text, /\$25 or less/);
   assert.deepEqual(SIZES, ['Small', 'Medium', 'Large', 'XL', '2XL', '3XL']);
   assert.match(text, /Sizes: Small, Medium, Large, XL, 2XL, 3XL\./);
   assert.match(text, /Colors: Green, Blue, Gray, Black, White, Khaki\./);
   assert.match(text, /name tag/i);
   assert.match(text, /optional/i);
-  const mail = $('[data-harbor-crew] a[href^="mailto:"]');
-  assert.ok(mail.length >= 1);
-  mail.each((_, el) => assert.ok($(el).attr('href').startsWith(`mailto:${HARBOR_CREW_EMAIL}`)));
+  assert.equal($('[data-harbor-crew] a[href^="mailto:"]').length, 0, 'no mailto until the mailbox is confirmed');
+  const note = $('[data-harbor-crew] [data-harbor-crew-note]');
+  assert.equal(note.length, 1);
+  assert.equal(note.attr('href'), '#contact');
+  assert.equal(norm(note.text()), 'Write to us');
+  assert.equal($('#contact').length, 1, 'the contact anchor is on the page');
   assert.equal($('[data-harbor-crew] form, [data-harbor-crew] input, [data-harbor-crew] button').length, 0, 'no checkout or form');
   assert.doesNotMatch(text, /\b(buy now|add to cart|checkout|pay now)\b/i);
 });

@@ -15,7 +15,7 @@
  *   help/index.html           Rosie help: install steps, practice mode, setup help
  *   crew/index.html           Meet the Crew (first names and public ranks only)
  *   what-youll-need/index.html What you'll need (setup video and the five items)
- *   harbor-crew/index.html    The Harbor Crew (patch story and shirts coming soon; linked from the footer)
+ *   harbor-crew/index.html    The Harbor Crew (patch story and shirts; linked from the footer)
  *   meet-the-kw-alerts/index.html Meet the KW alerts (indicator video and the six scripts)
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)

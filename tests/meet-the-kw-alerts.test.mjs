@@ -95,10 +95,11 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
   assert.match(text, /See Rosie and let her take the helm\./);
   assert.match(text, /You.re in the right place\. keelwisetrading\.com and limesignalworks\.com carry the same pages/);
   assert.equal(norm($('[data-risk-note]').text()), 'Trading has risk. This is education, not advice.');
-  const mail = $('[data-meet-the-kw-alerts] a[href^="mailto:"]');
-  assert.equal(mail.length, 1);
-  assert.equal(mail.attr('href'), `mailto:${HARBOR_CREW_EMAIL}`);
-  assert.equal(norm(mail.text()), HARBOR_CREW_EMAIL);
+  assert.equal($('[data-meet-the-kw-alerts] a[href^="mailto:"]').length, 0, 'no mailto until the mailbox is confirmed');
+  assert.match(text, /harborcrew@limesignalworks\.com/);
+  const write = $('[data-meet-the-kw-alerts] a[href="#contact"]');
+  assert.equal(write.length, 1);
+  assert.equal(norm(write.text()), 'Write to us');
   assert.equal($('[data-meet-the-kw-alerts] a[href="/indicators/"]').length, 1);
   const rosie = $('[data-meet-the-kw-alerts] a[href="/try-rosie/"]');
   assert.equal(rosie.length, 1);

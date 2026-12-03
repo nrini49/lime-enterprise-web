@@ -3435,7 +3435,7 @@ html {
   max-width: 46rem;
 }
 
-/* Harbor Crew page: the patch story, the crew, and the shirts coming soon. */
+/* Harbor Crew page: the patch story, the crew, and the shirts. */
 .harbor-crew h2 {
   font-family: var(--font-display);
   font-size: var(--text-xl);
@@ -3653,11 +3653,11 @@ main li {
 
 /* Long addresses (the harborcrew@ email) wrap on small screens instead of widening the page. */
 main p,
-main li,
-main .btn {
+main li {
   overflow-wrap: anywhere;
 }
 main .btn {
+  overflow-wrap: break-word;
   max-width: 100%;
   white-space: normal;
   text-align: center;
