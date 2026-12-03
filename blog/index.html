@@ -51,6 +51,8 @@
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/hover-panel.css" />
+    <script>document.documentElement.classList.add('hover-panel-js');</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -120,10 +122,13 @@
             <h2 id="blog-posts-title">Posts</h2>
           </div>
           <ul class="blog-list" data-blog-posts>
-            <li class="blog-list__item blog-post blog-post--pinned" id="who-judges-rosies-rules" data-blog-post="who-judges-rosies-rules" data-voice="noal">
+            <li class="blog-list__item blog-post blog-post--pinned hover-panel" id="who-judges-rosies-rules" data-blog-post="who-judges-rosies-rules" data-voice="noal">
               <article aria-labelledby="who-judges-rosies-rules-title">
+                <div class="hover-panel__heading">
                 <p class="label blog-post__meta"><span class="blog-post__pin" data-pinned>Pinned</span> <time datetime="2026-11-22">November 22, 2026</time> · By <span data-attribution>Noal</span></p>
                 <h3 id="who-judges-rosies-rules-title" class="blog-post__title">Who judges whether Rosie's rules work?</h3>
+                </div>
+                <div class="hover-panel__body">
                 <div class="blog-post__video" data-blog-video="blog-top"><ul class="video-cards video-cards--blog" data-video-cards>
               <li><a class="video-card" href="https://www.youtube.com/watch?v=G7WIsoKyC1E" target="_blank" rel="noopener noreferrer" data-video="G7WIsoKyC1E">
                 <span class="video-card__thumb"><img src="/assets/img/video/G7WIsoKyC1E.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The Steady Hand: a LIME Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">15:11</span></span>
@@ -154,6 +159,7 @@
                     </div>
                   </details>
                 </section>
+                </div>
               </article>
             </li>
             <li class="blog-list__item" data-blog-entry="rosie-risk-modes">
@@ -270,6 +276,7 @@
 
     <script src="/assets/js/app.js" defer></script>
     <script src="/assets/js/comments.js" defer></script>
+    <script src="/assets/js/hover-panel.js" defer></script>
     <script src="/assets/js/contact-form.js" defer></script>
   </body>
 </html>

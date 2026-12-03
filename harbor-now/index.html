@@ -26,7 +26,9 @@
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/hover-panel.css" />
     <link rel="stylesheet" href="/harbor-now/harbor-graphics.css" />
+    <script>document.documentElement.classList.add('hover-panel-js');</script>
   </head>
   <body class="hn">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -54,7 +56,6 @@
             <h1 class="hn-h1">Harbor Now</h1>
             <p class="label hn-motto">The sea never lies.</p>
             <p>Our read of the market three times a day: before the open, at midday, and after the close.</p>
-            <p class="warm-note hn-stale" data-harbor-fresh data-latest="2026-12-01" role="status" hidden></p>
           </div>
           
           <aside class="notice hn-notice" data-harbor-notice>
@@ -77,10 +78,11 @@
             </video>
           </figure>
           
-          <section class="panel hn-panel hn-brief" id="news-to-sectors" data-harbor-brief>
-            <div class="panel__head">
+          <section class="panel hn-panel hn-brief hover-panel" id="news-to-sectors" data-harbor-brief>
+            <div class="panel__head hover-panel__heading">
               <p class="label">News to Sectors — Wed, Dec 2</p>
             </div>
+            <div class="hover-panel__body">
             <ul class="ticks hn-list">
             <li>
               <p>Oil is near $96 a barrel after mine strikes on tankers in the Strait of Hormuz.</p>
@@ -109,14 +111,16 @@
             </ul>
             <p class="hn-brief__bottom">Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&amp;P 500 typically a little higher, with Real Estate and airlines about a coin flip.</p>
             
+            </div>
           </section>
           
           
-          <section class="panel hn-panel hn-in-harbor" id="today-in-the-harbor" data-harbor-in-harbor data-date="2026-12-03">
-            <div class="panel__head">
+          <section class="panel hn-panel hn-in-harbor hover-panel" id="today-in-the-harbor" data-harbor-in-harbor data-date="2026-12-03">
+            <div class="panel__head hover-panel__heading">
               <h2 class="hn-title">Today in the harbor</h2>
               <p class="flag"><time datetime="2026-12-03">Thursday, December 3, 2026</time></p>
             </div>
+            <div class="hover-panel__body">
             
             <article class="hn-in-harbor__slot" data-harbor-slot="overnight" id="overnight-in-the-harbor">
               <header class="hn-in-harbor__slot-head">
@@ -146,13 +150,17 @@
 <p><strong>Watching this afternoon:</strong> Whether the rebound spreads beyond the big tech names, and whether the Dow can claw back to even by the closing bell.</p>
               </div>
             </article>
+            </div>
           </section>
           
-          <section class="panel hn-panel hn-feature" id="where-money-goes" data-harbor-feature>
-            <div class="panel__head">
-              <p class="label">Harbor Now feature</p>
+          <section class="panel hn-panel hn-feature hover-panel" id="where-money-goes" data-harbor-feature>
+            <div class="hover-panel__heading">
+              <div class="panel__head">
+                <p class="label">Harbor Now feature</p>
+              </div>
+              <h2 class="hn-title">Where money goes when the market falls</h2>
             </div>
-            <h2 class="hn-title">Where money goes when the market falls</h2>
+            <div class="hover-panel__body">
             <p>When the stock market has a hard day, a natural question follows: where did the money go? At LIME Signalworks we looked at every day since 2010 when the S&amp;P 500 fell 1% or more — 473 days in all — and counted what finished higher that same day.</p>
             
             <figure class="hn-figure" id="down-day-what-rose" data-harbor-feature-chart="down-day-what-rose">
@@ -178,10 +186,12 @@
             <p>The groups many people think of as steady — utilities, staples, and health care — rose only 1 or 2 days out of 10. On a down day they usually fell right along with the rest of the market. They are not same-day hideouts.</p>
             <p>And when the market jumped 1% or more, silver fell only about 4 days out of 10, about the same as on any ordinary day.</p>
             <p>That's the picture from history. Come check the daily Harbor editions — overnight, midday, and the close — and see how today compares.</p>
+            </div>
           </section>
-          <details class="hn-fold hn-latest-fold" data-harbor-latest>
-            <summary><p class="label hn-latest-label">Latest edition</p><p class="hn-fold__teaser">Today's weather: heavy weather</p></summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+          <div class="hover-panel hn-fold hn-latest-fold" data-harbor-latest>
+            <div class="hover-panel__heading"><p class="label hn-latest-label">Latest edition</p></div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            <p class="hn-fold__teaser">Today's weather: heavy weather</p>
             <div class="panel hn-panel">
             <div class="panel__head">
               <p class="label" data-harbor-date>Close of <time datetime="2026-12-01">Tuesday, December 1, 2026</time></p>
@@ -252,19 +262,22 @@
             <li>Watchlist I, the names the Harbor rules allow the operator to trade: about half sit above rising trend lines</li>
             <li>Watchlist II, the candidates still being measured: about half sit above rising trend lines</li>
           </ul>
-          <section class="panel hn-panel hn-wrapup" data-harbor-wrapup>
-            <div class="panel__head">
+          <section class="panel hn-panel hn-wrapup hover-panel" data-harbor-wrapup>
+            <div class="panel__head hover-panel__heading">
               <p class="label">Wrap-up, 4:30 PM ET</p>
             </div>
+            <div class="hover-panel__body">
             <p>The tide (index trend) was rising at the close: all four index funds finished above rising trend lines</p>
             <p>The weather (calm or stormy, per the swell) turned much calmer, and all three lights were on, with Communication Services the leading sector</p>
             <p>Full-day range: the broad market near the top, big tech near the top, the industrials near the top, small boats near the top</p>
+            </div>
           </section>
             </div></div>
-          </details>
-          <details class="hn-fold hn-guide hn-key" id="how-to-read" data-harbor-key>
-            <summary><h2 class="hn-h">How to read Harbor Now</h2><p class="hn-fold__teaser">The tide, the lights, and the weather of the day.</p></summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+          </div>
+          <div class="hover-panel hn-fold hn-guide hn-key" id="how-to-read" data-harbor-key>
+            <div class="hover-panel__heading"><h2 class="hn-h">How to read Harbor Now</h2></div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            <p class="hn-fold__teaser">The tide, the lights, and the weather of the day.</p>
             <p>Harbor Now is a plain-language tour of how the Harbor rules read the day. A few sea and weather images make the picture easier than chart terms. Each one means exactly one thing, listed below, and each edition explains an image in brackets the first time it appears.</p>
             <h3 class="hn-key__h">The three lights the Harbor rules line up</h3>
             <ol class="hn-guide__list">
@@ -294,13 +307,14 @@
               <div><dt>An anchorage <span class="hn-key__term">Support</span></dt><dd>A price level below the market where earlier declines came to rest. It describes the past. The next decline may stop there, or it may not.</dd></div>
             </dl>
             </div></div>
-          </details>
-          <details class="hn-fold hn-guide" id="how-to-use" data-harbor-guide>
-            <summary><h2 class="hn-h">How to use Harbor Now well</h2><p class="hn-fold__teaser">It describes conditions.</p></summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+          </div>
+          <div class="hover-panel hn-fold hn-guide" id="how-to-use" data-harbor-guide>
+            <div class="hover-panel__heading"><h2 class="hn-h">How to use Harbor Now well</h2></div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            <p class="hn-fold__teaser">It describes conditions.</p>
             <p>It is a lighthouse, not a steering wheel. These six habits make it read best.</p>
             <ol class="hn-guide__list">
-              <li><strong>The date comes first.</strong> Every edition is stamped with the close it describes. Last Tuesday's report is history, not news. If the newest edition is a few days old, the page says so at the top.</li>
+              <li><strong>The date comes first.</strong> Every edition is stamped with the close it describes. Last Tuesday's report is history, not news. Start with the newest edition at the top of the page.</li>
               <li><strong>Mood before numbers.</strong> The headline gives the shape of the day in a breath: broad green, broad red, mixed, calm or jumpy. Take in the weather before any single figure.</li>
               <li><strong>Three funds, side by side.</strong> The broad market, big tech and small boats show whether a move was broad or narrow. One green fund among two red ones is a narrow day.
             <figure class="hn-figure" id="range-meter">
@@ -323,10 +337,11 @@
             </ol>
             <p class="hn-guide__close">Read that way, Harbor Now is good company: a clear, honest, dated picture of the day.</p>
             </div></div>
-          </details>
-          <details class="hn-fold hn-archive-fold" id="archive" data-harbor-archive-panel>
-            <summary><h2 class="hn-h">Archive</h2><p class="hn-fold__teaser">91 editions, July 13, 2026 to December 1, 2026.</p></summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+          </div>
+          <div class="hover-panel hn-fold hn-archive-fold" id="archive" data-harbor-archive-panel>
+            <div class="hover-panel__heading"><h2 class="hn-h">Archive</h2></div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            <p class="hn-fold__teaser">91 editions, July 13, 2026 to December 1, 2026.</p>
             <ol class="hn-arch" reversed data-harbor-archive>
             <li><a data-harbor-edition href="/harbor-now/2026-12-03/"><time class="hn-arch__date" datetime="2026-12-03">Dec 3, 2026</time><span class="hn-arch__title">Today in the harbor</span></a><p class="hn-arch__slots"><a class="hn-arch__slot" href="/harbor-now/2026-12-03/#overnight-in-the-harbor">Overnight in the harbor</a><a class="hn-arch__slot" href="/harbor-now/2026-12-03/#midday-in-the-harbor">Midday in the harbor</a></p></li>
             <li><a data-harbor-edition href="/harbor-now/2026-12-02/"><time class="hn-arch__date" datetime="2026-12-02">Dec 2, 2026</time><span class="hn-arch__title">News to Sectors — Wed, Dec 2</span></a><p class="hn-arch__slots"><a class="hn-arch__slot" href="/harbor-now/2026-12-02/#today-in-the-harbor-rollup">Today in the harbor</a></p></li>
@@ -423,17 +438,18 @@
             <li><a data-harbor-edition href="/harbor-now/2026-07-13/"><time class="hn-arch__date" datetime="2026-07-13">Jul 13, 2026</time><span class="hn-arch__title">Risk-off open to the week — tech leads the pullback</span></a></li>
           </ol>
             </div></div>
-          </details>
+          </div>
         </div>
       </section>
 
       <section class="section" id="market-report" aria-labelledby="market-report-title" data-voice="rosie">
         <div class="shell">
-          <details class="hn-fold hn-situation-fold panel" data-market-report>
-            <summary><p class="label voice-tag" data-voice-tag>From Rosie</p>
+          <div class="hover-panel hn-fold hn-situation-fold panel" data-market-report>
+            <div class="hover-panel__heading"><p class="label voice-tag" data-voice-tag>From Rosie</p>
               <h2 id="market-report-title">LIME Signal Market Situation Report</h2>
-              <p class="hn-fold__date" data-report-asof>Close of <time datetime="2026-12-01">Tuesday, December 1, 2026</time></p><p class="hn-fold__teaser">The LIME Signalworks market situation report is a plain-language summary of conditions, written after the close and dated.</p></summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+              <p class="hn-fold__date" data-report-asof>Close of <time datetime="2026-12-01">Tuesday, December 1, 2026</time></p></div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            <p class="hn-fold__teaser">The LIME Signalworks market situation report is a plain-language summary of conditions, written after the close and dated.</p>
             <div class="table-wrap">
               <table class="data-table hn-table" data-harbor-table>
                 <caption class="sr-only">Index fund closes, Tuesday, December 1, 2026</caption>
@@ -476,7 +492,7 @@
               <div><dt>Weather of the day</dt><dd>Gains were broad: all four index funds closed higher on the day</dd></div>
             </dl>
             </div></div>
-          </details>
+          </div>
         </div>
       </section>
       <section class="section blog-strip" aria-labelledby="blog-strip-title" data-blog-strip>
@@ -517,7 +533,6 @@
       </div>
     </footer>
     <script src="/assets/js/app.js" defer></script>
-    <script src="/harbor-now/fresh.js" defer></script>
-    <script src="/harbor-now/fold.js" defer></script>
+    <script src="/assets/js/hover-panel.js" defer></script>
   </body>
 </html>

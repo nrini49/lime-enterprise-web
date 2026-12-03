@@ -26,7 +26,9 @@
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/hover-panel.css" />
     <link rel="stylesheet" href="/harbor-now/harbor-graphics.css" />
+    <script>document.documentElement.classList.add('hover-panel-js');</script>
   </head>
   <body class="hn">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -51,17 +53,17 @@
           <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · December 2, 2026</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            <p class="warm-note hn-stale" data-harbor-fresh data-latest="2026-12-01" role="status" hidden></p>
           </div>
           
           <aside class="notice hn-notice" data-harbor-notice>
             <p>Everything on this page is history and education, not advice. Trading has risk, including the loss of money.</p>
           </aside>
           
-          <section class="panel hn-panel hn-brief" id="news-to-sectors" data-harbor-brief>
-            <div class="panel__head">
+          <section class="panel hn-panel hn-brief hover-panel" id="news-to-sectors" data-harbor-brief>
+            <div class="panel__head hover-panel__heading">
               <p class="label">News to Sectors — Wed, Dec 2</p>
             </div>
+            <div class="hover-panel__body">
             <ul class="ticks hn-list">
             <li>
               <p>Oil is near $96 a barrel after mine strikes on tankers in the Strait of Hormuz.</p>
@@ -90,12 +92,14 @@
             </ul>
             <p class="hn-brief__bottom">Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&amp;P 500 typically a little higher, with Real Estate and airlines about a coin flip.</p>
             
+            </div>
           </section>
-          <section class="panel hn-panel hn-in-harbor" id="today-in-the-harbor" data-harbor-in-harbor data-date="2026-12-02">
-            <div class="panel__head">
+          <section class="panel hn-panel hn-in-harbor hover-panel" id="today-in-the-harbor" data-harbor-in-harbor data-date="2026-12-02">
+            <div class="panel__head hover-panel__heading">
               <h2 class="hn-title">Today in the harbor</h2>
               <p class="flag"><time datetime="2026-12-02">Wednesday, December 2, 2026</time></p>
             </div>
+            <div class="hover-panel__body">
             
             <article class="hn-in-harbor__slot" data-harbor-slot="rollup" id="today-in-the-harbor-rollup">
               <header class="hn-in-harbor__slot-head">
@@ -109,10 +113,12 @@
 <p><strong>Watching tomorrow:</strong> A steady watch at the open, midday and close, with protective stops planned.</p>
               </div>
             </article>
+            </div>
           </section>
-          <details class="hn-fold hn-guide hn-key" id="how-to-read" data-harbor-key>
-            <summary><h2 class="hn-h">How to read Harbor Now</h2><p class="hn-fold__teaser">The tide, the lights, and the weather of the day.</p></summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+          <div class="hover-panel hn-fold hn-guide hn-key" id="how-to-read" data-harbor-key>
+            <div class="hover-panel__heading"><h2 class="hn-h">How to read Harbor Now</h2></div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            <p class="hn-fold__teaser">The tide, the lights, and the weather of the day.</p>
             <p>Harbor Now is a plain-language tour of how the Harbor rules read the day. A few sea and weather images make the picture easier than chart terms. Each one means exactly one thing, listed below, and each edition explains an image in brackets the first time it appears.</p>
             <h3 class="hn-key__h">The three lights the Harbor rules line up</h3>
             <ol class="hn-guide__list">
@@ -142,7 +148,7 @@
               <div><dt>An anchorage <span class="hn-key__term">Support</span></dt><dd>A price level below the market where earlier declines came to rest. It describes the past. The next decline may stop there, or it may not.</dd></div>
             </dl>
             </div></div>
-          </details>
+          </div>
           <p class="anchor-row hn-pager">
             <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
           </p>
@@ -175,7 +181,6 @@
       </div>
     </footer>
     <script src="/assets/js/app.js" defer></script>
-    <script src="/harbor-now/fresh.js" defer></script>
-    <script src="/harbor-now/fold.js" defer></script>
+    <script src="/assets/js/hover-panel.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,93 @@
+/* hover-panel
+ * -----------
+ * Small companion to /assets/css/hover-panel.css. See that file for markup.
+ *
+ * This script:
+ *   - Adds "hover-panel-js" to <html> so the CSS may collapse panel bodies.
+ *     Without that class, bodies stay visible (the no-JS fallback).
+ *   - Makes each heading keyboard-focusable.
+ *   - On touch (no fine hover), a tap on the heading toggles "is-open".
+ *   - Opens a panel when the URL hash points at it or at something inside it
+ *     (for example #archive or #how-to-read).
+ * There are no caret or arrow icons.
+ */
+(function () {
+  'use strict';
+
+  document.documentElement.classList.add('hover-panel-js');
+
+  function fineHover() {
+    return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  }
+
+  function headingOf(panel) {
+    return panel.querySelector(':scope > .hover-panel__heading');
+  }
+
+  function setExpanded(panel, open) {
+    var heading = headingOf(panel);
+    if (open) panel.classList.add('is-open');
+    else panel.classList.remove('is-open');
+    if (heading) heading.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function bind(panel) {
+    var heading = headingOf(panel);
+    if (!heading) return;
+    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '0');
+    if (!heading.getAttribute('role')) heading.setAttribute('role', 'button');
+    if (!heading.hasAttribute('aria-expanded')) {
+      heading.setAttribute('aria-expanded', panel.classList.contains('is-open') ? 'true' : 'false');
+    }
+
+    heading.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      if (fineHover()) return;
+      setExpanded(panel, !panel.classList.contains('is-open'));
+    });
+
+    heading.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      setExpanded(panel, !panel.classList.contains('is-open'));
+    });
+
+    if (fineHover()) {
+      panel.addEventListener('mouseenter', function () {
+        heading.setAttribute('aria-expanded', 'true');
+      });
+      panel.addEventListener('mouseleave', function () {
+        if (!panel.classList.contains('is-open') && !panel.contains(document.activeElement)) {
+          heading.setAttribute('aria-expanded', 'false');
+        }
+      });
+      panel.addEventListener('focusin', function () {
+        heading.setAttribute('aria-expanded', 'true');
+      });
+      panel.addEventListener('focusout', function () {
+        setTimeout(function () {
+          if (
+            !panel.contains(document.activeElement) &&
+            !panel.matches(':hover') &&
+            !panel.classList.contains('is-open')
+          ) {
+            heading.setAttribute('aria-expanded', 'false');
+          }
+        }, 0);
+      });
+    }
+  }
+
+  function openHash() {
+    var id = location.hash.replace(/^#/, '');
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var panel = el.classList.contains('hover-panel') ? el : el.closest('.hover-panel');
+    if (panel) setExpanded(panel, true);
+  }
+
+  document.querySelectorAll('.hover-panel').forEach(bind);
+  openHash();
+  window.addEventListener('hashchange', openHash);
+})();

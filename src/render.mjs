@@ -465,18 +465,22 @@ function renderBlog(posts, library) {
   const linkAttrs = (url) => (/^\//.test(url) ? '' : SITE_NEW_WINDOW);
   const fmtDate = (iso) =>
     new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  const item = (p) =>
+  const item = (p, i) =>
     p.body && !p.page
       ? `
-            <li class="blog-list__item blog-post${p.pinned ? ' blog-post--pinned' : ''}" id="${esc(p.id)}" data-blog-post="${esc(p.id)}"${p.author === 'Noal' ? ' data-voice="noal"' : ''}>
+            <li class="blog-list__item blog-post${p.pinned ? ' blog-post--pinned' : ''}${i === 0 ? ' hover-panel' : ''}" id="${esc(p.id)}" data-blog-post="${esc(p.id)}"${p.author === 'Noal' ? ' data-voice="noal"' : ''}>
               <article aria-labelledby="${esc(p.id)}-title">
+                <div class="${i === 0 ? 'hover-panel__heading' : ''}">
                 <p class="label blog-post__meta">${p.pinned ? '<span class="blog-post__pin" data-pinned>Pinned</span> ' : ''}<time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time> · By <span data-attribution>${esc(p.author)}</span></p>
                 <h3 id="${esc(p.id)}-title" class="blog-post__title">${esc(p.title)}</h3>
+                </div>
+                ${i === 0 ? '<div class="hover-panel__body">' : ''}
                 ${renderBlogVideo(library, 'blog-top')}
                 ${renderBody(p.body)}
                 ${renderBlogVideo(library, 'blog-bottom')}
                 <p class="btn-row blog-post__share"><a class="btn btn--ghost" href="#contact" data-share-experience>Share your experience</a></p>
                 ${renderComments(p)}
+                ${i === 0 ? '</div>' : ''}
               </article>
             </li>`
       : `
@@ -825,7 +829,7 @@ async function main() {
   const harbor = await buildHarbor(root, canonical, { pages, harborSections, blogPosts: blog.posts });
   console.log(
     `built harbor-now/ — ${harbor.count} editions, latest ${harbor.latest}` +
-      (harbor.resume ? ' (no daily edition yet: "resume soon" line shown)' : '') +
+      (harbor.resume ? ' (no daily-publisher edition yet)' : '') +
       (harbor.tradingDaysLate ? `, ${harbor.tradingDaysLate} trading day(s) since` : ''),
   );
 

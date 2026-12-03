@@ -13,7 +13,6 @@ import {
   HARBOR_NOTICE,
   DROPPED_FIELDS,
   buildHarbor,
-  RESUME_NOTE,
   prettyDate,
   longDate,
   publicClusterLine,
@@ -255,47 +254,37 @@ test('harbor: cluster lines keep the description and lose directives', () => {
   assert.equal(scrub('Account U1234567 and DU7654321'), 'Account [redacted] and [redacted]');
 });
 
-test('harbor: the calm "resume soon" line shows until the first daily edition, then the browser freshness note takes over', async () => {
+test('harbor: pages never show a late, overdue, or resume note, and fresh.js is not built', async () => {
   const { canonical, pages: sitePages } = JSON.parse(readFileSync(path.join(root, 'data/homepage.json'), 'utf8'));
   const tmp = mkdtempSync(path.join(tmpdir(), 'harbor-'));
   mkdirSync(path.join(tmp, 'data'), { recursive: true });
   cpSync(path.join(root, 'data', 'market-calendar.json'), path.join(tmp, 'data', 'market-calendar.json'));
   cpSync(dataDir, path.join(tmp, 'data', 'harbor'), { recursive: true });
   cpSync(voiceDir, path.join(tmp, VOICE_DIR), { recursive: true });
-  const legacyLatest = dates.filter((d) => !raw(d).schema).at(-1);
-  const check = (rels, resume) => {
+  const check = (rels) => {
     for (const rel of rels) {
-      const $ = cheerio.load(readFileSync(path.join(tmp, rel), 'utf8'));
-      assert.equal($('[data-harbor-resume]').length, resume ? 1 : 0, `${rel}: resume line`);
-      assert.equal($('[data-harbor-fresh]').length, resume ? 0 : 1, `${rel}: freshness slot`);
-      if (resume) assert.equal(norm($('[data-harbor-resume]').text()), 'Daily editions resume soon; the archive below is from July–September.');
-      else {
-        const f = $('[data-harbor-fresh]');
-        assert.ok(f.is('[hidden]'), `${rel}: the freshness slot starts hidden (no-JS readers see the dated edition)`);
-        assert.equal(norm(f.text()), '', `${rel}: the slot is filled only in the browser`);
-      }
-      assert.equal($('script[src="/harbor-now/fresh.js"]').length, 1, `${rel}: freshness script`);
-      assert.equal($('[data-harbor-stale]').length, 0, `${rel}: no build-time stale note any more`);
+      const html = readFileSync(path.join(tmp, rel), 'utf8');
+      const $ = cheerio.load(html);
+      assert.equal($('[data-harbor-resume]').length, 0, `${rel}: no resume line`);
+      assert.equal($('[data-harbor-fresh]').length, 0, `${rel}: no freshness slot`);
+      assert.equal($('script[src="/harbor-now/fresh.js"]').length, 0, `${rel}: no freshness script`);
+      assert.equal($('[data-harbor-stale]').length, 0, `${rel}: no stale note`);
       assert.equal($('[data-harbor-notice]').length, 1);
+      assert.doesNotMatch(html, /running late|Harbor Now is behind|resume soon|data-harbor-fresh/i, rel);
     }
   };
   const res1 = await buildHarbor(tmp, canonical, { pages: sitePages });
   assert.equal(res1.resume, !dates.some((d) => raw(d).schema));
-  if (res1.resume) check(['harbor-now/index.html', `harbor-now/${legacyLatest}/index.html`], true);
-  assert.ok(existsSync(path.join(tmp, 'harbor-now', 'fresh.js')));
-  assert.equal(RESUME_NOTE, 'Daily editions resume soon; the archive below is from July–September.');
-
-  // A generated edition ends the resume line on every page.
+  assert.equal(existsSync(path.join(tmp, 'harbor-now', 'fresh.js')), false, 'fresh.js is not generated');
   const sample = JSON.parse(readFileSync(path.join(root, 'tests', 'fixtures', 'harbor-daily-2026-11-24.words.json'), 'utf8'));
   writeFileSync(path.join(tmp, 'data', 'harbor', '2026-11-24.data.json'), JSON.stringify(sample));
   const res2 = await buildHarbor(tmp, canonical, { pages: sitePages });
-  // Once real daily editions are committed, the newest of them is the latest.
   const expectLatest = [...dates, '2026-11-24'].sort().at(-1);
   assert.equal(res2.resume, false);
   assert.equal(res2.latest, expectLatest);
-  check(['harbor-now/index.html', 'harbor-now/2026-11-24/index.html', `harbor-now/${legacyLatest}/index.html`], false);
-  const $ = cheerio.load(readFileSync(path.join(tmp, 'harbor-now/index.html'), 'utf8'));
-  assert.equal($('[data-harbor-fresh]').attr('data-latest'), expectLatest);
+  const legacyLatest = dates.filter((d) => !raw(d).schema).at(-1);
+  check(['harbor-now/index.html', 'harbor-now/2026-11-24/index.html', `harbor-now/${legacyLatest}/index.html`]);
+  assert.equal(existsSync(path.join(tmp, 'harbor-now', 'fresh.js')), false);
 });
 
 test('harbor: no signup, form, capture or alerts promise on any page', () => {
@@ -553,7 +542,7 @@ test('voice: the Harbor notice is the shared education line', () => {
 test('voice: no "we", "our" or "us" renders on Harbor pages; Rosie says "I"', () => {
   for (const rel of pages) {
     const c = load(rel);
-    c('details.hn-canon').remove(); // the canon reference is third-person rules text
+    c('.hn-canon').remove(); // the canon reference is third-person rules text
     const text = harborText(c);
     assert.ok(!pluralVoice(text), `${rel}: plural first person: ${text.match(/.{0,60}\b(we|our|us)\b.{0,40}/i)?.[0]}`);
   }
@@ -619,8 +608,9 @@ test('harbor guide: the index carries the reading guide, six habits, no advice, 
   const teaser = norm(guide.find('.hn-fold__teaser').text());
   const body = norm(guide.find('.hn-fold__inner').text());
   assert.equal(teaser, 'It describes conditions.');
-  assert.match(body, /^It is a lighthouse, not a steering wheel/);
-  assert.doesNotMatch(body, /It describes conditions/);
+  assert.match(body, /It is a lighthouse, not a steering wheel/);
+  // The teaser lives in the body so the collapsed panel shows only its heading.
+  assert.match(body, /It describes conditions/);
   for (const d of dates) {
     assert.equal(load(`harbor-now/${d}/index.html`)('[data-harbor-guide]').length, 0, `${d}: guide only on the index`);
   }
@@ -628,7 +618,7 @@ test('harbor guide: the index carries the reading guide, six habits, no advice, 
 
 /* ---------- folded panels and crew voice (2026-12-01) ---------- */
 
-test('harbor: index panels start collapsed, carry a teaser, and the redundant edition button is gone', () => {
+test('harbor: index text-heavy panels use hover-panel, show a heading, and the redundant edition button is gone', () => {
   const $ = load('harbor-now/index.html');
   assert.equal($('a.btn--primary').filter((_, el) => /Open the .+ edition/i.test($(el).text())).length, 0);
   const folds = [
@@ -636,16 +626,27 @@ test('harbor: index panels start collapsed, carry a teaser, and the redundant ed
     ['[data-harbor-key]', 'How to read Harbor Now'],
     ['[data-harbor-guide]', 'How to use Harbor Now well'],
     ['[data-harbor-archive-panel]', 'Archive'],
-    ['#market-report details.hn-fold', 'LIME Signal Market Situation Report'],
+    ['#market-report .hn-fold', 'LIME Signal Market Situation Report'],
   ];
   for (const [sel, heading] of folds) {
     const el = $(sel).first();
     assert.equal(el.length, 1, `${sel} is present`);
-    assert.equal(el.is('details.hn-fold'), true, `${sel} is a details panel`);
-    assert.equal(el.attr('open'), undefined, `${sel} starts collapsed`);
-    assert.match(norm(el.find('summary').text()), new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), `${sel} heading`);
-    assert.ok(norm(el.find('.hn-fold__teaser').text()).length > 8, `${sel} has a teaser`);
+    assert.ok(el.hasClass('hover-panel') && el.hasClass('hn-fold'), `${sel} is a hover-panel`);
+    assert.equal(el.find('summary, details').length, 0, `${sel} has no caret details/summary`);
+    const re = new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    assert.match(norm(el.find('.hover-panel__heading').text()), re, `${sel} heading`);
+    assert.equal(el.find('> .hover-panel__body').length, 1, `${sel} has a body`);
+    assert.ok(norm(el.find('.hn-fold__teaser').text()).length > 8, `${sel} has a teaser in the body`);
   }
+  const extra = ['[data-harbor-brief]', '[data-harbor-in-harbor]', '[data-harbor-feature]'];
+  for (const sel of extra) {
+    if ($(sel).length === 0) continue;
+    assert.ok($(sel).first().hasClass('hover-panel'), `${sel} is a hover-panel`);
+    assert.equal($(sel).find('> .hover-panel__heading').length, 1, `${sel} heading`);
+    assert.equal($(sel).find('> .hover-panel__body').length, 1, `${sel} body`);
+  }
+  assert.equal($('link[href="/assets/css/hover-panel.css"]').length, 1);
+  assert.equal($('script[src="/assets/js/hover-panel.js"]').length, 1);
 });
 
 test('harbor: the situation report uses the latest edition, with no example or stale date', async () => {
@@ -755,28 +756,38 @@ test('harbor: Today in the harbor sits under today\'s brief, with only filled sl
   assert.throws(() => checkInHarborCopy('She ran it on paper first.', 'x.md'), InHarborCopyError);
 
   const byDate = await loadInHarbor(root);
-  assert.equal(latestInHarborDate(byDate), '2026-12-02');
+  assert.equal(latestInHarborDate(byDate), '2026-12-03');
   assert.deepEqual(Object.keys(byDate['2026-12-02'].slots), ['rollup']);
+  assert.deepEqual(Object.keys(byDate['2026-12-03'].slots).sort(), ['midday', 'overnight']);
 
   const $index = load('harbor-now/index.html');
   const $page = load('harbor-now/2026-12-02/index.html');
-  for (const [label, $] of [['index', $index], ['dated page', $page]]) {
-    const panel = $('[data-harbor-in-harbor]');
-    assert.equal(panel.length, 1, `${label} has the Today in the harbor panel`);
-    assert.equal(panel.attr('id'), 'today-in-the-harbor');
-    assert.equal(panel.attr('data-date'), '2026-12-02');
-    assert.match(norm(panel.find('.panel__head .hn-title').first().text()), /Today in the harbor/);
-    assert.equal(panel.find('[data-harbor-slot]').length, 1, `${label} hides empty overnight and midday slots`);
-    const slot = panel.find('[data-harbor-slot="rollup"]');
-    assert.equal(slot.attr('id'), 'today-in-the-harbor-rollup');
-    assert.equal(norm(slot.find('.hn-in-harbor__name').text()), 'Today in the harbor');
-    assert.equal(norm(slot.find('.hn-in-harbor__time').text()), '4:30 PM ET');
-    assert.match(norm(slot.text()), /A quiet, careful market/);
-    assert.match(norm(slot.text()), /She stayed patient all day/);
-    assert.doesNotMatch(norm(slot.text()), /SAMPLE|Gump writes|\$\d|\bSPY\b/);
-    assert.equal(panel.find('[data-harbor-slot="overnight"]').length, 0);
-    assert.equal(panel.find('[data-harbor-slot="midday"]').length, 0);
-  }
+
+  const indexPanel = $index('[data-harbor-in-harbor]');
+  assert.equal(indexPanel.length, 1, 'index has the Today in the harbor panel');
+  assert.equal(indexPanel.attr('id'), 'today-in-the-harbor');
+  assert.equal(indexPanel.attr('data-date'), '2026-12-03');
+  assert.match(norm(indexPanel.find('.panel__head .hn-title').first().text()), /Today in the harbor/);
+  assert.equal(indexPanel.find('[data-harbor-slot="overnight"]').length, 1);
+  assert.equal(indexPanel.find('[data-harbor-slot="midday"]').length, 1);
+  assert.equal(indexPanel.find('[data-harbor-slot="rollup"]').length, 0, 'index shows only the slots written for the latest day');
+
+  const $ = $page;
+  const panel = $('[data-harbor-in-harbor]');
+  assert.equal(panel.length, 1, 'dated page has the Today in the harbor panel');
+  assert.equal(panel.attr('id'), 'today-in-the-harbor');
+  assert.equal(panel.attr('data-date'), '2026-12-02');
+  assert.match(norm(panel.find('.panel__head .hn-title').first().text()), /Today in the harbor/);
+  assert.equal(panel.find('[data-harbor-slot]').length, 1, 'dated page hides empty overnight and midday slots');
+  const slot = panel.find('[data-harbor-slot="rollup"]');
+  assert.equal(slot.attr('id'), 'today-in-the-harbor-rollup');
+  assert.equal(norm(slot.find('.hn-in-harbor__name').text()), 'Today in the harbor');
+  assert.equal(norm(slot.find('.hn-in-harbor__time').text()), '4:30 PM ET');
+  assert.match(norm(slot.text()), /A quiet, careful market/);
+  assert.match(norm(slot.text()), /She stayed patient all day/);
+  assert.doesNotMatch(norm(slot.text()), /SAMPLE|Gump writes|\$\d|\bSPY\b/);
+  assert.equal(panel.find('[data-harbor-slot="overnight"]').length, 0);
+  assert.equal(panel.find('[data-harbor-slot="midday"]').length, 0);
 
   // Index order: today's brief, then the in-harbor panel, then the latest-edition fold, with the archive after the reading guides.
   const indexOrder = $index('main').find('[data-harbor-brief], [data-harbor-in-harbor], [data-harbor-feature], [data-harbor-latest], [data-harbor-key], [data-harbor-guide], [data-harbor-archive-panel]')
