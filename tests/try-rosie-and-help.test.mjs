@@ -14,7 +14,7 @@ import { ROSIE_INSTALLER_HREF, SETUP_HELP_HREF, SETUP_HELP_SUBJECT } from '../sr
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const installerUrl =
-  'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d_ib-d2d9f10-protected.zip';
+  'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
 const pages = [
   { file: 'try-rosie/index.html', heading: 'Try Rosie on your computer', marker: '[data-try-rosie]' },
   { file: 'help/index.html', heading: 'Help with Rosie', marker: '[data-rosie-help]' },
