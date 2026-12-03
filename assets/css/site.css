@@ -3323,15 +3323,44 @@ html {
 @media (min-width: 52rem) {
   .hc-story {
     grid-template-columns: minmax(15rem, 20rem) 1fr;
+    align-items: stretch;
   }
 }
 
+/* The patch picture is never taller than the story text beside it.
+   Phone and tablet (text below): a fixed small width, which is shorter than the text.
+   Desktop: the picture box stretches to the height of the text column, keeps the
+   picture's shape (630 x 917), and never grows past its own size. */
 .hc-patch {
+  position: relative;
   margin: 0;
-  max-width: 20rem;
+  width: min(100%, 15rem);
+  aspect-ratio: 630 / 917;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #dcd7cb;
 }
 
-.hc-patch img,
+@media (min-width: 52rem) {
+  .hc-patch {
+    width: auto;
+    max-width: 100%;
+    max-height: 29.1rem;
+    align-self: stretch;
+    justify-self: start;
+  }
+}
+
+.hc-patch img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .hc-shirt img {
   display: block;
   width: 100%;
@@ -3411,6 +3440,75 @@ html {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ---------- Meet the crew panel (Harbor Crew page, 2026-12-03) ----------
+ * Open/close behaviour comes from the shared hover-panel class
+ * (assets/css/hover-panel.css + assets/js/hover-panel.js). Only this page's
+ * look lives here: the card around the panel, and the one-line names. */
+.hc-crew-panel {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-inline-start: 4px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+@media (min-width: 40rem) {
+  .hc-crew-panel {
+    padding: var(--space-5) var(--space-6);
+  }
+}
+
+.hc-crew-panel .hover-panel__heading h2 {
+  margin-top: 0;
+}
+
+.hc-crew-hint {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.hc-crew-hint__touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hc-crew-hint__pointer {
+    display: none;
+  }
+
+  .hc-crew-hint__touch {
+    display: inline;
+  }
+}
+
+.hc-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.hc-names li {
+  margin: 0;
+}
+
+.hc-names li:not(:last-child)::after {
+  content: '·';
+  margin-left: var(--space-2);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.hc-crew-panel .hover-panel__body > div > p:first-child {
+  margin-top: var(--space-5);
+}
+
 
 /* ---------- Easier reading (2026-12-03) ----------
  * Short, skimmable blocks: roomy line height, a comfortable line length, and
