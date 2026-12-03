@@ -140,18 +140,25 @@
     }
   ],
   "copyrightLine": "© 2026 LIME Signalworks LLC.",
-  "needsArtwork": [
+  "assetOverrides": [
     {
-      "file": "assets/img/lighthouse-poster.png",
-      "note": "Header poster still has 'LIME SIGNALWORKS LLC' drawn in the artwork."
+      "from": "brands/keelwise/assets/img/lighthouse-poster.png",
+      "to": "assets/img/lighthouse-poster.png",
+      "note": "Header poster and JSON-LD logo. Keelwise wordmark; LIME original stays in assets/img/."
     },
     {
-      "file": "assets/img/lighthouse-loop.mp4",
-      "note": "Header logo loop uses the same artwork; first frame shows 'LIME SIGNALWORKS LLC'."
+      "from": "brands/keelwise/assets/img/lighthouse-loop.mp4",
+      "to": [
+        "assets/img/lighthouse-loop.mp4",
+        "rosie-demo/static/lighthouse-loop.mp4",
+        "rosie-demo-schwab/static/lighthouse-loop.mp4"
+      ],
+      "note": "Header logo loop, plus the two sample-data demo copies of the same file."
     },
     {
-      "file": "assets/img/video/pBUAwrPCVLQ.jpg",
-      "note": "YouTube thumbnail for 'At the Helm' shows 'Lime Signalworks LLC' in the dashboard header."
+      "from": "brands/keelwise/assets/img/video/pBUAwrPCVLQ.jpg",
+      "to": "assets/img/video/pBUAwrPCVLQ.jpg",
+      "note": "At the Helm YouTube thumbnail. PAPER badge removed; footer says Practice mode."
     }
   ]
 }

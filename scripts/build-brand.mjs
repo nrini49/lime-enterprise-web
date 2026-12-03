@@ -10,6 +10,8 @@
  *   3. Applies brands/<brand>.json to every text file: ordered find/replace rules, plus the
  *      owned-by line in the footer, the copyright line (© 2026 LIME Signalworks LLC.),
  *      kept legal-entity sentences on privacy and terms, and HTML comments removed.
+ *   3a. Copies brand asset overrides (artwork that still has the other brand drawn in)
+ *      over the matching paths in the output only.
  *   4. Writes a sweep report (shots/sweep-report.txt) listing every remaining
  *      "LIME Signalworks" hit and any word that must never appear in public copy.
  * Nothing is uploaded. Same source, so the next limesignalworks.com content change shows up
@@ -71,48 +73,21 @@ for await (const file of walk(out)) {
 }
 console.log(`brand ${brandId}: rewrote ${changed} files in ${out}`);
 
-// 3a. Temporary header wordmark: the lighthouse poster and loop still have the old
-// company name drawn in. Until those are re-shot, the Keelwise header shows a
-// typographic mark instead of the video/poster, so the old name is not visible
-// on the page. JSON-LD logo and the poster file itself are left for new artwork.
-const WORDMARK =
-  '<span class="masthead__logo masthead__lighthouse masthead__wordmark" role="img" ' +
-  'aria-label="Keelwise Trading logo" data-header-logo="lighthouse">' +
-  '<span class="masthead__wordmark-k">K</span></span>';
-const VIDEO_RE = /<video\b[^>]*(?:masthead__lighthouse|data-header-logo="lighthouse")[^>]*>\s*<\/video>/g;
-const WORDMARK_CSS = `
-/* Temporary Keelwise typographic mark; remove once the lighthouse artwork is re-shot. */
-.masthead__wordmark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  background: #0f2a1c;
-  color: #e8f5ec;
-  border-color: color-mix(in oklab, #e8f5ec 22%, #0f2a1c);
+// 3a. Brand-specific asset overrides. The LIME originals stay in the repo;
+// only the exported Keelwise output is overwritten, including every copy of
+// a shared file (for example the lighthouse loop in the sample-data demos).
+if (brand.assetOverrides?.length) {
+  for (const item of brand.assetOverrides) {
+    const src = path.join(root, item.from);
+    const dests = Array.isArray(item.to) ? item.to : [item.to];
+    for (const dest of dests) {
+      const destPath = path.join(out, dest);
+      await mkdir(path.dirname(destPath), { recursive: true });
+      await cp(src, destPath);
+      console.log(`asset override: ${dest}`);
+    }
+  }
 }
-.masthead__wordmark-k {
-  font-family: var(--font-display, Georgia, "Times New Roman", serif);
-  font-weight: 700;
-  font-size: 2.4rem;
-  letter-spacing: 0;
-  line-height: 1;
-}
-@media (max-width: 61.99rem) {
-  .masthead__wordmark-k { font-size: 1.55rem; }
-}
-`;
-let wordmarkPages = 0;
-for await (const file of walk(out)) {
-  const rel = path.relative(out, file).split(path.sep).join('/');
-  if (!rel.endsWith('.html')) continue;
-  let html = await readFile(file, 'utf8');
-  const next = html.replace(VIDEO_RE, WORDMARK);
-  if (next !== html) { await writeFile(file, next); wordmarkPages++; }
-}
-const cssPath = path.join(out, 'assets/css/site.css');
-await writeFile(cssPath, (await readFile(cssPath, 'utf8')) + WORDMARK_CSS);
-console.log(`temporary wordmark: replaced lighthouse video on ${wordmarkPages} pages`);
 
 // 3b. Pictures with the old name drawn into them: re-shoot them from the branded pages.
 if (brand.images?.length) {

@@ -79,9 +79,23 @@ test('keelwise build: Harbor Now heading uses the full Keelwise Trading name', (
   assert.doesNotMatch(html, /Keelwise Market Situation Report/);
 });
 
-test('keelwise build: header uses a typographic mark instead of the old-name lighthouse artwork', () => {
+test('keelwise build: brand artwork overrides the lighthouse and At the Helm thumbnail', () => {
+  const paths = [
+    'assets/img/lighthouse-poster.png',
+    'assets/img/lighthouse-loop.mp4',
+    'assets/img/video/pBUAwrPCVLQ.jpg',
+    'rosie-demo/static/lighthouse-loop.mp4',
+    'rosie-demo-schwab/static/lighthouse-loop.mp4',
+  ];
+  for (const rel of paths) {
+    const built = readFileSync(path.join(out, rel));
+    const lime = readFileSync(path.join(process.cwd(), rel));
+    assert.ok(!built.equals(lime), `${rel} should not be the LIME original`);
+  }
+  const poster = readFileSync(path.join(out, 'assets/img/lighthouse-poster.png'));
+  const brandPoster = readFileSync(path.join(process.cwd(), 'brands/keelwise/assets/img/lighthouse-poster.png'));
+  assert.ok(poster.equals(brandPoster), 'poster matches the Keelwise override');
   const home = readFileSync(path.join(out, 'index.html'), 'utf8');
-  assert.match(home, /masthead__wordmark/);
-  assert.doesNotMatch(home, /lighthouse-loop\.mp4/);
-  assert.doesNotMatch(home, /<video[^>]*lighthouse-poster/);
+  assert.doesNotMatch(home, /masthead__wordmark/);
+  assert.match(home, /src="\/assets\/img\/lighthouse-loop\.mp4"/);
 });
