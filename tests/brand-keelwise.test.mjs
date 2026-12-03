@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, statSync, mkdtempSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, mkdtempSync, existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -140,3 +140,16 @@ test('keelwise build: Meet the KW alerts page uses Keelwise Trading™ and keeps
   assert.match(html, /src="\/assets\/video\/meet-the-kw-alerts\.mp4"/);
 });
 
+
+test('keelwise build: Meet Harbor Now video stays on the Harbor Now page', () => {
+  const html = readFileSync(path.join(out, 'harbor-now/index.html'), 'utf8');
+  assert.match(html, /data-meet-harbor-now/);
+  assert.match(html, /<h2 class="hn-h">Meet Harbor Now \(1:23\)<\/h2>/);
+  assert.match(html, /src="\/harbor-now\/meet-harbor-now\.mp4"/);
+  assert.match(html, /poster="\/harbor-now\/meet-harbor-now-poster\.png"/);
+  assert.match(html, /A short look at Harbor Now, the Keelwise Trading daily market report\./);
+  assert.match(html, /contentUrl":"https:\/\/www\.keelwisetrading\.com\/harbor-now\/meet-harbor-now\.mp4"/);
+  assert.doesNotMatch(html, /LIME Signalworks daily market report/);
+  assert.ok(existsSync(path.join(out, 'harbor-now/meet-harbor-now.mp4')));
+  assert.ok(existsSync(path.join(out, 'harbor-now/meet-harbor-now-poster.png')));
+});
