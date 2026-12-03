@@ -137,15 +137,15 @@ test('indicators: checkout buttons use the configurable URLs, and there is no ch
   for (const btn of [lightMonthly, lightYearly, heavyMonthly, heavyYearly]) {
     assert.equal(btn.attr('target') || null, null);
   }
-  assert.equal(norm(lightMonthly.text()), 'Pay $69 a month');
-  assert.equal(norm(lightYearly.text()), 'Pay $559 for a year');
-  assert.equal(norm(heavyMonthly.text()), 'Pay $99 a month');
-  assert.equal(norm(heavyYearly.text()), 'Pay $799 for a year');
+  assert.equal(norm(lightMonthly.text()), 'Ask for your access · $69 a month');
+  assert.equal(norm(lightYearly.text()), 'Ask for your access · $559 for a year');
+  assert.equal(norm(heavyMonthly.text()), 'Ask for your access · $99 a month');
+  assert.equal(norm(heavyYearly.text()), 'Ask for your access · $799 for a year');
 });
 
 test('indicators: plan picker copy, terms link, and no on-site checkout form', () => {
-  assert.equal(norm($('[data-checkout="light-monthly"]').text()), 'Pay $69 a month');
-  assert.equal(norm($('[data-checkout="light-yearly"]').text()), 'Pay $559 for a year');
+  assert.equal(norm($('[data-checkout="light-monthly"]').text()), 'Ask for your access · $69 a month');
+  assert.equal(norm($('[data-checkout="light-yearly"]').text()), 'Ask for your access · $559 for a year');
   const terms = $('#plans .plan-terms a[href="/terms/#indicators"]');
   assert.equal(terms.length, 1);
   assert.equal(norm(terms.text()), 'terms and the 7-day refund');
@@ -188,6 +188,7 @@ test('indicators: live scripts link to their TradingView listings', () => {
     ['https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/', 'View KW Notify™ on TradingView'],
     ['https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/', 'View KW Color Weather™ on TradingView'],
     ['https://www.tradingview.com/script/duN9Rvjz-KW-ScalpAlert/', 'View KW ScalpAlert+™ on TradingView'],
+    ['https://www.tradingview.com/script/8Zql7JOk-KW-Swing/', 'View KW Swing+™ on TradingView'],
   ];
   assert.equal($('a[href*="tradingview.com/script/"]').length, listings.length);
   for (const [url, label] of listings) {
@@ -209,10 +210,9 @@ test('indicators: live scripts link to their TradingView listings', () => {
     'KW ScalpAlert+™',
     'KW Swing+™',
   ]);
-  const withUrl = new Set(['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™ + KW Rubber Band™', 'KW Notify™', 'KW ScalpAlert+™']);
+  const withUrl = new Set(['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™ + KW Rubber Band™', 'KW Notify™', 'KW ScalpAlert+™', 'KW Swing+™']);
   for (const card of cards) {
-    if (withUrl.has(card.name)) assert.equal(card.scripts, 1, card.name + ' needs its script URL');
-    else assert.equal(card.scripts, 0, card.name + ' has no public listing URL yet');
+    assert.equal(card.scripts, 1, card.name + ' needs its script URL');
   }
   assert.equal(cards.some((c) => c.name === 'Harbor Now'), false);
 });
