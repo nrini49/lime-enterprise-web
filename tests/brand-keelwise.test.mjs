@@ -5,9 +5,9 @@ import { readFileSync, readdirSync, statSync, mkdtempSync, existsSync } from 'no
 import os from 'node:os';
 import path from 'node:path';
 
-const OWNED = 'Keelwise Trading is owned by LIME Signalworks LLC.';
+const OWNED = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
 const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
-const PROTECT = ['harborcrew@limesignalworks.com', 'You’re in the right place. keelwisetrading.com and limesignalworks.com carry the same pages.'];
+const PROTECT = ['harborcrew@limesignalworks.com'];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -20,7 +20,7 @@ function* walk(d) {
 }
 const textFiles = [...walk(out)].filter((f) => /\.(html|xml|txt|json|js|php|css)$|\.htaccess$/.test(f) && !f.includes(`${path.sep}shots${path.sep}`));
 
-test('keelwise build: every remaining LIME Signalworks mention is the owned-by line or a kept legal sentence', () => {
+test('keelwise build: every remaining LIME Signalworks mention is the subsidiary line or a kept legal sentence', () => {
   const legalOk = [
     'LIME Signalworks LLC makes Rosie, trading software that runs on your own Windows PC, and this website, keelwisetrading.com.',
     'These terms cover this website and Rosie, trading software from LIME Signalworks LLC that runs on your own Windows PC.',
@@ -34,7 +34,15 @@ test('keelwise build: every remaining LIME Signalworks mention is the owned-by l
   }
 });
 
-test('keelwise build: owned-by line is in the footer and on privacy and terms', () => {
+test('keelwise build: the twin-site same-pages sentence is gone', () => {
+  for (const f of textFiles) {
+    const html = readFileSync(f, 'utf8');
+    assert.doesNotMatch(html, /in the right place/i, `${f} still has the twin-site line`);
+    assert.doesNotMatch(html, /carry the same pages/i, `${f} still has the twin-site line`);
+  }
+});
+
+test('keelwise build: subsidiary line is in the footer and on privacy and terms', () => {
   for (const rel of ['index.html', 'harbor-now/index.html', 'indicators/index.html', 'privacy/index.html', 'terms/index.html']) {
     assert.ok(readFileSync(path.join(out, rel), 'utf8').includes(`<p class="foot__twin">${OWNED}</p>`), `${rel} footer`);
   }
@@ -121,7 +129,7 @@ test('keelwise build: What you\'ll need page uses Keelwise Trading and keeps the
   assert.match(html, /<p class="label rule-after">Keelwise Trading<\/p>/);
   assert.match(html, /canonical" href="https:\/\/www\.keelwisetrading\.com\/what-youll-need\//);
   assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 1);
-  assert.match(html, /<p class="foot__twin">Keelwise Trading is owned by LIME Signalworks LLC\.<\/p>/);
+  assert.match(html, /<p class="foot__twin">Keelwise Trading is a subsidiary of LIME Signalworks LLC\.<\/p>/);
   assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
   assert.match(html, /src="\/assets\/video\/what-youll-need\.mp4"/);
 });
@@ -135,9 +143,9 @@ test('keelwise build: Meet the KW alerts page uses Keelwise Trading™ and keeps
   assert.match(html, /harborcrew@limesignalworks\.com/);
   assert.match(html, /href="#contact">Write to us/);
   // 2026-12-03 (thin copy, pass 2): the page body no longer repeats the "right place" line; the footer keeps the owner line below.
-  assert.match(html, /<p class="foot__twin">Keelwise Trading is owned by LIME Signalworks LLC\.<\/p>/);
+  assert.match(html, /<p class="foot__twin">Keelwise Trading is a subsidiary of LIME Signalworks LLC\.<\/p>/);
   const body = html.replace(/<footer[\s\S]*?<\/footer>/, '');
-  assert.doesNotMatch(body, /Keelwise Trading is owned by LIME Signalworks LLC/);
+  assert.doesNotMatch(body, /Keelwise Trading is a subsidiary of LIME Signalworks LLC/);
   assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
   assert.match(html, /src="\/assets\/video\/meet-the-kw-alerts\.mp4"/);
 });
