@@ -59,6 +59,26 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
   }
 });
 
+test('site: How Rosie Works jump list has five hooks, numbered in order, and no Indicators item', () => {
+  const $how = load('how-rosie-works/index.html');
+  const hooks = $how('[data-hooks] .hook').map((_, el) => ({
+    n: norm($how(el).find('.hook__n').text()),
+    title: norm($how(el).find('.hook__title').text()),
+    href: $how(el).attr('href'),
+  })).get();
+  assert.deepEqual(
+    hooks,
+    [
+      { n: '01 · Three steps', title: 'You set the rules. I propose. You supervise.', href: '#how-it-works' },
+      { n: '02 · Protection', title: 'A protective stop on every buy', href: '#protection' },
+      { n: '03 · Risk limits', title: 'Risk per trade follows the season', href: '#limits' },
+      { n: '04 · Always yours', title: 'STOP ALL and FLATTEN ALL', href: '#protection' },
+      { n: '05 · Try me first', title: 'Your first month is $1', href: '/#evaluation' },
+    ],
+  );
+  assert.equal($how('[data-hooks] a[href*="indicators"]').length, 0);
+});
+
 test('site: Home is the short page; How Rosie Works ends with Partners', () => {
   const words = (file) => norm(load(file)('main').text()).split(' ').length;
   const home = words('index.html');
