@@ -107,7 +107,7 @@ test('keelwise build: brand artwork overrides the lighthouse and At the Helm thu
 test('keelwise build: crew page keeps harborcrew@limesignalworks.com', () => {
   const html = readFileSync(path.join(out, 'crew/index.html'), 'utf8');
   assert.match(html, /Meet the crew behind Keelwise Trading/);
-  assert.match(html, /AI assistants he leads/);
+  assert.match(html, /Keelwise Trading is Noal and a crew of AI assistants who work with him every day/);
   assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 1);
   assert.match(html, /Write to <a href="mailto:harborcrew@limesignalworks\.com">harborcrew@limesignalworks\.com<\/a>/);
   assert.doesNotMatch(html, /contact@limesignalworks\.com/);

@@ -53,7 +53,7 @@ test('crew: built, indexable, in the menu and the footer', () => {
 test('crew: the approved intros, with the two agreed edits', () => {
   const text = visible();
   assert.match(text, /Meet the crew behind LIME Signalworks/);
-  assert.match(text, /a crew of AI assistants he leads and works with every day/);
+  assert.match(text, /LIME Signalworks is Noal and a crew of AI assistants who work with him every day/);
   assert.doesNotMatch(text, /he trained/);
   assert.match(text, /Rosie is the lighthouse at the center/);
   assert.match(text, /You’re at the helm, and the crew keeps her light burning/);

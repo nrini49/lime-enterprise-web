@@ -88,7 +88,7 @@ export function renderCrewPage() {
             <p class="label rule-after">LIME Signalworks · Crew</p>
             <h1 id="page-title">Meet the Crew</h1>
             <p>Meet the crew behind LIME Signalworks.</p>
-            <p>LIME Signalworks is led by Noal, with a crew of AI assistants he leads and works with every day. Each one has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject.</p>
+            <p>LIME Signalworks is Noal and a crew of AI assistants who work with him every day. Each one has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject.</p>
             <p>Rosie is the lighthouse at the center. You’re at the helm, and the crew keeps her light burning.</p>
           </div>
 
