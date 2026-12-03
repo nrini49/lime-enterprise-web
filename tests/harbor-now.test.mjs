@@ -565,7 +565,7 @@ test('voice: every Harbor page says whose "I" it is, with a "From Rosie" tag', (
     assert.equal(norm(tag.text()), 'From Rosie');
   }
   assert.ok(
-    norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()).startsWith('Our after-the-close read of the market'),
+    norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()) === 'Our read of the market three times a day: before the open, at midday, and after the close.',
   );
 });
 
@@ -657,7 +657,7 @@ test('harbor: framing has no first-person "my" and no ticker symbols', () => {
   ].join(' '));
   assert.doesNotMatch(frame, /\bmy\b/i);
   assert.doesNotMatch(frame, /\b(SPY|QQQ|DIA|IWM|VIX)\b/);
-  assert.match(norm($('.hn-head > p:not(.label)').first().text()), /the swell/);
+  assert.equal(norm($('.hn-head > p:not(.label)').first().text()), 'Our read of the market three times a day: before the open, at midday, and after the close.');
   assert.match(norm($('[data-harbor-guide] .hn-fold__inner').text() || $('[data-harbor-guide]').text()), /Harbor Now is the after-the-close read of the market/);
 });
 
@@ -823,7 +823,7 @@ test('harbor: the index has the Meet Harbor Now video under the intro, with cont
   assert.match(fallback.attr('rel') || '', /noopener/);
   // Under the intro, after the risk notice, before the daily report.
   const mainHtml = $('main').html();
-  const introAt = mainHtml.indexOf('Our after-the-close read of the market');
+  const introAt = mainHtml.indexOf('Our read of the market three times a day: before the open, at midday, and after the close.');
   const noticeAt = mainHtml.indexOf('data-harbor-notice');
   const videoAt = mainHtml.indexOf('data-meet-harbor-now');
   const reportAt = mainHtml.indexOf('data-harbor-latest');
@@ -840,7 +840,7 @@ test('harbor: the index has the Meet Harbor Now video under the intro, with cont
   const obj = (ld['@graph'] || []).find((n) => n['@type'] === 'VideoObject' && n.name === 'Meet Harbor Now');
   assert.ok(obj, 'index JSON-LD includes the Meet Harbor Now VideoObject');
   assert.equal(obj.contentUrl, 'https://www.limesignalworks.com' + MEET_HARBOR_NOW_VIDEO_SRC);
-  assert.equal(obj.thumbnailUrl, 'https://www.limesignalworks.com/assets/img/video/meet-harbor-now-poster.png');
+  assert.equal(obj.thumbnailUrl, 'https://www.limesignalworks.com' + MEET_HARBOR_NOW_POSTER_SRC);
   assert.equal(obj.duration, MEET_HARBOR_NOW_DURATION);
 });
 
