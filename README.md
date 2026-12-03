@@ -24,6 +24,22 @@ GoDaddy `public_html`. Neither command uploads anything.
 This repository is **not** Site 1 (`lime-web-public`, `limesignalworks.com`). Nothing here deploys
 to, reads from, or links into Site 1; the sister-site link buttons were removed.
 
+## Keelwise Trading mirror (2026-12-02)
+
+keelwisetrading.com is built from this same source, so the two sites stay in sync.
+
+- `npm run build:keelwise` (= `node scripts/build-brand.mjs keelwise [outDir]`, default
+  `/workspace/keelwise-preview`) builds the site in a temporary copy, exports the normal static file set,
+  then applies `brands/keelwise.json` to every text file: ordered find/replace rules (name, domain,
+  email, indicator names), the footer line "Keelwise Trading is owned by LIME Signalworks LLC.", the same
+  line plus the kept legal-entity sentences on `/privacy/` and `/terms/`, and HTML comments removed.
+  The committed limesignalworks.com output is never touched.
+- It re-shoots `assets/img/rosie-schwab-dashboard-preview.png` from the branded demo page, because the
+  original has the old company name drawn into the picture.
+- It writes `shots/sweep-report.txt` in the output folder: every remaining "LIME Signalworks" line and any
+  word that must never be in public copy. `tests/brand-keelwise.test.mjs` runs the same checks.
+- Nothing is uploaded. To add another brand, add `brands/<id>.json`.
+
 ## Blog comments (2026-11-24)
 
 Posts shown in full on `/blog/` take reader comments. A commenter types a name and a comment

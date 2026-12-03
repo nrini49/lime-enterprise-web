@@ -1,0 +1,138 @@
+{
+  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings between PROTECT markers are kept as written (the exact owned-by line and the legal-entity spots on the privacy and terms pages).",
+  "id": "keelwise",
+  "name": "Keelwise Trading",
+  "domain": "keelwisetrading.com",
+  "ownedLine": "Keelwise Trading is owned by LIME Signalworks LLC.",
+  "legalPages": [
+    "privacy/index.html",
+    "terms/index.html"
+  ],
+  "legalKeep": [
+    "LIME Signalworks LLC makes Rosie",
+    "trading software from LIME Signalworks LLC that runs on your own Windows PC"
+  ],
+  "rules": [
+    [
+      "<p class=\"foot__twin\">[^<]*</p>",
+      "<p class=\"foot__twin\">{{OWNED}}</p>"
+    ],
+    [
+      "<!--[\\s\\S]*?-->",
+      ""
+    ],
+    [
+      "Rosie \\(Keelwise\\)",
+      "Rosie"
+    ],
+    [
+      "limesignalworks\\\\\\.com",
+      "keelwisetrading\\.com"
+    ],
+    [
+      "https?://business\\.limesignalworks\\.com",
+      "https://www.keelwisetrading.com"
+    ],
+    [
+      "contact@limesignalworks\\.com",
+      "contact@keelwisetrading.com"
+    ],
+    [
+      "limesignalworks\\.com",
+      "keelwisetrading.com"
+    ],
+    [
+      "LimeSignalworks",
+      "Keelwise"
+    ],
+    [
+      "lime-enterprise-web",
+      "keelwise-web"
+    ],
+    [
+      "© 2026 LIME Signalworks LLC\\.",
+      "© 2026 Keelwise Trading."
+    ],
+    [
+      "LIME Signalworks LLC · LIME Enterprise",
+      "Keelwise Trading"
+    ],
+    [
+      "<span class=\"brand__unit\"[^>]*>LIME Enterprise</span>",
+      ""
+    ],
+    [
+      "LIME&nbsp;<b>Signalworks</b> LLC",
+      "Keelwise <b>Trading</b>"
+    ],
+    [
+      "LIME&nbsp;<b>Signalworks</b>",
+      "Keelwise <b>Trading</b>"
+    ],
+    [
+      "LIME Signal Market Situation Report",
+      "Keelwise Market Situation Report"
+    ],
+    [
+      "LIME Signalworks LLC",
+      "Keelwise Trading"
+    ],
+    [
+      "LIME Signalworks",
+      "Keelwise Trading"
+    ],
+    [
+      "LIME Signal ?[Ww]orks",
+      "Keelwise Trading"
+    ],
+    [
+      "Lime Signal ?[Ww]orks",
+      "Keelwise Trading"
+    ],
+    [
+      "LIME Enterprise",
+      "Keelwise Trading"
+    ],
+    [
+      "LIME Indicators",
+      "Keelwise Indicators"
+    ],
+    [
+      "New LIME contact",
+      "New Keelwise contact"
+    ],
+    [
+      "LIME indicators",
+      "Keelwise indicators"
+    ],
+    [
+      "LIME indicator",
+      "Keelwise indicator"
+    ],
+    [
+      "LIME gift",
+      "Keelwise gift"
+    ],
+    [
+      "LIME Sniper",
+      "KW Sniper™"
+    ],
+    [
+      "LIME Blog Publisher",
+      "Keelwise Blog Publisher"
+    ]
+  ],
+  "legalInsertBefore": [
+    "<p>LIME Signalworks LLC makes Rosie",
+    "<p>These terms cover this website"
+  ],
+  "images": [
+    {
+      "file": "assets/img/rosie-schwab-dashboard-preview.png",
+      "page": "rosie-demo-schwab/index.html",
+      "width": 1200,
+      "height": 750,
+      "note": "Hero picture: re-shot from the branded Schwab demo page, because the original has the old company name in the picture."
+    }
+  ]
+}
