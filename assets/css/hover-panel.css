@@ -1,0 +1,63 @@
+/* hover-panel
+ * -----------
+ * Reusable collapsed-until-hover panel for text-heavy blocks.
+ *
+ * Markup:
+ *   <div class="hover-panel">
+ *     <div class="hover-panel__heading">Title</div>
+ *     <div class="hover-panel__body">…</div>
+ *   </div>
+ *
+ * Include this stylesheet and /assets/js/hover-panel.js on the page.
+ *
+ * Behaviour:
+ *   - The heading stays visible. The body is hidden only after JavaScript
+ *     adds the class "hover-panel-js" to <html>. Without JavaScript the body
+ *     stays visible, so content is never hidden permanently.
+ *   - Fine pointer (mouse): the body expands while the pointer is over the
+ *     panel and collapses when it leaves. There is no caret or arrow.
+ *   - Keyboard: the heading is made focusable by the script. Focus on the
+ *     heading (or anything inside the panel) opens it. Closed bodies are
+ *     marked inert by the script so hidden links are skipped in the tab order.
+ *   - Touch (no hover): a tap on the heading toggles the panel. A panel with
+ *     the class "is-open" stays open (used for hash targets and touch).
+ */
+
+.hover-panel__heading {
+  cursor: pointer;
+}
+
+.hover-panel__heading:focus {
+  outline: 2px solid var(--color-accent, currentColor);
+  outline-offset: 3px;
+}
+
+/* Collapse only when JS has opted in. Bodies stay in the document so a
+   no-JS visitor can still read them. */
+html.hover-panel-js .hover-panel > .hover-panel__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+html.hover-panel-js .hover-panel > .hover-panel__body > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+html.hover-panel-js .hover-panel.is-open > .hover-panel__body {
+  grid-template-rows: 1fr;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.hover-panel-js .hover-panel:hover > .hover-panel__body,
+  html.hover-panel-js .hover-panel:focus-within > .hover-panel__body {
+    grid-template-rows: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.hover-panel-js .hover-panel > .hover-panel__body {
+    transition: none;
+  }
+}
