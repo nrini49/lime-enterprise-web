@@ -817,6 +817,53 @@ test('harbor: the motto sits under the Harbor Now title in eyebrow style', async
   assert.equal(norm(motto.text()), HARBOR_MOTTO);
 });
 
+test('harbor: the index has the Meet Harbor Now video under the intro, with controls and no autoplay', async () => {
+  const {
+    MEET_HARBOR_NOW_VIDEO_SRC,
+    MEET_HARBOR_NOW_POSTER_SRC,
+    MEET_HARBOR_NOW_REPO_VIDEO,
+    MEET_HARBOR_NOW_REPO_POSTER,
+    MEET_HARBOR_NOW_CAPTION,
+    MEET_HARBOR_NOW_DURATION,
+  } = await import('../src/harbor.mjs');
+  const $ = load('harbor-now/index.html');
+  const figure = $('[data-meet-harbor-now]');
+  assert.equal(figure.length, 1, 'one Meet Harbor Now player on the index');
+  assert.equal(norm(figure.find('h2').text()), MEET_HARBOR_NOW_CAPTION);
+  const video = figure.find('video');
+  assert.equal(video.length, 1);
+  assert.equal(video.attr('src'), MEET_HARBOR_NOW_VIDEO_SRC);
+  assert.equal(video.attr('poster'), MEET_HARBOR_NOW_POSTER_SRC);
+  assert.ok(video.attr('controls') !== undefined, 'player has controls');
+  assert.equal(video.attr('autoplay'), undefined);
+  assert.equal(video.attr('muted'), undefined);
+  assert.equal(video.attr('loop'), undefined);
+  const fallback = figure.find('a[href="' + MEET_HARBOR_NOW_VIDEO_SRC + '"]');
+  assert.equal(fallback.attr('target'), '_blank');
+  assert.match(fallback.attr('rel') || '', /noopener/);
+  // Under the intro, after the risk notice, before the daily report.
+  const mainHtml = $('main').html();
+  const introAt = mainHtml.indexOf('Our after-the-close read of the market');
+  const noticeAt = mainHtml.indexOf('data-harbor-notice');
+  const videoAt = mainHtml.indexOf('data-meet-harbor-now');
+  const reportAt = mainHtml.indexOf('data-harbor-latest');
+  assert.ok(introAt >= 0 && noticeAt > introAt && videoAt > noticeAt && reportAt > videoAt, 'video sits under the intro and before the latest edition');
+  assert.ok(existsSync(path.join(root, MEET_HARBOR_NOW_REPO_VIDEO)));
+  assert.ok(existsSync(path.join(root, MEET_HARBOR_NOW_REPO_POSTER)));
+  assert.ok(existsSync(path.join(root, 'harbor-now/meet-harbor-now.mp4')));
+  assert.ok(existsSync(path.join(root, 'harbor-now/meet-harbor-now-poster.png')));
+  // Dated edition pages do not repeat the player.
+  for (const d of dates) {
+    assert.equal(load(`harbor-now/${d}/index.html`)('[data-meet-harbor-now]').length, 0, `${d}: video only on the index`);
+  }
+  const ld = JSON.parse($('script[type="application/ld+json"]').text());
+  const obj = (ld['@graph'] || []).find((n) => n['@type'] === 'VideoObject' && n.name === 'Meet Harbor Now');
+  assert.ok(obj, 'index JSON-LD includes the Meet Harbor Now VideoObject');
+  assert.equal(obj.contentUrl, 'https://www.limesignalworks.com' + MEET_HARBOR_NOW_VIDEO_SRC);
+  assert.equal(obj.thumbnailUrl, 'https://www.limesignalworks.com/assets/img/video/meet-harbor-now-poster.png');
+  assert.equal(obj.duration, MEET_HARBOR_NOW_DURATION);
+});
+
 test('harbor: Where money goes when the market falls is on the index, word for word, with no inverse or volatility funds', async () => {
   const { FEATURE_TITLE, FEATURE_CHARTS, featurePublicText } = await import('../src/harbor-feature.mjs');
   const $ = load('harbor-now/index.html');

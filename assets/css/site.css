@@ -1596,7 +1596,7 @@ html {
   padding-block: var(--space-8) var(--space-16);
 }
 
-/* Self-hosted setup video on /what-youll-need/. */
+/* Self-hosted page videos (What you'll need, Meet the KW alerts, Meet Harbor Now). */
 .page-video {
   margin: var(--space-6) 0 var(--space-8);
   max-width: 46rem;
