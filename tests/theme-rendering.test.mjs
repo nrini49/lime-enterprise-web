@@ -67,6 +67,15 @@ const DARK_PAGES = [
       ['#demo', 'demo section'],
       ['#protection', 'protection section'],
       ['#partners', 'Partners section'],
+      ['.foot', 'footer'],
+    ],
+  },
+  {
+    path: 'indicators/',
+    label: 'Indicators',
+    surfaces: [
+      ...COMMON_SURFACES,
+      ['.page-head', 'page heading'],
       ['#indicators', 'indicators section'],
       ['.foot', 'footer'],
     ],
@@ -831,8 +840,12 @@ test('rendered: the page is complete and usable with JavaScript disabled', async
     }
     assert.equal(await page.locator('button').count(), 0, 'no inert control without JS on Home');
     await page.goto(ORIGIN + 'how-rosie-works/', { waitUntil: 'load' });
-    for (const selector of ['a.cta', '[data-demo-disclosure]', '[data-demo-ask]', '#what-we-do', '#partners', '#indicators', '[data-contact]']) {
+    for (const selector of ['a.cta', '[data-demo-disclosure]', '[data-demo-ask]', '#what-we-do', '#partners', '[data-contact]']) {
       assert.ok(await page.locator(selector).isVisible(), `how-rosie-works: ${selector} must render without JS`);
+    }
+    await page.goto(ORIGIN + 'indicators/', { waitUntil: 'load' });
+    for (const selector of ['#indicators', '#bundle', '#plans', '[data-contact]']) {
+      assert.ok(await page.locator(selector).isVisible(), `indicators: ${selector} must render without JS`);
     }
     // No control may be shown that cannot act: the toggle is script-created, so with
     // script disabled the page presents no buttons at all.
