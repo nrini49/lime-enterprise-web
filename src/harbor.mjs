@@ -1225,7 +1225,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h1 class="hn-h1">Harbor Now</h1>
             <p class="label hn-motto">${esc(HARBOR_MOTTO)}</p>
-            <p>Our after-the-close read of the market: the pulse of the general market, its sentiment, the swell, and the weather of the day.</p>
+            <p>Our read of the market three times a day: before the open, at midday, and after the close.</p>
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
@@ -1279,7 +1279,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
           '@type': 'VideoObject',
           name: 'Meet Harbor Now',
           description: 'A short look at Harbor Now, the LIME Signalworks daily market report.',
-          thumbnailUrl: `${SITE_ORIGIN}/assets/img/video/meet-harbor-now-poster.png`,
+          thumbnailUrl: `${SITE_ORIGIN}${MEET_HARBOR_NOW_POSTER_SRC}`,
           contentUrl: `${SITE_ORIGIN}${MEET_HARBOR_NOW_VIDEO_SRC}`,
           duration: MEET_HARBOR_NOW_DURATION,
         },
