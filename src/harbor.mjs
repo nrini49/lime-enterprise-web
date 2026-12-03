@@ -340,8 +340,7 @@ const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 export const HARBOR_GUIDE = {
   heading: 'How to use Harbor Now well',
   intro:
-    'Harbor Now is the after-the-close read of the market. It describes conditions. ' +
-    'It is a lighthouse, not a steering wheel. These six habits make it read best.',
+    'It describes conditions. It is a lighthouse, not a steering wheel. These six habits make it read best.',
   habits: [
     ['The date comes first.',
       'Every edition is stamped with the close it describes. Last Tuesday\'s report is history, not ' +
@@ -353,13 +352,12 @@ export const HARBOR_GUIDE = {
       'The broad market, big tech, the industrials, and small boats, side by side, show whether a move was broad or narrow. One green fund among ' +
       'four red ones is a narrow day, and the report says so plainly.'],
     ['Volatility is the room temperature.',
-      'The swell rising or easing shows how nervous the market felt. It colors the day; it predicts nothing.'],
+      'The swell rising or easing shows how nervous the market felt. It colors the day.'],
     ['A week tells a story.',
       'One edition is a snapshot. Five in a row, from the archive, show whether calm is settling in ' +
       'or jitters are building.'],
-    ['Context for the rules, never a signal.',
-      "Harbor Now sits beside the written rules and the operator's Workstation as background. It is " +
-      'never a signal to trade. The decisions belong to the person who owns the account.'],
+    ['Context for the rules.',
+      "Harbor Now sits beside the written rules and the operator's Workstation as background."],
   ],
   close:
     'Read that way, Harbor Now is good company: a clear, honest, dated picture of the day, and ' +
@@ -529,13 +527,15 @@ function renderGuide(canonical, g = HARBOR_GUIDE) {
               <li><strong>${esc(title)}</strong> ${esc(body)}${graphic}</li>`;
     })
     .join('');
+  const first = `${g.intro.split('.').filter(Boolean)[0]}.`;
+  const rest = g.intro.slice(first.length).trim();
   return foldPanel({
     className: 'hn-guide',
     id: 'how-to-use',
     attrs: ' data-harbor-guide',
     summary: `<h2 class="hn-h">${esc(g.heading)}</h2>`,
-    teaser: esc(g.intro.split('.')[0] + '.'),
-    body: `<p>${esc(g.intro)}</p>
+    teaser: esc(first),
+    body: `${rest ? `<p>${esc(rest)}</p>` : ''}
             <ol class="hn-guide__list">${items}
             </ol>
             <p class="hn-guide__close">${esc(g.close)}</p>${guideVideo(canonical)}`,

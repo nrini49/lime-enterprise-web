@@ -597,10 +597,16 @@ test('harbor guide: the index carries the reading guide, six habits, no advice, 
   assert.equal(guide.find('ol > li').length, HARBOR_GUIDE.habits.length);
   assert.ok(HARBOR_GUIDE.habits.length >= 5 && HARBOR_GUIDE.habits.length <= 6);
   assert.deepEqual(adviceHits(guideText()), []);
-  assert.match(guideText(), /never a signal to trade/);
+  assert.match(guideText(), /sits beside the written rules/);
+  assert.doesNotMatch(guideText(), /never a signal to trade/);
   const home = JSON.parse(readFileSync(path.join(root, 'data', 'homepage.json'), 'utf8'));
   const how = home.canonical.videos.harborHowTo;
   assert.equal(guide.find('a[data-video="harbor-how-to"]').length, how.url ? 1 : 0, 'video link only with a real URL');
+  const teaser = norm(guide.find('.hn-fold__teaser').text());
+  const body = norm(guide.find('.hn-fold__inner').text());
+  assert.equal(teaser, 'It describes conditions.');
+  assert.match(body, /^It is a lighthouse, not a steering wheel/);
+  assert.doesNotMatch(body, /It describes conditions/);
   for (const d of dates) {
     assert.equal(load(`harbor-now/${d}/index.html`)('[data-harbor-guide]').length, 0, `${d}: guide only on the index`);
   }
@@ -658,7 +664,8 @@ test('harbor: framing has no first-person "my" and no ticker symbols', () => {
   assert.doesNotMatch(frame, /\bmy\b/i);
   assert.doesNotMatch(frame, /\b(SPY|QQQ|DIA|IWM|VIX)\b/);
   assert.equal(norm($('.hn-head > p:not(.label)').first().text()), 'Our read of the market three times a day: before the open, at midday, and after the close.');
-  assert.match(norm($('[data-harbor-guide] .hn-fold__inner').text() || $('[data-harbor-guide]').text()), /Harbor Now is the after-the-close read of the market/);
+  assert.match(norm($('[data-harbor-guide] .hn-fold__inner').text() || $('[data-harbor-guide]').text()), /Harbor Now sits beside the written rules/);
+  assert.doesNotMatch(norm($('[data-harbor-guide]').text()), /Harbor Now is the after-the-close read of the market/);
 });
 
 /* ---------- Harbor page graphics (2026-12-01) ---------- */
