@@ -115,6 +115,7 @@ test('footer: Help and Download Rosie sit beside the legal links, on every menu 
         ['Help', '/help/', null],
         ['Download Rosie', '/try-rosie/', null],
         ['Crew', '/crew/', null],
+        ['Harbor Crew', '/harbor-crew/', null],
       ],
       `${file} footer support links`,
     );

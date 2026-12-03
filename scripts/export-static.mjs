@@ -28,6 +28,7 @@ const SHIP = [
   'crew',
   'what-youll-need',
   'meet-the-kw-alerts',
+  'harbor-crew',
   'guides',
   'harbor-now',
   'blog',
