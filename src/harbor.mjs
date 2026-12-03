@@ -12,6 +12,8 @@
  *   harbor-now/<date>/index.html   one page per edition (close, plus midday, wrap-up, News-to-Sectors brief, and in-harbor editions when present)
  *   harbor-now/graphics/           weather, range meter and week-strip images (copied from assets/img/harbor/)
  *   harbor-now/harbor-graphics.css copied from assets/css/harbor-graphics.css
+ *   harbor-now/meet-harbor-now.mp4 Meet Harbor Now video (copied from assets/video/)
+ *   harbor-now/meet-harbor-now-poster.png  title poster (copied from assets/img/video/)
  *   harbor-now/today-in-the-harbor/ finished Overnight / Midday / Today notes, copied from data/today-in-the-harbor/
  */
 import { siteNav, brandLink, blogStrip, legalNav } from './site.mjs';
@@ -28,7 +30,7 @@ import { readFile, writeFile, readdir, mkdir, rm, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as harborCalendar from './harbor-calendar.mjs';
-import { seoHead, pageGraph } from './seo.mjs';
+import { seoHead, pageGraph, SITE_ORIGIN } from './seo.mjs';
 
 export const HARBOR_NOTICE =
   'General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.';
@@ -471,6 +473,38 @@ async function copyHarborGraphics(outDir) {
     path.join(REPO_ROOT, 'assets', 'css', 'harbor-graphics.css'),
     path.join(outDir, 'harbor-graphics.css'),
   );
+}
+
+/** Source of truth in the repo; copied into harbor-now/ so the existing FTPS job can take it live. */
+export const MEET_HARBOR_NOW_VIDEO_SRC = '/harbor-now/meet-harbor-now.mp4';
+export const MEET_HARBOR_NOW_POSTER_SRC = '/harbor-now/meet-harbor-now-poster.png';
+export const MEET_HARBOR_NOW_REPO_VIDEO = 'assets/video/meet-harbor-now.mp4';
+export const MEET_HARBOR_NOW_REPO_POSTER = 'assets/img/video/meet-harbor-now-poster.png';
+export const MEET_HARBOR_NOW_CAPTION = 'Meet Harbor Now (1:23)';
+export const MEET_HARBOR_NOW_DURATION = 'PT1M23S';
+
+function renderMeetHarborNowVideo() {
+  return `
+          <figure class="page-video" data-meet-harbor-now>
+            <h2 class="hn-h">${MEET_HARBOR_NOW_CAPTION}</h2>
+            <video
+              class="page-video__player"
+              src="${MEET_HARBOR_NOW_VIDEO_SRC}"
+              poster="${MEET_HARBOR_NOW_POSTER_SRC}"
+              width="1920"
+              height="1080"
+              controls
+              playsinline
+              preload="metadata"
+            >
+              <p><a href="${MEET_HARBOR_NOW_VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download Meet Harbor Now</a> (1:23).</p>
+            </video>
+          </figure>`;
+}
+
+async function copyMeetHarborNowVideo(outDir) {
+  await cp(path.join(REPO_ROOT, MEET_HARBOR_NOW_REPO_VIDEO), path.join(outDir, 'meet-harbor-now.mp4'));
+  await cp(path.join(REPO_ROOT, MEET_HARBOR_NOW_REPO_POSTER), path.join(outDir, 'meet-harbor-now-poster.png'));
 }
 
 /**
@@ -1002,7 +1036,7 @@ function renderSituationReport(ed) {
       </section>`;
 }
 
-function page({ title, description, canonicalPath, body, canonical, pages, current = false, after = '' }) {
+function page({ title, description, canonicalPath, body, canonical, pages, current = false, after = '', extras = [] } = {}) {
   const html = `<!doctype html>
 <html lang="en" data-theme="dark">
   <head>
@@ -1011,7 +1045,7 @@ function page({ title, description, canonicalPath, body, canonical, pages, curre
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="robots" content="index, follow" />
-${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact: canonical.contact, social: false }) })}
+${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact: canonical.contact, social: false, extras }) })}
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b1416" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f6b45'/%3E%3Cg stroke='%23f4f6f4' stroke-width='2.5' fill='none' stroke-linecap='square'%3E%3Cpath d='M6 21l7-7 5 5 8-8'/%3E%3Cpath d='M6 26h20'/%3E%3C/g%3E%3C/svg%3E" />
@@ -1138,6 +1172,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   await writeFile(path.join(out, 'fold.js'), buildFoldScript(), 'utf8');
   await copyHarborGraphics(out);
   await copyHarborFeatureCharts(out);
+  await copyMeetHarborNowVideo(out);
   const inHarborByDate = await loadInHarbor(root);
   await copyInHarborFiles(root, out);
   const inHarborDate = latestInHarborDate(inHarborByDate);
@@ -1171,6 +1206,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
+          ${renderMeetHarborNowVideo()}
           ${Object.keys(briefByDate)
             .filter((d) => d > latest.date)
             .sort()
@@ -1216,6 +1252,16 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
       canonical,
       pages,
       current: true,
+      extras: [
+        {
+          '@type': 'VideoObject',
+          name: 'Meet Harbor Now',
+          description: 'A short look at Harbor Now, the LIME Signalworks daily market report.',
+          thumbnailUrl: `${SITE_ORIGIN}/assets/img/video/meet-harbor-now-poster.png`,
+          contentUrl: `${SITE_ORIGIN}${MEET_HARBOR_NOW_VIDEO_SRC}`,
+          duration: MEET_HARBOR_NOW_DURATION,
+        },
+      ],
       // 2026-11-22: the homepage's market-report explainer moved here, and the
       // "Latest from the blog" strip closes the page.
       after: renderSituationReport(latest) + '\n' + blogStrip(blogPosts),
