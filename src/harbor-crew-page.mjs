@@ -1,6 +1,6 @@
 /**
  * Public page at /harbor-crew/: the story of the Harbor Crew shoulder patch,
- * the crew (first names and roles only), and the shirts that are coming soon.
+ * the crew (first names and roles only), and the shirts.
  * Symbolism comes only from what the patch art shows, plus the crew's own notes
  * (Rosie is the lighthouse; LIME Signalworks is named for signals).
  * No checkout or pay button: shirts are by note to harborcrew@ (size, color, optional name tag).
@@ -12,7 +12,7 @@ export const PAGE_PATH = '/harbor-crew/';
 export const PAGE_H1 = 'The Harbor Crew';
 export const PAGE_TITLE = 'The Harbor Crew — LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  'The story of the Harbor Crew patch, and the crew who rally around it. Harbor Crew shirts with the patch are coming soon.';
+  'The story of the Harbor Crew patch, and the crew who rally around it. Harbor Crew shirts with the patch are about $25.';
 export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
 export const PATCH_IMG = '/assets/img/harbor-crew/harbor-crew-patch.jpg';
 export const SIZES = ['Small', 'Medium', 'Large', 'XL', '2XL', '3XL'];
@@ -38,8 +38,6 @@ export const CREW = [
 
 const esc = (s) =>
   String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-
-const MAILTO = `mailto:${HARBOR_CREW_EMAIL}?subject=${encodeURIComponent('Harbor Crew shirt')}`;
 
 export function renderHarborCrewPage() {
   return `
@@ -87,7 +85,7 @@ export function renderHarborCrewPage() {
 
           <div class="hc-shirts" id="shirts" data-harbor-crew-shirts>
             <h2>Harbor Crew shirts</h2>
-            <p>Harbor Crew shirts with the patch are coming soon, about $25. Want one? Send a note to <a href="${esc(MAILTO)}">${HARBOR_CREW_EMAIL}</a> with your shirt size and color.</p>
+            <p>Harbor Crew shirts with the patch are about $25. Want one? Send a note to ${HARBOR_CREW_EMAIL} with your shirt size and color.</p>
             <div class="hc-shirts__grid" data-harbor-crew-gallery>
               ${SHIRTS.map(
                 (s) => `
@@ -101,7 +99,7 @@ export function renderHarborCrewPage() {
             <p><strong>Colors:</strong> ${SHIRTS.map((s) => s.label).join(', ')}.</p>
             <h3>Add a name tag</h3>
             <p>Optional: put your first name in your note for a small name tag.</p>
-            <p><a class="btn btn--ghost" href="${esc(MAILTO)}" data-harbor-crew-note>Send us a note</a></p>
+            <p class="btn-row"><a class="btn btn--ghost" href="#contact" data-harbor-crew-note>Write to us</a></p>
           </div>
         </div>
       </section>

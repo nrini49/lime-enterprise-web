@@ -196,8 +196,9 @@ export function renderIndicatorConfirmation(copy) {
           </div>
           <p class="btn-row">
             <a class="btn btn--primary" href="/indicators/">Back to the indicators</a>
-            <a class="btn btn--ghost" href="#contact">Write harborcrew@limesignalworks.com</a>
+            <a class="btn btn--ghost" href="#contact">Write to us</a>
           </p>
+          <p>harborcrew@limesignalworks.com</p>
         </div>
       </section>
 `;
@@ -221,8 +222,8 @@ export function renderIndicatorsOffer(offer) {
             <p class="label rule-after">What you get</p>
             <h2 id="bundle-title">What you get</h2>
             <p>${esc(offer.opening)}</p>
-${renderLinkedLine(offer.openingInvite, '', 'data-opening-invite')}
             ${renderBlocks(offer.bundleIntro)}
+${renderLinkedLine(offer.openingInvite, '', 'data-opening-invite')}
             <p data-kw-alerts-link>Watch <a href="/meet-the-kw-alerts/">Meet the KW alerts</a>.</p>
           </div>
           ${hasPacks ? '' : `<ul class="gallery gallery--offer">
@@ -282,8 +283,9 @@ ${renderLinkedLine(offer.rosiePointer, '', 'data-rosie-pointer')}
           </div>
           <p class="btn-row cta-final__row">
             <a class="btn btn--primary" href="#plans">Choose a plan</a>
-            <a class="btn btn--ghost" href="#contact">Write harborcrew@limesignalworks.com</a>
+            <a class="btn btn--ghost" href="#contact">Write to us</a>
           </p>
+          <p>harborcrew@limesignalworks.com</p>
           <p class="offer-risk" data-risk-note>${esc(offer.risk)}</p>
         </div>
       </section>

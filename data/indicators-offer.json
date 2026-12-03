@@ -1,16 +1,13 @@
 {
   "_comment": "Public copy for /indicators/, from section 3 of the offer package, corrected with Chocolate's TradingView fact-check (tv-listing-factcheck.md). showGift must stay false until gift checkout actually works; gift fields stay in this file and are not rendered while it is false.",
   "showGift": false,
-  "title": "LIME Indicators — LIME Signalworks",
+  "title": "LIME Indicators \u2014 LIME Signalworks",
   "description": "Harbor Light and Harbor Heavy for TradingView. Sold separately from Rosie.",
-  "eyebrow": "LIME Signalworks · Indicators",
+  "eyebrow": "LIME Signalworks \u00b7 Indicators",
   "heading": "The chart should feel alive.",
   "lede": "Harbor Light and Harbor Heavy are LIME Signalworks chart tools for TradingView. They are sold separately from Rosie.",
   "opening": "Choose Harbor Light or Harbor Heavy.",
   "openingInvite": {
-    "items": [
-      "See Rosie and let her take the helm."
-    ],
     "text": "See Rosie and let her take the helm.",
     "href": "/try-rosie/",
     "linkText": "See Rosie"
@@ -29,28 +26,28 @@
   ],
   "bundleIntro": [
     "The two packs:",
-    "- **Harbor Light:** KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™.",
-    "- **Harbor Heavy:** all six scripts — Harbor Light plus KW Notify™, KW ScalpAlert+™, and KW Swing+™."
+    "- **Harbor Light:** KW Color Weather\u2122, KW Sniper\u2122, and KW Exhaustion\u2122 + KW Rubber Band\u2122.",
+    "- **Harbor Heavy:** all six scripts \u2014 Harbor Light plus KW Notify\u2122, KW ScalpAlert+\u2122, and KW Swing+\u2122."
   ],
   "tools": [
     {
-      "name": "KW Sniper™",
+      "name": "KW Sniper\u2122",
       "text": "A shares tool that checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a first target, by written rules. Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart.",
       "href": "https://www.tradingview.com/script/x0W4VIOU-KW-Sniper/",
-      "linkLabel": "View KW Sniper™ on TradingView"
+      "linkLabel": "View KW Sniper\u2122 on TradingView"
     },
     {
-      "name": "KW Exhaustion™ + KW Rubber Band™",
-      "text": "One script with two readings. KW Exhaustion™ is an oscillator in its own pane. KW Rubber Band™ is a daily reading, and its marks appear on price. KW Rubber Band™ is active when a tide filter is on (default: the daily close of the main U.S. stock index is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.",
+      "name": "KW Exhaustion\u2122 + KW Rubber Band\u2122",
+      "text": "One script with two readings. KW Exhaustion\u2122 is an oscillator in its own pane. KW Rubber Band\u2122 is a daily reading, and its marks appear on price. KW Rubber Band\u2122 is active when a tide filter is on (default: the daily close of the main U.S. stock index is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.",
       "href": "https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/",
-      "linkLabel": "View KW Exhaustion™ + KW Rubber Band™ on TradingView"
+      "linkLabel": "View KW Exhaustion\u2122 + KW Rubber Band\u2122 on TradingView"
     },
     {
-      "name": "KW Notify™",
-      "text": "The alert companion to KW Exhaustion™. It packages the same KW Exhaustion™ reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
+      "name": "KW Notify\u2122",
+      "text": "The alert companion to KW Exhaustion\u2122. It packages the same KW Exhaustion\u2122 reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
       "href": "https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/",
-      "linkLabel": "View KW Notify™ on TradingView",
-      "useLine": "Set the KW Notify™ alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
+      "linkLabel": "View KW Notify\u2122 on TradingView",
+      "useLine": "Set the KW Notify\u2122 alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
     }
   ],
   "sourceNote": [
@@ -64,7 +61,7 @@
       "price": "$69",
       "period": "a month",
       "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Ask for your access · $69 a month",
+      "button": "Ask for your access \u00b7 $69 a month",
       "checkoutKey": "monthly"
     },
     {
@@ -72,8 +69,8 @@
       "label": "Yearly",
       "price": "$559",
       "period": "a year",
-      "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Ask for your access · $559 for a year",
+      "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month \u2014 you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+      "button": "Ask for your access \u00b7 $559 for a year",
       "checkoutKey": "yearly"
     }
   ],
@@ -102,8 +99,8 @@
   ],
   "accessStepsWithGift": [
     "Choose monthly or yearly, or give the year as a gift.",
-    "Send us a note and we'll set you up. For your own membership, include the TradingView username that should receive access. For a gift, include the recipient’s name and email, and a short note if you like.",
-    "We add a paid member’s username to the invite-only scripts, usually the same day, and send a welcome email so you are not left wondering. For a gift, we email the recipient how to claim it, and we add their username the same day they reply.",
+    "Send us a note and we'll set you up. For your own membership, include the TradingView username that should receive access. For a gift, include the recipient\u2019s name and email, and a short note if you like.",
+    "We add a paid member\u2019s username to the invite-only scripts, usually the same day, and send a welcome email so you are not left wondering. For a gift, we email the recipient how to claim it, and we add their username the same day they reply.",
     "In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts."
   ],
   "accessNote": [
@@ -114,7 +111,7 @@
   "rosieHeading": "When you are ready for Rosie",
   "rosieBody": [
     "If you start Rosie within 12 months:",
-    "- we apply up to three months of what you have already paid for the indicators (at most $207) toward Rosie’s $3,300",
+    "- we apply up to three months of what you have already paid for the indicators (at most $207) toward Rosie\u2019s $3,300",
     "- Rosie includes Harbor Light",
     "Rosie: first month $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report."
   ],
@@ -134,14 +131,14 @@
   ],
   "giftFaq": {
     "q": "Can I give it as a gift?",
-    "a": "Yes. You can buy the $559 year as a gift, at that same price, and include a short note. Send us a note with the recipient’s name and email. They don’t need a TradingView username yet. We’ll email them how to claim it, and their 12 months start the day they claim. Gifts can be claimed for six months from purchase. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts."
+    "a": "Yes. You can buy the $559 year as a gift, at that same price, and include a short note. Send us a note with the recipient\u2019s name and email. They don\u2019t need a TradingView username yet. We\u2019ll email them how to claim it, and their 12 months start the day they claim. Gifts can be claimed for six months from purchase. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts."
   },
   "termsLine": "See terms and the 7-day refund.",
   "termsHref": "/terms/#indicators",
   "termsLinkText": "terms and the 7-day refund",
   "confirmation": {
     "member": {
-      "heading": "You’re in. We’re adding your access today.",
+      "heading": "You\u2019re in. We\u2019re adding your access today.",
       "body": [
         "Thank you. Your payment is in.",
         "You now have membership access to the Harbor Light or Harbor Heavy scripts you chose.",
@@ -149,7 +146,7 @@
         "- We add your TradingView username by hand the same day, then email you.",
         "- In TradingView, open a chart, choose Indicators, and look under Invite-only Scripts.",
         "The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-        "- Monthly: cancel any time and keep access until the end of the period you’ve paid for.",
+        "- Monthly: cancel any time and keep access until the end of the period you\u2019ve paid for.",
         "- Yearly: your twelve months start the day we add your access.",
         "Questions? Reply to your welcome email or write us."
       ]
@@ -159,9 +156,9 @@
       "body": [
         "Thank you. Your payment for a year of Harbor Light is in.",
         "- We email the recipient how to claim it, with your note.",
-        "- They don’t need a TradingView username yet.",
+        "- They don\u2019t need a TradingView username yet.",
         "- Their 12 months start the day they claim. Gifts can be claimed for six months from purchase.",
-        "- Unclaimed after six months? We’ll email you once to offer a new recipient.",
+        "- Unclaimed after six months? We\u2019ll email you once to offer a new recipient.",
         "This gift is Harbor Light for one year. It does not include Rosie.",
         "The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
         "A receipt is on its way to your email."
@@ -189,34 +186,34 @@
       "intro": [],
       "tools": [
         {
-          "name": "KW Color Weather™",
+          "name": "KW Color Weather\u2122",
           "text": [
             "A regime panel for a stock or ETF chart.",
             "- It sits in its own pane, with a short table of the current weather reading."
           ],
           "href": "https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/",
-          "linkLabel": "View KW Color Weather™ on TradingView"
+          "linkLabel": "View KW Color Weather\u2122 on TradingView"
         },
         {
-          "name": "KW Sniper™",
+          "name": "KW Sniper\u2122",
           "text": [
             "A shares tool that, by written rules, checks the daily trend and the major indexes first, then marks:",
             "- 5-minute entries, a stop area and a first target",
             "- Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart."
           ],
           "href": "https://www.tradingview.com/script/x0W4VIOU-KW-Sniper/",
-          "linkLabel": "View KW Sniper™ on TradingView"
+          "linkLabel": "View KW Sniper\u2122 on TradingView"
         },
         {
-          "name": "KW Exhaustion™ + KW Rubber Band™",
+          "name": "KW Exhaustion\u2122 + KW Rubber Band\u2122",
           "text": [
             "One script, two readings:",
-            "- KW Exhaustion™ is an oscillator in its own pane.",
-            "- KW Rubber Band™ is a daily reading, with marks on price.",
-            "KW Rubber Band™ is active when a tide filter is on (default: the daily close of the main U.S. stock index below its 50-period simple moving average). Then it looks for a stretch, a trigger, a stop area and a target."
+            "- KW Exhaustion\u2122 is an oscillator in its own pane.",
+            "- KW Rubber Band\u2122 is a daily reading, with marks on price.",
+            "KW Rubber Band\u2122 is active when a tide filter is on (default: the daily close of the main U.S. stock index below its 50-period simple moving average). Then it looks for a stretch, a trigger, a stop area and a target."
           ],
           "href": "https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/",
-          "linkLabel": "View KW Exhaustion™ + KW Rubber Band™ on TradingView"
+          "linkLabel": "View KW Exhaustion\u2122 + KW Rubber Band\u2122 on TradingView"
         }
       ],
       "showHarborBenefit": true,
@@ -227,7 +224,7 @@
           "price": "$69",
           "period": "a month",
           "note": "Harbor Light, billed monthly.",
-          "button": "Ask for your access · $69 a month",
+          "button": "Ask for your access \u00b7 $69 a month",
           "checkoutKey": "light-monthly"
         },
         {
@@ -238,7 +235,7 @@
           "note": [
             "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
-          "button": "Ask for your access · $559 for a year",
+          "button": "Ask for your access \u00b7 $559 for a year",
           "checkoutKey": "light-yearly"
         }
       ],
@@ -252,31 +249,31 @@
       "intro": [],
       "tools": [
         {
-          "name": "KW Notify™",
+          "name": "KW Notify\u2122",
           "text": [
-            "The alert companion to KW Exhaustion™: BUY, EXIT and TRIM alert conditions you attach in TradingView. It does not draw marks on the chart."
+            "The alert companion to KW Exhaustion\u2122: BUY, EXIT and TRIM alert conditions you attach in TradingView. It does not draw marks on the chart."
           ],
           "href": "https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/",
-          "linkLabel": "View KW Notify™ on TradingView",
+          "linkLabel": "View KW Notify\u2122 on TradingView",
           "useLine": [
-            "Set the KW Notify™ alerts in TradingView. Step away. Come back when a BUY, EXIT or TRIM alert fires."
+            "Set the KW Notify\u2122 alerts in TradingView. Step away. Come back when a BUY, EXIT or TRIM alert fires."
           ]
         },
         {
-          "name": "KW ScalpAlert+™",
+          "name": "KW ScalpAlert+\u2122",
           "text": [
             "An overlay table for a stock or ETF chart: up to ten symbols, with a short-term bias for each."
           ],
           "href": "https://www.tradingview.com/script/duN9Rvjz-KW-ScalpAlert/",
-          "linkLabel": "View KW ScalpAlert+™ on TradingView"
+          "linkLabel": "View KW ScalpAlert+\u2122 on TradingView"
         },
         {
-          "name": "KW Swing+™",
+          "name": "KW Swing+\u2122",
           "text": [
             "An overlay that marks candidate swing setups, with a small status table of the conditions behind them."
           ],
           "href": "https://www.tradingview.com/script/8Zql7JOk-KW-Swing/",
-          "linkLabel": "View KW Swing+™ on TradingView"
+          "linkLabel": "View KW Swing+\u2122 on TradingView"
         }
       ],
       "showHarborBenefit": true,
@@ -287,7 +284,7 @@
           "price": "$99",
           "period": "a month",
           "note": "Harbor Heavy, all six scripts.",
-          "button": "Ask for your access · $99 a month",
+          "button": "Ask for your access \u00b7 $99 a month",
           "checkoutKey": "heavy-monthly"
         },
         {
@@ -298,7 +295,7 @@
           "note": [
             "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
-          "button": "Ask for your access · $799 for a year",
+          "button": "Ask for your access \u00b7 $799 for a year",
           "checkoutKey": "heavy-yearly"
         }
       ],
