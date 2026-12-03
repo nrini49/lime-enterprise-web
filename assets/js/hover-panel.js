@@ -6,6 +6,9 @@
  *   - Adds "hover-panel-js" to <html> so the CSS may collapse panel bodies.
  *     Without that class, bodies stay visible (the no-JS fallback).
  *   - Makes each heading keyboard-focusable.
+ *   - Marks a closed .hover-panel__body as inert so keyboard users cannot tab
+ *     into hidden links. inert is set and cleared only here, never in the
+ *     static HTML, so a no-JS visitor can still use everything inside.
  *   - On touch (no fine hover), a tap on the heading toggles "is-open".
  *   - Opens a panel when the URL hash points at it or at something inside it
  *     (for example #archive or #how-to-read).
@@ -24,11 +27,29 @@
     return panel.querySelector(':scope > .hover-panel__heading');
   }
 
+  function bodyOf(panel) {
+    return panel.querySelector(':scope > .hover-panel__body');
+  }
+
+  function isOpen(panel) {
+    if (panel.classList.contains('is-open')) return true;
+    if (!fineHover()) return false;
+    return panel.matches(':hover') || panel.matches(':focus-within');
+  }
+
+  function syncInert(panel) {
+    var body = bodyOf(panel);
+    if (!body) return;
+    if (isOpen(panel)) body.removeAttribute('inert');
+    else body.setAttribute('inert', '');
+  }
+
   function setExpanded(panel, open) {
     var heading = headingOf(panel);
     if (open) panel.classList.add('is-open');
     else panel.classList.remove('is-open');
     if (heading) heading.setAttribute('aria-expanded', open ? 'true' : 'false');
+    syncInert(panel);
   }
 
   function bind(panel) {
@@ -39,6 +60,7 @@
     if (!heading.hasAttribute('aria-expanded')) {
       heading.setAttribute('aria-expanded', panel.classList.contains('is-open') ? 'true' : 'false');
     }
+    syncInert(panel);
 
     heading.addEventListener('click', function (e) {
       if (e.target.closest('a')) return;
@@ -55,14 +77,17 @@
     if (fineHover()) {
       panel.addEventListener('mouseenter', function () {
         heading.setAttribute('aria-expanded', 'true');
+        syncInert(panel);
       });
       panel.addEventListener('mouseleave', function () {
         if (!panel.classList.contains('is-open') && !panel.contains(document.activeElement)) {
           heading.setAttribute('aria-expanded', 'false');
         }
+        syncInert(panel);
       });
       panel.addEventListener('focusin', function () {
         heading.setAttribute('aria-expanded', 'true');
+        syncInert(panel);
       });
       panel.addEventListener('focusout', function () {
         setTimeout(function () {
@@ -73,6 +98,7 @@
           ) {
             heading.setAttribute('aria-expanded', 'false');
           }
+          syncInert(panel);
         }, 0);
       });
     }

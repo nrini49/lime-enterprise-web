@@ -163,7 +163,8 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
 - Hover panels: text-heavy Harbor Now panels, and the first (pinned) post on the blog index,
   use the shared `hover-panel` class (`assets/css/hover-panel.css` and `assets/js/hover-panel.js`).
   The heading stays visible; the body opens on hover or keyboard focus and closes when the
-  pointer leaves. Touch toggles with a tap. Without JavaScript the body stays visible.
+  pointer leaves. Touch toggles with a tap. Closed bodies are marked inert so hidden links
+  are skipped in the tab order. Without JavaScript the body stays visible and usable.
 - `tests/harbor-now.test.mjs`, `tests/harbor-rendered.test.mjs` — Harbor Now build, notice,
   dropped-field, link and overflow checks
 
