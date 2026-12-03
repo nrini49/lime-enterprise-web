@@ -14,6 +14,29 @@
       ]
     },
     {
+      "id": "rosie-risk-modes",
+      "date": "2026-12-03",
+      "title": "Conservative, Normal, and Aggressive: Rosie’s risk modes, in plain words",
+      "author": "LIME Signalworks",
+      "summary": "Rosie’s Conservative, Normal, and Aggressive modes set how much she risks on a trade and when she stops for the day, using only the cash in your account.",
+      "url": "/blog/rosie-risk-modes/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Sooner or later, every person who invests faces the same quiet question: how much is enough to put at risk today? The answer should not depend on whether the morning felt bold or nervous.",
+        "Rosie uses named risk modes so that answer is written down. The three modes are Conservative, Normal, and Aggressive. In plain words, they set how much Rosie risks per trade, and when she stops for the day.",
+        "You can picture them as walking speeds. Conservative is a careful pace. Normal is a regular one. Aggressive is a quicker one. None of them is a promise that the walk will be smooth. They only change how large a step she is allowed to take, and how soon she is told to sit down for the rest of the day.",
+        "Two other limits sit beside the mode, and both are easy to remember.",
+        "One buy uses at most a share of the cash on hand, and that share depends on the mode. Conservative uses a smaller share. Aggressive uses a larger one. Rosie will not try to use money that is not sitting there as cash. She buys with cash only, never on margin. Margin, if the word is new, is borrowed money. Rosie does not borrow to make a buy larger than the cash in the account.",
+        "When two limits both apply to the same trade, the tightest limit wins. That means she takes the smaller, stricter cap, not the looser one. It is the opposite of talking yourself into “just a little more.”",
+        "There is also a setting called AUTO. AUTO follows the seasonal calendar, and it shifts to Conservative when markets get rough. If you would rather choose a mode yourself, you can. A hand-picked mode wins. In other words, your deliberate choice is the one Rosie follows, instead of the automatic calendar.",
+        "All of this lives in the written rules you can see. Rosie carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every position. You're always at the helm. The risk mode is one of the ways those rules stay specific, instead of vague.",
+        "A word of care, especially if you are new: Conservative is not a synonym for “safe,” and Aggressive is not a synonym for “better.” They are sizes and daily limits. A careful mode can still have a hard day. A quicker mode can feel uncomfortable on a quiet one. The point is that you know, in advance, which pace you asked her to keep.",
+        "You supervise. You can change the settings you are allowed to change. And because the limits are written, you can look back later and see whether she stayed inside them. That is a much calmer conversation than trying to remember how you felt at 10:15 in the morning.",
+        "The modes are explained, again in plain words, on [How Rosie Works](https://www.limesignalworks.com/how-rosie-works/). If you’d like to meet Rosie with your own account: $1 for the first month (then $183.33 × 18, or $3,300 paid in full). [Call or write to us](https://www.limesignalworks.com/#contact), or visit [limesignalworks.com](https://www.limesignalworks.com/)."
+      ]
+    },
+    {
       "id": "rosie-on-your-computer-your-account",
       "date": "2026-12-02",
       "title": "Rosie runs on your computer, in your own account",
