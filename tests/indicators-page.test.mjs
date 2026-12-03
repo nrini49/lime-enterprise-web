@@ -84,6 +84,14 @@ test('indicators: What you get says the indicators do not trade, and invites Ros
   assert.doesNotMatch(visible(), /they do not place trades/i);
 });
 
+test('indicators: What you get links to Meet the KW alerts', () => {
+  const link = $('[data-kw-alerts-link] a[href="/meet-the-kw-alerts/"]');
+  assert.equal(link.length, 1);
+  assert.equal(norm(link.text()), 'Meet the KW alerts');
+  assert.equal(link.attr('target') || null, null);
+  assert.match(norm($('[data-kw-alerts-link]').text()), /Watch Meet the KW alerts for a short look at each tool/);
+});
+
 test('indicators: exactly one soft risk statement, and no leftover canon breaks', () => {
   const text = visible();
   assert.equal($('[data-risk-note]').length, 1);

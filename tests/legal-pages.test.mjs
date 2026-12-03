@@ -113,6 +113,7 @@ function builtSitePages() {
     'help/index.html',
     'guides/opening-your-account/index.html',
     'what-youll-need/index.html',
+    'meet-the-kw-alerts/index.html',
     'buy-rosie/thank-you/index.html',
   ];
   for (const dir of ['harbor-now', 'blog']) {
@@ -149,6 +150,7 @@ test('legal: the footer has the Facebook Page link on every built page except Ha
     'help/index.html',
     'guides/opening-your-account/index.html',
     'what-youll-need/index.html',
+    'meet-the-kw-alerts/index.html',
     '404.html',
   ];
   for (const file of files) {
