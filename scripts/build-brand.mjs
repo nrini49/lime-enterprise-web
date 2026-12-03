@@ -71,6 +71,49 @@ for await (const file of walk(out)) {
 }
 console.log(`brand ${brandId}: rewrote ${changed} files in ${out}`);
 
+// 3a. Temporary header wordmark: the lighthouse poster and loop still have the old
+// company name drawn in. Until those are re-shot, the Keelwise header shows a
+// typographic mark instead of the video/poster, so the old name is not visible
+// on the page. JSON-LD logo and the poster file itself are left for new artwork.
+const WORDMARK =
+  '<span class="masthead__logo masthead__lighthouse masthead__wordmark" role="img" ' +
+  'aria-label="Keelwise Trading logo" data-header-logo="lighthouse">' +
+  '<span class="masthead__wordmark-k">K</span></span>';
+const VIDEO_RE = /<video\b[^>]*(?:masthead__lighthouse|data-header-logo="lighthouse")[^>]*>\s*<\/video>/g;
+const WORDMARK_CSS = `
+/* Temporary Keelwise typographic mark; remove once the lighthouse artwork is re-shot. */
+.masthead__wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #0f2a1c;
+  color: #e8f5ec;
+  border-color: color-mix(in oklab, #e8f5ec 22%, #0f2a1c);
+}
+.masthead__wordmark-k {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-weight: 700;
+  font-size: 2.4rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+@media (max-width: 61.99rem) {
+  .masthead__wordmark-k { font-size: 1.55rem; }
+}
+`;
+let wordmarkPages = 0;
+for await (const file of walk(out)) {
+  const rel = path.relative(out, file).split(path.sep).join('/');
+  if (!rel.endsWith('.html')) continue;
+  let html = await readFile(file, 'utf8');
+  const next = html.replace(VIDEO_RE, WORDMARK);
+  if (next !== html) { await writeFile(file, next); wordmarkPages++; }
+}
+const cssPath = path.join(out, 'assets/css/site.css');
+await writeFile(cssPath, (await readFile(cssPath, 'utf8')) + WORDMARK_CSS);
+console.log(`temporary wordmark: replaced lighthouse video on ${wordmarkPages} pages`);
+
 // 3b. Pictures with the old name drawn into them: re-shoot them from the branded pages.
 if (brand.images?.length) {
   const { chromium } = await import('playwright');

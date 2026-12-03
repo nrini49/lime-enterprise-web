@@ -72,3 +72,16 @@ test('keelwise build: installer zip name has no _ib', () => {
   }
   assert.ok(seen >= 3, `new installer filename should appear on try-rosie, help, and thank-you (saw ${seen})`);
 });
+
+test('keelwise build: Harbor Now heading uses the full Keelwise Trading name', () => {
+  const html = readFileSync(path.join(out, 'harbor-now/index.html'), 'utf8');
+  assert.match(html, /Keelwise Trading Market Situation Report/);
+  assert.doesNotMatch(html, /Keelwise Market Situation Report/);
+});
+
+test('keelwise build: header uses a typographic mark instead of the old-name lighthouse artwork', () => {
+  const home = readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.match(home, /masthead__wordmark/);
+  assert.doesNotMatch(home, /lighthouse-loop\.mp4/);
+  assert.doesNotMatch(home, /<video[^>]*lighthouse-poster/);
+});
