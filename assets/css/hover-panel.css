@@ -33,10 +33,16 @@
 }
 
 /* Collapse only when JS has opted in. Bodies stay in the document so a
-   no-JS visitor can still read them. */
+   no-JS visitor can still read them.
+   grid-auto-rows: 0 closes every implicit row, not just the first, so a
+   body with several direct children (news-to-sectors, wrap-up, and the like)
+   collapses fully. minmax(0, 0fr) on the first row stops a child's margins
+   from holding the row open. overflow: hidden clips any leftover. */
 html.hover-panel-js .hover-panel > .hover-panel__body {
   display: grid;
-  grid-template-rows: 0fr;
+  grid-template-rows: minmax(0, 0fr);
+  grid-auto-rows: 0;
+  overflow: hidden;
   transition: grid-template-rows 0.28s ease;
 }
 
@@ -46,13 +52,15 @@ html.hover-panel-js .hover-panel > .hover-panel__body > * {
 }
 
 html.hover-panel-js .hover-panel.is-open > .hover-panel__body {
-  grid-template-rows: 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  grid-auto-rows: auto;
 }
 
 @media (hover: hover) and (pointer: fine) {
   html.hover-panel-js .hover-panel:hover > .hover-panel__body,
   html.hover-panel-js .hover-panel:focus-within > .hover-panel__body {
-    grid-template-rows: 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    grid-auto-rows: auto;
   }
 }
 
