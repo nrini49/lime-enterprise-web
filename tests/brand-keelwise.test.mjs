@@ -132,7 +132,7 @@ test('keelwise build: Meet the KW alerts page uses Keelwise Trading™ and keeps
   assert.match(html, /<p class="label rule-after" data-kw-alerts-eyebrow>Keelwise Trading™<\/p>/);
   assert.match(html, /canonical" href="https:\/\/www\.keelwisetrading\.com\/meet-the-kw-alerts\//);
   assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 1);
-  assert.match(html, /You’re in the right place\. keelwisetrading\.com and limesignalworks\.com carry the same pages\./);
+  // 2026-12-03 (thin copy, pass 2): the page body no longer repeats the "right place" line; the footer keeps the owner line below.
   assert.match(html, /<p class="foot__twin">Keelwise Trading is owned by LIME Signalworks LLC\.<\/p>/);
   const body = html.replace(/<footer[\s\S]*?<\/footer>/, '');
   assert.doesNotMatch(body, /Keelwise Trading is owned by LIME Signalworks LLC/);
