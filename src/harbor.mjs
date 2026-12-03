@@ -236,8 +236,9 @@ function foldPanel({ className = '', attrs = '', summary, teaser = '', body, id 
           </details>`;
 }
 
-/** Plain-language names for the four funds and the swell, used in public framing and tables. */
+/** Plain-language names for the index funds (SPY, QQQ, IWM; DIA stays so editions published before 2026-12-03 still read) and the swell, used in public framing and tables. */
 export const TICKER_WORDS = [
+  [/\bSPY, QQQ and IWM\b/g, 'the broad market, big tech and small boats'],
   [/\bSPY, QQQ, DIA and IWM\b/g, 'the broad market, big tech, the industrials, and small boats'],
   [/\bSPY, QQQ and DIA\b/g, 'the broad market, big tech and the industrials'],
   [/\bQQQ, DIA and IWM\b/g, 'big tech, the industrials and small boats'],
@@ -290,7 +291,7 @@ export const HARBOR_KEY = {
     'thing, listed below, and each edition explains an image in brackets the first time it appears.',
   lightsHeading: 'The three lights the Harbor rules line up',
   lights: [
-    ['The tide.', 'The broad market, big tech, the industrials, and small boats. The tide is rising when all four close above rising trend lines.'],
+    ['The tide.', 'The broad market, big tech and small boats. The tide is rising when all three close above rising trend lines.'],
     ['The hot sector.', 'The sector fund strongest against the tide over recent sessions and today, and whether it is rising with the tide.'],
     ['The strongest names inside it.', "Names in that sector, from the operator's Watchlist I first, that are rising and stronger than the tide."],
   ],
@@ -373,9 +374,9 @@ export const HARBOR_GUIDE = {
     ['Mood before numbers.',
       'The headline and its one-line summary give the shape of the day in a single breath: broad ' +
       'green, broad red, mixed, calm or jumpy. Take in the weather of the day before any single figure.'],
-    ['Four funds, side by side.',
-      'The broad market, big tech, the industrials, and small boats, side by side, show whether a move was broad or narrow. One green fund among ' +
-      'four red ones is a narrow day, and the report says so plainly.'],
+    ['Three funds, side by side.',
+      'The broad market, big tech and small boats, side by side, show whether a move was broad or narrow. One green fund among ' +
+      'two red ones is a narrow day, and the report says so plainly.'],
     ['Volatility is the room temperature.',
       'The swell rising or easing shows how nervous the market felt. It colors the day.'],
     ['A week tells a story.',
@@ -402,12 +403,12 @@ export function checkGuide(g = HARBOR_GUIDE) {
 
 /* ---------- Harbor page graphics (2026-12-01) ----------
  * Three illustrative panels Noal approved for the Harbor Now page: weather
- * (calm / choppy / stormy), the four-fund range meter (midday and close),
+ * (calm / choppy / stormy), the three-fund range meter (midday and close),
  * and the five-day week strip. They are fixed pictures with an "Example"
  * mark already in the artwork, never live readings. Weather sits in the
  * "How to read" key, beside the weather glossary entry (every Harbor page).
  * The range meter and week strip sit in "How to use Harbor Now well", after
- * "Four funds, side by side" and "A week tells a story" (index only).
+ * "Three funds, side by side" and "A week tells a story" (index only).
  * Files live in assets/ and are copied into harbor-now/ at build time so the
  * Harbor FTPS upload (which can write only harbor-now/) can take them live.
  */
@@ -428,7 +429,7 @@ export const HARBOR_GRAPHICS = {
   },
   range: {
     id: 'range',
-    habit: 'Four funds, side by side.',
+    habit: 'Three funds, side by side.',
     glossaryId: null,
     anchor: 'range-meter',
     file: 'range-meter',

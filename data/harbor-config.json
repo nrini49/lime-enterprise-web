@@ -1,5 +1,5 @@
 {
-  "_about": "Harbor Now daily publisher settings (scripts/harbor-daily.mjs). Owner decision 2026-11-25: Harbor Now covers only the symbols on Rosie's own watchlists, no outside news. The four index funds are context only.",
+  "_about": "Harbor Now daily publisher settings (scripts/harbor-daily.mjs). Owner decision 2026-11-25: Harbor Now covers only the symbols on Rosie's own watchlists, no outside news. The three index funds (SPY, QQQ, IWM) are context only; DIA (the Dow fund) was dropped 2026-12-03.",
   "data_level": "words",
   "_data_level": "\"words\" (default): no market numbers on the page, only words (rose, slipped, most, a few). \"pct\": adds rounded percent changes (about 0.5%). Switch to \"pct\" only after the lawyer clears it. Prices are never published in either mode.",
   "provider": "auto",
@@ -14,11 +14,6 @@
       "symbol": "QQQ",
       "key": "qqq",
       "name": "Nasdaq 100 ETF"
-    },
-    {
-      "symbol": "DIA",
-      "key": "dia",
-      "name": "Dow 30 ETF"
     },
     {
       "symbol": "IWM",
@@ -120,5 +115,5 @@
     "SMH"
   ],
   "_sector_funds": "The eleven SPDR sector ETFs (Rosie's Lime Sniper SECTOR_ETFS) plus SMH for semiconductors. The hot sector is ranked the way Rosie's sector funnel ranks it: strength against SPY over recent sessions plus today's. Member lists: data/sector-members.json.",
-  "_convergence": "Three legs, from Rosie's own rules on daily closes: (1) the four index funds rising, (2) the hot sector rising with them, (3) the strongest rising names inside the hot sector, Watchlist I names first, then Rosie's sector member list. 'Rising' is the daily form of Lime Sniper's all-three-rising filter: close above its trend average and that average pointing up. Trend colours use Rosie's regime averages. The page describes these in plain words and never prints the periods or weights."
+  "_convergence": "Three legs, from Rosie's own rules on daily closes: (1) the three index funds rising, (2) the hot sector rising with them, (3) the strongest rising names inside the hot sector, Watchlist I names first, then Rosie's sector member list. 'Rising' is the daily form of Lime Sniper's all-three-rising filter: close above its trend average and that average pointing up. Trend colours use Rosie's regime averages. The page describes these in plain words and never prints the periods or weights."
 }

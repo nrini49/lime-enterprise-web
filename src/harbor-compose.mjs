@@ -6,7 +6,7 @@
  * What an edition is about (owner, 2026-11-25):
  *   Harbor Now is a tour guide to how Rosie's rules read the day. Its core is a
  *   three-way convergence:
- *     1. the tide: the four index funds rising together,
+ *     1. the tide: the three index funds rising together,
  *     2. the hot sector: the leading sector fund rising with them,
  *     3. the strongest names inside that hot sector (Watchlist I first, then
  *        Rosie's own sector member list).
@@ -182,7 +182,7 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
   const hotName = sectors?.sectors?.[hot.etf]?.name || hot.etf;
   const coolName = sectors?.sectors?.[cool.etf]?.name || cool.etf;
 
-  // ---- leg 1: the tide (four index funds rising together) ----
+  // ---- leg 1: the tide (three index funds rising together) ----
   const risingFunds = funds.filter((f) => f.a.rising);
   const tide = risingFunds.length === funds.length ? 'rising' : spy.rising && risingFunds.length >= 2 ? 'mixed' : risingFunds.length === 0 ? 'falling' : 'mixed';
   const leg1 = tide === 'rising' ? 'yes' : tide === 'mixed' && spy.rising ? 'partly' : 'no';
@@ -226,9 +226,9 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
     : `Line-up: ${nWord} of Rosie's three lights today (lining up: ${gl.line_up.inline})`;
   // Functions, so only the chosen bullet spends the first-use definitions.
   const tideBullet = {
-    rising: () => `${img('tide', 'Tide')}: rising, all four index funds above rising ${img('trend_line', 'trend lines')}`,
+    rising: () => `${img('tide', 'Tide')}: rising, all three index funds above rising ${img('trend_line', 'trend lines')}`,
     mixed: () => `${img('tide', 'Tide')}: mixed, only ${listWords(risingFunds.map((f) => f.symbol)) || 'none'} above rising ${img('trend_line', 'trend lines')}`,
-    falling: () => `${img('tide', 'Tide')}: going out, none of the four index funds above a rising ${img('trend_line', 'trend line')}`,
+    falling: () => `${img('tide', 'Tide')}: going out, none of the three index funds above a rising ${img('trend_line', 'trend line')}`,
   }[tide]();
   const sectorBullet = divergence
     ? `${img('hot_sector', 'Hot sector')}: ${hotName}, rising while the tide goes out, ${img('crosscurrent')}`
@@ -271,9 +271,9 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
   const ups = funds.filter((f) => dir(f.a.p) > 0).map((f) => f.symbol);
   const downs = funds.filter((f) => dir(f.a.p) < 0).map((f) => f.symbol);
   const breadth =
-    ups.length === 4 ? 'Gains were broad: all four index funds closed higher on the day'
-      : downs.length === 4 ? 'Declines were broad: all four index funds closed lower on the day'
-        : !ups.length && !downs.length ? 'A quiet day: all four index funds closed near flat'
+    ups.length === funds.length ? 'Gains were broad: all three index funds closed higher on the day'
+      : downs.length === funds.length ? 'Declines were broad: all three index funds closed lower on the day'
+        : !ups.length && !downs.length ? 'A quiet day: all three index funds closed near flat'
           : `A split day: ${listWords(ups) || 'none'} higher, ${listWords(downs) || 'none'} lower on the day`;
   let wind = '';
   if (Math.abs(spy.p) >= 1 && tide !== 'mixed') {
@@ -456,7 +456,7 @@ function fundRangeLine(funds, series, date, session, label) {
 }
 
 /**
- * Four-line midday section: tide, weather, lights with the hot sector, and the four funds' ranges.
+ * Four-line midday section: tide, weather, lights with the hot sector, and the three funds' ranges.
  * Words only: no prices, no periods, no "what to watch" line.
  */
 export function composeMidday({ date, series, session, config, sectors, glossary, source = '' }) {
@@ -465,9 +465,9 @@ export function composeMidday({ date, series, session, config, sectors, glossary
   const { funds, tide, risingFunds, hot, hotName, leg1, legsYes, divergence } = read;
 
   const tideLine = {
-    rising: () => `${img('tide', 'Tide')}: rising so far, all four index funds above rising ${img('trend_line', 'trend lines')}`,
+    rising: () => `${img('tide', 'Tide')}: rising so far, all three index funds above rising ${img('trend_line', 'trend lines')}`,
     mixed: () => `${img('tide', 'Tide')}: mixed so far, only ${listWords(risingFunds.map((f) => f.symbol)) || 'none'} above rising ${img('trend_line', 'trend lines')}`,
-    falling: () => `${img('tide', 'Tide')}: going out so far, none of the four index funds above a rising ${img('trend_line', 'trend line')}`,
+    falling: () => `${img('tide', 'Tide')}: going out so far, none of the three index funds above a rising ${img('trend_line', 'trend line')}`,
   }[tide]();
 
   const vixBar = barFor(series, date, session, '^VIX');
@@ -545,9 +545,9 @@ export function composeWrapup({ date, series, session, config, sectors, glossary
   const notRising = listWords(funds.filter((f) => !f.a.rising).map((f) => f.symbol));
   const tideDetail =
     tide === 'rising'
-      ? 'all four index funds finished above rising trend lines'
+      ? 'all three index funds finished above rising trend lines'
       : tide === 'falling'
-        ? 'none of the four index funds finished above a rising trend line'
+        ? 'none of the three index funds finished above a rising trend line'
         : `${rising} finished above rising trend lines, ${notRising} did not`;
   const tideNow = tide === 'falling' ? 'going out' : tide;
   let tideLine;

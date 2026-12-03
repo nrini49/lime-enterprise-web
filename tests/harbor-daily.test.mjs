@@ -383,7 +383,7 @@ function withSessionBars(series, date, { vixFromOpen = 0, seats = {} } = {}) {
   return out;
 }
 
-const sessionSeats = { SPY: 'top', QQQ: 'bottom', DIA: 'mid', IWM: 'top' };
+const sessionSeats = { SPY: 'top', QQQ: 'bottom', IWM: 'mid' };
 const makeMidday = (series, opts = {}) => {
   const dated = withSessionBars(series, DATE, { vixFromOpen: 2, seats: sessionSeats, ...opts });
   return { dated, raw: composeMidday({ date: DATE, series: dated, session: null, config, sectors, glossary, source: 'test' }) };
@@ -410,7 +410,7 @@ test('midday: four short lines, words only, no watch-ahead line, and the voice g
     assert.match(raw.tide, /^Tide \(index trend\): /);
     assert.match(raw.weather, /^The weather \(calm or stormy, per the swell\) /);
     assert.match(raw.lights, /^Line-up: .+, with /);
-    assert.match(raw.range, /^Morning range: SPY .+, QQQ .+, DIA .+, IWM /);
+    assert.match(raw.range, /^Morning range: SPY .+, QQQ .+, IWM /);
     assert.match(raw.range, /near the top|mid-range|near the bottom/);
   }
 });
@@ -420,8 +420,7 @@ test('midday: range seats and weather versus the open are described in words', (
   const { raw } = makeMidday(series, { vixFromOpen: 2, seats: sessionSeats });
   assert.match(raw.range, /SPY near the top/);
   assert.match(raw.range, /QQQ near the bottom/);
-  assert.match(raw.range, /DIA mid-range/);
-  assert.match(raw.range, /IWM near the top/);
+  assert.match(raw.range, /IWM mid-range/);
   assert.match(raw.weather, /turned choppy from the open/);
   const calm = makeMidday(series, { vixFromOpen: -2, seats: sessionSeats }).raw;
   assert.match(calm.weather, /turned calmer from the open/);
@@ -458,7 +457,7 @@ test('wrap-up: three lines, words only, compares with midday when present', () =
     publicWrapup(DATE, wrap);
     assert.match(wrap.tide, /at the close/);
     assert.match(wrap.weather_lights, /leading sector/);
-    assert.match(wrap.range, /^Full-day range: SPY .+, QQQ .+, DIA .+, IWM /);
+    assert.match(wrap.range, /^Full-day range: SPY .+, QQQ .+, IWM /);
     assert.equal(wrap._sources.compared_to_midday, true);
   }
 });
