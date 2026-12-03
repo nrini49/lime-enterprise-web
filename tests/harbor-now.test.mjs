@@ -616,6 +616,11 @@ test('harbor guide: the index carries the reading guide, six habits, no advice, 
   const home = JSON.parse(readFileSync(path.join(root, 'data', 'homepage.json'), 'utf8'));
   const how = home.canonical.videos.harborHowTo;
   assert.equal(guide.find('a[data-video="harbor-how-to"]').length, how.url ? 1 : 0, 'video link only with a real URL');
+  const teaser = norm(guide.find('.hn-fold__teaser').text());
+  const body = norm(guide.find('.hn-fold__inner').text());
+  assert.equal(teaser, 'It describes conditions.');
+  assert.match(body, /^It is a lighthouse, not a steering wheel/);
+  assert.doesNotMatch(body, /It describes conditions/);
   for (const d of dates) {
     assert.equal(load(`harbor-now/${d}/index.html`)('[data-harbor-guide]').length, 0, `${d}: guide only on the index`);
   }

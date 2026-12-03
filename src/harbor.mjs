@@ -363,7 +363,7 @@ const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 export const HARBOR_GUIDE = {
   heading: 'How to use Harbor Now well',
   intro:
-    'These six habits make it read best.',
+    'It describes conditions. It is a lighthouse, not a steering wheel. These six habits make it read best.',
   habits: [
     ['The date comes first.',
       'Every edition is stamped with the close it describes. Last Tuesday\'s report is history, not ' +
@@ -526,7 +526,7 @@ function renderGuide(canonical, g = HARBOR_GUIDE) {
     attrs: ' data-harbor-guide',
     summary: `<h2 class="hn-h">${esc(g.heading)}</h2>`,
     teaser: esc(first),
-    body: `${rest ? `<p>${esc(g.intro)}</p>` : ''}
+    body: `${rest ? `<p>${esc(rest)}</p>` : ''}
             <ol class="hn-guide__list">${items}
             </ol>
             <p class="hn-guide__close">${esc(g.close)}</p>${guideVideo(canonical)}`,
