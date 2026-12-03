@@ -9,11 +9,9 @@
   "opening": "Choose Harbor Light or Harbor Heavy.",
   "openingInvite": {
     "items": [
-      "The KW indicators alert you on TradingView.",
-      "Rosie, your own trading server, follows her rules and guardrails on your computer.",
       "See Rosie and let her take the helm."
     ],
-    "text": "The KW indicators alert you on TradingView. Rosie, your own trading server, follows her rules and guardrails on your computer. See Rosie and let her take the helm.",
+    "text": "See Rosie and let her take the helm.",
     "href": "/try-rosie/",
     "linkText": "See Rosie"
   },
@@ -56,8 +54,7 @@
     }
   ],
   "sourceNote": [
-    "- You never see the script source.",
-    "- Access is added to your TradingView username after you pay."
+    "- You never see the script source."
   ],
   "planLimits": "Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
   "plans": [
@@ -94,8 +91,8 @@
   "accessHeading": "How access works",
   "accessSteps": [
     "Choose monthly or yearly.",
-    "Send us a note with the TradingView username that should receive access. We'll set you up.",
-    "We add that username to the invite-only scripts, usually the same day, and send a welcome email.",
+    "Send us a note with your TradingView username.",
+    "We add it to the invite-only scripts, usually the same day, and send a welcome email.",
     [
       "In TradingView:",
       "- open a chart",
@@ -116,76 +113,22 @@
   ],
   "rosieHeading": "When you are ready for Rosie",
   "rosieBody": [
-    "- She trades by her own written rules.",
-    "- Every buy she makes comes with a protective stop at your broker.",
     "If you start Rosie within 12 months:",
-    "- we will apply up to three months of what you have already paid for the indicators toward Rosie’s $3,300",
-    "- and Rosie includes Harbor Light",
-    "Cancel the indicator plan any time."
+    "- we apply up to three months of what you have already paid for the indicators (at most $207) toward Rosie’s $3,300",
+    "- Rosie includes Harbor Light",
+    "Rosie: first month $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report."
   ],
   "close": [
-    "- If you want these chart tools on your own charts, choose a pack above.",
-    "- If you have a question first, write harborcrew@limesignalworks.com and we will answer it plainly."
+    "- Questions? Write harborcrew@limesignalworks.com."
   ],
   "closeWithGift": "If you want these chart tools on your own charts, choose a pack above, or give a year of Harbor Light as a gift. If you have a question first, write us and we will answer it plainly.",
   "risk": "These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care.",
   "faq": [
     {
-      "q": "What is in Harbor Light?",
-      "a": [
-        "- KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™",
-        "- plus the Harbor Now daily market note"
-      ]
-    },
-    {
-      "q": "What is in Harbor Heavy?",
-      "a": [
-        "- Everything in Harbor Light, plus KW Notify™, KW ScalpAlert+™, and KW Swing+™",
-        "- $99 a month or $799 a year",
-        "- plus the Harbor Now daily market note"
-      ]
-    },
-    {
-      "q": "Do I need Rosie?",
-      "a": "No. This membership is for the chart tools. Rosie is a separate product. She trades by her own written rules, with a protective stop at your broker on every buy she makes."
-    },
-    {
-      "q": "Do I need a paid TradingView plan?",
-      "a": [
-        "- Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-        "- You also need a TradingView account and our access on that account.",
-        "- Once access has been granted, open a chart, choose Indicators, and find the tools under Invite-only Scripts."
-      ]
-    },
-    {
-      "q": "How quickly do I get access?",
-      "a": [
-        "- We add your TradingView username the same day we receive payment.",
-        "- We email you when that is done."
-      ]
-    },
-    {
-      "q": "Can I cancel?",
-      "a": [
-        "- Yes. Cancel the monthly plan any time.",
-        "- You keep access until the end of the period you have already paid.",
-        "- The yearly plan covers one year from the day access is granted."
-      ]
-    },
-    {
-      "q": "What if I want Rosie later?",
-      "a": [
-        "- Rosie is a separate product.",
-        "- Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report.",
-        "- If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300.",
-        "- Rosie then includes Harbor Light."
-      ]
-    },
-    {
       "q": "Do these tools place trades?",
       "a": [
         "- No. The indicators mark and alert on your TradingView chart.",
-        "- Rosie, your own trading server, follows her rules and guardrails on your computer."
+        "- Rosie is a separate product, and you don't need her for the chart tools."
       ]
     }
   ],
@@ -226,7 +169,7 @@
     }
   },
   "harborBenefit": {
-    "text": "Includes the Harbor Now daily market note, a daily read on the market.",
+    "text": "Includes the Harbor Now daily market note.",
     "href": "/harbor-now/",
     "linkText": "Harbor Now daily market note"
   },
@@ -243,20 +186,13 @@
     {
       "id": "light",
       "name": "Harbor Light",
-      "intro": [
-        "Harbor Light is the starter set:",
-        "- KW Color Weather™ reads the conditions.",
-        "- KW Exhaustion™ + KW Rubber Band™ shows when a move is tiring.",
-        "- KW Sniper™ marks the entry.",
-        "One membership, three invite-only TradingView scripts."
-      ],
+      "intro": [],
       "tools": [
         {
           "name": "KW Color Weather™",
           "text": [
             "A regime panel for a stock or ETF chart.",
-            "- It sits in its own pane.",
-            "- It shows a short table of the current weather reading."
+            "- It sits in its own pane, with a short table of the current weather reading."
           ],
           "href": "https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/",
           "linkLabel": "View KW Color Weather™ on TradingView"
@@ -264,12 +200,9 @@
         {
           "name": "KW Sniper™",
           "text": [
-            "A shares tool that, by written rules:",
-            "- checks the daily trend and the major indexes first",
-            "- then marks 5-minute entries, a stop area and a first target",
-            "A little technical:",
-            "- Daily trend filters use the last completed daily bar.",
-            "- Entries trigger on the 5-minute chart."
+            "A shares tool that, by written rules, checks the daily trend and the major indexes first, then marks:",
+            "- 5-minute entries, a stop area and a first target",
+            "- Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart."
           ],
           "href": "https://www.tradingview.com/script/x0W4VIOU-KW-Sniper/",
           "linkLabel": "View KW Sniper™ on TradingView"
@@ -277,14 +210,10 @@
         {
           "name": "KW Exhaustion™ + KW Rubber Band™",
           "text": [
-            "One script with two readings:",
+            "One script, two readings:",
             "- KW Exhaustion™ is an oscillator in its own pane.",
-            "- KW Rubber Band™ is a daily reading, and its marks appear on price.",
-            "KW Rubber Band™ is active when a tide filter is on (default: the daily close of the main U.S. stock index is below its 50-period simple moving average). Then it looks for:",
-            "- a stretch",
-            "- a trigger",
-            "- a stop area",
-            "- a target"
+            "- KW Rubber Band™ is a daily reading, with marks on price.",
+            "KW Rubber Band™ is active when a tide filter is on (default: the daily close of the main U.S. stock index below its 50-period simple moving average). Then it looks for a stretch, a trigger, a stop area and a target."
           ],
           "href": "https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/",
           "linkLabel": "View KW Exhaustion™ + KW Rubber Band™ on TradingView"
@@ -307,51 +236,36 @@
           "price": "$559",
           "period": "a year",
           "note": [
-            "- The same Harbor Light for twelve months.",
-            "- That is 32% off versus paying month to month — you pay for eight months and get twelve.",
-            "- Your year starts the day we add your access."
+            "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
           "button": "Ask for your access · $559 for a year",
           "checkoutKey": "light-yearly"
         }
       ],
       "afterPlans": [
-        "- Cancel any time. You keep access until the end of the period you have already paid.",
-        "- If you later become a Rosie member, Harbor Light is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie."
+        "- Cancel any time. You keep access until the end of the period you have already paid."
       ]
     },
     {
       "id": "heavy",
       "name": "Harbor Heavy",
-      "intro": [
-        "Harbor Heavy is all six scripts, at one price:",
-        "- everything in Harbor Light",
-        "- plus KW Notify™, KW ScalpAlert+™, and KW Swing+™"
-      ],
+      "intro": [],
       "tools": [
         {
           "name": "KW Notify™",
           "text": [
-            "The alert companion to KW Exhaustion™. It packages the same KW Exhaustion™ reading as alert conditions you can attach in TradingView:",
-            "- BUY",
-            "- EXIT",
-            "- TRIM",
-            "It does not draw marks on the chart."
+            "The alert companion to KW Exhaustion™: BUY, EXIT and TRIM alert conditions you attach in TradingView. It does not draw marks on the chart."
           ],
           "href": "https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/",
           "linkLabel": "View KW Notify™ on TradingView",
           "useLine": [
-            "- Set the KW Notify™ alerts in TradingView.",
-            "- Step away from the screen.",
-            "- Come back when a BUY, EXIT or TRIM alert fires."
+            "Set the KW Notify™ alerts in TradingView. Step away. Come back when a BUY, EXIT or TRIM alert fires."
           ]
         },
         {
           "name": "KW ScalpAlert+™",
           "text": [
-            "An overlay table for a stock or ETF chart.",
-            "- It lists up to ten symbols.",
-            "- It shows a short-term bias for each one."
+            "An overlay table for a stock or ETF chart: up to ten symbols, with a short-term bias for each."
           ],
           "href": "https://www.tradingview.com/script/duN9Rvjz-KW-ScalpAlert/",
           "linkLabel": "View KW ScalpAlert+™ on TradingView"
@@ -359,9 +273,7 @@
         {
           "name": "KW Swing+™",
           "text": [
-            "An overlay for a stock or ETF chart.",
-            "- It marks candidate swing setups.",
-            "- It shows a small status table of the conditions behind them."
+            "An overlay that marks candidate swing setups, with a small status table of the conditions behind them."
           ],
           "href": "https://www.tradingview.com/script/8Zql7JOk-KW-Swing/",
           "linkLabel": "View KW Swing+™ on TradingView"
@@ -374,7 +286,7 @@
           "label": "Monthly",
           "price": "$99",
           "period": "a month",
-          "note": "Harbor Heavy, billed monthly: all six scripts.",
+          "note": "Harbor Heavy, all six scripts.",
           "button": "Ask for your access · $99 a month",
           "checkoutKey": "heavy-monthly"
         },
@@ -384,17 +296,13 @@
           "price": "$799",
           "period": "a year",
           "note": [
-            "- Harbor Heavy for twelve months.",
-            "- That is 32% off versus paying month to month — you pay for eight months and get twelve.",
-            "- Your year starts the day we add your access."
+            "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
           "button": "Ask for your access · $799 for a year",
           "checkoutKey": "heavy-yearly"
         }
       ],
-      "afterPlans": [
-        "- Cancel any time. You keep access until the end of the period you have already paid."
-      ]
+      "afterPlans": []
     }
   ]
 }

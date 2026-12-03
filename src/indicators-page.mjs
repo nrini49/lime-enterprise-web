@@ -223,7 +223,7 @@ export function renderIndicatorsOffer(offer) {
             <p>${esc(offer.opening)}</p>
 ${renderLinkedLine(offer.openingInvite, '', 'data-opening-invite')}
             ${renderBlocks(offer.bundleIntro)}
-            <p data-kw-alerts-link>Watch <a href="/meet-the-kw-alerts/">Meet the KW alerts</a> for a short look at each tool.</p>
+            <p data-kw-alerts-link>Watch <a href="/meet-the-kw-alerts/">Meet the KW alerts</a>.</p>
           </div>
           ${hasPacks ? '' : `<ul class="gallery gallery--offer">
             ${(offer.tools || [])
