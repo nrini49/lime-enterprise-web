@@ -3433,3 +3433,121 @@ html {
   margin-top: var(--space-10);
   max-width: 46rem;
 }
+
+/* Harbor Crew page: the patch story, the crew, and the shirts coming soon. */
+.harbor-crew h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0 0 var(--space-3);
+}
+
+.harbor-crew h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: var(--space-6) 0 var(--space-2);
+}
+
+.hc-story {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+  margin: var(--space-8) 0 var(--space-12);
+}
+
+@media (min-width: 52rem) {
+  .hc-story {
+    grid-template-columns: minmax(15rem, 20rem) 1fr;
+  }
+}
+
+.hc-patch {
+  margin: 0;
+  max-width: 20rem;
+}
+
+.hc-patch img,
+.hc-shirt img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-divider);
+}
+
+.hc-story__text {
+  max-width: 40rem;
+}
+
+.hc-symbols {
+  padding-left: var(--space-5);
+}
+
+.hc-symbols li + li {
+  margin-top: var(--space-2);
+}
+
+.hc-crew {
+  margin-bottom: var(--space-12);
+  max-width: 60rem;
+}
+
+.hc-crew__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  margin-top: var(--space-6);
+}
+
+.hc-card {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+}
+
+.hc-card h3 {
+  margin-top: 0;
+}
+
+.hc-card__role {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.hc-shirts {
+  max-width: 60rem;
+}
+
+.hc-shirts__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 40rem;
+  margin: var(--space-6) 0;
+}
+
+.hc-shirt {
+  margin: 0;
+}
+
+.hc-shirt figcaption {
+  margin-top: var(--space-2);
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 40rem) {
+  .hc-shirts__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
