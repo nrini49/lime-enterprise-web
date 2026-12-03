@@ -16,8 +16,9 @@ const data = readJson('data/homepage.json');
 const { canonical, sectionOrder, marketReport, pricing, startCards } = data;
 // 2026-11-22: the homepage is split into four pages (Home, How Rosie Works, Harbor Now,
 // Blog). The content checks below run over the whole site's wording at once: Home's
-// document, with the How Rosie Works sections and the Harbor Now market-report section
-// appended to its <main> in page order, so every section is checked exactly once and
+// document, with the How Rosie Works sections, the Indicators intro section, and the
+// Harbor Now market-report section appended to its <main> in page order, so every
+// section is checked exactly once and
 // the header, footer and contact block are still counted once. Per-page structure (menu,
 // headings, cross-page links) is checked in tests/site-pages.test.mjs.
 const readPage = (file) => readFileSync(path.join(root, file), 'utf8');
@@ -27,6 +28,10 @@ const $ = cheerio.load(readPage('index.html'));
   how('main > section').each((_, el) => {
     $('main').append(how.html(el));
   });
+  const indicatorsPage = cheerio.load(readPage('indicators/index.html'));
+  for (const s of sectionOrder.filter((x) => x.page === 'indicators')) {
+    $('main').append(indicatorsPage.html(indicatorsPage(`section#${s.id}`)));
+  }
   const harbor = cheerio.load(readPage('harbor-now/index.html'));
   for (const s of sectionOrder.filter((x) => x.page === 'harbor')) {
     $('main').append(harbor.html(harbor(`section#${s.id}`)));
@@ -292,7 +297,7 @@ test('data: the section order and the page each section sits on', () => {
       ['how-rosie-works', 'protection'],
       ['how-rosie-works', 'evidence'],
       ['how-rosie-works', 'partners'],
-      ['how-rosie-works', 'indicators'],
+      ['indicators', 'indicators'], // 2026-12-03: moved to the top of the Indicators page
       ['harbor', 'market-report'],
     ],
   );

@@ -36,6 +36,17 @@ test('indicators: the sales page is built and is in the shared menu', () => {
   assert.ok(nav.some((l) => l.text === 'Home' && l.href === '/'));
 });
 
+test('indicators: the moved How Rosie Works section sits at the top, above the existing offer', () => {
+  assert.equal($('main > .page-head').length, 1);
+  assert.ok($('main > .page-head').has('h1').length);
+  assert.equal($('main').children().eq(0).hasClass('page-head'), true, 'existing hero stays first');
+  assert.equal($('main').children().eq(1).attr('id'), 'indicators', 'moved section is next, at the top of the page body');
+  assert.equal($('main').children().eq(2).attr('id'), 'bundle', 'the rest of the offer is unchanged');
+  assert.equal(norm($('#indicators-title').text()), 'Three TradingView indicators');
+  // Self-link to this same page is gone.
+  assert.equal($('#indicators a[href="/indicators/"]').length, 0);
+});
+
 test('indicators: three published scripts, exact titles, and the plan-limits line', () => {
   const text = visible();
   for (const name of [
@@ -50,7 +61,9 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
   assert.match(text, /KW Rubber Band™ is a daily reading/);
   assert.match(text, /does not draw marks on the chart/);
-  assert.doesNotMatch(text, /\bREADY\b|\bAIM\b|\bFIRE\b/);
+  assert.doesNotMatch(text, /\bREADY\b|\bAIM\b/);
+  assert.match(text, /FIRE alerts watch weekly and monthly charts for FIRE Long and FIRE Short signals/);
+  assert.match(text, /264 FIRE alerts in all/);
   assert.equal(norm($('[data-plan-limits]').text()).includes(PLAN_LIMITS), true);
   assert.ok(text.includes(PLAN_LIMITS));
   assert.match(text, /\$69/);
@@ -229,7 +242,10 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
     assert.equal(norm($(el).text()), 'Harbor Now daily market note');
     assert.equal($(el).attr('target') || null, null);
   }
-  assert.doesNotMatch(text, /prophet|predict|forecast|guarantee/i);
+  // The moved section keeps its disclaimer ("they don't predict or decide for you").
+  // Other predict/forecast/guarantee/prophet claims stay banned.
+  assert.match(text, /they don['\u2019]t predict or decide for you/);
+  assert.doesNotMatch(text.replace(/they don['\u2019]t predict or decide for you/g, ''), /prophet|predict|forecast|guarantee/i);
   const pointer = $('[data-rosie-pointer]');
   assert.equal(pointer.length, 1);
   assert.match(norm(pointer.text()), /If you'd rather have Rosie follow her rules for you, on your computer, see Rosie/);
