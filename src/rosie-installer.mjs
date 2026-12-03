@@ -14,7 +14,7 @@ const esc = (s) =>
     .replaceAll('"', '&quot;');
 
 export const ROSIE_INSTALLER_HREF =
-  'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d_ib-d2d9f10-protected.zip';
+  'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
 
 export const SETUP_HELP_SUBJECT = 'Help me set up Rosie';
 
