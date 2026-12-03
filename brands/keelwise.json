@@ -1,9 +1,9 @@
 {
-  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings in protect, plus the owned-by line, the copyright line, and the legal-entity spots on the privacy and terms pages, are kept as written.",
+  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings in protect, plus the subsidiary line, the copyright line, and the legal-entity spots on the privacy and terms pages, are kept as written.",
   "id": "keelwise",
   "name": "Keelwise Trading",
   "domain": "keelwisetrading.com",
-  "ownedLine": "Keelwise Trading is owned by LIME Signalworks LLC.",
+  "ownedLine": "Keelwise Trading is a subsidiary of LIME Signalworks LLC.",
   "legalPages": [
     "privacy/index.html",
     "terms/index.html"

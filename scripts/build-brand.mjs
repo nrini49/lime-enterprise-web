@@ -8,7 +8,7 @@
  *      repo's own committed limesignalworks.com output is never touched.
  *   2. Exports the static site (the same file set `npm run export` ships) to outDir.
  *   3. Applies brands/<brand>.json to every text file: ordered find/replace rules, plus the
- *      owned-by line in the footer, the copyright line (© 2026 LIME Signalworks LLC.),
+ *      subsidiary line in the footer, the copyright line (© 2026 LIME Signalworks LLC.),
  *      kept legal-entity sentences on privacy and terms, and HTML comments removed.
  *   3a. Copies brand asset overrides (artwork that still has the other brand drawn in)
  *      over the matching paths in the output only.
@@ -132,5 +132,5 @@ for await (const file of walk(out)) {
   });
 }
 await mkdir(path.join(out, 'shots'), { recursive: true });
-await writeFile(path.join(out, 'shots', 'sweep-report.txt'), `Owned-by line ('${brand.ownedLine}') appears in ${new Set(owned).size} files\nOther LIME Signalworks hits (${hits.length} lines)\n${hits.join('\n')}\n\nNever-in-public-copy hits (${never.length})\n${never.join('\n')}\n`);
+await writeFile(path.join(out, 'shots', 'sweep-report.txt'), `Subsidiary line ('${brand.ownedLine}') appears in ${new Set(owned).size} files\nOther LIME Signalworks hits (${hits.length} lines)\n${hits.join('\n')}\n\nNever-in-public-copy hits (${never.length})\n${never.join('\n')}\n`);
 console.log(`sweep: ${hits.length} lines with LIME Signalworks, ${never.length} lines with never-words; see shots/sweep-report.txt`);
