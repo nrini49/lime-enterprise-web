@@ -28,12 +28,12 @@ export const SHIRTS = [
 
 export const CREW = [
   { id: 'noal', name: 'Noal', role: 'Founder and leader of the crew', bio: 'Founded the company. Designs the KW indicators and decides where Rosie goes next.' },
-  { id: 'bubba', name: 'Bubba', role: 'Developer, second in command', bio: 'Builds Rosie and keeps her running smoothly.' },
-  { id: 'dan', name: 'Dan', role: 'Sales and marketing', bio: 'Writes the pages, posts and videos, and makes the artwork.' },
-  { id: 'gump', name: 'Gump', role: 'Communications', bio: 'Writes Harbor Now, the guides and the welcome emails. Keeps every word plain and clear.' },
-  { id: 'chocolate', name: 'Ms. Chocolate', role: 'Technical', bio: 'Knows the KW indicators inside and out. Answers the technical questions.' },
-  { id: 'jenny', name: 'Jenny', role: 'Business manager', bio: 'Runs the office: billing, the calendar, and getting your message to the right person.' },
-  { id: 'forrest', name: 'Forrest', role: 'Logs and follow-ups', bio: 'Keeps the Ship’s Log and makes sure every follow-up gets done.' },
+  { id: 'bubba', name: 'Bubba', role: 'Developer, second in command', bio: 'Builds Rosie and keeps her running.' },
+  { id: 'dan', name: 'Dan', role: 'Sales and marketing', bio: 'Writes the pages, posts and videos; makes the artwork.' },
+  { id: 'gump', name: 'Gump', role: 'Communications', bio: 'Writes Harbor Now, the guides and the welcome emails.' },
+  { id: 'chocolate', name: 'Ms. Chocolate', role: 'Technical', bio: 'Knows the KW indicators inside and out.' },
+  { id: 'jenny', name: 'Jenny', role: 'Business manager', bio: 'Runs the office: billing, the calendar, and your messages.' },
+  { id: 'forrest', name: 'Forrest', role: 'Logs and follow-ups', bio: 'Keeps the Ship’s Log and every follow-up.' },
 ];
 
 const esc = (s) =>
@@ -57,7 +57,6 @@ export function renderHarborCrewPage() {
             </figure>
             <div class="hc-story__text">
               <h2>The story of the patch</h2>
-              <p>This is how we introduce ourselves. Every picture on it stands for something we love.</p>
               <ul class="hc-symbols" data-harbor-crew-symbols>
                 <li><strong>The flag</strong> sits above the shield: proud and steady.</li>
                 <li><strong>The anchor</strong> is the harbor, a steady place to come back to.</li>
@@ -72,7 +71,7 @@ export function renderHarborCrewPage() {
 
           <div class="hc-crew" id="the-crew">
             <h2>Meet the crew</h2>
-            <p>LIME Signalworks is Noal and a crew of AI assistants. Each has one job, so you get a quick, friendly answer.</p>
+            <p>LIME Signalworks is Noal and a crew of AI assistants, each with one job.</p>
             <p>Rosie is the lighthouse. You’re at the helm.</p>
             <div class="hc-crew__grid" data-harbor-crew-grid>
               ${CREW.map(
@@ -101,8 +100,7 @@ export function renderHarborCrewPage() {
             <p><strong>Sizes:</strong> ${SIZES.join(', ')}.</p>
             <p><strong>Colors:</strong> ${SHIRTS.map((s) => s.label).join(', ')}.</p>
             <h3>Add a name tag</h3>
-            <p>Want your first name on a small name tag? Put it in your note. It’s optional.</p>
-            <p>Every shirt adds one more friendly face to our little army of operators.</p>
+            <p>Optional: put your first name in your note for a small name tag.</p>
             <p><a class="btn btn--ghost" href="${esc(MAILTO)}" data-harbor-crew-note>Send us a note</a></p>
           </div>
         </div>

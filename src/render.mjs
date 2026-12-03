@@ -152,15 +152,7 @@ function renderPricingTable(pricing) {
               </tr>`,
     )
     .join('');
-  // Price block (2026-11-22, "snap and pop"): the first locked row shown large, the
-  // monthly row under it. Same figures as the table, nothing new.
-  const [lead, monthly] = pricing.rows;
-  return `<div class="price-hero" data-price-hero>
-            <span class="price-hero__term">${esc(lead.term)}</span>
-            <strong class="price-hero__amount">${esc(lead.price)}</strong>
-            <span class="price-hero__sub">${esc(monthly.term)}: <strong>${esc(monthly.price)}</strong></span>
-          </div>
-          <div class="table-wrap">
+  return `<div class="table-wrap">
             <table class="data-table" data-pricing-table>
               <caption class="sr-only">${esc(pricing.heading)}</caption>
               <thead>
@@ -235,7 +227,7 @@ function renderIndicators(indicators) {
     .map((ind, i) => {
       const technical = ind.technical
         ? `
-              <div class="artwork__tech"><p class="label">A little technical</p>${renderBlocks(ind.technical)}</div>`
+              <div class="artwork__tech">${renderBlocks(ind.technical)}</div>`
         : '';
       return `
             <li class="artwork">
@@ -243,9 +235,7 @@ function renderIndicators(indicators) {
                 INDICATOR_ART[ind.art] || ''
               }
               </svg>
-              <p class="artwork__no label">No. ${i + 1}</p>
               <h3>${esc(ind.name)}</h3>
-              <p class="artwork__problem"><span class="label">The problem it solves</span> ${esc(ind.problem)}</p>
               <div class="artwork__answer">${renderBlocks(ind.answer)}</div>${technical}
             </li>`;
     })
@@ -645,7 +635,6 @@ async function main() {
     .replaceAll('{{PRICING_INCLUDES}}', renderList(pricing.includes))
     .replaceAll('{{PRICING_NOT}}', renderList(pricing.notThis))
     .replaceAll('{{START_CARDS}}', renderCards(startCards))
-    .replaceAll('{{PROS}}', renderPros(pros, sectionOrder))
     .replaceAll('{{INDICATORS}}', renderIndicators(indicators))
     .replaceAll('{{COPYRIGHT}}', esc(canonical.copyright))
     .replaceAll('{{LEGAL_NAV}}', legalNav());

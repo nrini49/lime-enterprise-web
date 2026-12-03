@@ -64,7 +64,6 @@ test('harbor-crew: shirts are coming soon for about $25, by note with size and c
   assert.match(text, /Colors: Green, Blue, Gray, Black, White, Khaki\./);
   assert.match(text, /name tag/i);
   assert.match(text, /optional/i);
-  assert.match(text, /little army of operators/);
   const mail = $('[data-harbor-crew] a[href^="mailto:"]');
   assert.ok(mail.length >= 1);
   mail.each((_, el) => assert.ok($(el).attr('href').startsWith(`mailto:${HARBOR_CREW_EMAIL}`)));

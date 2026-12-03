@@ -45,8 +45,8 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   ]) {
     assert.ok(text.includes(name), `missing script title: ${name}`);
   }
-  assert.match(text, /A shares tool that, by written rules: checks the daily trend and the major indexes first then marks 5-minute entries, a stop area and a first target/);
-  assert.match(text, /Daily trend filters use the last completed daily bar\. Entries trigger on the 5-minute chart/);
+  assert.match(text, /A shares tool that, by written rules, checks the daily trend and the major indexes first, then marks:\s*5-minute entries, a stop area and a first target/);
+  assert.match(text, /Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart/);
   assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
   assert.match(text, /KW Rubber Band™ is a daily reading/);
   assert.match(text, /does not draw marks on the chart/);
@@ -69,7 +69,7 @@ test('indicators: What you get says the indicators do not trade, and invites Ros
   assert.equal(invite.length, 1);
   assert.equal(
     norm(invite.text()),
-    "The KW indicators alert you on TradingView. Rosie, your own trading server, follows her rules and guardrails on your computer. See Rosie and let her take the helm.",
+    "See Rosie and let her take the helm.",
   );
   const link = invite.find('a[href="/try-rosie/"]');
   assert.equal(link.length, 1);
@@ -79,7 +79,7 @@ test('indicators: What you get says the indicators do not trade, and invites Ros
   assert.equal(faq.length, 1);
   assert.equal(
     norm(faq.find('.faq__a').text()),
-    "No. The indicators mark and alert on your TradingView chart. Rosie, your own trading server, follows her rules and guardrails on your computer.",
+    "No. The indicators mark and alert on your TradingView chart. Rosie is a separate product, and you don't need her for the chart tools.",
   );
   assert.doesNotMatch(visible(), /they do not place trades/i);
 });
@@ -89,7 +89,7 @@ test('indicators: What you get links to Meet the KW alerts', () => {
   assert.equal(link.length, 1);
   assert.equal(norm(link.text()), 'Meet the KW alerts');
   assert.equal(link.attr('target') || null, null);
-  assert.match(norm($('[data-kw-alerts-link]').text()), /Watch Meet the KW alerts for a short look at each tool/);
+  assert.match(norm($('[data-kw-alerts-link]').text()), /Watch Meet the KW alerts\./);
 });
 
 test('indicators: exactly one soft risk statement, and no leftover canon breaks', () => {
@@ -219,10 +219,10 @@ test('indicators: live scripts link to their TradingView listings', () => {
 
 test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie pointer', () => {
   const text = visible();
-  assert.match(text, /Set the KW Notify™ alerts in TradingView\. Step away from the screen\. Come back when a BUY, EXIT or TRIM alert fires/);
+  assert.match(text, /Set the KW Notify™ alerts in TradingView\. Step away\. Come back when a BUY, EXIT or TRIM alert fires/);
   const harbor = $('[data-harbor-benefit]');
   assert.equal(harbor.length, 2);
-  assert.match(norm(harbor.text()), /Includes the Harbor Now daily market note, a daily read on the market/);
+  assert.match(norm(harbor.text()), /Includes the Harbor Now daily market note\./);
   const harborLink = harbor.find('a[href="/harbor-now/"]');
   assert.equal(harborLink.length, 2);
   for (const el of harborLink.toArray()) {
