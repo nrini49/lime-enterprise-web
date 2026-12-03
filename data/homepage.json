@@ -186,6 +186,13 @@
       "eyebrow": "LIME Signalworks · Blog",
       "heading": "Blog",
       "lede": "A place for experiences with Rosie, Tech Tips, and your comments."
+    },
+    {
+      "id": "harbor-crew",
+      "nav": "Harbor Crew",
+      "path": "/harbor-crew/",
+      "file": "harbor-crew/index.html",
+      "_comment": "Built by src/harbor-crew-page.mjs, with its own title and description."
     }
   ],
   "sectionOrder": [

@@ -14,6 +14,7 @@
  *   try-rosie/index.html      Public Rosie download, practice mode
  *   help/index.html           Rosie help: install steps, practice mode, setup help
  *   what-youll-need/index.html What you'll need (setup video and the five items)
+ *   harbor-crew/index.html    The Harbor Crew (patch story, the crew, and shirts coming soon)
  *   meet-the-kw-alerts/index.html Meet the KW alerts (indicator video and the six scripts)
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
@@ -36,6 +37,7 @@ import { renderRosieHelp } from './help-page.mjs';
 import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION } from './opening-account-guide.mjs';
 import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
 import { renderMeetTheKwAlerts, PAGE_FILE as ALERTS_FILE, PAGE_PATH as ALERTS_PATH, PAGE_TITLE as ALERTS_TITLE, PAGE_DESCRIPTION as ALERTS_DESCRIPTION, VIDEO_SRC as ALERTS_VIDEO, VIDEO_POSTER as ALERTS_POSTER } from './meet-the-kw-alerts.mjs';
+import { renderHarborCrewPage, PAGE_FILE as CREW_FILE, PAGE_PATH as CREW_PATH, PAGE_TITLE as CREW_TITLE, PAGE_DESCRIPTION as CREW_DESCRIPTION, PATCH_IMG as CREW_IMG } from './harbor-crew-page.mjs';
 import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
@@ -677,7 +679,7 @@ async function main() {
     });
 
   const results = [];
-  for (const pg of pages.filter((p) => p.id !== 'harbor')) {
+  for (const pg of pages.filter((p) => p.id !== 'harbor' && p.id !== 'harbor-crew')) {
     const ids = sectionOrder.filter((s) => s.page === pg.id).map((s) => s.id);
     // Section numbers follow the page they land on (data/homepage.json sectionOrder).
     let body = ids
@@ -1015,6 +1017,31 @@ async function main() {
         description: NEED_DESCRIPTION,
         ogImage: NEED_POSTER,
         extras,
+        contact: canonical.contact,
+      },
+    );
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    console.log(`built ${file}`);
+  }
+
+  {
+    const file = CREW_FILE;
+    const body = linkAcross(renderHarborCrewPage(), 'harbor-crew');
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(CREW_TITLE))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(CREW_DESCRIPTION))
+        .replaceAll('{{BRAND_LINK}}', brandLink('harbor-crew'))
+        .replaceAll('{{NAV}}', siteNav(pages, 'harbor-crew')),
+      {
+        path: CREW_PATH,
+        title: CREW_TITLE,
+        description: CREW_DESCRIPTION,
+        ogImage: CREW_IMG,
         contact: canonical.contact,
       },
     );

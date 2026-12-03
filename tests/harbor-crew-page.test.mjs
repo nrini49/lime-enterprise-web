@@ -1,0 +1,100 @@
+/**
+ * Public Harbor Crew page at /harbor-crew/: patch story, the crew (first names and roles),
+ * and the shirts that are coming soon (by note, no checkout).
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import * as cheerio from 'cheerio';
+import { PAGE_FILE, PAGE_PATH, PAGE_H1, CREW, SHIRTS, SIZES, PATCH_IMG, HARBOR_CREW_EMAIL } from '../src/harbor-crew-page.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+const html = readFileSync(path.join(root, PAGE_FILE), 'utf8');
+const $ = cheerio.load(html);
+const visible = () => {
+  const clone = cheerio.load(html);
+  clone('script, style, .sr-only').remove();
+  return norm(clone('body').text());
+};
+
+test('harbor-crew: built, indexable, in the main menu with itself current', () => {
+  assert.ok(existsSync(path.join(root, PAGE_FILE)));
+  assert.equal($('[data-harbor-crew]').length, 1);
+  assert.equal($('meta[name="robots"]').attr('content'), 'index, follow');
+  assert.equal($('link[rel="canonical"]').attr('href'), `https://www.limesignalworks.com${PAGE_PATH}`);
+  assert.equal($('h1').length, 1);
+  assert.equal(norm($('h1').text()), PAGE_H1);
+  const link = $('.masthead__nav a').filter((_, el) => norm($(el).text()) === 'Harbor Crew');
+  assert.equal(link.length, 1);
+  assert.deepEqual([link.attr('href'), link.attr('aria-current')], ['#main', 'page']);
+});
+
+test('harbor-crew: the badge, with alt text, and the images all exist', () => {
+  const img = $('[data-harbor-crew-badge] img');
+  assert.equal(img.length, 1);
+  assert.equal(img.attr('src'), PATCH_IMG);
+  assert.match(img.attr('alt'), /Harbor Crew/);
+  assert.match(img.attr('alt'), /lighthouse/);
+  $('[data-harbor-crew] img').each((_, el) => {
+    assert.ok($(el).attr('alt').length > 20, 'alt text');
+    assert.ok(existsSync(path.join(root, $(el).attr('src'))), `${$(el).attr('src')} exists`);
+  });
+  assert.equal($('[data-harbor-crew-gallery] figure').length, SHIRTS.length);
+  assert.equal(SHIRTS.length, 6);
+});
+
+test('harbor-crew: the story walks the patch and says we rally around it', () => {
+  const text = visible();
+  assert.equal($('[data-harbor-crew-symbols] li').length, 6);
+  for (const word of ['flag', 'anchor', 'lighthouse', 'signal waves', 'rope', 'ribbon']) {
+    assert.match($('[data-harbor-crew-symbols]').text().toLowerCase(), new RegExp(word));
+  }
+  assert.match(text, /We rally around this shield\. It’s what we live for/);
+});
+
+test('harbor-crew: shirts are coming soon for about $25, by note with size and color; no checkout', () => {
+  const text = visible();
+  assert.match(text, /Harbor Crew shirts with the patch are coming soon, and they’ll be easy on the wallet, about \$25\. Want one\? Send us a note at harborcrew@limesignalworks\.com with your shirt size and color\./);
+  assert.doesNotMatch(text, /\$25 or less/);
+  assert.deepEqual(SIZES, ['Small', 'Medium', 'Large', 'XL', '2XL', '3XL']);
+  assert.match(text, /Sizes: Small, Medium, Large, XL, 2XL, 3XL\./);
+  assert.match(text, /Colors: Green, Blue, Gray, Black, White, Khaki\./);
+  assert.match(text, /name tag/i);
+  assert.match(text, /optional/i);
+  assert.match(text, /little army of operators/);
+  const mail = $('[data-harbor-crew] a[href^="mailto:"]');
+  assert.ok(mail.length >= 1);
+  mail.each((_, el) => assert.ok($(el).attr('href').startsWith(`mailto:${HARBOR_CREW_EMAIL}`)));
+  assert.equal($('[data-harbor-crew] form, [data-harbor-crew] input, [data-harbor-crew] button').length, 0, 'no checkout or form');
+  assert.doesNotMatch(text, /\b(buy now|add to cart|checkout|pay now)\b/i);
+});
+
+test('harbor-crew: seven crew by first name and role, introduced as AI crew alongside Noal', () => {
+  const cards = $('[data-crew-member]');
+  assert.equal(cards.length, 7);
+  assert.deepEqual(cards.map((_, el) => $(el).attr('data-crew-member')).get(), CREW.map((c) => c.id));
+  const text = visible();
+  assert.match(text, /Noal and a crew of AI assistants/);
+  assert.doesNotMatch(text, /\b(CDR|MAJ|1LT|2LT|WO1|Shrimp)\b/);
+  for (const name of ['Rechtman', 'Rini', 'Sean']) {
+    assert.doesNotMatch(html, new RegExp(`\\b${name}\\b`, 'i'), `no ${name}`);
+  }
+});
+
+test('harbor-crew: no results claims, tickers, or banned names', () => {
+  const text = visible();
+  for (const [re, label] of [
+    [/\b(IBKR?|Interactive Brokers)\b/, 'broker initials'],
+    [/\b(Vercel|Redis|Upstash)\b/i, 'infra names'],
+    [/Chrome Remote Desktop/i, 'remote desktop'],
+    [/\b(profit|profits|guaranteed|you’ll make|you will make)\b/i, 'results claim'],
+    [/\bpaper\b/i, 'paper'],
+    [/\b(SPY|QQQ|IWM|AAPL|TSLA|NVDA|MSFT)\b/, 'tickers'],
+  ]) {
+    assert.doesNotMatch(text, re, label);
+  }
+  assert.equal((text.match(/\$\d/g) || []).length, 1, 'the only dollar figure is the shirt price');
+});

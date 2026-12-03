@@ -309,6 +309,7 @@ test('data: the section order and the page each section sits on', () => {
       ['indicators', 'Indicators', '/indicators/'],
       ['harbor', 'Harbor Now', '/harbor-now/'],
       ['blog', 'Blog', '/blog/'],
+      ['harbor-crew', 'Harbor Crew', '/harbor-crew/'],
     ],
   );
 });
@@ -388,6 +389,7 @@ test('dom: the masthead menu links the site pages, Home marked as the current pa
       ['Indicators', '/indicators/', null],
       ['Harbor Now', '/harbor-now/', null],
       ['Blog', '/blog/', null],
+      ['Harbor Crew', '/harbor-crew/', null],
     ].flat(),
   );
 });
@@ -1286,7 +1288,7 @@ test('wording: the lighthouse copy is confident, with no tickers, scoreboard or 
 // 2026-11-22 (owner, t1983u): "use the phrase rule-based once, and that's it. Less is more."
 // Counted across every built page of the site (markup and metadata), in any spelling.
 test('wording: "rule-based" appears exactly once on the whole site, in Rosie\'s introduction', () => {
-  const files = ['index.html', 'how-rosie-works/index.html', 'blog/index.html', 'privacy/index.html', 'terms/index.html', '404.html', 'rosie-demo/index.html', 'rosie-demo-schwab/index.html', 'try-rosie/index.html', 'help/index.html', 'guides/opening-your-account/index.html', 'what-youll-need/index.html', 'meet-the-kw-alerts/index.html', 'buy-rosie/thank-you/index.html'];
+  const files = ['index.html', 'how-rosie-works/index.html', 'blog/index.html', 'privacy/index.html', 'terms/index.html', '404.html', 'rosie-demo/index.html', 'rosie-demo-schwab/index.html', 'try-rosie/index.html', 'help/index.html', 'guides/opening-your-account/index.html', 'what-youll-need/index.html', 'meet-the-kw-alerts/index.html', 'harbor-crew/index.html', 'buy-rosie/thank-you/index.html'];
   const harborDir = path.join(root, 'harbor-now');
   files.push('harbor-now/index.html');
   for (const d of readdirSync(harborDir)) {
@@ -1444,6 +1446,7 @@ function customerFacingFiles() {
     'guides/opening-your-account/index.html',
     'what-youll-need/index.html',
     'meet-the-kw-alerts/index.html',
+    'harbor-crew/index.html',
     'blog/index.html',
     'blog/moderate/index.html',
     'privacy/index.html',
@@ -1501,6 +1504,8 @@ test('wording: customer-facing pages keep the canon and one About results note',
       ]);
       if (label === 'practice' && practicePages.has(file)) continue;
       // Approved video closes use this exact risk line.
+      // The Harbor Crew page says its shirts are coming soon, by Noal's request (2026-12-03).
+      if (label === 'coming soon' && file === 'harbor-crew/index.html') continue;
       if (label === 'not advice' && (file === 'what-youll-need/index.html' || file === 'meet-the-kw-alerts/index.html')) continue;
       assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
     }
