@@ -1,0 +1,116 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, readdirSync, statSync, mkdtempSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const OWNED = 'Keelwise Trading is owned by LIME Signalworks LLC.';
+const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
+const PROTECT = ['harborcrew@limesignalworks.com'];
+const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
+execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
+
+function* walk(d) {
+  for (const n of readdirSync(d)) {
+    const p = path.join(d, n);
+    if (statSync(p).isDirectory()) yield* walk(p);
+    else yield p;
+  }
+}
+const textFiles = [...walk(out)].filter((f) => /\.(html|xml|txt|json|js|php|css)$|\.htaccess$/.test(f) && !f.includes(`${path.sep}shots${path.sep}`));
+
+test('keelwise build: every remaining LIME Signalworks mention is the owned-by line or a kept legal sentence', () => {
+  const legalOk = [
+    'LIME Signalworks LLC makes Rosie, trading software that runs on your own Windows PC, and this website, keelwisetrading.com.',
+    'These terms cover this website and Rosie, trading software from LIME Signalworks LLC that runs on your own Windows PC.',
+  ];
+  for (const f of textFiles) {
+    let t = readFileSync(f, 'utf8').split(OWNED).join('');
+    t = t.split(COPYRIGHT).join('');
+    for (const s of legalOk) t = t.split(s).join('');
+    for (const s of PROTECT) t = t.split(s).join('');
+    assert.doesNotMatch(t, /lime ?signal ?works/i, `${f} still names LIME Signalworks`);
+  }
+});
+
+test('keelwise build: owned-by line is in the footer and on privacy and terms', () => {
+  for (const rel of ['index.html', 'harbor-now/index.html', 'indicators/index.html', 'privacy/index.html', 'terms/index.html']) {
+    assert.ok(readFileSync(path.join(out, rel), 'utf8').includes(`<p class="foot__twin">${OWNED}</p>`), `${rel} footer`);
+  }
+  for (const rel of ['privacy/index.html', 'terms/index.html']) {
+    assert.ok(readFileSync(path.join(out, rel), 'utf8').includes(`<p>${OWNED}</p>`), `${rel} body`);
+  }
+});
+
+test('keelwise build: copyright line is © 2026 LIME Signalworks LLC.', () => {
+  for (const rel of ['index.html', 'harbor-now/index.html', 'indicators/index.html', 'privacy/index.html', 'terms/index.html']) {
+    const html = readFileSync(path.join(out, rel), 'utf8');
+    assert.ok(html.includes(`<p class="foot__copyright">${COPYRIGHT}</p>`), `${rel} copyright`);
+    assert.doesNotMatch(html, /© 2026 Keelwise Trading/);
+  }
+});
+
+test('keelwise build: brand, domain and no never-words in public copy', () => {
+  const home = readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.match(home, /<title>Keelwise Trading — /);
+  assert.match(home, /og:site_name" content="Keelwise Trading"/);
+  assert.match(home, /rel="canonical" href="https:\/\/www\.keelwisetrading\.com\/"/);
+  for (const f of textFiles) {
+    let t = readFileSync(f, 'utf8');
+    assert.doesNotMatch(t, /\b(IBKR?|Interactive Brokers|Vercel|Redis|Cartel|Discord|Rechtman)\b/, f);
+    assert.doesNotMatch(t, /Tastytrade|TastyTrade/, f);
+    for (const s of PROTECT) t = t.split(s).join('');
+    assert.doesNotMatch(t, /limesignalworks/i, f);
+    assert.doesNotMatch(t, /harborcrew@keelwisetrading\.com/i, f);
+  }
+});
+
+test('keelwise build: installer zip name has no _ib', () => {
+  const NEW_ZIP = 'Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
+  let seen = 0;
+  for (const f of textFiles) {
+    const t = readFileSync(f, 'utf8');
+    assert.ok(!t.includes('_ib-'), `${path.relative(out, f)} still has _ib-`);
+    if (t.includes(NEW_ZIP)) seen += 1;
+  }
+  assert.ok(seen >= 3, `new installer filename should appear on try-rosie, help, and thank-you (saw ${seen})`);
+});
+
+test('keelwise build: Harbor Now heading uses the full Keelwise Trading name', () => {
+  const html = readFileSync(path.join(out, 'harbor-now/index.html'), 'utf8');
+  assert.match(html, /Keelwise Trading Market Situation Report/);
+  assert.doesNotMatch(html, /Keelwise Market Situation Report/);
+});
+
+test('keelwise build: brand artwork overrides the lighthouse and At the Helm thumbnail', () => {
+  const paths = [
+    'assets/img/lighthouse-poster.png',
+    'assets/img/lighthouse-loop.mp4',
+    'assets/img/video/pBUAwrPCVLQ.jpg',
+    'rosie-demo/static/lighthouse-loop.mp4',
+    'rosie-demo-schwab/static/lighthouse-loop.mp4',
+  ];
+  for (const rel of paths) {
+    const built = readFileSync(path.join(out, rel));
+    const lime = readFileSync(path.join(process.cwd(), rel));
+    assert.ok(!built.equals(lime), `${rel} should not be the LIME original`);
+  }
+  const poster = readFileSync(path.join(out, 'assets/img/lighthouse-poster.png'));
+  const brandPoster = readFileSync(path.join(process.cwd(), 'brands/keelwise/assets/img/lighthouse-poster.png'));
+  assert.ok(poster.equals(brandPoster), 'poster matches the Keelwise override');
+  const home = readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.doesNotMatch(home, /masthead__wordmark/);
+  assert.match(home, /src="\/assets\/img\/lighthouse-loop\.mp4"/);
+});
+
+test('keelwise build: crew page keeps harborcrew@limesignalworks.com', () => {
+  const html = readFileSync(path.join(out, 'crew/index.html'), 'utf8');
+  assert.match(html, /Meet the crew behind Keelwise Trading/);
+  assert.match(html, /Keelwise Trading is Noal and a crew of AI assistants who work with him every day/);
+  assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 1);
+  assert.match(html, /Write to <a href="mailto:harborcrew@limesignalworks\.com">harborcrew@limesignalworks\.com<\/a>/);
+  assert.doesNotMatch(html, /contact@limesignalworks\.com/);
+  assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
+  assert.doesNotMatch(html, /Shrimp/);
+});

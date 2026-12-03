@@ -13,6 +13,7 @@
  *   buy-rosie/thank-you/       Confirmation after a Rosie payment (installer download)
  *   try-rosie/index.html      Public Rosie download, practice mode
  *   help/index.html           Rosie help: install steps, practice mode, setup help
+ *   crew/index.html           Meet the Crew (first names and public ranks only)
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
  *   blog/<slug>/index.html     One page per daily post (data/blog.json posts with "page": true)
@@ -32,6 +33,7 @@ import { renderRosieThankYou } from './buy-rosie-thank-you.mjs';
 import { renderTryRosie } from './try-rosie.mjs';
 import { renderRosieHelp } from './help-page.mjs';
 import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION } from './opening-account-guide.mjs';
+import { renderCrewPage } from './crew-page.mjs';
 import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
@@ -673,7 +675,7 @@ async function main() {
     });
 
   const results = [];
-  for (const pg of pages.filter((p) => p.id !== 'harbor')) {
+  for (const pg of pages.filter((p) => p.id !== 'harbor' && p.id !== 'crew')) {
     const ids = sectionOrder.filter((s) => s.page === pg.id).map((s) => s.id);
     // Section numbers follow the page they land on (data/homepage.json sectionOrder).
     let body = ids
@@ -965,6 +967,27 @@ async function main() {
     await mkdir(path.dirname(path.join(root, page.file)), { recursive: true });
     await writeFile(path.join(root, page.file), out, 'utf8');
     console.log(`built ${page.file}`);
+  }
+
+  {
+    const file = 'crew/index.html';
+    const title = 'Meet the Crew — LIME Signalworks';
+    const description = 'Meet the crew behind LIME Signalworks. Noal leads a crew of AI assistants, each with one job, so you always get a quick, friendly answer.';
+    const body = linkAcross(renderCrewPage(), 'crew');
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(title))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(description))
+        .replaceAll('{{BRAND_LINK}}', brandLink('crew'))
+        .replaceAll('{{NAV}}', siteNav(pages, 'crew')),
+      { path: '/crew/', title, description, contact: canonical.contact },
+    );
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    console.log(`built ${file}`);
   }
 
   {

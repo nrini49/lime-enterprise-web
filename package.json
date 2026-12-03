@@ -11,7 +11,8 @@
     "test:rendered": "npm run build && node --test tests/theme-rendering.test.mjs",
     "serve": "node scripts/serve.mjs",
     "export": "node scripts/export-static.mjs",
-    "package:godaddy": "node scripts/package-godaddy.mjs"
+    "package:godaddy": "node scripts/package-godaddy.mjs",
+    "build:keelwise": "node scripts/build-brand.mjs keelwise"
   },
   "devDependencies": {
     "cheerio": "^1.2.0",

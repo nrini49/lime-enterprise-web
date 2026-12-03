@@ -186,6 +186,16 @@
       "eyebrow": "LIME Signalworks · Blog",
       "heading": "Blog",
       "lede": "A place for experiences with Rosie, Tech Tips, and your comments."
+    },
+    {
+      "id": "crew",
+      "nav": "Crew",
+      "path": "/crew/",
+      "file": "crew/index.html",
+      "title": "Meet the Crew — LIME Signalworks",
+      "description": "Meet the crew behind LIME Signalworks. Noal leads a crew of AI assistants, each with one job, so you always get a quick, friendly answer.",
+      "eyebrow": "LIME Signalworks · Crew",
+      "heading": "Meet the Crew"
     }
   ],
   "sectionOrder": [

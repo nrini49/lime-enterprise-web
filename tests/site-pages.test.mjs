@@ -1,5 +1,5 @@
 /**
- * The site pages: Home, How Rosie Works, Indicators, Harbor Now and Blog.
+ * The site pages: Home, How Rosie Works, Indicators, Harbor Now, Blog and Crew.
  * Every page carries the same masthead menu, one h1, and only links
  * and assets that resolve to real files, so the output can be uploaded to any static
  * host as plain files.
@@ -19,7 +19,7 @@ const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'))
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 
 test('site: each menu page is built to its folder', () => {
-  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-rosie-works/index.html', 'indicators/index.html', 'harbor-now/index.html', 'blog/index.html']);
+  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-rosie-works/index.html', 'indicators/index.html', 'harbor-now/index.html', 'blog/index.html', 'crew/index.html']);
   for (const p of pages) assert.ok(existsSync(path.join(root, p.file)), `${p.file} exists`);
 });
 
