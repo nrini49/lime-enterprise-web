@@ -40,6 +40,8 @@
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/hover-panel.css" />
+    <script>document.documentElement.classList.add('hover-panel-js');</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -316,63 +318,71 @@
            are in PR #30. Guardrails only: no signal logic, no indicator settings. -->
       <section class="section" id="rules" aria-labelledby="rules-title" data-voice="rosie">
         <div class="shell">
-          <div class="section__head">
-            <p class="label rule-after">Section 02</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            <h2 id="rules-title">All my rules, in plain words</h2>
-            <p>The guardrails I follow on every order, with Schwab and tastytrade.</p>
-          </div>
-          <ol class="rules-full" data-rules="full">
-            <li><strong>A stop on every buy.</strong> Every buy is a limit order with one protective stop, held at your broker as a good-till-cancelled order.</li>
-            <li><strong>A cap on every buy.</strong> At most 20% of cash on hand in Conservative, 35% in Normal, 50% in Aggressive. The tightest limit always wins.</li>
-            <li><strong>Even shares, at least 2.</strong> Every buy is an even number of shares, at least 2; if two don't fit, I skip the trade. My buys round down to the nearest even number; a typed odd-number buy is refused. Sells, exits and stops are unaffected.</li>
-            <li><strong>No added shares while a position is open.</strong> Buy again once it's closed.</li>
-            <li><strong>Cash only.</strong> Never on margin.</li>
-            <li><strong>Three manual buys a day.</strong> At most 3 by hand per account per New York trading day; a fourth is refused.</li>
-            <li><strong>A reason, a target and an exit</strong> on every manual trade.</li>
-            <li><strong>Your own share price cap.</strong> Set in Operator Controls; blank means no cap.</li>
-            <li><strong>A daily stop.</strong> My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive. When it is reached, no new buys until the next trading day.</li>
-            <li><strong>A quiet open.</strong> No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
-            <li><strong>A daily cap on automatic trades.</strong> At most 20 a day; after 3 losing automatic trades in a row, no more that day.</li>
-            <li><strong>Your list.</strong> I buy only symbols on my approved list.</li>
-            <li><strong>Exits are never blocked.</strong> No limit stops a sell, your stop, or closing everything.</li>
-            <li><strong>Real money, when you say so.</strong> Real-money orders begin when you turn them on.</li>
-            <li><strong>Your keys stay home,</strong> on your own computer.</li>
-            <li><strong>Your account.</strong> Orders go to your own broker account.</li>
-          </ol>
-          <!-- 2026-11-23 (owner t2029u, reviewer feedback: "are the trading rules fixed or variable?").
-               Checked against the code on the Schwab server (main d7e8633):
-               dashboard controls (account choice, risk tiers, share-price cap, real-money switch, LIVE AUTO,
-               STOP ALL, FLATTEN ALL); settings-file values with built-in ceilings (stop distance 3%,
-               hard max 7.5%; seasonal risk per trade 1.5% / 2.5% / 3.5%; total open risk 4.5% / 7.5% / 10.5%; daily stop 2.5% / 3.5% / 5%; 20 automatic
-               orders, 3 losses in a row); constants in code (limit buy + one broker-held stop,
-               7.5% ceiling and refusal, 15-minute open skip, mode cash cap 20/35/50% for all buys (Schwab #184), 3 manual buys/day (#180), reason/target/exit (#182), even lots (#178), no averaging down (#176),
-               exits never blocked). Citations are in PR #30. -->
-          <div class="rules-who" id="rules-who-sets" data-rules="who-sets">
-            <h3 class="rules-who__title">Which rules you can change</h3>
-            <div class="rules-who__grid">
-              <div class="rules-who__col">
-                <h4>You set, any time</h4>
-                <ul>
-                  <li>Your accounts, and each one's risk level (see the risk table below).</li>
-                  <li>A share price cap.</li>
-                  <li>Real-money orders (once enabled at setup) and whether I trade on my own. Both start off.</li>
-                  <li>STOP ALL and FLATTEN ALL.</li>
-                </ul>
+          <div class="hover-panel">
+            <div class="hover-panel__heading">
+              <div class="section__head">
+                <p class="label rule-after">Section 02</p>
+                <p class="label voice-tag" data-voice-tag>From Rosie</p>
+                <h2 id="rules-title">All my rules, in plain words</h2>
+                <p>The guardrails I follow on every order, with Schwab and tastytrade.</p>
               </div>
-              <div class="rules-who__col">
-                <h4>Set with you at install</h4>
-                <p>In a settings file on your computer.</p>
-                <ul>
-                  <li>Protective stop distance: 3% to start, never more than 7.5%.</li>
-                  <li>Automatic trades: at most 20 a day, and a pause after 3 losses in a row.</li>
-                </ul>
-              </div>
-              <div class="rules-who__col">
-                <h4>Built in, the same for everyone</h4>
-                <ul>
-                  <li>No stop is ever wider than 7.5%; if a stock&rsquo;s overnight moves need more room, I don&rsquo;t buy it.</li>
-                </ul>
+            </div>
+            <div class="hover-panel__body">
+              <div>
+                <ol class="rules-full" data-rules="full">
+                  <li><strong>A stop on every buy.</strong> Every buy is a limit order with one protective stop, held at your broker as a good-till-cancelled order.</li>
+                  <li><strong>A cap on every buy.</strong> At most 20% of cash on hand in Conservative, 35% in Normal, 50% in Aggressive. The tightest limit always wins.</li>
+                  <li><strong>Even shares, at least 2.</strong> Every buy is an even number of shares, at least 2; if two don't fit, I skip the trade. My buys round down to the nearest even number; a typed odd-number buy is refused. Sells, exits and stops are unaffected.</li>
+                  <li><strong>No added shares while a position is open.</strong> Buy again once it's closed.</li>
+                  <li><strong>Cash only.</strong> Never on margin.</li>
+                  <li><strong>Three manual buys a day.</strong> At most 3 by hand per account per New York trading day; a fourth is refused.</li>
+                  <li><strong>A reason, a target and an exit</strong> on every manual trade.</li>
+                  <li><strong>Your own share price cap.</strong> Set in Operator Controls; blank means no cap.</li>
+                  <li><strong>A daily stop.</strong> My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive. When it is reached, no new buys until the next trading day.</li>
+                  <li><strong>A quiet open.</strong> No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
+                  <li><strong>A daily cap on automatic trades.</strong> At most 20 a day; after 3 losing automatic trades in a row, no more that day.</li>
+                  <li><strong>Your list.</strong> I buy only symbols on my approved list.</li>
+                  <li><strong>Exits are never blocked.</strong> No limit stops a sell, your stop, or closing everything.</li>
+                  <li><strong>Real money, when you say so.</strong> Real-money orders begin when you turn them on.</li>
+                  <li><strong>Your keys stay home,</strong> on your own computer.</li>
+                  <li><strong>Your account.</strong> Orders go to your own broker account.</li>
+                </ol>
+                <!-- 2026-11-23 (owner t2029u, reviewer feedback: "are the trading rules fixed or variable?").
+                     Checked against the code on the Schwab server (main d7e8633):
+                     dashboard controls (account choice, risk tiers, share-price cap, real-money switch, LIVE AUTO,
+                     STOP ALL, FLATTEN ALL); settings-file values with built-in ceilings (stop distance 3%,
+                     hard max 7.5%; seasonal risk per trade 1.5% / 2.5% / 3.5%; total open risk 4.5% / 7.5% / 10.5%; daily stop 2.5% / 3.5% / 5%; 20 automatic
+                     orders, 3 losses in a row); constants in code (limit buy + one broker-held stop,
+                     7.5% ceiling and refusal, 15-minute open skip, mode cash cap 20/35/50% for all buys (Schwab #184), 3 manual buys/day (#180), reason/target/exit (#182), even lots (#178), no averaging down (#176),
+                     exits never blocked). Citations are in PR #30. -->
+                <div class="rules-who" id="rules-who-sets" data-rules="who-sets">
+                  <h3 class="rules-who__title">Which rules you can change</h3>
+                  <div class="rules-who__grid">
+                    <div class="rules-who__col">
+                      <h4>You set, any time</h4>
+                      <ul>
+                        <li>Your accounts, and each one's risk level (see the risk table below).</li>
+                        <li>A share price cap.</li>
+                        <li>Real-money orders (once enabled at setup) and whether I trade on my own. Both start off.</li>
+                        <li>STOP ALL and FLATTEN ALL.</li>
+                      </ul>
+                    </div>
+                    <div class="rules-who__col">
+                      <h4>Set with you at install</h4>
+                      <p>In a settings file on your computer.</p>
+                      <ul>
+                        <li>Protective stop distance: 3% to start, never more than 7.5%.</li>
+                        <li>Automatic trades: at most 20 a day, and a pause after 3 losses in a row.</li>
+                      </ul>
+                    </div>
+                    <div class="rules-who__col">
+                      <h4>Built in, the same for everyone</h4>
+                      <ul>
+                        <li>No stop is ever wider than 7.5%; if a stock&rsquo;s overnight moves need more room, I don&rsquo;t buy it.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -701,6 +711,7 @@
     </footer>
 
     <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/hover-panel.js" defer></script>
     <script src="/assets/js/contact-form.js" defer></script>
   </body>
 </html>

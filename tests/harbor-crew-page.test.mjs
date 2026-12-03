@@ -152,11 +152,11 @@ test('harbor-crew: the shared hover-panel files are present, and the page loads 
   assert.doesNotMatch(sharedCss, /::(before|after)/, 'no caret or arrow');
   assert.match(sharedJs, /is-open/);
   assert.match(sharedJs, /hover: hover/);
-  // Loaded by the page itself, only when the template has not already added the head class.
-  const loader = $('[data-harbor-crew] script').text();
-  assert.match(loader, /hover-panel-js/);
-  assert.match(loader, /\/assets\/js\/hover-panel\.js/);
-  assert.equal($('link[href="/assets/css/hover-panel.css"]').length >= 1, true);
+  // The site template loads both files on every page; the page adds no loader of its own, so nothing loads twice.
+  assert.equal($('[data-harbor-crew] script, [data-harbor-crew] link').length, 0, 'the page body adds no loader of its own');
+  assert.equal($('link[href="/assets/css/hover-panel.css"]').length, 1, 'stylesheet loads once');
+  assert.equal($('script[src="/assets/js/hover-panel.js"]').length, 1, 'script loads once');
+  assert.equal($('script').filter((_, el) => /hover-panel\.js/.test($(el).text())).length, 0, 'no document.write loader');
   assert.ok(existsSync(path.join(root, 'assets/js/hover-panel.js')));
 });
 

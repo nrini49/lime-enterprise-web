@@ -36,20 +36,6 @@ export const CREW = [
   { id: 'forrest', name: 'Forrest', role: 'Logs and follow-ups', bio: 'Keeps the Ship’s Log and every follow-up.' },
 ];
 
-/**
- * The shared hover-panel stylesheet and script (assets/css/hover-panel.css, assets/js/hover-panel.js).
- * Until the site template loads them on every page (Gump's Harbor Now PR, #116), this page loads
- * them itself. Once the template has added them, <html> already has the class hover-panel-js
- * (set in the head), so the script is skipped here and never runs twice.
- * TODO after #116 merges: delete this block and the HOVER_PANEL_INCLUDE line below.
- */
-const HOVER_PANEL_INCLUDE = `<link rel="stylesheet" href="/assets/css/hover-panel.css">
-            <script>
-              if (!document.documentElement.classList.contains('hover-panel-js')) {
-                document.write('<script src="/assets/js/hover-panel.js"><\\/script>');
-              }
-            </script>`;
-
 const esc = (s) =>
   String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
@@ -107,7 +93,6 @@ export function renderHarborCrewPage() {
                 </div>
               </div>
             </div>
-            ${HOVER_PANEL_INCLUDE}
           </div>
 
           <div class="hc-shirts" id="shirts" data-harbor-crew-shirts>

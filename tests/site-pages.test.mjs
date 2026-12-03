@@ -79,6 +79,29 @@ test('site: How Rosie Works jump list has five hooks, numbered in order, and no 
   assert.equal($how('[data-hooks] a[href*="indicators"]').length, 0);
 });
 
+test("site: Rosie's Rules body is wrapped in a hover-panel, with the heading and teaser still visible", () => {
+  const $how = load('how-rosie-works/index.html');
+  const section = $how('#rules');
+  const panel = section.find('.hover-panel');
+  assert.equal(panel.length, 1, '#rules contains one hover-panel');
+  assert.equal(panel.find('> .hover-panel__heading').length, 1);
+  assert.equal(panel.find('> .hover-panel__body').length, 1);
+  assert.equal(norm(section.find('#rules-title').text()), 'All my rules, in plain words');
+  assert.match(
+    norm(panel.find('> .hover-panel__heading').text()),
+    /The guardrails I follow on every order, with Schwab and tastytrade/,
+  );
+  assert.equal(panel.find('.hover-panel__heading #rules-title').length, 1);
+  assert.equal(panel.find('.hover-panel__body #rules-title').length, 0, 'heading stays outside the collapsed body');
+  assert.equal(panel.find('.hover-panel__body [data-rules="full"]').length, 1);
+  assert.equal(panel.find('.hover-panel__body #rules-who-sets').length, 1);
+  // The rule text stays in the document for SEO and no-JS readers.
+  assert.match(norm(panel.find('.hover-panel__body').text()), /A stop on every buy/);
+  const html = readFileSync(path.join(root, 'how-rosie-works/index.html'), 'utf8');
+  assert.match(html, /href="\/assets\/css\/hover-panel\.css"/);
+  assert.match(html, /src="\/assets\/js\/hover-panel\.js"/);
+});
+
 test('site: Home is the short page; How Rosie Works ends with Partners', () => {
   const words = (file) => norm(load(file)('main').text()).split(' ').length;
   const home = words('index.html');
@@ -173,8 +196,15 @@ test('blog: the pinned first post is shown in full, by Noal, with a link to shar
   assert.equal(norm(first.find('time').text()), 'November 22, 2026');
   assert.equal(norm(first.find('[data-attribution]').text()), 'Noal');
   assert.equal(first.attr('data-voice'), 'noal');
+  assert.equal(first.hasClass('hover-panel'), false, 'hover-panel sits on the article, not the list item');
+  assert.ok(first.find('> article').hasClass('hover-panel'), 'the first bulky panel uses hover-panel on the article');
+  assert.equal(first.find('> article > .hover-panel__heading').length, 1);
+  assert.equal(first.find('> article > .hover-panel__body').length, 1);
+  assert.equal(first.find('> article > .hover-panel__body > *').length, 1, 'body has one wrapper so the collapse animation can close');
+  assert.equal($('[data-blog-posts] .hover-panel').length, 1, 'only the first panel is a hover-panel');
+  assert.equal(first.find('[inert]').length, 0, 'inert is not in the static markup (no-JS must stay usable)');
   assert.equal(
-    norm(first.find('article > p').not('.label').not('.btn-row').text()),
+    norm(first.find('.hover-panel__body > div > p').not('.btn-row').text()),
     "Rules you wrote on a calm day, kept on a loud one. Whether Rosie follows those rules can be checked in the record. Whether a rule is worth having shows up over many trades, in real markets, in your own records. That's where you come in. Tell us what you saw: a stop that saved you, a rule that felt too tight, a day you didn't have to watch. Your experience is the test.",
   );
   const share = first.find('a[data-share-experience]');

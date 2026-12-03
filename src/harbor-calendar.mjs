@@ -1,13 +1,10 @@
 /**
- * NYSE trading-day arithmetic for Harbor Now, shared by the daily publisher
- * (scripts/harbor-daily.mjs, run in GitHub Actions) and the browser freshness
- * check (harbor-now/fresh.js, generated from these same functions by
- * src/harbor.mjs so the page and the publisher can never disagree).
+ * NYSE trading-day arithmetic for Harbor Now, used by the daily publisher
+ * (scripts/harbor-daily.mjs, run in GitHub Actions).
  *
  * The calendar data is data/market-calendar.json, copied from Rosie's own
  * market_calendar.py. Every function below is self-contained (no imports, no
- * outer variables) because buildFreshScript() serialises them into the
- * browser script with Function.prototype.toString.
+ * outer variables).
  */
 
 /** Is `iso` (YYYY-MM-DD) an NYSE trading day? Weekends and full closures are not. */
