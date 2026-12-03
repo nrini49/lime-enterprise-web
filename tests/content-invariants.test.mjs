@@ -1034,7 +1034,7 @@ test('dom: dark is the default theme in the served markup', () => {
 });
 
 test('css: no prefers-color-scheme rule can force this surface dark', () => {
-  const css = ['assets/css/base.css', 'assets/css/site.css', 'assets/css/fonts.css']
+  const css = ['assets/css/base.css', 'assets/css/site.css', 'assets/css/fonts.css', 'assets/css/hover-panel.css']
     .map((file) => readFileSync(path.join(root, file), 'utf8'))
     .join('\n');
   assert.ok(
@@ -1092,7 +1092,7 @@ test('dom: the page makes no external requests of its own', () => {
 });
 
 test('css: stylesheets reference only vendored, self-hosted font files', () => {
-  const cssFiles = ['assets/css/fonts.css', 'assets/css/base.css', 'assets/css/site.css'];
+  const cssFiles = ['assets/css/fonts.css', 'assets/css/base.css', 'assets/css/site.css', 'assets/css/hover-panel.css'];
   for (const file of cssFiles) {
     const css = readFileSync(path.join(root, file), 'utf8');
     const urls = [...css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].map((m) => m[1].trim());

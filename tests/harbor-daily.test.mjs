@@ -1,6 +1,6 @@
 /**
  * Harbor Now daily publisher (2026-11-25): fixed Rosie templates, Rosie's own
- * watchlists only, words-only by default, NYSE calendar, browser freshness note,
+ * watchlists only, words-only by default, NYSE calendar,
  * and the GitHub Actions workflow's safety switches.
  */
 import test from 'node:test';
@@ -8,13 +8,12 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, cpSync, writeFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import { compose, composeMidday, composeWrapup, middayEmailText, analyze, shareWord, moveWord, roughPct, rangeSeat, rangeShort, SCHEMA, MIDDAY_SCHEMA, WRAPUP_SCHEMA } from '../src/harbor-compose.mjs';
 import { isTradingDay, prevTradingDay, expectedEditionDate, tradingDaysLate, addDays } from '../src/harbor-calendar.mjs';
-import { publicEdition, publicMidday, publicWrapup, buildHarbor, buildFreshScript, checkKey, DROPPED_FIELDS, VOICE_DIR } from '../src/harbor.mjs';
+import { publicEdition, publicMidday, publicWrapup, buildHarbor, checkKey, DROPPED_FIELDS, VOICE_DIR } from '../src/harbor.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), 'utf8'));
@@ -219,35 +218,6 @@ test('freshness: expected edition date and trading days late follow the calendar
   assert.equal(tradingDaysLate('2026-11-25', '2026-11-25', cal), 0);
   assert.equal(tradingDaysLate('2026-11-25', '2026-11-27', cal), 1, 'Thanksgiving does not count');
   assert.equal(tradingDaysLate('2026-11-24', '2026-11-30', cal), 3);
-});
-
-/** Run the generated browser script against a fake page at a fixed New York time. */
-function runFresh(latest, isoUtc) {
-  const el = { hidden: true, textContent: '', attrs: { 'data-latest': latest }, getAttribute(k) { return this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; } };
-  const RealDate = Date;
-  const fixed = new RealDate(isoUtc).getTime();
-  class FakeDate extends RealDate { constructor(...a) { super(...(a.length ? a : [fixed])); } static now() { return fixed; } }
-  vm.runInNewContext(buildFreshScript(cal), { document: { querySelector: () => el }, Date: FakeDate, Intl });
-  return el;
-}
-
-test('freshness: the browser note is hidden when current, soft at one trading day late, clear at three or more', () => {
-  // Wed 2026-11-25 8:00 PM ET = 2026-11-26T01:00Z
-  let el = runFresh('2026-11-25', '2026-11-26T01:00:00Z');
-  assert.equal(el.hidden, true);
-  el = runFresh('2026-11-24', '2026-11-26T01:00:00Z');
-  assert.equal(el.hidden, false);
-  assert.equal(el.attrs['data-level'], 'soft');
-  assert.equal(el.textContent, 'The newest edition here is from Tuesday, November 24, 2026. The next one is running late.');
-  // Mon 2026-11-30 7:00 PM ET: Wed 25 edition, missing Fri 27 and Mon 30 -> 2 (soft)
-  el = runFresh('2026-11-25', '2026-12-01T00:00:00Z');
-  assert.equal(el.attrs['data-level'], 'soft');
-  // Tue 2026-12-01 7:00 PM ET -> 3 (clear)
-  el = runFresh('2026-11-25', '2026-12-02T00:00:00Z');
-  assert.equal(el.attrs['data-level'], 'clear');
-  assert.equal(el.textContent, 'Harbor Now is behind: the latest edition is from Wednesday, November 25, 2026, and 3 trading days have closed since.');
-  // Thanksgiving evening with Wednesday's edition: current.
-  assert.equal(runFresh('2026-11-25', '2026-11-27T01:00:00Z').hidden, true);
 });
 
 test('render: a words edition shows no price columns; a pct edition shows only the rounded change; heading is "The operator\'s watch lists"', async () => {
@@ -491,7 +461,7 @@ test('render: the dated page and the index keep the 12:30 section and add the 4:
     assert.equal(midEl.length, 1, `${rel}: midday section`);
     assert.equal(wrapEl.length, 1, `${rel}: wrap-up section`);
     assert.equal(midEl.find('li').length, 4, `${rel}: four midday lines`);
-    assert.equal(wrapEl.children('p').length, 3, `${rel}: three wrap-up lines`);
+    assert.equal(wrapEl.find('> .hover-panel__body > p').length, 3, `${rel}: three wrap-up lines`);
     assert.match(midEl.find('.label').text(), /Update, 12:30 PM ET/);
     assert.match(wrapEl.find('.label').text(), /Wrap-up, 4:30 PM ET/);
     const text = midEl.text() + wrapEl.text();
@@ -510,10 +480,9 @@ test('render: the dated page and the index keep the 12:30 section and add the 4:
   const $i = cheerio.load(readFileSync(path.join(tmp, 'harbor-now', 'index.html'), 'utf8'));
   assert.equal($i('[data-harbor-midday]').length, 1, 'index shows the midday section on the latest close');
   assert.equal($i('[data-harbor-wrapup]').length, 1, 'index shows the wrap-up on the latest close');
-  assert.equal($i('[data-harbor-fresh]').attr('data-latest'), latestClose);
 });
 
-test('render: a midday-only date gets its own page and appears on the index, while freshness keys off the close', async () => {
+test('render: a midday-only date gets its own page and appears on the index', async () => {
   const { canonical, pages } = readJson('data/homepage.json');
   const tmp = mkdtempSync(path.join(tmpdir(), 'harbor-midday-only-'));
   mkdirSync(path.join(tmp, 'data', 'harbor'), { recursive: true });
@@ -541,10 +510,10 @@ test('render: a midday-only date gets its own page and appears on the index, whi
   assert.equal($p('[data-harbor-midday]').length, 1);
   assert.equal($p('[data-harbor-wrapup]').length, 0);
   assert.equal($p('[data-harbor-table]').length, 0, 'no close table before the close edition');
-  assert.equal($p('[data-harbor-fresh]').attr('data-latest'), latestClose, 'freshness uses the latest close, not midday');
+  assert.equal($p('[data-harbor-fresh]').length, 0, 'no freshness note on the midday page');
   const $i = cheerio.load(readFileSync(path.join(tmp, 'harbor-now', 'index.html'), 'utf8'));
   assert.ok($i('[data-harbor-midday]').text().includes('Tide') || $i('body').text().includes('12:30'));
-  assert.equal($i('[data-harbor-fresh]').attr('data-latest'), latestClose);
+  assert.equal($i('[data-harbor-fresh]').length, 0, 'no freshness note on the index');
 });
 
 test('publisher: --midday skips weekends and holidays, and skips scheduled runs before 12:15 PM ET', () => {

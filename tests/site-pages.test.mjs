@@ -173,8 +173,15 @@ test('blog: the pinned first post is shown in full, by Noal, with a link to shar
   assert.equal(norm(first.find('time').text()), 'November 22, 2026');
   assert.equal(norm(first.find('[data-attribution]').text()), 'Noal');
   assert.equal(first.attr('data-voice'), 'noal');
+  assert.equal(first.hasClass('hover-panel'), false, 'hover-panel sits on the article, not the list item');
+  assert.ok(first.find('> article').hasClass('hover-panel'), 'the first bulky panel uses hover-panel on the article');
+  assert.equal(first.find('> article > .hover-panel__heading').length, 1);
+  assert.equal(first.find('> article > .hover-panel__body').length, 1);
+  assert.equal(first.find('> article > .hover-panel__body > *').length, 1, 'body has one wrapper so the collapse animation can close');
+  assert.equal($('[data-blog-posts] .hover-panel').length, 1, 'only the first panel is a hover-panel');
+  assert.equal(first.find('[inert]').length, 0, 'inert is not in the static markup (no-JS must stay usable)');
   assert.equal(
-    norm(first.find('article > p').not('.label').not('.btn-row').text()),
+    norm(first.find('.hover-panel__body > div > p').not('.btn-row').text()),
     "Rules you wrote on a calm day, kept on a loud one. Whether Rosie follows those rules can be checked in the record. Whether a rule is worth having shows up over many trades, in real markets, in your own records. That's where you come in. Tell us what you saw: a stop that saved you, a rule that felt too tight, a day you didn't have to watch. Your experience is the test.",
   );
   const share = first.find('a[data-share-experience]');

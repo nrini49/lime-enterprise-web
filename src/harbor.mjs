@@ -221,19 +221,21 @@ export function crewWording(s) {
   return t;
 }
 
-/** A Harbor panel that starts closed and opens on click, tap, or (on fine pointers) hover.
- * The summary always shows a short teaser, so the page speed-reads while panels stay shut.
- * Expanding animates the body downward; content above the panel does not jump.
+/** A Harbor text-heavy panel using the shared hover-panel class (assets/css/hover-panel.css
+ * and assets/js/hover-panel.js). The heading stays visible; the body opens on mouse hover
+ * or keyboard focus and closes when the pointer or focus leaves. Touch toggles on tap.
+ * A short teaser, when provided, lives in the body so the collapsed panel shows only its heading.
  */
 function foldPanel({ className = '', attrs = '', summary, teaser = '', body, id = '' }) {
   const idAttr = id ? ` id="${id}"` : '';
   const tease = teaser ? `<p class="hn-fold__teaser">${teaser}</p>` : '';
-  return `<details class="hn-fold${className ? ` ${className}` : ''}"${idAttr}${attrs}>
-            <summary>${summary}${tease}</summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+  return `<div class="hover-panel hn-fold${className ? ` ${className}` : ''}"${idAttr}${attrs}>
+            <div class="hover-panel__heading">${summary}</div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            ${tease}
             ${body}
             </div></div>
-          </details>`;
+          </div>`;
 }
 
 /** Plain-language names for the index funds (SPY, QQQ, IWM; DIA stays so editions published before 2026-12-03 still read) and the swell, used in public framing and tables. */
@@ -359,9 +361,8 @@ const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 /**
  * A short reading guide on the Harbor Now index. It is about how to READ the report, never
  * about what to do in the market, and it goes through the same advice gate as the editions
- * (ADVICE_BANNED, no "we/us"): buildHarbor fails if a line slips. The stale date is not
- * written here; the page's own restart note shows it. First-person "my" is recast to a
- * named subject (2026-12-01).
+ * (ADVICE_BANNED, no "we/us"): buildHarbor fails if a line slips. First-person "my" is
+ * recast to a named subject (2026-12-01).
  */
 export const HARBOR_GUIDE = {
   heading: 'How to use Harbor Now well',
@@ -370,7 +371,7 @@ export const HARBOR_GUIDE = {
   habits: [
     ['The date comes first.',
       'Every edition is stamped with the close it describes. Last Tuesday\'s report is history, not ' +
-      'news. If the newest edition is a few days old, the page says so at the top.'],
+      'news. Start with the newest edition at the top of the page.'],
     ['Mood before numbers.',
       'The headline gives the shape of the day in a breath: broad green, broad red, mixed, calm or ' +
       'jumpy. Take in the weather before any single figure.'],
@@ -870,29 +871,33 @@ function renderTable(ed) {
 function renderMidday(md) {
   if (!md) return '';
   return `
-          <section class="panel hn-panel hn-update" data-harbor-midday>
-            <div class="panel__head">
+          <section class="panel hn-panel hn-update hover-panel" data-harbor-midday>
+            <div class="panel__head hover-panel__heading">
               <p class="label">${esc(md.heading)}</p>
             </div>
+            <div class="hover-panel__body">
             <ul class="ticks hn-list">
               <li>${esc(md.tide)}</li>
               <li>${esc(md.weather)}</li>
               <li>${esc(md.lights)}</li>
               <li>${esc(md.range)}</li>
             </ul>
+            </div>
           </section>`;
 }
 
 function renderWrapup(w) {
   if (!w) return '';
   return `
-          <section class="panel hn-panel hn-wrapup" data-harbor-wrapup>
-            <div class="panel__head">
+          <section class="panel hn-panel hn-wrapup hover-panel" data-harbor-wrapup>
+            <div class="panel__head hover-panel__heading">
               <p class="label">${esc(w.heading)}</p>
             </div>
+            <div class="hover-panel__body">
             <p>${esc(w.tide)}</p>
             <p>${esc(w.weather_lights)}</p>
             <p>${esc(w.range)}</p>
+            </div>
           </section>`;
 }
 
@@ -912,14 +917,16 @@ function renderBrief(b) {
   const bottom = b.bottom_line ? `<p class="hn-brief__bottom">${esc(b.bottom_line)}</p>` : '';
   const note = b.note ? `<p>${esc(b.note)}</p>` : '';
   return `
-          <section class="panel hn-panel hn-brief" id="news-to-sectors" data-harbor-brief>
-            <div class="panel__head">
+          <section class="panel hn-panel hn-brief hover-panel" id="news-to-sectors" data-harbor-brief>
+            <div class="panel__head hover-panel__heading">
               <p class="label">${esc(b.heading)}</p>
             </div>
+            <div class="hover-panel__body">
             <ul class="ticks hn-list">${items}
             </ul>
             ${bottom}
             ${note}
+            </div>
           </section>`;
 }
 
@@ -969,73 +976,12 @@ const notice = () => `
             <p>${esc(HARBOR_NOTICE)}</p>
           </aside>`;
 
-/* ---------- freshness (2026-11-25) ----------
- * A static page is not rebuilt when publishing stops, so a build-time "stale" check can
- * never fire on the live site. Instead every page carries an empty, hidden note that
- * harbor-now/fresh.js fills in the visitor's browser, counting NYSE trading days (same
- * calendar and code as the publisher) between the newest edition and the newest close an
- * edition should exist for (6:30 PM New York time):
- *   0 late   nothing shown
- *   1-2 late soft note    (data-level="soft")
- *   3+ late  clear notice (data-level="clear")
- * Until the first daily-publisher edition exists, a calm line takes its place instead.
+/* ---------- publisher lag (internal only) ----------
+ * Trading-day counts still help the publisher and the build log. They are not
+ * shown on the public pages. A note that an edition is overdue diminishes
+ * confidence, so it is not generated or included.
  */
-export const RESUME_NOTE = 'Daily editions resume soon; the archive below is from July–September.';
-export const FRESH_SOFT_AFTER = 1;
 export const FRESH_CLEAR_AFTER = 3;
-export const freshSoftText = (pretty) =>
-  `The newest edition here is from ${pretty}. The next one is running late.`;
-export const freshClearText = (pretty, n) =>
-  `Harbor Now is behind: the latest edition is from ${pretty}, and ${n} trading days have closed since.`;
-
-const freshness = (latest, resume) =>
-  resume
-    ? `<p class="warm-note hn-stale" data-harbor-resume>${esc(RESUME_NOTE)}</p>`
-    : `<p class="warm-note hn-stale" data-harbor-fresh data-latest="${esc(latest)}" role="status" hidden></p>`;
-
-/** The browser freshness script, built from the same functions the publisher uses. */
-export function buildFreshScript(cal) {
-  const fns = ['isTradingDay', 'addDays', 'expectedEditionDate', 'tradingDaysLate', 'nyClock']
-    .map((n) => harborCalendar[n].toString().replace(/^export /, ''))
-    .join('\n');
-  return `/* Harbor Now freshness note. Generated by src/harbor.mjs from src/harbor-calendar.mjs and
-   data/market-calendar.json; do not edit. Counts NYSE trading days since the newest edition. */
-(function () {
-  'use strict';
-  var CAL = ${JSON.stringify({ calendar_years: cal.calendar_years, full_closures: cal.full_closures })};
-${fns}
-  var freshSoftText = ${freshSoftText.toString()};
-  var freshClearText = ${freshClearText.toString()};
-  var el = document.querySelector('[data-harbor-fresh]');
-  if (!el) return;
-  var latest = el.getAttribute('data-latest');
-  var now = nyClock(new Date());
-  var late = tradingDaysLate(latest, expectedEditionDate(now.iso, now.minutes, CAL), CAL);
-  if (late < ${FRESH_SOFT_AFTER}) return;
-  var pretty = new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  el.textContent = late >= ${FRESH_CLEAR_AFTER} ? freshClearText(pretty, late) : freshSoftText(pretty);
-  el.setAttribute('data-level', late >= ${FRESH_CLEAR_AFTER} ? 'clear' : 'soft');
-  el.hidden = false;
-})();
-`;
-}
-
-/** Open a folded panel when the visitor arrives on its hash (for example #archive). */
-export function buildFoldScript() {
-  return `/* Harbor Now folded panels. Open a panel when the URL hash points at it. */
-(function () {
-  'use strict';
-  function openHash() {
-    var id = location.hash.replace(/^#/, '');
-    if (!id) return;
-    var el = document.getElementById(id);
-    if (el && el.tagName === 'DETAILS') el.open = true;
-  }
-  openHash();
-  window.addEventListener('hashchange', openHash);
-})();
-`;
-}
 
 function renderSituationReport(ed) {
   return `
@@ -1077,7 +1023,9 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/hover-panel.css" />
     <link rel="stylesheet" href="/harbor-now/harbor-graphics.css" />
+    <script>document.documentElement.classList.add('hover-panel-js');</script>
   </head>
   <body class="hn">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -1116,8 +1064,7 @@ ${after}
       </div>
     </footer>
     <script src="/assets/js/app.js" defer></script>
-    <script src="/harbor-now/fresh.js" defer></script>
-    <script src="/harbor-now/fold.js" defer></script>
+    <script src="/assets/js/hover-panel.js" defer></script>
   </body>
 </html>
 `;
@@ -1183,7 +1130,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     .filter((d) => !editions.some((e) => e.date === d) && !midByDate[d])
     .sort();
   const sidecarOnly = [...new Set([...middayOnly, ...briefOnly])].sort();
-  // The calm "resume soon" line shows until the daily publisher's first edition exists.
+  // Whether a daily-publisher edition exists (used only in the build log / return value).
   const resume = !editions.some((e) => e.schema);
   // The NYSE calendar is part of the code (copied from Rosie), so it is read from this repo
   // even when a test builds editions from a temporary root.
@@ -1191,8 +1138,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   const out = path.join(root, 'harbor-now');
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
-  await writeFile(path.join(out, 'fresh.js'), buildFreshScript(cal), 'utf8');
-  await writeFile(path.join(out, 'fold.js'), buildFoldScript(), 'utf8');
   await copyHarborGraphics(out);
   await copyHarborFeatureCharts(out);
   await copyMeetHarborNowVideo(out);
@@ -1226,7 +1171,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <h1 class="hn-h1">Harbor Now</h1>
             <p class="label hn-motto">${esc(HARBOR_MOTTO)}</p>
             <p>Our read of the market three times a day: before the open, at midday, and after the close.</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderMeetHarborNowVideo()}
@@ -1303,7 +1247,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(ed.date))}</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}${renderInHarborPanel(ed.date, inHarborByDate)}
@@ -1336,7 +1279,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}
@@ -1363,7 +1305,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}${renderInHarborPanel(date, inHarborByDate)}
@@ -1392,7 +1333,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderInHarborPanel(date, inHarborByDate)}
