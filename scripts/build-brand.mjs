@@ -8,8 +8,8 @@
  *      repo's own committed limesignalworks.com output is never touched.
  *   2. Exports the static site (the same file set `npm run export` ships) to outDir.
  *   3. Applies brands/<brand>.json to every text file: ordered find/replace rules, plus the
- *      owned-by line in the footer, kept legal-entity sentences on privacy and terms, and
- *      HTML comments removed.
+ *      owned-by line in the footer, the copyright line (© 2026 LIME Signalworks LLC.),
+ *      kept legal-entity sentences on privacy and terms, and HTML comments removed.
  *   4. Writes a sweep report (shots/sweep-report.txt) listing every remaining
  *      "LIME Signalworks" hit and any word that must never appear in public copy.
  * Nothing is uploaded. Same source, so the next limesignalworks.com content change shows up
@@ -59,6 +59,7 @@ for await (const file of walk(out)) {
   const before = t;
   keep.length = 0;
   t = t.replace(/Rosie \(Keelwise\)/g, 'Rosie');
+  if (brand.copyrightLine) t = t.split(brand.copyrightLine).join(hold(brand.copyrightLine));
   const legal = brand.legalPages.includes(rel);
   if (legal) {
     for (const s of brand.legalInsertBefore) t = t.replace(s.replace(/^<p>/, '<p>'), (m) => `<p>${hold(brand.ownedLine)}</p>\n            ${m}`);
@@ -100,8 +101,10 @@ for await (const file of walk(out)) {
   if (rel.startsWith('shots/') || !TEXT.test(rel)) continue;
   const lines = (await readFile(file, 'utf8')).split('\n');
   lines.forEach((l, i) => {
-    const stripped = l.split(brand.ownedLine).join('');
+    let stripped = l.split(brand.ownedLine).join('');
     if (stripped.length !== l.length) owned.push(rel);
+    if (brand.copyrightLine) stripped = stripped.split(brand.copyrightLine).join('');
+    for (const s of brand.legalKeep || []) stripped = stripped.split(s).join('');
     const m = stripped.match(/lime ?signal ?works|limesignalworks/gi);
     if (m) hits.push(`${rel}:${i + 1}: ${m.length}x: ${l.trim().replace(/\s+/g, ' ').slice(0, 200)}`);
     const n = l.match(NEVER);

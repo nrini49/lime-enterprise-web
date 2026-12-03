@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const OWNED = 'Keelwise Trading is owned by LIME Signalworks LLC.';
+const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -25,6 +26,7 @@ test('keelwise build: every remaining LIME Signalworks mention is the owned-by l
   ];
   for (const f of textFiles) {
     let t = readFileSync(f, 'utf8').split(OWNED).join('');
+    t = t.split(COPYRIGHT).join('');
     for (const s of legalOk) t = t.split(s).join('');
     assert.doesNotMatch(t, /lime ?signal ?works/i, `${f} still names LIME Signalworks`);
   }
@@ -36,6 +38,14 @@ test('keelwise build: owned-by line is in the footer and on privacy and terms', 
   }
   for (const rel of ['privacy/index.html', 'terms/index.html']) {
     assert.ok(readFileSync(path.join(out, rel), 'utf8').includes(`<p>${OWNED}</p>`), `${rel} body`);
+  }
+});
+
+test('keelwise build: copyright line is © 2026 LIME Signalworks LLC.', () => {
+  for (const rel of ['index.html', 'harbor-now/index.html', 'indicators/index.html', 'privacy/index.html', 'terms/index.html']) {
+    const html = readFileSync(path.join(out, rel), 'utf8');
+    assert.ok(html.includes(`<p class="foot__copyright">${COPYRIGHT}</p>`), `${rel} copyright`);
+    assert.doesNotMatch(html, /© 2026 Keelwise Trading/);
   }
 });
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings between PROTECT markers are kept as written (the exact owned-by line and the legal-entity spots on the privacy and terms pages).",
+  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings between PROTECT markers are kept as written (the exact owned-by line, the copyright line, and the legal-entity spots on the privacy and terms pages).",
   "id": "keelwise",
   "name": "Keelwise Trading",
   "domain": "keelwisetrading.com",
@@ -48,10 +48,6 @@
     [
       "lime-enterprise-web",
       "keelwise-web"
-    ],
-    [
-      "© 2026 LIME Signalworks LLC\\.",
-      "© 2026 Keelwise Trading."
     ],
     [
       "LIME Signalworks LLC · LIME Enterprise",
@@ -120,6 +116,14 @@
     [
       "LIME Blog Publisher",
       "Keelwise Blog Publisher"
+    ],
+    [
+      "All-caps LIME is a little wider than \"Lime\"; keep the wordmark on the",
+      "Keep the wordmark on the"
+    ],
+    [
+      "LIME green",
+      "accent green"
     ]
   ],
   "legalInsertBefore": [
@@ -133,6 +137,21 @@
       "width": 1200,
       "height": 750,
       "note": "Hero picture: re-shot from the branded Schwab demo page, because the original has the old company name in the picture."
+    }
+  ],
+  "copyrightLine": "© 2026 LIME Signalworks LLC.",
+  "needsArtwork": [
+    {
+      "file": "assets/img/lighthouse-poster.png",
+      "note": "Header poster still has 'LIME SIGNALWORKS LLC' drawn in the artwork."
+    },
+    {
+      "file": "assets/img/lighthouse-loop.mp4",
+      "note": "Header logo loop uses the same artwork; first frame shows 'LIME SIGNALWORKS LLC'."
+    },
+    {
+      "file": "assets/img/video/pBUAwrPCVLQ.jpg",
+      "note": "YouTube thumbnail for 'At the Helm' shows 'Lime Signalworks LLC' in the dashboard header."
     }
   ]
 }
