@@ -19,7 +19,7 @@ const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'))
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 
 test('site: each menu page is built to its folder', () => {
-  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-rosie-works/index.html', 'indicators/index.html', 'harbor-now/index.html', 'blog/index.html']);
+  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-rosie-works/index.html', 'indicators/index.html', 'harbor-now/index.html', 'blog/index.html', 'harbor-crew/index.html']);
   for (const p of pages) assert.ok(existsSync(path.join(root, p.file)), `${p.file} exists`);
 });
 

@@ -118,6 +118,8 @@ test('export: public_html set has the pages and .htaccess, not source or preview
       'guides/opening-your-account/index.html',
       'what-youll-need/index.html',
       'meet-the-kw-alerts/index.html',
+      'harbor-crew/index.html',
+      'assets/img/harbor-crew/harbor-crew-patch.jpg',
       'harbor-now/index.html',
       'blog/index.html',
       'privacy/index.html',
