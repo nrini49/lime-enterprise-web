@@ -1464,7 +1464,9 @@ function customerText(file, html) {
   let working = html;
   if (file.startsWith('harbor-now/')) {
     const $h = cheerio.load(html);
-    $h('.hn-panel, [data-harbor-cluster], .hn-canon, [data-harbor-archive]').remove();
+    // Edition bodies stay as written. The one required Harbor risk note is tested
+    // in harbor-now.test.mjs; this scan covers the remaining chrome (footer, key).
+    $h('.hn-panel, [data-harbor-cluster], .hn-canon, [data-harbor-archive], [data-harbor-notice]').remove();
     working = $h.html();
   }
   const meta = [...working.matchAll(/<meta\b[^>]*name="description"[^>]*>/gi)]

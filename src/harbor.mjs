@@ -30,8 +30,33 @@ import { fileURLToPath } from 'node:url';
 import * as harborCalendar from './harbor-calendar.mjs';
 import { seoHead, pageGraph } from './seo.mjs';
 
+/** The one risk note for every Harbor Now page. It covers the whole page; do not repeat it in panels or editions. */
 export const HARBOR_NOTICE =
-  'General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.';
+  'Everything on this page is history and education, not advice. Trading has risk, including the loss of money.';
+
+const RISK_CLOSER_RE = /\s*History, not advice\.?/gi;
+
+/** Drop leftover panel closers so a later edition cannot reintroduce a second risk note. */
+export function stripRiskClosers(s) {
+  return String(s ?? '')
+    .replace(RISK_CLOSER_RE, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+export function isRepeatedRiskNote(s) {
+  const t = String(s ?? '').trim();
+  if (!t) return true;
+  return (
+    /history,\s*not advice/i.test(t) ||
+    /^this is a general education note\b/i.test(t) ||
+    /^\*?want the bigger picture\?/i.test(t)
+  );
+}
+
+function briefWords(s) {
+  return stripRiskClosers(s).replace(/\b(\d+(?:\.\d+)?)\s+percent\b/gi, '$1%');
+}
 
 /**
  * Fields in the source JSON that are deliberately NOT rendered on the public pages.
@@ -237,7 +262,7 @@ export function weatherTeaser(ed) {
   if (/much calmer/.test(v)) return "Today's weather: steady seas";
   if (/calmer/.test(v)) return "Today's weather: easing seas";
   if (/steady/.test(v)) return "Today's weather: steady seas, light chop";
-  return "Today's weather: the weather of the day";
+  return "Today's weather: see the close";
 }
 
 export const SITUATION_HEADING = 'LIME Signal Market Situation Report';
@@ -268,7 +293,7 @@ export const HARBOR_KEY = {
     ['The strongest names inside it.', "Names in that sector, from the operator's Watchlist I first, that are rising and stronger than the tide."],
   ],
   lightsClose:
-    'When all three point the same way, the lights line up. That is a description of the day, not a signal to trade.',
+    'When all three point the same way, the lights line up.',
   glossaryHeading: 'The images in each edition, and what they mean',
 };
 
@@ -338,8 +363,7 @@ const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 export const HARBOR_GUIDE = {
   heading: 'How to use Harbor Now well',
   intro:
-    'Harbor Now is the after-the-close read of the market. It describes conditions. ' +
-    'It is a lighthouse, not a steering wheel. These six habits make it read best.',
+    'It describes conditions. It is a lighthouse, not a steering wheel. These six habits make it read best.',
   habits: [
     ['The date comes first.',
       'Every edition is stamped with the close it describes. Last Tuesday\'s report is history, not ' +
@@ -351,13 +375,12 @@ export const HARBOR_GUIDE = {
       'The broad market, big tech, the industrials, and small boats, side by side, show whether a move was broad or narrow. One green fund among ' +
       'four red ones is a narrow day, and the report says so plainly.'],
     ['Volatility is the room temperature.',
-      'The swell rising or easing shows how nervous the market felt. It colors the day; it predicts nothing.'],
+      'The swell rising or easing shows how nervous the market felt. It colors the day.'],
     ['A week tells a story.',
       'One edition is a snapshot. Five in a row, from the archive, show whether calm is settling in ' +
       'or jitters are building.'],
-    ['Context for the rules, never a signal.',
-      "Harbor Now sits beside the written rules and the operator's Workstation as background. It is " +
-      'never a signal to trade. The decisions belong to the person who owns the account.'],
+    ['Context for the rules.',
+      "Harbor Now sits beside the written rules and the operator's Workstation as background."],
   ],
   close:
     'Read that way, Harbor Now is good company: a clear, honest, dated picture of the day, and ' +
@@ -410,7 +433,7 @@ export const HARBOR_GRAPHICS = {
     width: 1080,
     height: 860,
     alt:
-      'Range meter, an example: four bars for the S&P 500, Nasdaq 100, small caps and the Dow, each with a 12:30 midday mark and a 4:30 close mark along the day\'s range, from near the bottom to near the top.',
+      'Range meter, an example: four bars for the S&P 500, Nasdaq 100, small caps and the Dow, each with a 12:30 PM ET midday mark and a 4:30 PM ET close mark along the day\'s range, from near the bottom to near the top.',
     caption:
       'Each fund\'s place in the day\'s range, from near the bottom to near the top, at midday and at the close. The marks are an example.',
   },
@@ -495,13 +518,15 @@ function renderGuide(canonical, g = HARBOR_GUIDE) {
               <li><strong>${esc(title)}</strong> ${esc(body)}${graphic}</li>`;
     })
     .join('');
+  const first = `${g.intro.split('.').filter(Boolean)[0]}.`;
+  const rest = g.intro.slice(first.length).trim();
   return foldPanel({
     className: 'hn-guide',
     id: 'how-to-use',
     attrs: ' data-harbor-guide',
     summary: `<h2 class="hn-h">${esc(g.heading)}</h2>`,
-    teaser: esc(g.intro.split('.')[0] + '.'),
-    body: `<p>${esc(g.intro)}</p>
+    teaser: esc(first),
+    body: `${rest ? `<p>${esc(rest)}</p>` : ''}
             <ol class="hn-guide__list">${items}
             </ol>
             <p class="hn-guide__close">${esc(g.close)}</p>${guideVideo(canonical)}`,
@@ -651,18 +676,19 @@ export function publicWrapup(date, raw, voice = EMPTY_VOICE) {
 /** Operator News-to-Sectors brief. Plain public copy; not run through Rosie voice rewrites. */
 export function publicBrief(date, raw) {
   const items = (raw.items || []).map((it) => ({
-    news: String(it.news || '').trim(),
-    up: String(it.up || '').trim(),
-    down: String(it.down || '').trim(),
-    reason: String(it.reason || '').trim(),
+    news: briefWords(it.news),
+    up: briefWords(it.up),
+    down: briefWords(it.down),
+    reason: briefWords(it.reason),
   })).filter((it) => it.news);
   if (!items.length) throw new Error(`Harbor brief ${date} has no items`);
+  const noteRaw = String(raw.note || '').trim();
   return {
     heading: raw.heading || `News to Sectors — ${prettyDate(date)}`,
     date,
     items,
-    bottom_line: String(raw.bottom_line || '').trim(),
-    note: String(raw.note || '').trim(),
+    bottom_line: briefWords(raw.bottom_line),
+    note: isRepeatedRiskNote(noteRaw) ? '' : briefWords(noteRaw),
   };
 }
 
@@ -904,13 +930,10 @@ function renderEditionBody(ed, headingLevel = 'h1') {
           </div>${cluster}`;
 }
 
-const notice = () => foldPanel({
-  className: 'notice hn-notice',
-  attrs: ' data-harbor-notice',
-  summary: '<span class="label">Please read</span>',
-  teaser: esc(HARBOR_NOTICE.split('.')[0] + '.'),
-  body: `<p>${esc(HARBOR_NOTICE)}</p>`,
-});
+const notice = () => `
+          <aside class="notice hn-notice" data-harbor-notice>
+            <p>${esc(HARBOR_NOTICE)}</p>
+          </aside>`;
 
 /* ---------- freshness (2026-11-25) ----------
  * A static page is not rebuilt when publishing stops, so a build-time "stale" check can
@@ -1201,8 +1224,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             attrs: ' data-harbor-archive-panel',
             summary: '<h2 class="hn-h">Archive</h2>',
             teaser: esc(`${editions.length} editions, ${prettyDate(editions[0].date)} to ${prettyDate(latest.date)}.`),
-            body: `<p class="hn-count">${editions.length} editions, ${esc(prettyDate(editions[0].date))} to ${esc(prettyDate(latest.date))}.</p>
-          <ol class="hn-arch" reversed data-harbor-archive>${archive}
+            body: `<ol class="hn-arch" reversed data-harbor-archive>${archive}
           </ol>`,
           })}`;
 

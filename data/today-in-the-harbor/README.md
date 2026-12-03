@@ -18,6 +18,8 @@ Plain words a grandparent can follow. No dollar amounts, no trades, no fund
 symbols. Say "practice mode", never "paper". tastytrade is always lowercase.
 Never name the old broker, or the former host and cache services.
 
+Do not add a risk warning, a disclaimer, or a "History, not advice" line. The Harbor Now page already states that once, at the top, and it covers every edition.
+
 ## How a file goes live
 
 1. Save the finished edition in this folder under the name above.
