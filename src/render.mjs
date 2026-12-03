@@ -15,6 +15,7 @@
  *   help/index.html           Rosie help: install steps, practice mode, setup help
  *   crew/index.html           Meet the Crew (first names and public ranks only)
  *   what-youll-need/index.html What you'll need (setup video and the five items)
+ *   meet-the-kw-alerts/index.html Meet the KW alerts (indicator video and the six scripts)
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
  *   blog/<slug>/index.html     One page per daily post (data/blog.json posts with "page": true)
@@ -36,6 +37,7 @@ import { renderRosieHelp } from './help-page.mjs';
 import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION } from './opening-account-guide.mjs';
 import { renderCrewPage } from './crew-page.mjs';
 import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
+import { renderMeetTheKwAlerts, PAGE_FILE as ALERTS_FILE, PAGE_PATH as ALERTS_PATH, PAGE_TITLE as ALERTS_TITLE, PAGE_DESCRIPTION as ALERTS_DESCRIPTION, VIDEO_SRC as ALERTS_VIDEO, VIDEO_POSTER as ALERTS_POSTER } from './meet-the-kw-alerts.mjs';
 import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
@@ -1035,6 +1037,42 @@ async function main() {
         title: NEED_TITLE,
         description: NEED_DESCRIPTION,
         ogImage: NEED_POSTER,
+        extras,
+        contact: canonical.contact,
+      },
+    );
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    console.log(`built ${file}`);
+  }
+
+  {
+    const file = ALERTS_FILE;
+    const body = linkAcross(renderMeetTheKwAlerts(), 'meet-the-kw-alerts');
+    const extras = [
+      {
+        '@type': 'VideoObject',
+        name: 'Meet the KW alerts',
+        description: ALERTS_DESCRIPTION,
+        thumbnailUrl: `${SITE_ORIGIN}${ALERTS_POSTER}`,
+        contentUrl: `${SITE_ORIGIN}${ALERTS_VIDEO}`,
+        duration: 'PT1M33S',
+      },
+    ];
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(ALERTS_TITLE))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(ALERTS_DESCRIPTION))
+        .replaceAll('{{BRAND_LINK}}', brandLink(null))
+        .replaceAll('{{NAV}}', siteNav(pages, null)),
+      {
+        path: ALERTS_PATH,
+        title: ALERTS_TITLE,
+        description: ALERTS_DESCRIPTION,
+        ogImage: ALERTS_POSTER,
         extras,
         contact: canonical.contact,
       },

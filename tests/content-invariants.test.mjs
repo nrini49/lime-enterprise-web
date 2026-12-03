@@ -1288,7 +1288,7 @@ test('wording: the lighthouse copy is confident, with no tickers, scoreboard or 
 // 2026-11-22 (owner, t1983u): "use the phrase rule-based once, and that's it. Less is more."
 // Counted across every built page of the site (markup and metadata), in any spelling.
 test('wording: "rule-based" appears exactly once on the whole site, in Rosie\'s introduction', () => {
-  const files = ['index.html', 'how-rosie-works/index.html', 'blog/index.html', 'privacy/index.html', 'terms/index.html', '404.html', 'rosie-demo/index.html', 'rosie-demo-schwab/index.html', 'try-rosie/index.html', 'help/index.html', 'guides/opening-your-account/index.html', 'what-youll-need/index.html', 'buy-rosie/thank-you/index.html'];
+  const files = ['index.html', 'how-rosie-works/index.html', 'blog/index.html', 'privacy/index.html', 'terms/index.html', '404.html', 'rosie-demo/index.html', 'rosie-demo-schwab/index.html', 'try-rosie/index.html', 'help/index.html', 'guides/opening-your-account/index.html', 'what-youll-need/index.html', 'meet-the-kw-alerts/index.html', 'buy-rosie/thank-you/index.html'];
   const harborDir = path.join(root, 'harbor-now');
   files.push('harbor-now/index.html');
   for (const d of readdirSync(harborDir)) {
@@ -1445,6 +1445,7 @@ function customerFacingFiles() {
     'help/index.html',
     'guides/opening-your-account/index.html',
     'what-youll-need/index.html',
+    'meet-the-kw-alerts/index.html',
     'blog/index.html',
     'blog/moderate/index.html',
     'privacy/index.html',
@@ -1499,8 +1500,8 @@ test('wording: customer-facing pages keep the canon and one About results note',
         'what-youll-need/index.html',
       ]);
       if (label === 'practice' && practicePages.has(file)) continue;
-      // The approved "What you'll need" video close uses this exact risk line.
-      if (label === 'not advice' && file === 'what-youll-need/index.html') continue;
+      // Approved video closes use this exact risk line.
+      if (label === 'not advice' && (file === 'what-youll-need/index.html' || file === 'meet-the-kw-alerts/index.html')) continue;
       assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
     }
     assert.doesNotMatch(text, /Options and futures add-on|Cryptocurrency and forex/i, `${file} keeps an old module grouping`);

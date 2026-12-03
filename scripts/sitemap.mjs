@@ -53,6 +53,7 @@ export async function collectSitemapEntries({ root, posts = [] }) {
     '/help/',
     '/crew/',
     '/what-youll-need/',
+    '/meet-the-kw-alerts/',
     '/guides/opening-your-account/',
     '/blog/',
     '/harbor-now/',
