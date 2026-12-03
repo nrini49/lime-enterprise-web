@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const OWNED = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
 const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
-const PROTECT = ['harborcrew@limesignalworks.com', 'You’re in the right place. keelwisetrading.com and limesignalworks.com carry the same pages.'];
+const PROTECT = ['harborcrew@limesignalworks.com'];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -31,6 +31,14 @@ test('keelwise build: every remaining LIME Signalworks mention is the subsidiary
     for (const s of legalOk) t = t.split(s).join('');
     for (const s of PROTECT) t = t.split(s).join('');
     assert.doesNotMatch(t, /lime ?signal ?works/i, `${f} still names LIME Signalworks`);
+  }
+});
+
+test('keelwise build: the twin-site same-pages sentence is gone', () => {
+  for (const f of textFiles) {
+    const html = readFileSync(f, 'utf8');
+    assert.doesNotMatch(html, /in the right place/i, `${f} still has the twin-site line`);
+    assert.doesNotMatch(html, /carry the same pages/i, `${f} still has the twin-site line`);
   }
 });
 

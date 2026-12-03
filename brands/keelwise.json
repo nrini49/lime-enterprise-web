@@ -1,5 +1,5 @@
 {
-  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings in protect, plus the subsidiary line, the copyright line, and the legal-entity spots on the privacy and terms pages, are kept as written.",
+  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings in protect, plus the subsidiary line, the copyright line, and the legal-entity spots on the privacy and terms pages, are kept as written. The old twin-site sentence ('You're in the right place… carry the same pages') is removed; the foot__twin slot then carries the subsidiary line.",
   "id": "keelwise",
   "name": "Keelwise Trading",
   "domain": "keelwisetrading.com",
@@ -13,10 +13,13 @@
     "trading software from LIME Signalworks LLC that runs on your own Windows PC"
   ],
   "protect": [
-    "harborcrew@limesignalworks.com",
-    "You’re in the right place. keelwisetrading.com and limesignalworks.com carry the same pages."
+    "harborcrew@limesignalworks.com"
   ],
   "rules": [
+    [
+      "You[\\u2019']re in the right place\\. keelwisetrading\\.com and limesignalworks\\.com carry the same pages(?:, and LIME Signalworks is the flagship behind them)?\\.",
+      ""
+    ],
     [
       "<p class=\"foot__twin\">[^<]*</p>",
       "<p class=\"foot__twin\">{{OWNED}}</p>"
