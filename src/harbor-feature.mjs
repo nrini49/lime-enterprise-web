@@ -32,8 +32,8 @@ export const FEATURE_CHARTS = {
     width: 2200,
     height: 1400,
     alt:
-      'When the stock market fell 1% or more: a bar chart of how often each one finished higher the same day, since 2010. Long-term Treasury bonds and the US dollar are near 7 out of 10; gold is about 5 out of 10; utilities, staples and health care are 1 or 2 out of 10. History, not advice.',
-    caption: 'How often each one finished higher the same day, since 2010. History, not advice.',
+      'When the stock market fell 1% or more: a bar chart of how often each one finished higher the same day, since 2010. Long-term Treasury bonds and the US dollar are near 7 out of 10; gold is about 5 out of 10; utilities, staples and health care are 1 or 2 out of 10.',
+    caption: 'How often each one finished higher the same day, since 2010.',
   },
   yearly: {
     file: 'down-day-pattern-by-year',
@@ -41,9 +41,9 @@ export const FEATURE_CHARTS = {
     width: 2200,
     height: 1300,
     alt:
-      'Has the pattern held each year?: a line chart, from 2010 to 2026, of how often gold, silver, long-term Treasury bonds, the US dollar, utilities and bitcoin finished higher on days the stock market fell 1% or more. History, not advice.',
+      'Has the pattern held each year?: a line chart, from 2010 to 2026, of how often gold, silver, long-term Treasury bonds, the US dollar, utilities and bitcoin finished higher on days the stock market fell 1% or more.',
     caption:
-      'Share of days each one finished higher when the stock market fell 1% or more. History, not advice.',
+      'Share of days each one finished higher when the stock market fell 1% or more.',
   },
 };
 
@@ -80,7 +80,7 @@ export function renderHarborFeature() {
             <h3 class="hn-h hn-feature__h">A surprise</h3>
             <p>The groups many people think of as steady — utilities, staples, and health care — rose only 1 or 2 days out of 10. On a down day they usually fell right along with the rest of the market. They are not same-day hideouts.</p>
             <p>And when the market jumped 1% or more, silver fell only about 4 days out of 10, about the same as on any ordinary day.</p>
-            <p>That's the picture from history. Come check the daily Harbor editions — overnight, midday, and the close — and see how today compares. History, not advice.</p>
+            <p>That's the picture from history. Come check the daily Harbor editions — overnight, midday, and the close — and see how today compares.</p>
           </section>`;
 }
 
@@ -95,7 +95,7 @@ export function featurePublicText() {
     'A surprise',
     'The groups many people think of as steady — utilities, staples, and health care — rose only 1 or 2 days out of 10. On a down day they usually fell right along with the rest of the market. They are not same-day hideouts.',
     'And when the market jumped 1% or more, silver fell only about 4 days out of 10, about the same as on any ordinary day.',
-    "That's the picture from history. Come check the daily Harbor editions — overnight, midday, and the close — and see how today compares. History, not advice.",
+    "That's the picture from history. Come check the daily Harbor editions — overnight, midday, and the close — and see how today compares.",
   ].join('\n');
 }
 

@@ -3,7 +3,7 @@
   "data_level": "words",
   "heading": "Wrap-up, 4:30 PM ET",
   "tide": "The tide (index trend) was mixed at the close: IWM finished above rising trend lines, SPY, QQQ and DIA did not",
-  "weather_lights": "The weather (calm or stormy, per the swell) turned much calmer, and the lights were none of the three, with Communication Services the leading sector",
+  "weather_lights": "The weather (calm or stormy, per the swell) turned much calmer, and none of the three lights were on, with Communication Services the leading sector",
   "range": "Full-day range: SPY mid-range, QQQ mid-range, DIA near the bottom, IWM mid-range",
   "_sources": {
     "generator": "scripts/harbor-daily.mjs (wrap-up, src/harbor-compose.mjs)",

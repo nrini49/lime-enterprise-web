@@ -436,8 +436,12 @@ export function lightsRead({ date, series, config, sectors, session }) {
   return { funds, vix, spy, ranked, hot, cool, hotName, coolName, risingFunds, tide, leg1, leg2, leg3, legsYes, divergence, top, use };
 }
 
-function lightsWord(n) {
-  return n === 3 ? 'all three' : n === 0 ? 'none of the three' : `${['none', 'one', 'two'][n]} of three`;
+/** A grammatical lights phrase with no period, for wrap-up lines. */
+function lightsOn(n, { still = false } = {}) {
+  if (n === 3) return still ? 'all three lights were still on' : 'all three lights were on';
+  if (n === 0) return still ? 'still none of the three lights were on' : 'none of the three lights were on';
+  if (n === 1) return still ? 'one of the three lights was still on' : 'one of the three lights was on';
+  return still ? 'two of the three lights were still on' : 'two of the three lights were on';
 }
 
 function fundRangeLine(funds, series, date, session, label) {
@@ -571,22 +575,21 @@ export function composeWrapup({ date, series, session, config, sectors, glossary
     }
   }
 
-  const nowLights = lightsWord(legsYes);
   let lightsBit;
   if (!mid) {
-    lightsBit = `the lights were ${nowLights}, with ${hotName} the leading sector`;
+    lightsBit = `${lightsOn(legsYes)}, with ${hotName} the leading sector`;
   } else {
-    const midLights = lightsWord(mid.legs_yes);
+    const midLights = lightsOn(mid.legs_yes);
     const sameLights = mid.legs_yes === legsYes;
     const sameHot = mid.hot_sector_name === hotName;
     if (sameLights && sameHot) {
-      lightsBit = `the lights were still ${nowLights}, with ${hotName} still the leading sector`;
+      lightsBit = `${lightsOn(legsYes, { still: true })}, with ${hotName} still the leading sector`;
     } else if (sameLights) {
-      lightsBit = `the lights were still ${nowLights}, with ${hotName} the leading sector after ${mid.hot_sector_name} at midday`;
+      lightsBit = `${lightsOn(legsYes, { still: true })}, with ${hotName} the leading sector after ${mid.hot_sector_name} at midday`;
     } else if (sameHot) {
-      lightsBit = `the lights were ${nowLights} at the close, after ${midLights} at midday, with ${hotName} still the leading sector`;
+      lightsBit = `${lightsOn(legsYes)} at the close, after ${midLights} at midday, with ${hotName} still the leading sector`;
     } else {
-      lightsBit = `the lights were ${nowLights} at the close, after ${midLights} at midday, with ${hotName} the leading sector after ${mid.hot_sector_name}`;
+      lightsBit = `${lightsOn(legsYes)} at the close, after ${midLights} at midday, with ${hotName} the leading sector after ${mid.hot_sector_name}`;
     }
   }
 

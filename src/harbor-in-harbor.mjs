@@ -81,7 +81,12 @@ export function publicMarkdown(raw) {
   if (heading > 0 && /SAMPLE|internal|Gump writes|Rules:/i.test(t.slice(0, heading))) {
     t = t.slice(heading);
   }
-  return t.trim();
+  t = t.trim();
+  // The page already has one risk note at the top; drop leftover closers from an edition file.
+  t = t.replace(/\n+(?:\*[^*\n]*History, not advice\.?\*|History, not advice\.?)\s*$/i, '');
+  t = t.replace(/\n+\*?Want the bigger picture\?[\s\S]*$/i, '');
+  t = t.replace(/\s*History, not advice\.?/gi, '').trim();
+  return t;
 }
 
 /** Escape text, then apply **bold** and *italic*. */

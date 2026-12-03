@@ -102,9 +102,11 @@ test('harbor: a News-to-Sectors brief renders on the index and its dated page, w
     assert.equal(brief.length, 1, `${label} has one brief`);
     const text = norm(brief.text());
     assert.match(text, /News to Sectors — Wed, Dec 2/);
-    assert.match(text, /Typically up: Energy has typically gone up about 2 percent that day, about 9 out of 10 times/);
+    assert.match(text, /Typically up: Energy has typically gone up about 2% that day, about 9 out of 10 times/);
     assert.match(text, /Most other sectors and the S&P 500 have typically finished a little higher, about 6 out of 10 times, with Real Estate and airlines about a coin flip/);
-    assert.match(text, /Real Estate and airlines were about a coin flip. Airlines finished higher about 5 out of 10 times/);
+    assert.match(text, /Airlines finished higher about 5 out of 10 times/);
+    assert.doesNotMatch(text, /Real Estate and airlines were about a coin flip/);
+    assert.doesNotMatch(text, /on big oil-up days/);
     assert.doesNotMatch(text, /Typically down: Airlines/);
     assert.match(text, /Typically up: Health Care has typically finished a little higher on Fed hike days, about 6 out of 10 times/);
     assert.match(text, /On days the Fed has raised rates, the S&P 500 has typically finished a little lower, going up about 4 out of 10 times/);
@@ -114,8 +116,8 @@ test('harbor: a News-to-Sectors brief renders on the index and its dated page, w
     assert.match(text, /There is no measured count yet for this kind of headline/);
     assert.doesNotMatch(text, /Typically down: Information Technology has typically gone down/);
     assert.match(text, /Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&P 500 typically a little higher, with Real Estate and airlines about a coin flip/);
-    assert.match(text, /general education note/);
-    assert.match(text, /History, not advice/);
+    assert.doesNotMatch(text, /general education note/);
+    assert.doesNotMatch(text, /History, not advice/);
     assert.equal(brief.find('.hn-brief__bottom').length, 1, `${label} has a bottom line`);
     assert.doesNotMatch(text, /\b(XLE|XLI|XLY|XLF|XLK|XLU|XLRE|SPY|QQQ)\b/);
     assert.doesNotMatch(text, /\b(helps|weighs on|often helps)\b/i);
@@ -150,19 +152,31 @@ test('harbor: the latest edition is featured with its date shown clearly', () =>
   assert.equal(norm($('[data-harbor-latest] .hn-title').first().text()), voiced(latest).title);
 });
 
-test('harbor: every page carries the exact notice, in a collapsed panel', () => {
+test('harbor: every page carries the exact notice once, visible at the top of the main content', () => {
   for (const rel of pages) {
     const $ = load(rel);
     const n = $('[data-harbor-notice]');
     assert.equal(n.length, 1, `${rel}: exactly one notice block`);
-    assert.equal(n.is('details.hn-fold'), true, `${rel}: notice is a folded panel`);
-    assert.equal(n.attr('open'), undefined, `${rel}: notice starts collapsed`);
-    assert.equal(norm(n.find('.hn-fold__inner p').text()), HARBOR_NOTICE, `${rel}: notice wording`);
-    assert.ok(n.find('.hn-fold__teaser').text().length > 0, `${rel}: notice has a teaser`);
+    assert.equal(n.is('details'), false, `${rel}: notice is visible, not a folded panel`);
+    assert.equal(norm(n.text()), HARBOR_NOTICE, `${rel}: notice wording`);
     assert.equal(n.closest('main').length, 1, `${rel}: notice sits in the main content`);
     // It comes before the report content.
     const order = $('main').find('[data-harbor-notice], [data-harbor-table]').map((_, el) => $(el).is('[data-harbor-notice]')).get();
     assert.equal(order[0], true, `${rel}: notice precedes the report`);
+  }
+});
+
+test('harbor: the risk note appears only once per page, in the top notice', () => {
+  const riskRe = /history,\s*not advice|trading has risk|shared for learning|general education note|not a recommendation to take any position/gi;
+  for (const rel of pages) {
+    const $ = load(rel);
+    const notice = $('[data-harbor-notice]');
+    assert.equal(norm(notice.text()), HARBOR_NOTICE, `${rel}: top notice wording`);
+    const noticeHits = (notice.html() || '').match(riskRe) || [];
+    assert.equal(noticeHits.length, 1, `${rel}: the top notice carries the one risk line (${noticeHits.join(' | ')})`);
+    const rest = cheerio.load($.html());
+    rest('[data-harbor-notice]').remove();
+    assert.doesNotMatch(rest.html() || '', riskRe, `${rel}: no risk closer outside the top notice`);
   }
 });
 
@@ -532,7 +546,7 @@ test('voice: a reviewed "descriptive" entry cannot let advice wording through, a
 test('voice: the Harbor notice is the shared education line', () => {
   assert.equal(
     HARBOR_NOTICE,
-    'General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.',
+    'Everything on this page is history and education, not advice. Trading has risk, including the loss of money.',
   );
 });
 
@@ -597,7 +611,8 @@ test('harbor guide: the index carries the reading guide, six habits, no advice, 
   assert.equal(guide.find('ol > li').length, HARBOR_GUIDE.habits.length);
   assert.ok(HARBOR_GUIDE.habits.length >= 5 && HARBOR_GUIDE.habits.length <= 6);
   assert.deepEqual(adviceHits(guideText()), []);
-  assert.match(guideText(), /never a signal to trade/);
+  assert.match(guideText(), /sits beside the written rules/);
+  assert.doesNotMatch(guideText(), /never a signal to trade/);
   const home = JSON.parse(readFileSync(path.join(root, 'data', 'homepage.json'), 'utf8'));
   const how = home.canonical.videos.harborHowTo;
   assert.equal(guide.find('a[data-video="harbor-how-to"]').length, how.url ? 1 : 0, 'video link only with a real URL');
@@ -612,7 +627,6 @@ test('harbor: index panels start collapsed, carry a teaser, and the redundant ed
   const $ = load('harbor-now/index.html');
   assert.equal($('a.btn--primary').filter((_, el) => /Open the .+ edition/i.test($(el).text())).length, 0);
   const folds = [
-    ['[data-harbor-notice]', 'Please read'],
     ['[data-harbor-latest]', 'Latest edition'],
     ['[data-harbor-key]', 'How to read Harbor Now'],
     ['[data-harbor-guide]', 'How to use Harbor Now well'],
@@ -658,7 +672,8 @@ test('harbor: framing has no first-person "my" and no ticker symbols', () => {
   assert.doesNotMatch(frame, /\bmy\b/i);
   assert.doesNotMatch(frame, /\b(SPY|QQQ|DIA|IWM|VIX)\b/);
   assert.match(norm($('.hn-head > p:not(.label)').first().text()), /the swell/);
-  assert.match(norm($('[data-harbor-guide] .hn-fold__inner').text() || $('[data-harbor-guide]').text()), /Harbor Now is the after-the-close read of the market/);
+  assert.match(norm($('[data-harbor-guide] .hn-fold__inner').text() || $('[data-harbor-guide]').text()), /Harbor Now sits beside the written rules/);
+  assert.doesNotMatch(norm($('[data-harbor-guide]').text()), /Harbor Now is the after-the-close read of the market/);
 });
 
 /* ---------- Harbor page graphics (2026-12-01) ---------- */
