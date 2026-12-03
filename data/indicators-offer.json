@@ -8,9 +8,9 @@
   "lede": "Harbor Light and Harbor Heavy are LIME Signalworks chart tools for TradingView. They are sold separately from Rosie.",
   "opening": "Choose Harbor Light or Harbor Heavy.",
   "openingInvite": {
-    "text": "The indicators read the water and mark the moment. They don't place trades. Rosie does that, automatically, by your written rules. Pair them with Rosie and let her take the helm.",
+    "text": "The KW indicators alert you on TradingView. Rosie, your own trading server, follows her rules and guardrails on your computer. See Rosie and let her take the helm.",
     "href": "/try-rosie/",
-    "linkText": "Pair them with Rosie"
+    "linkText": "See Rosie"
   },
   "ctas": [
     {
@@ -109,7 +109,7 @@
     },
     {
       "q": "Do I need Rosie?",
-      "a": "No. This membership is for traders who want the chart tools only. If you'd rather have the rules followed for you, without sitting at a screen, Rosie is a separate product. She trades by her own written rules, with a protective stop at your broker on every buy she makes."
+      "a": "No. This membership is for traders who want the chart tools only. If you'd rather have Rosie follow her rules for you, on your computer, Rosie is a separate product. She trades by her own written rules, with a protective stop at your broker on every buy she makes."
     },
     {
       "q": "Do I need a paid TradingView plan?",
@@ -129,7 +129,7 @@
     },
     {
       "q": "Do these tools place trades?",
-      "a": "No. The indicators mark and alert on your TradingView chart. They don't place trades. Rosie does that, automatically, by your written rules."
+      "a": "No. The indicators mark and alert on your TradingView chart. Rosie, your own trading server, follows her rules and guardrails on your computer."
     }
   ],
   "giftFaq": {
@@ -169,7 +169,7 @@
     "linkText": "Harbor Now daily market note"
   },
   "rosiePointer": {
-    "text": "If you'd rather have the rules followed for you, without sitting at a screen, see Rosie. She trades by her own written rules, with a protective stop at your broker on every buy she makes.",
+    "text": "If you'd rather have Rosie follow her rules for you, on your computer, see Rosie. She trades by her own written rules, with a protective stop at your broker on every buy she makes.",
     "href": "/how-rosie-works/",
     "linkText": "Rosie"
   },

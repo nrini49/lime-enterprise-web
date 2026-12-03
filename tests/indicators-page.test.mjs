@@ -69,17 +69,17 @@ test('indicators: What you get says the indicators do not trade, and invites Ros
   assert.equal(invite.length, 1);
   assert.equal(
     norm(invite.text()),
-    "The indicators read the water and mark the moment. They don't place trades. Rosie does that, automatically, by your written rules. Pair them with Rosie and let her take the helm.",
+    "The KW indicators alert you on TradingView. Rosie, your own trading server, follows her rules and guardrails on your computer. See Rosie and let her take the helm.",
   );
   const link = invite.find('a[href="/try-rosie/"]');
   assert.equal(link.length, 1);
-  assert.equal(norm(link.text()), 'Pair them with Rosie');
+  assert.equal(norm(link.text()), 'See Rosie');
   assert.equal(link.attr('target') || null, null);
   const faq = $('.faq__item').filter((_, el) => norm($(el).find('.faq__q').text()) === 'Do these tools place trades?');
   assert.equal(faq.length, 1);
   assert.equal(
     norm(faq.find('.faq__a').text()),
-    "No. The indicators mark and alert on your TradingView chart. They don't place trades. Rosie does that, automatically, by your written rules.",
+    "No. The indicators mark and alert on your TradingView chart. Rosie, your own trading server, follows her rules and guardrails on your computer.",
   );
   assert.doesNotMatch(visible(), /they do not place trades/i);
 });
@@ -224,7 +224,7 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
   assert.doesNotMatch(text, /prophet|predict|forecast|guarantee/i);
   const pointer = $('[data-rosie-pointer]');
   assert.equal(pointer.length, 1);
-  assert.match(norm(pointer.text()), /without sitting at a screen/);
+  assert.match(norm(pointer.text()), /If you'd rather have Rosie follow her rules for you, on your computer, see Rosie/);
   assert.match(norm(pointer.text()), /trades by her own written rules, with a protective stop at your broker on every buy she makes/);
   const rosieLink = pointer.find('a[href="/how-rosie-works/"]');
   assert.equal(rosieLink.length, 1);
