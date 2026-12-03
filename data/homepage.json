@@ -1,11 +1,11 @@
 {
   "revision": "site2-claim-audit-2026-11-13",
   "canonical": {
-    "rosieIntro": "Hi, I'm Rosie, a rule-based trading assistant. I help you place trades under the risk rules you set, and I attach one broker-held stop to every buy I make. This guide walks you through your first days with me, in plain language.",
+    "rosieIntro": "Hi, I'm Rosie, a rule-based trading assistant.",
     "demoUrl": "/rosie-demo-schwab/",
     "demoCtaLabel": "Open the Rosie demo",
     "demoDisclosure": "Demo with sample data. Buttons are display only; nothing connects to a broker.",
-    "demoAsk": "If you'd like the full demo, just ask. We'll set you up with the whole thing, for free, no strings attached.",
+    "demoAsk": "If you'd like the full demo, write harborcrew@limesignalworks.com.",
     "contact": {
       "email": "contact@limesignalworks.com",
       "phone": "+1 380-200-0288",
@@ -51,7 +51,11 @@
       "_libraryComment": "2026-11-30: the sales pages show The Steady Hand (G7WIsoKyC1E) and At the Helm (pBUAwrPCVLQ). Home carries both, Steady Hand first, At the Helm second. How Rosie Works carries At the Helm. Every blog post shows The Steady Hand at the top and At the Helm at the bottom. Titles are the plain video names. Shown as self-hosted thumbnails (assets/img/video/<id>.jpg) that link to YouTube in a new window: no embedded player, no autoplay, nothing loaded from YouTube until clicked. The previous library, including two spiritual pieces, was removed from every page."
     },
     "_aboutResultsComment": "2026-11-29: one soft results note, and only there: the About results section on /terms/#about-results, linked from the footer. Repeated disclaimers, paper/practice status talk, and not-a-promise lines stay off customer-facing pages.",
-    "_ruleBasedComment": "2026-11-22 (owner, t1983u): the phrase 'rule-based' appears exactly once on the site, in Rosie's introduction just below the Home opener. Less is more."
+    "_ruleBasedComment": "2026-11-22 (owner, t1983u): the phrase 'rule-based' appears exactly once on the site, in Rosie's introduction just below the Home opener. Less is more.",
+    "rosieIntroList": [
+      "I help you place trades under the risk rules you set.",
+      "I attach one broker-held stop to every buy I make."
+    ]
   },
   "pages": [
     {
@@ -79,8 +83,6 @@
           }
         ],
         "chips": [
-          "A protective stop at your broker on every buy she makes",
-          "Your first month is $1, then $183.33 a month from day 30.",
           "Schwab and tastytrade"
         ]
       }
@@ -94,7 +96,9 @@
       "description": "How Rosie works: the three steps, a protective stop at your broker on every buy she makes, the risk limits she keeps, the markets she handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™.",
       "eyebrow": "LIME Signalworks · How Rosie Works",
       "heading": "How Rosie Works",
-      "lede": "The watching, the sizing, the order entry and the protection: that’s my side of the room. You set the rules, and you stay in charge.",
+      "lede": [
+        "I watch, size, place and protect. You set the rules and stay in charge."
+      ],
       "ledeVoice": "rosie",
       "ctas": [
         {
@@ -111,37 +115,34 @@
       "hooks": [
         {
           "label": "Three steps",
-          "title": "You set the rules. I watch, and I propose. You supervise.",
+          "title": "You set the rules. I propose. You supervise.",
           "href": "#how-it-works"
         },
         {
           "label": "Protection",
-          "title": "A protective stop on every buy she makes",
-          "text": "It lives at your broker, so it keeps working even with your computer switched off.",
+          "title": "A protective stop on every buy",
+          "text": "Held at your broker, even if your computer is off.",
           "href": "#protection"
         },
         {
           "label": "Risk limits",
           "title": "Risk per trade follows the season",
-          "text": "Rosie sizes each trade by season, from 1.5% in Conservative mode to 3.5% in Aggressive, and moves to Conservative on her own when markets turn rough.",
-          "href": "#evidence"
+          "text": "From 1.5% Conservative to 3.5% Aggressive.",
+          "href": "#limits"
         },
         {
           "label": "Always yours",
           "title": "STOP ALL and FLATTEN ALL",
-          "text": "STOP ALL halts me and cancels pending buys, and leaves the protective stops in place.",
           "href": "#protection"
         },
         {
           "label": "Indicators",
           "title": "Three TradingView indicators",
-          "text": "KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™, on your TradingView chart, no Rosie required.",
           "href": "#indicators"
         },
         {
           "label": "Try me first",
-          "title": "Try me first, so you can judge me",
-          "text": "Your first month is $1, while you supervise.",
+          "title": "Your first month is $1",
           "href": "/#evaluation"
         }
       ]
@@ -247,19 +248,9 @@
       "eyebrow": "Section 04"
     },
     {
-      "id": "markets",
-      "page": "how-rosie-works",
-      "eyebrow": "Section 05"
-    },
-    {
       "id": "lighthouse",
       "page": "how-rosie-works",
       "eyebrow": "Section 06"
-    },
-    {
-      "id": "pros",
-      "page": "how-rosie-works",
-      "eyebrow": "Section 07"
     },
     {
       "id": "protection",
@@ -267,19 +258,14 @@
       "eyebrow": "Section 08"
     },
     {
-      "id": "commitments",
+      "id": "evidence",
       "page": "how-rosie-works",
-      "eyebrow": "Section 09"
+      "eyebrow": "Rosie · Evidence"
     },
     {
       "id": "partners",
       "page": "how-rosie-works",
       "eyebrow": "Section 10"
-    },
-    {
-      "id": "evidence",
-      "page": "how-rosie-works",
-      "eyebrow": "Rosie · Evidence"
     },
     {
       "id": "indicators",
@@ -294,7 +280,7 @@
   ],
   "pros": {
     "heading": "Trading the way the pros do.",
-    "body": "The best traders in the world share a few habits: they trade by written rules, they decide what they can lose before they decide what they can win, and they stay consistent when it's hard. I'm built on those same habits. And unlike a big firm, I work for one person: you.",
+    "body": "The best traders in the world share a few habits. I'm built on those same habits. And unlike a big firm, I work for one person: you.",
     "habits": [
       {
         "label": "Written rules",
@@ -349,7 +335,11 @@
   },
   "pricing": {
     "heading": "Rosie pricing",
-    "status": "Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), and Rosie is yours to keep. Cancel any time, no questions asked; if payments stop, Rosie pauses until they resume. From month 19, maintenance of $330 a year covers software updates and the daily market report. Enrollment is arranged directly with us, by phone or email. Nothing is sold or charged on this site.",
+    "status": [
+      "Cancel any time, no questions asked. If payments stop, Rosie pauses until they resume.",
+      "Maintenance covers software updates and the daily market report.",
+      "Enrollment is by email at harborcrew@limesignalworks.com. Nothing is sold or charged on this site."
+    ],
     "rows": [
       {
         "term": "First month",
@@ -365,11 +355,10 @@
       }
     ],
     "includes": [
-      "Rosie, the trading operator, installed on your computer.",
-      "Every stock and ETF buy she makes comes with a protective stop, held at your broker.",
-      "Built-in risk limits: cash only, no margin. Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. Daily stop: 2.5%, 3.5%, and 5%. Total open risk: 4.5%, 7.5%, and 10.5%. Each buy is capped at 20%, 35% or 50% of cash. Every buy is an even number of shares, at least 2, and I don't add shares of a symbol while that position is open. At most 3 manual buys a day, each with a reason, a target and an exit.",
-      "The daily market situation report.",
-      "Guided setup and support."
+      "Rosie on your computer, for a personal account you care about; cash only, no margin.",
+      "Risk limits by season (Conservative, Normal, Aggressive): per trade 1.5%, 2.5%, 3.5%; daily stop 2.5%, 3.5%, 5%; total open risk 4.5%, 7.5%, 10.5%.",
+      "Each buy capped at 20%, 35% or 50% of cash.",
+      "The daily market report, and setup help by email."
     ],
     "notThis": [
       "Not a signal service to copy.",
@@ -381,23 +370,46 @@
     {
       "name": "KW Sniper™",
       "art": "sniper",
-      "problem": "You want the daily trend and the index checked before you look at a short-term entry.",
-      "answer": "A shares tool that checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a target, by written rules.",
-      "technical": "Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart."
+      "answer": [
+        "By written rules, checks the daily trend and the major indexes first, then marks:",
+        "- 5-minute entries",
+        "- a stop area",
+        "- a target"
+      ],
+      "technical": [
+        "- Daily trend filters use the last completed daily bar.",
+        "- Entries trigger on the 5-minute chart."
+      ]
     },
     {
       "name": "KW Exhaustion™ + KW Rubber Band™",
       "art": "exhaustion",
-      "problem": "You keep getting in too late, buying right as the move runs out of steam.",
-      "answer": "One script with two readings. KW Exhaustion™ is an oscillator in its own pane. KW Rubber Band™ is a daily reading, and its marks appear on price.",
-      "technical": "KW Rubber Band™ is active when a tide filter is on. By default, that filter is the daily close of the main U.S. stock index sitting below its 50-period simple moving average. Then the script looks for a stretch, a trigger, a stop area, and a target."
+      "answer": [
+        "One script, two readings:",
+        "- KW Exhaustion™ is an oscillator in its own pane.",
+        "- KW Rubber Band™ is a daily reading, with marks on price."
+      ],
+      "technical": [
+        "KW Rubber Band™ is active when a tide filter is on (default: the main U.S. stock index's daily close below its 50-period simple moving average). It then looks for:",
+        "- a stretch",
+        "- a trigger",
+        "- a stop area",
+        "- a target"
+      ]
     },
     {
       "name": "KW Notify™",
       "art": "notify",
-      "problem": "There are so many signals on your screen that you can’t tell what you’re actually supposed to do.",
-      "answer": "The alert companion to KW Exhaustion™. It packages the same KW Exhaustion™ reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
-      "technical": "Set the KW Notify™ alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
+      "answer": [
+        "The alert companion to KW Exhaustion™. Attach these alert conditions in TradingView:",
+        "- BUY",
+        "- EXIT",
+        "- TRIM"
+      ],
+      "technical": [
+        "- It does not draw marks on the chart.",
+        "- Set the alerts, step away, come back when one fires."
+      ]
     }
   ]
 }

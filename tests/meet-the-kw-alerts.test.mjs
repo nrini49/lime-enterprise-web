@@ -90,15 +90,16 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
     'KW Swing+™',
   ]);
   const text = visible(PAGE_FILE);
-  assert.match(text, /The chart should feel alive\. These invite-only TradingView tools mark the moment on your chart, so you can see the water clearly\./);
+  assert.match(text, /The chart should feel alive\. These invite-only TradingView tools mark the moment on your chart\./);
   assert.match(text, /Harbor Heavy is all six scripts/);
-  assert.match(text, /The KW indicators alert you on TradingView\. Rosie, your own trading server, follows her rules and guardrails on your computer\./);
-  assert.match(text, /You’re in the right place\. keelwisetrading\.com and limesignalworks\.com carry the same pages\./);
+  assert.match(text, /See Rosie and let her take the helm\./);
+  assert.match(text, /You.re in the right place\. keelwisetrading\.com and limesignalworks\.com carry the same pages/);
   assert.equal(norm($('[data-risk-note]').text()), 'Trading has risk. This is education, not advice.');
-  const mail = $('[data-meet-the-kw-alerts] a[href^="mailto:"]');
-  assert.equal(mail.length, 1);
-  assert.equal(mail.attr('href'), `mailto:${HARBOR_CREW_EMAIL}`);
-  assert.equal(norm(mail.text()), HARBOR_CREW_EMAIL);
+  assert.equal($('[data-meet-the-kw-alerts] a[href^="mailto:"]').length, 0, 'no mailto until the mailbox is confirmed');
+  assert.match(text, /harborcrew@limesignalworks\.com/);
+  const write = $('[data-meet-the-kw-alerts] a[href="#contact"]');
+  assert.equal(write.length, 1);
+  assert.equal(norm(write.text()), 'Write to us');
   assert.equal($('[data-meet-the-kw-alerts] a[href="/indicators/"]').length, 1);
   const rosie = $('[data-meet-the-kw-alerts] a[href="/try-rosie/"]');
   assert.equal(rosie.length, 1);

@@ -70,7 +70,7 @@ test('try-rosie and help: installer sits with a prominent setup-help callout', (
     const text = norm(help.text());
     assert.match(text, /Setup needs your own Schwab or tastytrade connection/);
     assert.match(text, /We’ll help you set it up/);
-    assert.match(text, /call or write to us/);
+    assert.match(text, /harborcrew@limesignalworks\.com/);
     const mails = help.find('[data-setup-help-mail]');
     assert.ok(mails.length >= 1, `${p.file} has a setup-help contact link`);
     mails.each((_, el) => {
@@ -127,12 +127,12 @@ test('help: One computer per Schwab login sits near the setup questions, with th
   assert.equal(norm(section.find('h2').text()), 'One computer per Schwab login');
   const items = section.find('ul li').toArray().map((el) => norm($(el).text()));
   assert.deepEqual(items, [
-    'Use each person’s own Schwab login on one computer. Schwab keeps one saved sign-in per login, so signing in with the same login on a second computer replaces the first one, and the first computer will show “Sign in needed.”',
-    'Several accounts under one login can run together on that computer. They all appear in TRADING IN, and Rosie can trade two at once.',
-    'If someone else in your household has their own accounts, use their own login, ideally on their own computer.',
+    'One Schwab login per person, on one computer. The same login on a second computer replaces the first, which shows “Sign in needed.”',
+    'Several accounts under one login run together on that computer, all in TRADING IN. Rosie can trade two at once.',
+    'Someone else? Their own login, ideally on their own computer.',
   ]);
   const ids = $('[data-rosie-help] .section__head[id]').toArray().map((el) => $(el).attr('id'));
-  assert.match(norm(section.text()), /If you use tastytrade, connect your tastytrade account during setup/);
+  assert.match(norm($('[data-rosie-help] #install').text()), /set up Schwab or tastytrade/);
   assert.deepEqual(ids, ['download', 'install', 'pc-code', 'schwab-login', 'faq']);
   assert.doesNotMatch(visible('help/index.html'), /\bpaper\b|\bbeta\b|\btesting\b/);
 });

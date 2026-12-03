@@ -135,7 +135,7 @@
                 <h1 id="opening-title" class="hero__h1"><span class="owner-name" data-owner-name>Noal</span>, my developer, built Rosie, which is me, so he could stop watching, relax and enjoy his life.</h1>
                 <div class="btn-row hero-ctas"><a class="btn btn--primary" href="/try-rosie/">Your first month for $1</a>
             <a class="btn btn--ghost" href="/how-rosie-works/">See how I work</a></div>
-                <ul class="hero-chips"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A protective stop at your broker on every buy she makes</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your first month is $1, then $183.33 a month from day 30.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Schwab and tastytrade</span></li></ul>
+                <ul class="hero-chips"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Schwab and tastytrade</span></li></ul>
                 <ul class="video-cards video-cards--hero" data-video-cards>
               <li><a class="video-card" href="https://www.youtube.com/watch?v=G7WIsoKyC1E" target="_blank" rel="noopener noreferrer" data-video="G7WIsoKyC1E">
                 <span class="video-card__thumb"><img src="/assets/img/video/G7WIsoKyC1E.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The Steady Hand: a LIME Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">15:11</span></span>
@@ -151,7 +151,7 @@
                    front picture is the Schwab dashboard (sample data) and it opens the Schwab demo. -->
               <a class="hero-shot" href="/rosie-demo-schwab/" target="_blank" rel="noopener noreferrer">
                 <img src="/assets/img/rosie-schwab-dashboard-preview.png" width="1200" height="750" alt="Rosie Operator Workstation for Schwab, demo with sample data: header controls, Account Overview, Account Summary, Positions and broker-held Stops" />
-                <span class="hero-shot__cap">My Operator Workstation, the screen where you see and control everything I do (the Schwab version), shown here with sample data.<span class="sr-only"> Opens the interactive demo in a new tab.</span></span>
+                <span class="hero-shot__cap">My Operator Workstation, with sample data.<span class="sr-only"> Opens the interactive demo in a new tab.</span></span>
               </a>
             </div>
             <div class="opening__story">
@@ -160,12 +160,15 @@
                  Word for word from canonical.rosieIntro in data/homepage.json. -->
             <div class="rosie-intro" data-voice="rosie" data-rosie-intro>
               <p class="label voice-tag" data-voice-tag>From Rosie</p>
-              <p class="rosie-intro__text">Hi, I'm Rosie, a rule-based trading assistant. I help you place trades under the risk rules you set, and I attach one broker-held stop to every buy I make. This guide walks you through your first days with me, in plain language.</p>
+              <p class="rosie-intro__text">Hi, I'm Rosie, a rule-based trading assistant.</p>
+              <ul class="rosie-intro__list">
+                <li>I help you place trades under the risk rules you set.</li>
+                <li>I attach one broker-held stop to every buy I make.</li></ul>
               <!-- 2026-11-23 (owner t2029u, reviewer feedback: "the names don't register"): one line in
                    Rosie's voice on what her last name means and what she does, right after her approved
                    introduction (which stays the first paragraph of the page). "Keelwise" is not repeated,
                    so the once-in-the-body naming rule still holds. -->
-              <p class="rosie-intro__name" data-name-note>My last name comes from a ship&rsquo;s keel, the part below the waterline that keeps a boat steady in rough water. Keeping your trading steady is my job: I follow your rules, place the trades you approve with your broker, and every stock and ETF buy I make comes with a protective stop, held at your broker. I monitor them until they close.</p>
+              <p class="rosie-intro__name" data-name-note>My last name comes from a ship&rsquo;s keel, the part that keeps a boat steady. Keeping your trading steady is my job.</p>
             </div>
             <!-- Rosie's rules, short form (2026-11-22, owner t1985u): the biggest guardrails, one
                  line each, right under her intro. Each line was checked against the code on both
@@ -175,14 +178,10 @@
               <p class="label voice-tag" data-voice-tag>From Rosie</p>
               <h2 class="rules-card__title" id="rules-card-title">My rules, in plain words</h2>
               <ul class="rules-list">
-                <li>Every stock and ETF buy I make goes in with a protective stop, held at your broker.</li>
-                <li>Every buy has a share cap and a dollar cap, set by the risk level you choose.</li>
-                <li>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
-                <li>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
+                <li>Every buy is an even number of shares, at least 2; if two don't fit, I skip the trade.</li>
+                <li>No added shares while a position is open. Buy again once it's closed.</li>
                 <li>My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive.</li>
-                <li>No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
-                <li>Real-money orders only begin when you turn them on.</li>
-                <li>Orders go only to your own broker account.</li>
+                <li>Real-money orders begin when you turn them on, and go to your own broker account.</li>
               </ul>
               <p class="rules-card__more"><a href="/how-rosie-works/#rules">See all the rules, and which ones you can change</a></p>
               
@@ -190,7 +189,12 @@
             <!-- 2026-11-22 (owner t1986u, "simple can be better"): Noal's story, cut to one paragraph.
                  Every fact was already on the page. -->
             <div class="opening__text">
-            <p class="opening__lead">Picture an ordinary Tuesday. <span class="owner-name" data-owner-name>Noal</span> is at his daughter's recital, then at a long lunch with an old friend, phone face-down on the table. I'm on the job: I've already placed a protective stop with his broker, I keep the risk small, and I tell him the truth, even on the days that don't go well. He built me for himself, and he built me so you can have me too.</p>
+            <p class="opening__lead">Picture an ordinary Tuesday.</p>
+            <ul class="opening__list">
+              <li><span class="owner-name" data-owner-name>Noal</span> is at his daughter's recital, phone face-down.</li>
+              <li>I'm on the job: stop placed, risk small, the truth told.</li>
+            </ul>
+                        <p class="opening__lead">He built me for himself, and he built me so you can have me too.</p>
             
             
             </div>
@@ -198,9 +202,9 @@
                  in her own voice. Schwab and tastytrade are named (Dec 1, 2026: tastytrade sits alongside Schwab). -->
             <div class="brokers-note" data-voice="rosie" data-brokers>
               <p class="label voice-tag" data-voice-tag>From Rosie</p>
-              <p class="brokers-note__line">I work with <strong>Schwab</strong> and <strong>tastytrade</strong>, so orders go to your own account.</p>
-              <p class="brokers-note__line">I'm built for a personal account you care about, with the rules you set and a protective stop at your broker on every buy I make.</p>
-              <p class="brokers-note__line brokers-note__eval">During your first month for $1, I walk you through Rosie on your computer, with Schwab and tastytrade. Real-money orders begin when you turn them on.</p>
+              <ul class="brokers-note__list">
+                <li class="brokers-note__line">I work with <strong>Schwab</strong> and <strong>tastytrade</strong>, so orders go to your own account.</li>
+              </ul>
             </div>
             </div>
           </div>
@@ -213,15 +217,18 @@
           <div class="ww__col" data-voice="noal">
             <p class="label">What I love about Rosie</p>
             <h2 id="will-wont-title">What I love about Rosie</h2>
-            <p class="lighthouse-line">The turning lighthouse in our logo is Rosie, sweeping every market to read where the strength is right now. <a href="/how-rosie-works/#lighthouse">How the lighthouse turns</a></p>
-            <p>I'll tell you what I love about her, because it's the reason I trust her.</p>
+            <p class="lighthouse-line">The turning lighthouse in our logo is Rosie. <a href="/how-rosie-works/#lighthouse">How the lighthouse turns</a></p>
             <ul class="ww-cards">
-              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><h3>All for you.</h3><p>Rosie is all for you. She works in your account, for you, and nobody else. She has no way to move your money out. All she can do is place orders with your broker, inside the limits you set. There are no nefarious bones in this baby.</p></li>
-              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Consistent.</h3><p>She's consistent. She follows the same rules on a calm Tuesday and on a wild one, without fear or excitement. She's always ready, and always on watch for trades that suit your accounts.</p></li>
-              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Honest.</h3><p>And she's honest. Markets move, and a stop can fill below its price. What she does is stay inside your rules and tell you what happened, good or bad.</p></li>
+              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><h3>All for you.</h3><p>She works in your account, for you, and has no way to move your money out.</p></li>
+              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Honest.</h3><p>A stop can fill below its price. She tells you what happened, good or bad.</p></li>
             </ul>
-            <p class="ww__pull">My favorite thing about Rosie is that she is on the job during the market session, so I can step away. I only look in casually, or give her a nudge one way or the other. She's mine, and she works entirely for my benefit. She's the most remarkable relationship I've had in life.</p>
-            <p class="ww__sign">Her only job is to help me with my funds, and I like her more and more.</p>
+            <p class="ww__pull">My favorite thing about Rosie is that she is on the job during the market session, so I can step away.</p>
+            <ul class="ww__list">
+              <li>I look in casually, or give her a nudge.</li>
+              <li>She's mine, and she works entirely for my benefit.</li>
+              <li>She's the most remarkable relationship I've had in life.</li>
+              <li class="ww__sign">Her only job is to help me with my funds, and I like her more and more.</li>
+            </ul>
             <figure class="sleep ww__quote" id="teammate">
               <blockquote>Rosie is the primo teammate. There's no one I'd rather have on my team than Rosie, because she's the only team member I can truly trust.</blockquote>
               <figcaption data-attribution>Noal</figcaption>
@@ -234,42 +241,14 @@
       <section class="section" id="evaluation" aria-labelledby="evaluation-title">
         <div class="shell">
           <div class="section__head" data-voice="rosie">
-            <p class="label rule-after">Section 03</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="evaluation-title">Judge me for yourself. Your first month is $1</h2>
-            <p>
-              Every new user starts with a one-month walkthrough on your computer for $1: the real
-              me, and real-money orders begin when you turn them on. Then $183.33 a month from day
-              30 (18 payments total, $3,300). LIME Signalworks sets it up with you, with Schwab and tastytrade. Whether I stay afterwards is entirely your call;
-              I&rsquo;m confident, not clingy.
-            </p>
+            <p>Every new user starts with a one-month walkthrough on your computer for $1: the real me.</p>
+            <ul>
+              <li>LIME Signalworks installs me and sets your rules.</li>
+              <li>The decisions are yours, including whether I stay.</li>
+            </ul>
           </div>
-
-          <ol class="stages" data-voice="rosie">
-            <li>
-              <p class="label">Stage one</p>
-              <h3>Set up together</h3>
-              <p>
-                LIME Signalworks installs me with you on your computer, shows you around the Operator Workstation and sets your rules in place.
-              </p>
-            </li>
-            <li>
-              <p class="label">Stage two</p>
-              <h3>Watch me work</h3>
-              <p>
-                You watch me work. Every proposal, order, stop and journal entry
-                is there for you to see. Real-money orders begin when you turn them on.
-              </p>
-            </li>
-            <li>
-              <p class="label">Stage three</p>
-              <h3>Judge the record</h3>
-              <p>
-                You weigh the month on the evidence, not on a sales pitch, and you decide whether I
-                stay.
-              </p>
-            </li>
-          </ol>
 
           <p class="btn-row">
             <a class="btn btn--primary" href="/try-rosie/">Your first month for $1</a>
@@ -282,13 +261,8 @@
       <section class="section" id="pricing" aria-labelledby="pricing-title">
         <div class="shell">
           <div class="section__head" data-voice="rosie">
-            <p class="label rule-after">Section 04</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="pricing-title">A clear price. Then I&rsquo;m yours.</h2>
-            <p>
-              Your first month is $1, then $183.33 a month from day 30 (18 payments total,
-              $3,300), while you supervise. Then I&rsquo;m yours to keep. No surprises in pricing. What you see here is what you pay.
-            </p>
           </div>
 
           <div class="split">
@@ -296,12 +270,7 @@
               <div class="panel__head">
                 <p class="label">Rosie pricing</p>
               </div>
-              <div class="price-hero" data-price-hero>
-            <span class="price-hero__term">First month</span>
-            <strong class="price-hero__amount">$1</strong>
-            <span class="price-hero__sub">Then, from day 30 (18 payments total, $3,300): <strong>$183.33 a month</strong></span>
-          </div>
-          <div class="table-wrap">
+              <div class="table-wrap">
             <table class="data-table" data-pricing-table>
               <caption class="sr-only">Rosie pricing</caption>
               <thead>
@@ -326,18 +295,20 @@
               </tbody>
             </table>
           </div>
-              <p class="panel__note" data-pricing-status>Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), and Rosie is yours to keep. Cancel any time, no questions asked; if payments stop, Rosie pauses until they resume. From month 19, maintenance of $330 a year covers software updates and the daily market report. Enrollment is arranged directly with us, by phone or email. Nothing is sold or charged on this site.</p>
+              <div class="panel__note" data-pricing-status><ul>
+                <li>Cancel any time, no questions asked. If payments stop, Rosie pauses until they resume.</li>
+                <li>Maintenance covers software updates and the daily market report.</li>
+                <li>Enrollment is by email at harborcrew@limesignalworks.com. Nothing is sold or charged on this site.</li></ul></div>
             </div>
 
             <div class="stack">
               <div data-voice="rosie">
                 <h3>What comes with me</h3>
                 <ul class="ticks">
-                <li>Rosie, the trading operator, installed on your computer.</li>
-                <li>Every stock and ETF buy she makes comes with a protective stop, held at your broker.</li>
-                <li>Built-in risk limits: cash only, no margin. Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. Daily stop: 2.5%, 3.5%, and 5%. Total open risk: 4.5%, 7.5%, and 10.5%. Each buy is capped at 20%, 35% or 50% of cash. Every buy is an even number of shares, at least 2, and I don't add shares of a symbol while that position is open. At most 3 manual buys a day, each with a reason, a target and an exit.</li>
-                <li>The daily market situation report.</li>
-                <li>Guided setup and support.</li></ul>
+                <li>Rosie on your computer, for a personal account you care about; cash only, no margin.</li>
+                <li>Risk limits by season (Conservative, Normal, Aggressive): per trade 1.5%, 2.5%, 3.5%; daily stop 2.5%, 3.5%, 5%; total open risk 4.5%, 7.5%, 10.5%.</li>
+                <li>Each buy capped at 20%, 35% or 50% of cash.</li>
+                <li>The daily market report, and setup help by email.</li></ul>
               </div>
               <div>
                 <h3>What this is not</h3>
@@ -347,7 +318,7 @@
               </div>
             </div>
           </div>
-          <p class="panel__note">Want the chart tools only? See the <a href="/indicators/">LIME indicators</a>.</p>
+          <p class="panel__note">Want the chart tools? See the <a href="/indicators/">LIME indicators</a>.</p>
           <p class="panel__note">New to Schwab or tastytrade? <a href="/guides/opening-your-account/">Here's how to open your account.</a></p>
         </div>
       </section>
@@ -356,45 +327,20 @@
       <section class="section section--cta" id="how-to-begin" aria-labelledby="how-to-begin-title" data-voice="rosie">
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Section 05</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="how-to-begin-title">Put me to work</h2>
-            <p>
-              Call or email LIME Signalworks today. They&rsquo;ll set me up with you on your computer
-              and start your first month for $1. I&rsquo;ll be ready when you are.
-            </p>
           </div>
-          <ol class="stages">
-            <li>
-              <p class="label">Individuals</p>
-              <h3>Set me up</h3>
-              <p>
-                LIME Signalworks sets me up with you on your computer and starts your first month for $1.
-              </p>
-            </li>
-            <li>
-              <p class="label">Brokers and firms</p>
-              <h3>Start a partner conversation</h3>
-              <p>
-                LIME Signalworks walks you through how I work, shares the security overview, and talks
-                about offering me to the people you serve.
-              </p>
-            </li>
-            <li>
-              <p class="label">Just looking</p>
-              <h3>Have a look at me</h3>
-              <p>
-                See my dashboard with sample data, or watch the short LIME Signalworks videos on
-                YouTube. If you'd like the full demo, just ask: LIME Signalworks will set the whole
-                thing up for you, for free, no strings attached.
-              </p>
-            </li>
-          </ol>
+          <ul>
+            <li><strong>Individuals:</strong> ask below for your first month, $1.</li>
+            <li><strong>Brokers and firms:</strong> how I work, the security overview, and offering me to the people you serve.</li>
+            <li><strong>Just looking:</strong> see the dashboard or watch the videos. For the full demo, write harborcrew@limesignalworks.com.</li>
+          </ul>
           <p class="btn-row cta-final__row">
-            <a class="btn btn--primary" href="#contact">Call or email LIME Signalworks</a>
+            <a class="btn btn--primary" href="#contact">Write to us</a>
             <a class="btn btn--ghost" href="/how-rosie-works/#demo">See me in action</a>
             
           </p>
+          <p>harborcrew@limesignalworks.com</p>
         </div>
       </section>
     </main>

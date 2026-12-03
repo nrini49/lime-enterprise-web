@@ -1,44 +1,34 @@
 # Opening your Schwab or tastytrade account
 
-Welcome. This guide walks you through opening your own account at Schwab or tastytrade, in your own name.
-
-That account belongs to you. You keep the keys. When the account is open and funded, you can connect Rosie.
-
-Take it one small step at a time. There is no rush.
+Open your own account, in your own name. You keep the keys. Once it's open and funded, you can connect Rosie.
 
 ---
 
 ## Before you begin
 
-Have these nearby. You will type them only on the broker's own website:
+Have these nearby, to type only on the broker's own website:
 
-- Your full name and home address
-- Your Social Security number
+- Your full name, home address and Social Security number
 - A government ID, such as a driver's license
 - A little about your work (or that you are retired)
-- The login for the bank account you will use to move money over
+- The login for the bank account you'll use to move money
 
-**Your password stays with you.** You will type your Schwab or tastytrade password only on that broker's own site. LIME Signalworks never asks for your broker password, and we never keep it.
+**Your password stays with you.** LIME Signalworks never asks for your broker password, and we never keep it.
 
 ---
 
 ## Keep it simple
 
-Please open a **plain individual cash brokerage account**, or an IRA if you'd like to use retirement money.
+Open a **plain individual cash brokerage account**, or an IRA if you'd like to use retirement money. It's in your name only.
 
-That means:
+At sign-up, **make sure options buying is turned on:**
 
-- An account in your name only
-- A cash account (or IRA), which uses the money you put in, not borrowed money
+- **Schwab:** ask for **Level 1, "Purchasing Options."** Level 0 can't buy options.
+- **tastytrade:** a cash account already lets you buy options.
 
-When you sign up, **make sure options buying is turned on.** It's good to have in place for later, as your account grows:
+Leave margin (borrowing) and futures off. Those wait until the account holds about $5,000.
 
-- **Schwab:** ask for **Level 1, "Purchasing Options."** This one matters. If you skip it, Schwab gives you Level 0, which can't buy options.
-- **tastytrade:** a cash account already lets you buy options, so there's nothing extra to ask for.
-
-Leave margin (that's borrowing) and futures off. Those wait until the account holds about $5,000.
-
-There is no fee to open this kind of account at Schwab or at tastytrade, and neither one requires a minimum deposit to open it. You will want to add money before Rosie can work with the account.
+No fee or minimum deposit to open. Add money before Rosie can work with the account.
 
 ---
 
@@ -46,19 +36,21 @@ There is no fee to open this kind of account at Schwab or at tastytrade, and nei
 
 **Official start page:** [https://www.schwab.com/open-an-account](https://www.schwab.com/open-an-account)
 
-Or go straight to Schwab's Individual Brokerage application: [https://onboard.schwab.com/retail/frontdoor.html?account=S1&channel=CWP&registrationType=Individual](https://onboard.schwab.com/retail/frontdoor.html?account=S1&channel=CWP&registrationType=Individual)
+Or go straight to the Individual Brokerage application: [https://onboard.schwab.com/retail/frontdoor.html?account=S1&channel=CWP&registrationType=Individual](https://onboard.schwab.com/retail/frontdoor.html?account=S1&channel=CWP&registrationType=Individual)
 
-Schwab says the online application takes about 10 minutes. Most accounts are approved within minutes. Once it is approved, you can start moving money over.
+It takes about 10 minutes, and most accounts are approved within minutes.
 
-1. Open Schwab's official start page, linked above.
-2. Choose **Individual Brokerage**.
-3. Fill in your name, address, Social Security number, ID, work details, and the other questions Schwab asks.
-4. When you get to account features, keep it a regular cash account (or IRA). For options, choose **Level 1, "Purchasing Options."** Leave margin and futures off.
-5. Create your Schwab login (your username and password). Remember that password for yourself. Do not send it to LIME Signalworks.
-6. Wait for Schwab to approve the account. This is often very quick. If Schwab needs anything else, they will tell you.
-7. On Schwab's site, link your bank and start a regular bank transfer into your new account.
+1. Choose **Individual Brokerage**.
+2. Fill in what Schwab asks: name, address, Social Security number, ID, and work details.
+3. Keep it a cash account (or IRA). Choose **Level 1, "Purchasing Options."** Leave margin and futures off.
+4. Create your Schwab login.
+5. Wait for approval. If Schwab needs more, they'll tell you.
+6. Link your bank and start a bank transfer.
 
-**How long the money takes:** Schwab says many electronic deposits can be used the same day. A bank transfer (Schwab calls this MoneyLink) may take up to three business days to fully clear. In some cases a hold can last up to five business days. That's normal. Just give it a little time.
+**How long the money takes:**
+
+- Many electronic deposits can be used the same day.
+- A bank transfer (MoneyLink) may take up to three business days, and a hold up to five. That's normal.
 
 ---
 
@@ -68,40 +60,27 @@ Schwab says the online application takes about 10 minutes. Most accounts are app
 
 You can also read about account types first at [https://tastytrade.com/accounts/](https://tastytrade.com/accounts/).
 
-tastytrade will review your application and email you when that review is done.
+1. Open the application and create your tastytrade login.
+2. Choose an **individual cash** account, in your name only. Options buying comes with it.
+   - Opening an IRA instead? tastytrade IRAs start with "limited margin" switched on. Email accounts@tastytrade.com to make it a cash IRA.
+3. Fill in what tastytrade asks for, such as your name, address, and details to verify who you are.
+4. If tastytrade needs a closer look, they may email for a photo of your ID, a document with your Social Security number, or a recent bill showing your address. Just reply.
+5. Watch for tastytrade's email saying your account is ready.
+6. Sign in. Go to **My Money**, then **Deposits**, then **Bank Transfer**, and link your bank.
 
-1. Open tastytrade's official application, linked above.
-2. Create your tastytrade login with your email and a password. Remember that password for yourself. Do not send it to LIME Signalworks.
-3. Choose an **individual cash** account, in your name only. Options buying comes with it, so there's nothing extra to ask for.
-   - Opening an IRA instead? tastytrade IRAs start with "limited margin" switched on. Just email accounts@tastytrade.com and ask them to make it a cash IRA.
-4. Fill in the information tastytrade asks for. This usually includes your name, address, and other details they need to verify who you are. Have your Social Security number and a little about your work nearby.
-5. If tastytrade needs a closer look, they may email you and ask for a photo of your ID, a document with your Social Security number, or a recent bill that shows your address. Reply to their email if that happens.
-6. Watch for tastytrade's follow-up email saying your account is ready.
-7. Sign in at tastytrade. Go to **My Money**, then **Deposits**, then **Bank Transfer**, and link your bank.
+**How long the money takes:**
 
-**How long the money takes:** If tastytrade can connect to your bank right away, up to $10,000 of a transfer may be ready to use immediately. If they send two tiny test deposits first, those usually arrive in 1 to 3 business days. After you confirm those little amounts, a transfer is usually ready in about four business days.
+- If your bank connects right away, up to $10,000 may be ready immediately.
+- If they send two tiny test deposits first, those arrive in 1 to 3 business days. After you confirm them, a transfer is ready in about four.
 
 ---
 
 ## Next step: connect Rosie
 
-Once your account is open and the money has arrived, you are ready to connect Rosie. You will do this when Rosie is set up on your computer. You will still type any password only on the broker's own site.
+Once your account is open and funded, you'll connect Rosie when she's set up on your computer.
 
-### If you opened a Schwab account
-
-Connect Rosie to your Schwab account. You will sign in on Schwab's own page and allow Rosie.
-
-After that, Schwab asks you to sign Rosie back in about once a week. It takes about two minutes, and you do not need to restart Rosie.
-
-**Next step: your weekly Schwab sign-in.** See [Your 2-minute weekly sign-in](weekly-sign-in.md).
-
-### If you opened a tastytrade account
-
-Connect Rosie to your tastytrade account **one time**. After that, Rosie renews the connection on her own. You do not need a weekly sign-in.
-
-We'll walk you through that one-time connection when Rosie is set up on your computer. You will type any tastytrade password only on tastytrade's own site. LIME Signalworks never asks for or keeps it.
-
-You can skip the weekly sign-in card. That card is only for Schwab.
+- **Schwab:** you sign in on Schwab's own page and allow Rosie. Schwab asks you to sign her back in about once a week: two minutes, no restart. See [Your 2-minute weekly sign-in](weekly-sign-in.md).
+- **tastytrade:** connect **one time**. Rosie renews it on her own, so there's no weekly sign-in.
 
 ---
 
