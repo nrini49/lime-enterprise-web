@@ -636,38 +636,43 @@ test('dom: every mention of real-time data is negated', () => {
 
 /* ---------- links off this surface ---------- */
 
-const YOUTUBE_URL = 'https://www.youtube.com/@noelrini3882';
 const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61596691006977';
-// 2026-11-01: the "Watch the tour" buttons in the opening and the demo join the
-// how-to-begin YouTube link. Off-origin links go to YouTube (the channel, or a real
-// video URL once one is set in canonical.videos) or to the public Facebook Page,
-// and open in a new window with noopener noreferrer.
+// Off-origin links go to specific YouTube watch URLs, to a business YouTube
+// channel when one is set in canonical.videos.channelUrl, or to the public
+// Facebook Page, and open in a new window with noopener noreferrer. A personal
+// YouTube handle is not used.
 test('dom: the only off-origin destinations are YouTube and the Facebook Page (the demo is on this site)', () => {
   const links = $('a[href^="http"]');
   const hrefs = links.map((_, el) => $(el).attr('href')).get();
-  assert.ok(hrefs.includes(YOUTUBE_URL), 'the channel link is present');
   assert.ok(hrefs.includes(FACEBOOK_PAGE_URL), 'the Facebook Page link is present');
   for (const href of hrefs) {
     const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL;
     assert.ok(ok, `off-origin link that is not YouTube or Facebook: ${href}`);
+    assert.doesNotMatch(href, /noel|rini/i, `YouTube link must not be a personal handle: ${href}`);
   }
   // 2026-11-22 (owner direction, t1970u): plus one link per video card, each to a real
   // video in data/homepage.json canonical.videos.library and nowhere else.
   const library = new Set((canonical.videos.library || []).map((v) => `https://www.youtube.com/watch?v=${v.youtubeId}`));
   const cards = $('a.video-card').map((_, el) => $(el).attr('href')).get();
   for (const href of cards) assert.ok(library.has(href), `video card for a listed video: ${href}`);
-  assert.ok(hrefs.length - cards.length <= 4, 'only the channel link, the two tour buttons, the Facebook Page and the video cards go off-site');
+  const extras = hrefs.filter((h) => !library.has(h));
+  assert.ok(extras.length <= 4, `only the Facebook Page, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
   links.each((_, el) => {
     assert.equal($(el).attr('target'), '_blank', 'off-site links open in a new window');
     assert.equal($(el).attr('rel'), 'noopener noreferrer');
   });
 });
 
-test('dom: the tour button is in the opening and the demo, from the one video config', () => {
+test('dom: the tour button follows the one video config, and is omitted without a business channel', () => {
   const { videos } = canonical;
-  assert.equal(videos.channelUrl, YOUTUBE_URL, 'the channel link is the existing one');
+  assert.ok(!videos.channelUrl || !/noel|rini/i.test(videos.channelUrl), 'channelUrl is empty or a business channel');
+  const canShowTour = Boolean(videos.tour.url) || Boolean(videos.channelUrl);
   for (const where of ['#opening', '#demo']) {
     const btn = $(`${where} a.video-cta[data-video="tour"]`);
+    if (!canShowTour) {
+      assert.equal(btn.length, 0, `no tour button in ${where} until a business channel or tour url is set`);
+      continue;
+    }
     assert.equal(btn.length, 1, `one tour button in ${where}`);
     assert.equal(btn.attr('target'), '_blank');
     assert.equal(btn.attr('rel'), 'noopener noreferrer');
@@ -675,7 +680,6 @@ test('dom: the tour button is in the opening and the demo, from the one video co
       assert.equal(btn.attr('href'), videos.tour.url);
       assert.equal(norm(btn.find('.video-cta__label').text()), videos.tour.label);
     } else {
-      // No real tour video yet: the button goes to the channel, says so, and is marked.
       assert.equal(btn.attr('href'), videos.channelUrl);
       assert.equal(norm(btn.find('.video-cta__label').text()), videos.tour.fallbackLabel);
       assert.equal(btn.attr('data-video-placeholder'), '', 'placeholder-marked');
@@ -683,6 +687,7 @@ test('dom: the tour button is in the opening and the demo, from the one video co
   }
   // The Harbor Now how-to video is never shown on the home page.
   assert.equal($('a[data-video="harbor-how-to"]').length, 0);
+  assert.equal($('a[href*="youtube.com/@"]').length, 0, 'no YouTube handle links on the home page');
 });
 
 test('dom: the opening names Schwab and tastytrade in Rosie\'s voice, then a supervised walkthrough', () => {
@@ -1246,7 +1251,7 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.doesNotMatch(text, /One button halts me\. One button closes every open position/i);
   assert.doesNotMatch(text, /27 October 2026|27 Oct 2026/);
   assert.match(text, /a personal account you care about/i);
-  assert.match(text, /a thousand to ten thousand dollars/);
+  assert.doesNotMatch(text, /thousand to ten thousand dollars/);
   assert.match(text, /installs me with you on your computer/i);
   assert.match(text, /real-money orders begin when you turn them on/i);
   assert.doesNotMatch(text, /paper-trading API|no self-serve download|practice mode|dry run/i);
@@ -1344,7 +1349,7 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
       ['Aggressive', '3.5%', '5%', '10.5%'],
     ]);
   });
-  assert.match(howText, /SPY is below its 200-day average, or VIX is above 25/);
+  assert.match(howText, /the main U\.S\. stock index is below its 200-day average, or the market's fear reading is above 25/);
   assert.doesNotMatch(howText, /2% risk per trade|no more than 2% of the account|6% of the account|pass 6%|falls 3%/);
   assert.match(howText, /3% below the entry price/);
   assert.match(howText, /never more than 7\.5%/);

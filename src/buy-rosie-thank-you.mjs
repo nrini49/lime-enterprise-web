@@ -5,7 +5,7 @@ export { ROSIE_INSTALLER_HREF };
  * Confirmation page at /buy-rosie/thank-you/ after a Rosie payment.
  * The installer button points at the hosted customer zip Bubba posted.
  * Copy matches /workspace/marketing/buyer-emails-final.md: first month $1,
- * practice mode, live licence after the first $183.33 payment or the same day
+ * practice mode, live license after the first $183.33 payment or the same day
  * as the PC code when paid in full. No "free month" or "free trial".
  */
 const esc = (s) =>
@@ -64,12 +64,12 @@ export function renderRosieThankYou() {
             </p>
           </div>
 
-          <div class="section__head" id="licence">
-            <p class="label rule-after">04 · Licence</p>
+          <div class="section__head" id="license">
+            <p class="label rule-after">04 · License</p>
             <h2>What happens next</h2>
-            <p>If you chose the monthly plan, Rosie stays in practice mode during your first month. After your first $183.33 payment, we will email a signed licence the same day so you can turn on live trading if you choose.</p>
-            <p>If you paid in full, we will email that licence the same day we have your PC code.</p>
-            <p>The email will include a small licence file. In Rosie, paste the licence line or choose that file, then press <strong>Install licence</strong>. Live trading can then be turned on, under your own broker account, when you choose. Real-money orders only start when you turn them on.</p>
+            <p>If you chose the monthly plan, Rosie stays in practice mode during your first month. After your first $183.33 payment, we will email a signed license the same day so you can turn on live trading if you choose.</p>
+            <p>If you paid in full, we will email that license the same day we have your PC code.</p>
+            <p>The email will include a small license file. In Rosie, paste the license line or choose that file, then press <strong>Install license</strong>. Live trading can then be turned on, under your own broker account, when you choose. Real-money orders only start when you turn them on.</p>
             <p>Harbor Light is included with Rosie. If you have not already given us your TradingView username, include it when you send the PC code and we will add access the same day.</p>
             <p class="plan-terms">Cancel, refund, and related rules are in the <a href="/terms/">terms</a>.</p>
           </div>

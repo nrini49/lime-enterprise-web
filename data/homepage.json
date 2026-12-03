@@ -16,8 +16,8 @@
     "evaluationTerm": "one month",
     "copyright": "© 2026 LIME Signalworks LLC.",
     "videos": {
-      "_comment": "The ONE place for video links. channelUrl is the existing LIME Signalworks YouTube channel. Each video's url stays null until a real video is published; while it is null, the tour button links to the channel with fallbackLabel, and the Harbor Now how-to link is not rendered at all, so visitors never see a broken or invented link. To go live, paste the real watch URL into url.",
-      "channelUrl": "https://www.youtube.com/@noelrini3882",
+      "_comment": "The ONE place for video links. channelUrl stays null until a business YouTube channel exists that does not carry a personal surname. Tour buttons and the footer Watch on YouTube link are omitted while it is null, so visitors never see a personal handle. Specific watch URLs in the library still render. To go live with a channel link, paste the business channel URL into channelUrl and, for a tour video, paste the real watch URL into tour.url.",
+      "channelUrl": null,
       "tour": {
         "url": null,
         "label": "Watch the 2-minute tour",
@@ -91,7 +91,7 @@
       "path": "/how-rosie-works/",
       "file": "how-rosie-works/index.html",
       "title": "How Rosie Works — LIME Signalworks",
-      "description": "How Rosie works: the three steps, a protective stop at your broker on every buy she makes, the risk limits she keeps, the markets she handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + Rubber Band™, and KW Notify™.",
+      "description": "How Rosie works: the three steps, a protective stop at your broker on every buy she makes, the risk limits she keeps, the markets she handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™.",
       "eyebrow": "LIME Signalworks · How Rosie Works",
       "heading": "How Rosie Works",
       "lede": "The watching, the sizing, the order entry and the protection: that’s my side of the room. You set the rules, and you stay in charge.",
@@ -135,7 +135,7 @@
         {
           "label": "Indicators",
           "title": "Three TradingView indicators",
-          "text": "KW Sniper™, KW Exhaustion™ + Rubber Band™, and KW Notify™, on your TradingView chart, no Rosie required.",
+          "text": "KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™, on your TradingView chart, no Rosie required.",
           "href": "#indicators"
         },
         {
@@ -379,19 +379,18 @@
       "technical": "Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart."
     },
     {
-      "name": "KW Exhaustion™ + Rubber Band™",
+      "name": "KW Exhaustion™ + KW Rubber Band™",
       "art": "exhaustion",
       "problem": "You keep getting in too late, buying right as the move runs out of steam.",
-      "answer": "One script with two readings. Exhaustion is an oscillator in its own pane. Rubber Band is a daily reading, and its marks appear on price.",
-      "technical": "Rubber Band is active when a tide filter is on. By default, that filter is SPY's daily close sitting below its 50-period simple moving average. Then the script looks for a stretch, a trigger, a stop area, and a target."
+      "answer": "One script with two readings. KW Exhaustion™ is an oscillator in its own pane. KW Rubber Band™ is a daily reading, and its marks appear on price.",
+      "technical": "KW Rubber Band™ is active when a tide filter is on. By default, that filter is the daily close of the main U.S. stock index sitting below its 50-period simple moving average. Then the script looks for a stretch, a trigger, a stop area, and a target."
     },
     {
       "name": "KW Notify™",
       "art": "notify",
       "problem": "There are so many signals on your screen that you can’t tell what you’re actually supposed to do.",
-      "answer": "The alert companion to Exhaustion. It packages the same exhaustion reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
-      "technical": "Set the Notify alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
+      "answer": "The alert companion to KW Exhaustion™. It packages the same KW Exhaustion™ reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
+      "technical": "Set the KW Notify™ alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
     }
-
   ]
 }
