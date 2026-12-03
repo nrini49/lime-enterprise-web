@@ -16,7 +16,9 @@
  *     stays visible, so content is never hidden permanently.
  *   - Fine pointer (mouse): the body expands while the pointer is over the
  *     panel and collapses when it leaves. There is no caret or arrow.
- *   - Keyboard: focus on the heading (or anything inside the panel) opens it.
+ *   - Keyboard: the heading is made focusable by the script. Focus on the
+ *     heading (or anything inside the panel) opens it. Closed bodies are
+ *     marked inert by the script so hidden links are skipped in the tab order.
  *   - Touch (no hover): a tap on the heading toggles the panel. A panel with
  *     the class "is-open" stays open (used for hash targets and touch).
  */
