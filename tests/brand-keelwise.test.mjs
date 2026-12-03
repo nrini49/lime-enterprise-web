@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const OWNED = 'Keelwise Trading is owned by LIME Signalworks LLC.';
 const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
-const PROTECT = ['harborcrew@limesignalworks.com'];
+const PROTECT = ['harborcrew@limesignalworks.com', 'You’re in the right place. keelwisetrading.com and limesignalworks.com carry the same pages.'];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -124,5 +124,19 @@ test('keelwise build: What you\'ll need page uses Keelwise Trading and keeps the
   assert.match(html, /<p class="foot__twin">Keelwise Trading is owned by LIME Signalworks LLC\.<\/p>/);
   assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
   assert.match(html, /src="\/assets\/video\/what-youll-need\.mp4"/);
+});
+
+test('keelwise build: Meet the KW alerts page uses Keelwise Trading™ and keeps the LIME inbox', () => {
+  const html = readFileSync(path.join(out, 'meet-the-kw-alerts/index.html'), 'utf8');
+  assert.match(html, /<title>Meet the KW alerts — Keelwise Trading/);
+  assert.match(html, /<p class="label rule-after" data-kw-alerts-eyebrow>Keelwise Trading™<\/p>/);
+  assert.match(html, /canonical" href="https:\/\/www\.keelwisetrading\.com\/meet-the-kw-alerts\//);
+  assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 1);
+  assert.match(html, /You’re in the right place\. keelwisetrading\.com and limesignalworks\.com carry the same pages\./);
+  assert.match(html, /<p class="foot__twin">Keelwise Trading is owned by LIME Signalworks LLC\.<\/p>/);
+  const body = html.replace(/<footer[\s\S]*?<\/footer>/, '');
+  assert.doesNotMatch(body, /Keelwise Trading is owned by LIME Signalworks LLC/);
+  assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
+  assert.match(html, /src="\/assets\/video\/meet-the-kw-alerts\.mp4"/);
 });
 

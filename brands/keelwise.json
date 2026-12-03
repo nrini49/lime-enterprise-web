@@ -13,7 +13,8 @@
     "trading software from LIME Signalworks LLC that runs on your own Windows PC"
   ],
   "protect": [
-    "harborcrew@limesignalworks.com"
+    "harborcrew@limesignalworks.com",
+    "You’re in the right place. keelwisetrading.com and limesignalworks.com carry the same pages."
   ],
   "rules": [
     [
@@ -127,6 +128,10 @@
     [
       "LIME green",
       "accent green"
+    ],
+    [
+      "<p class=\"label rule-after\" data-kw-alerts-eyebrow>Keelwise Trading</p>",
+      "<p class=\"label rule-after\" data-kw-alerts-eyebrow>Keelwise Trading™</p>"
     ]
   ],
   "legalInsertBefore": [
