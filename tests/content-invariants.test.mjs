@@ -47,7 +47,7 @@ const DEMO_LABEL = 'Open the Rosie demo';
 const DEMO_DISCLOSURE =
   'Demo with sample data. Buttons are display only; nothing connects to a broker.';
 const DEMO_ASK =
-  "If you'd like the full demo, just ask. We'll set you up with the whole thing, for free, no strings attached.";
+  "If you'd like the full demo, write harborcrew@limesignalworks.com and we'll set it up.";
 const CONTACT_EMAIL = 'contact@limesignalworks.com';
 const CONTACT_TEL_HREF = 'tel:+13802000288';
 const CONTACT_PHONE_DISPLAY = '+1 380-200-0288';
@@ -288,13 +288,12 @@ test('data: the section order and the page each section sits on', () => {
       ['how-rosie-works', 'what-we-do'],
       ['how-rosie-works', 'how-it-works'],
       ['how-rosie-works', 'demo'],
-      ['how-rosie-works', 'markets'],
       ['how-rosie-works', 'lighthouse'],
       ['how-rosie-works', 'pros'],
       ['how-rosie-works', 'protection'],
+      ['how-rosie-works', 'evidence'],
       ['how-rosie-works', 'commitments'],
       ['how-rosie-works', 'partners'],
-      ['how-rosie-works', 'evidence'],
       ['how-rosie-works', 'indicators'],
       ['harbor', 'market-report'],
     ],
@@ -450,7 +449,7 @@ test('dom: the full demo is offered on request through the existing contact bloc
   assert.equal(ask.find('a[href="#contact"]').length, 1, 'the way to ask is the contact block');
   assert.equal($('#contact[data-contact]').length, 1, 'the contact block it points to exists');
   assert.ok(
-    /full demo, just ask/i.test(norm($('section#how-to-begin').text())),
+    /full demo, write harborcrew@limesignalworks\.com/i.test(norm($('section#how-to-begin').text())),
     'the section that discusses the demo repeats the offer',
   );
 });
@@ -731,10 +730,9 @@ test('dom: the header carries the lighthouse logo left and Rosie\'s portrait rig
   }
 });
 
-const ROSIE_INTRO =
-  "Hi, I'm Rosie, a rule-based trading assistant. I help you place trades under the risk rules you set, and I attach one " +
-  'broker-held stop to every buy I make. This guide walks you through your first days with me, in plain ' +
-  'language.';
+// 2026-12-03: thinned for easy reading. The one-line intro is followed by two short bullets
+// (canonical.rosieIntroList) and the name note.
+const ROSIE_INTRO = "Hi, I'm Rosie, a rule-based trading assistant.";
 // The introduction ends at "in plain language." The one results note lives on Terms.
 
 test('naming: her public name is Rosie; Keelwise is the website name', () => {
@@ -786,14 +784,15 @@ test('dom: the footer links quietly to About results and keeps the one approved 
 
 // Public copy speaks of Rosie sweeping every market and turning her focus
 // where the strength is. No module roadmap and no "standard offering" line.
-test('dom: the markets section matches the lighthouse read, with no module roadmap', () => {
-  assert.equal($('section#markets .roadmap').length, 0);
-  const intro = norm($('section#markets .section__head').text());
-  assert.match(intro, /Where the strength is/);
-  assert.match(intro, /Rosie sweeps every market/);
-  assert.match(intro, /stocks and ETFs, crypto, gold, oil, bonds, and currencies/);
+test('dom: the lighthouse section carries the markets read, with no module roadmap', () => {
+  // 2026-12-03: the markets section is folded into the lighthouse section.
+  assert.equal($('section#markets').length, 0);
+  assert.equal($('section#lighthouse .roadmap').length, 0);
+  const intro = norm($('section#lighthouse').text());
+  assert.match(intro, /sweeps every market to read where the strength is/);
   assert.match(intro, /she turns her focus there/);
-  assert.match(intro, /The read lives right on her dashboard/);
+  for (const m of ['stocks and ETFs', 'crypto', 'gold', 'oil', 'bonds', 'currencies']) assert.ok(intro.includes(m), m);
+  assert.match(intro, /The read lives right on Rosie.s dashboard/);
   assert.doesNotMatch(intro, /standard offering/i);
   assert.doesNotMatch(intro, /Module 2|Module 3/);
   assert.doesNotMatch(intro, /\$660|\$990/);
@@ -856,7 +855,7 @@ test('dom: no forbidden Site 1 or scriptural terminology in rendered text or met
 test('dom: the pros block is the approved copy, on How Rosie Works, naming no one', () => {
   const sec = $('section#pros');
   assert.equal(sec.length, 1);
-  // 2026-11-30: the lighthouse section sits between markets and the pros block.
+  // 2026-12-03: the markets section is folded into the lighthouse section, which sits before the pros block.
   assert.equal(sec.prev('section').attr('id'), 'lighthouse', 'it follows the lighthouse section');
   assert.equal(sec.next('section').attr('id'), 'protection', 'it comes before I count the cost');
   assert.equal(norm(sec.find('h2').text()), 'Trading the way the pros do.');
@@ -864,13 +863,14 @@ test('dom: the pros block is the approved copy, on How Rosie Works, naming no on
   assert.equal(
     data.pros.body,
     // 2026-10-28: recast in Rosie's own first person (owner decision: "I" = Rosie).
-    "The best traders in the world share a few habits: they trade by written rules, they decide what they can lose before they decide what they can win, and they stay consistent when it's hard. I'm built on those same habits. And unlike a big firm, I work for one person: you.",
+    "The best traders in the world share a few habits. I'm built on those same habits. And unlike a big firm, I work for one person: you.",
   );
-  const body = data.pros.body.toLowerCase();
-  for (const h of data.pros.habits) {
-    // Each habit tile only restates the body: no extra claims.
-    assert.ok(body.includes(h.text.replace(/\.$/, '').toLowerCase()), `habit not from the body: ${h.text}`);
-  }
+  // 2026-12-03: the three habits are the list under the short body; the same three habits as before.
+  assert.deepEqual(data.pros.habits.map((h) => h.text), [
+    'They trade by written rules.',
+    'They decide what they can lose before they decide what they can win.',
+    "They stay consistent when it's hard.",
+  ]);
   const text = norm(sec.text()).toLowerCase();
   for (const name of ['renaissance', 'citadel', 'bridgewater', 'two sigma', 'de shaw', 'jane street', 'simons', 'dalio', 'griffin', 'buffett']) {
     assert.ok(!text.includes(name), `the pros block must not name "${name}"`);
@@ -1335,12 +1335,10 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
   const howText = norm(how('main').text());
   assert.ok(howText.includes(EVEN_SHARES), 'How Rosie Works states the even-share rule');
   assert.ok(howText.includes(NO_ADD), 'How Rosie Works states the no-added-shares rule');
-  assert.match(norm(how('#protection').text()), /same on Schwab/);
+  assert.match(norm(how('#evidence').text()), /same on Schwab/);
   assert.match(norm(how('#evidence').text()), /on Schwab/);
-  assert.match(howText, /Risk per trade follows the season: Conservative 1\.5%, Normal 2\.5%, Aggressive 3\.5%/);
-  assert.match(howText, /daily stop is 2\.5%, 3\.5%, and 5%/);
-  assert.match(howText, /Total open risk is 4\.5%, 7\.5%, and 10\.5%/);
-  assert.equal(how('[data-risk-modes]').length, 2, 'protection and evidence each have the seasonal table');
+  // 2026-12-03: the seasonal table states these figures once, in the protection section.
+  assert.equal(how('[data-risk-modes]').length, 1, 'the protection section has the seasonal table');
   how('[data-risk-modes]').each((_, table) => {
     const rows = how(table).find('tbody tr').toArray().map((tr) =>
       how(tr).find('th, td').toArray().map((cell) => norm(how(cell).text())),
@@ -1366,15 +1364,18 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
   assert.match(norm(who.text()), /never more than 7\.5%/);
   for (const l of lines) {
     if (/^Orders go only|^Real-money orders only begin|^No new buys|^My daily stop follows/.test(l)) {
-      assert.ok(fullText.includes(l), `full list carries: "${l}"`);
+      // 2026-12-03: the full list shows a series as a bullet list, so compare without commas, periods and "and".
+      const flat = (x) => x.replace(/[,.]/g, '').replace(/\band\b/g, '').replace(/\s+/g, ' ');
+      assert.ok(flat(fullText).includes(flat(l).trim()), `full list carries: "${l}"`);
     }
   }
 });
 
 test('rules: one short story paragraph in the opening', () => {
   const home = cheerio.load(readPage('index.html'));
-  const paras = home('#opening .opening__text > p').not('.video-row');
-  assert.equal(paras.length, 1, 'the story is one paragraph');
+  // 2026-12-03: thinned to a lead line, a short list and a closing line.
+  const paras = home('#opening .opening__text > p, #opening .opening__text > ul').not('.video-row');
+  assert.equal(paras.length, 3, 'the story is a lead, a list and a close');
   assert.ok(norm(paras.text()).split(/\s+/).length <= 80, 'and a short one');
 });
 

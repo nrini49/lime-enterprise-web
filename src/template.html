@@ -135,11 +135,18 @@
             <div class="rosie-intro" data-voice="rosie" data-rosie-intro>
               <p class="label voice-tag" data-voice-tag>From Rosie</p>
               <p class="rosie-intro__text">{{ROSIE_INTRO}}</p>
+              <ul class="rosie-intro__list">{{ROSIE_INTRO_LIST}}</ul>
               <!-- 2026-11-23 (owner t2029u, reviewer feedback: "the names don't register"): one line in
                    Rosie's voice on what her last name means and what she does, right after her approved
                    introduction (which stays the first paragraph of the page). "Keelwise" is not repeated,
                    so the once-in-the-body naming rule still holds. -->
-              <p class="rosie-intro__name" data-name-note>My last name comes from a ship&rsquo;s keel, the part below the waterline that keeps a boat steady in rough water. Keeping your trading steady is my job: I follow your rules, place the trades you approve with your broker, and every stock and ETF buy I make comes with a protective stop, held at your broker. I monitor them until they close.</p>
+              <p class="rosie-intro__name" data-name-note>My last name comes from a ship&rsquo;s keel, the part that keeps a boat steady. Keeping your trading steady is my job.</p>
+              <ul class="rosie-intro__list">
+                <li>I follow your rules.</li>
+                <li>I place the trades you approve with your broker.</li>
+                <li>Every stock and ETF buy I make comes with a protective stop, held at your broker.</li>
+                <li>I monitor them until they close.</li>
+              </ul>
             </div>
             <!-- Rosie's rules, short form (2026-11-22, owner t1985u): the biggest guardrails, one
                  line each, right under her intro. Each line was checked against the code on both
@@ -155,8 +162,8 @@
                 <li>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
                 <li>My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive.</li>
                 <li>No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
-                <li>Real-money orders only begin when you turn them on.</li>
-                <li>Orders go only to your own broker account.</li>
+                <li>Real-money orders begin when you turn them on.</li>
+                <li>Orders go to your own broker account.</li>
               </ul>
               <p class="rules-card__more"><a href="#rules">See all the rules, and which ones you can change</a></p>
               {{RULES_VIDEOS}}
@@ -164,7 +171,16 @@
             <!-- 2026-11-22 (owner t1986u, "simple can be better"): Noal's story, cut to one paragraph.
                  Every fact was already on the page. -->
             <div class="opening__text">
-            <p class="opening__lead">Picture an ordinary Tuesday. <span class="owner-name" data-owner-name>Noal</span> is at his daughter's recital, then at a long lunch with an old friend, phone face-down on the table. I'm on the job: I've already placed a protective stop with his broker, I keep the risk small, and I tell him the truth, even on the days that don't go well. He built me for himself, and he built me so you can have me too.</p>
+            <p class="opening__lead">Picture an ordinary Tuesday.</p>
+            <ul class="opening__list">
+              <li><span class="owner-name" data-owner-name>Noal</span> is at his daughter's recital.</li>
+              <li>Then he is at a long lunch with an old friend, phone face-down on the table.</li>
+              <li>I'm on the job.</li>
+              <li>I've already placed a protective stop with his broker.</li>
+              <li>I keep the risk small.</li>
+              <li>I tell him the truth, even on the days that don't go well.</li>
+            </ul>
+            <p class="opening__lead">He built me for himself, and he built me so you can have me too.</p>
             {{STORY_VIDEOS}}
             {{TOUR_LINK_OPENING}}
             </div>
@@ -172,9 +188,14 @@
                  in her own voice. Schwab and tastytrade are named (Dec 1, 2026: tastytrade sits alongside Schwab). -->
             <div class="brokers-note" data-voice="rosie" data-brokers>
               <p class="label voice-tag" data-voice-tag>From Rosie</p>
-              <p class="brokers-note__line">I work with <strong>Schwab</strong> and <strong>tastytrade</strong>, so orders go to your own account.</p>
-              <p class="brokers-note__line">I'm built for a personal account you care about, with the rules you set and a protective stop at your broker on every buy I make.</p>
-              <p class="brokers-note__line brokers-note__eval">During your first month for $1, I walk you through Rosie on your computer, with Schwab and tastytrade. Real-money orders begin when you turn them on.</p>
+              <ul class="brokers-note__list">
+                <li class="brokers-note__line">I work with <strong>Schwab</strong> and <strong>tastytrade</strong>, so orders go to your own account.</li>
+                <li class="brokers-note__line">I'm built for a personal account you care about.</li>
+                <li class="brokers-note__line">You set the rules.</li>
+                <li class="brokers-note__line">A protective stop sits at your broker on every buy I make.</li>
+                <li class="brokers-note__line brokers-note__eval">During your first month for $1, I walk you through Rosie on your computer, with Schwab and tastytrade.</li>
+                <li class="brokers-note__line">Real-money orders begin when you turn them on.</li>
+              </ul>
             </div>
             </div>
           </div>
@@ -189,21 +210,21 @@
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <!-- 2026-11-23 (owner t2029u, reviewer feedback): plain words, Rosie monitors the trade. -->
             <h2 id="life-title">I monitor your trades. You enjoy your day.</h2>
-            <p>Six small pleasures, in plain words. Not one of them is a number. Numbers are my department; your day is yours.</p>
+            <p>Six small pleasures, in plain words. Numbers are my department; your day is yours.</p>
           </div>
           <ul class="vgrid" data-voice="rosie">
-            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Your hours, returned.</h3><p>No checking at lunch, in the car, or at 3 a.m. Watching is my job, and I adore it, so your attention can go to the people and things you love.</p></li>
-            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>A quieter mind.</h3><p>Every stock and ETF buy I make comes with a protective stop, held at your broker, from the very first moment. So “what if something happens while I’m away?” already has an answer, written before you thought to ask.</p><p class="vcard__care">A fast market can fill a stop below its price.</p></li>
-            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Sleep, uninterrupted.</h3><p>Overnight dread is not on my guest list. I work out the worst case on each trade before I ever place it, so nothing is left to decide in the dark.</p></li>
-            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Composure, every day.</h3><p>Panic or boom, I follow the same written rules. Fear and excitement may request an audience; they never get to make the calls.</p></li>
-            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Room to say yes.</h3><p>Travel, family, a new project, an afternoon off. You can say yes without peeking at the market first. I’m already looking, and I never blink.</p></li>
-            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>A well-run house.</h3><p>I keep the risk small, written down, and checked before every order. Your account is run like a house with standards, never like a night at the tables.</p></li>
+            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Your hours, returned.</h3><p>Watching is my job, and I adore it. Your attention can go to the people and things you love.</p></li>
+            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>A quieter mind.</h3><p>Every stock and ETF buy I make comes with a protective stop, held at your broker, from the first moment.</p><p class="vcard__care">A fast market can fill a stop below its price.</p></li>
+            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Sleep, uninterrupted.</h3><p>I work out the worst case on each trade before I ever place it.</p></li>
+            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Composure, every day.</h3><p>Panic or boom, I follow the same written rules. Fear and excitement never get to make the calls.</p></li>
+            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>Room to say yes.</h3><p>Travel, family, a new project, an afternoon off. I’m already looking, and I never blink.</p></li>
+            <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>A well-run house.</h3><p>I keep the risk small, written down, and checked before every order.</p></li>
           </ul>
           <figure class="sleep" id="sleep" data-voice="noal">
             <blockquote>I sleep like a baby now, and not only because I found the right device. I know Rosie is on watch, with my stops already in place. I know what's protecting me while I rest.</blockquote>
             <figcaption data-attribution>Noal</figcaption>
           </figure>
-          <div class="life__close" data-voice="rosie"><p>I do the watching. You do the living. Everyone gets the part they do best.</p></div>
+          <div class="life__close" data-voice="rosie"><p>I do the watching. You do the living.</p></div>
         </div>
       </section>
 
@@ -216,12 +237,17 @@
             <p class="lighthouse-line">The turning lighthouse in our logo is Rosie, sweeping every market to read where the strength is right now. <a href="/how-rosie-works/#lighthouse">How the lighthouse turns</a></p>
             <p>I'll tell you what I love about her, because it's the reason I trust her.</p>
             <ul class="ww-cards">
-              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><h3>All for you.</h3><p>Rosie is all for you. She works in your account, for you, and nobody else. She has no way to move your money out. All she can do is place orders with your broker, inside the limits you set. There are no nefarious bones in this baby.</p></li>
-              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Consistent.</h3><p>She's consistent. She follows the same rules on a calm Tuesday and on a wild one, without fear or excitement. She's always ready, and always on watch for trades that suit your accounts.</p></li>
-              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Honest.</h3><p>And she's honest. Markets move, and a stop can fill below its price. What she does is stay inside your rules and tell you what happened, good or bad.</p></li>
+              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><h3>All for you.</h3><p>She works in your account, for you, and nobody else. She has no way to move your money out. She places orders with your broker, inside the limits you set. There are no nefarious bones in this baby.</p></li>
+              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Consistent.</h3><p>She follows the same rules on a calm Tuesday and on a wild one, without fear or excitement. She's always ready, and always on watch for trades that suit your accounts.</p></li>
+              <li class="ww-card"><svg class="ww-card__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Honest.</h3><p>Markets move, and a stop can fill below its price. She stays inside your rules and tells you what happened, good or bad.</p></li>
             </ul>
-            <p class="ww__pull">My favorite thing about Rosie is that she is on the job during the market session, so I can step away. I only look in casually, or give her a nudge one way or the other. She's mine, and she works entirely for my benefit. She's the most remarkable relationship I've had in life.</p>
-            <p class="ww__sign">Her only job is to help me with my funds, and I like her more and more.</p>
+            <p class="ww__pull">My favorite thing about Rosie is that she is on the job during the market session, so I can step away.</p>
+            <ul class="ww__list">
+              <li>I look in casually, or give her a nudge.</li>
+              <li>She's mine, and she works entirely for my benefit.</li>
+              <li>She's the most remarkable relationship I've had in life.</li>
+              <li class="ww__sign">Her only job is to help me with my funds, and I like her more and more.</li>
+            </ul>
             <figure class="sleep ww__quote" id="teammate">
               <blockquote>Rosie is the primo teammate. There's no one I'd rather have on my team than Rosie, because she's the only team member I can truly trust.</blockquote>
               <figcaption data-attribution>Noal</figcaption>
@@ -233,66 +259,6 @@
       <!-- Trading the way the pros do — copy and habits live in data/homepage.json (pros) -->
 {{PROS}}
 
-      <!-- Evidence — layout A (rule tiles) only. Layouts B–D were a draft study and are not published. -->
-      <section class="section evidence" id="evidence" aria-labelledby="evidence-title" data-voice="rosie">
-        <div class="shell">
-          <div class="section__head">
-            <p class="label rule-after">Rosie · Evidence</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            <h2 id="evidence-title">Rules I keep. Receipts I show.</h2>
-            <p>I'd rather show you my rules than flatter you with numbers. Here is what every order of mine has to pass, how it's checked, and what I won't do.</p>
-          </div>
-          <!-- 2026-11-23 (owner t2029u, reviewer feedback): the stop and trailing-stop tiles were rewritten
-               as finished copy and brought up to date with the code (3% default and 7.5% ceiling since
-               2026-11-14: Schwab stops.py; trailing stops off). -->
-          <h3 class="evidence__sub">A beauty in digits: the rules every order has to pass</h3>
-          <div class="tiles">
-            <div class="tile"><p class="label">Protective stop</p><p class="tile__big">3<small>% below entry</small></p><p><strong>Every stock and ETF buy I make comes with a protective stop, held at your broker.</strong> I send it together with the buy, for the same number of shares. It starts 3% below the entry price and can never be more than 7.5% below. If a stock would need more room than that, I don&rsquo;t buy it. If you sell part of a position, I put the stop back on the shares you still hold, at the same price.</p><p class="tile__src">Source: my written protection rules, on Schwab</p></div>
-            <div class="tile"><p class="label">Size cap per buy</p><p class="tile__big">20–50<small>% of cash</small></p><p>One buy may cost at most 20% of the cash on hand in Conservative, 35% in Normal, and 50% in Aggressive. My automatic buys follow the same mode as yours. These sit alongside the seasonal risk limits, your share price cap and even lots, and the tightest limit always wins. I buy with cash only, never on margin.</p><p class="tile__src">Source: my written risk-mode rules, on Schwab</p></div>
-            <div class="tile"><p class="label">Risk per trade</p><p class="tile__big">1.5–3.5<small>% of equity</small></p><p>Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. The tightest limit always wins.</p><p class="tile__src">Source: my written sizing rules, on Schwab</p></div>
-            <div class="tile"><p class="label">Even shares</p><p class="tile__big">2<small> at least</small></p><p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</p><p class="tile__src">Source: my written order rules, on Schwab</p></div>
-            <div class="tile"><p class="label">Open position</p><p class="tile__big">No add</p><p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</p><p class="tile__src">Source: my written order rules, on Schwab</p></div>
-            <div class="tile"><p class="label">Total open risk</p><p class="tile__big">4.5–10.5<small>% of equity</small></p><p><strong>Every order I send passes the same safety checks first.</strong> Total open risk follows the season: Conservative 4.5%, Normal 7.5%, Aggressive 10.5%. An order that would go over is refused, politely and absolutely.</p><p class="tile__src">Source: my written risk limits, on Schwab</p></div>
-            <div class="tile"><p class="label">Trailing stops</p><p class="tile__big">Off</p><p>A trailing stop follows the price up and sells when it turns back. I don&rsquo;t use them: your protective stop does not follow the price. A position closes when you approve one of my exit proposals, when I sell it on my own, which I do only if you have turned on automatic trading, when you close it yourself, or when the stop is reached.</p><p class="tile__src">Source: my written protection rules, checked by an automated test</p></div>
-            <div class="tile"><p class="label">Automated tests</p><p class="tile__big">Checked</p><p>My rules are checked by an automated suite before a change is shipped. I show you the rules themselves, not a dated results sheet.</p><p class="tile__src">Source: the LIME Signalworks automated test suite</p></div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table" data-risk-modes>
-              <caption class="sr-only">Seasonal risk limits</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Mode</th>
-                  <th scope="col">Risk per trade</th>
-                  <th scope="col">Daily stop</th>
-                  <th scope="col">Total open risk</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Conservative</th>
-                  <td>1.5%</td>
-                  <td>2.5%</td>
-                  <td>4.5%</td>
-                </tr>
-                <tr>
-                  <th scope="row">Normal</th>
-                  <td>2.5%</td>
-                  <td>3.5%</td>
-                  <td>7.5%</td>
-                </tr>
-                <tr>
-                  <th scope="row">Aggressive</th>
-                  <td>3.5%</td>
-                  <td>5%</td>
-                  <td>10.5%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>When the main U.S. stock index is below its 200-day average, or the market's fear reading is above 25, I move to Conservative on my own. You can always choose the mode yourself.</p>
-        </div>
-      </section>
-
       <!-- E5b — the TradingView indicators -->
       <section class="section" id="indicators" aria-labelledby="indicators-title">
         <div class="shell">
@@ -300,14 +266,13 @@
             <p class="label rule-after">Section 11</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="indicators-title">Three TradingView indicators, from the house that built me</h2>
-            <p>
-              LIME Signalworks also makes its own TradingView indicators: tools that
-              turn a chart into plain readings you can check, instead of a guess. They work on
-              their own, on your TradingView chart, no Rosie required (I try not to take it
-              personally). This is the most technical corner of the page, so each one is
-              shown with the problem it was made to solve.
-            </p>
-            <p><strong>The longer view.</strong> KW Exhaustion&trade; FIRE alerts watch weekly and monthly charts for FIRE Long and FIRE Short signals, and each one fires once, when a bar closes. They cover the major index funds and a 61-symbol watchlist of large caps, sectors, metals and bonds: 264 FIRE alerts in all.</p>
+            <p>LIME Signalworks also makes its own TradingView indicators. They work on your TradingView chart, no Rosie required.</p>
+            <p>KW Exhaustion&trade; FIRE alerts watch weekly and monthly charts for FIRE Long and FIRE Short signals.</p>
+            <ul>
+              <li>Each one fires once, when a bar closes.</li>
+              <li>They cover the major index funds and a 61-symbol watchlist of large caps, sectors, metals and bonds.</li>
+              <li>264 FIRE alerts in all.</li>
+            </ul>
           </div>
           <ul class="gallery">{{INDICATORS}}
           </ul>
@@ -332,13 +297,7 @@
           </div>
           <div class="section__grid demo__grid">
             <div>
-              <p class="hero__lede">
-                I&rsquo;m the trading operator from LIME Signalworks. I watch
-                the markets while you live your life. I hold to your rules, every order, every day.
-                I propose trades for you to approve, and I trade automatically only when you turn that on.
-                Every stock and ETF buy I make comes with a protective stop, held at your broker. And STOP ALL is always
-                yours: it halts me and cancels pending buys, while leaving protective stops in place.
-              </p>
+              <p class="hero__lede">I&rsquo;m the trading operator from LIME Signalworks. I watch the markets while you live your life. I hold to your rules, every order, every day.</p>
               <!-- E1 call to action. The labelling below is static markup, rendered before any
                    click: never a toast, a tooltip, or collapsed content. -->
               <div class="cta-block">
@@ -356,11 +315,11 @@
               <dl class="hero__meta">
                 <div>
                   <dt>What I do</dt>
-                  <dd>Watch, size, place and protect trades by your rules, while you supervise</dd>
+                  <dd>Watch, size, place and protect trades by your rules, while you supervise.</dd>
                 </div>
                 <div>
                   <dt>Protection</dt>
-                  <dd>A protective stop at your broker on every buy I make; cash only, no margin; risk per trade of 1.5%, 2.5%, or 3.5% by season; daily stop of 2.5%, 3.5%, or 5%; total open risk of 4.5%, 7.5%, or 10.5%; a size cap of 20%, 35%, or 50% of cash per buy; even share counts, at least 2; no added shares while a position is open; at most 3 manual buys a day, each with a reason, a target and an exit</dd>
+                  <dd>A protective stop at your broker on every buy I make. Cash only, no margin. See the risk table below.</dd>
                 </div>
                 <div>
                   <dt>Markets</dt>
@@ -372,7 +331,7 @@
                 </div>
                 <div>
                   <dt>Try me first</dt>
-                  <dd>Your first month is $1, then $183.33 a month from day 30, while you supervise, with guided setup</dd>
+                  <dd>Your first month is $1, then $183.33 a month from day 30, while you supervise, with setup help by email.</dd>
                 </div>
               </dl>
             </div>
@@ -402,22 +361,48 @@
             <p>These are the guardrails I follow on every order, with Schwab and tastytrade.</p>
           </div>
           <ol class="rules-full" data-rules="full">
-            <li><strong>A stop on every buy I make.</strong> Every buy I make is a limit order, never a market order, and it goes in with one protective stop held at your broker as a good-till-cancelled order, so the stop stays in place whether you&rsquo;re watching or not.</li>
-            <li><strong>A cap on every buy.</strong> One buy may cost at most 20% of the cash on hand in Conservative, 35% in Normal, and 50% in Aggressive. My automatic buys follow the same mode as yours, and the tightest limit always wins.</li>
+            <li><strong>A stop on every buy I make.</strong> Every buy I make is a limit order, never a market order. It goes in with one protective stop held at your broker as a good-till-cancelled order, so the stop stays in place whether you&rsquo;re watching or not.</li>
+            <li><strong>A cap on every buy.</strong> One buy may cost at most:
+              <ul>
+                <li>20% of the cash on hand in Conservative</li>
+                <li>35% in Normal</li>
+                <li>50% in Aggressive</li>
+              </ul>
+              My automatic buys follow the same mode as yours, and the tightest limit always wins.</li>
             <li><strong>Even shares, at least 2.</strong> Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
             <li><strong>No added shares while a position is open.</strong> While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
-            <li><strong>Cash only.</strong> I buy only with the cash in your account, never on margin.</li>
+            <li><strong>Cash only.</strong> I buy with the cash in your account, never on margin.</li>
             <li><strong>Three manual buys a day.</strong> At most 3 buys placed by hand per account in one New York trading day. A fourth is refused.</li>
-            <li><strong>A reason, a target and an exit.</strong> Every trade placed by hand must carry all three before it can go out.</li>
+            <li><strong>A reason, a target and an exit.</strong> Every trade placed by hand must carry all three before it can go out:
+              <ul>
+                <li>a reason</li>
+                <li>a target</li>
+                <li>an exit</li>
+              </ul></li>
             <li><strong>Your own share price cap.</strong> You can set a top share price for new buys in Operator Controls. Left blank, there is no cap.</li>
-            <li><strong>A daily stop.</strong> My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive. When it is reached, I make no new buys until the next trading day.</li>
+            <li><strong>A daily stop.</strong> My daily stop follows the season:
+              <ul>
+                <li>2.5% Conservative</li>
+                <li>3.5% Normal</li>
+                <li>5% Aggressive</li>
+              </ul>
+              When it is reached, I make no new buys until the next trading day.</li>
             <li><strong>A quiet open.</strong> No new buys in the first 15 minutes after the 9:30 a.m. ET open.</li>
-            <li><strong>A daily cap on automatic trades.</strong> At most 20 automatic orders a day, and after 3 losing automatic trades in a row, no more automatic buys that day.</li>
-            <li><strong>Your list only.</strong> I buy only symbols on my approved list.</li>
-            <li><strong>Exits are never blocked.</strong> None of these limits ever stops a sell, your stop, or closing everything.</li>
-            <li><strong>Real money, when you say so.</strong> Real-money orders only begin when you turn them on.</li>
+            <li><strong>A daily cap on automatic trades.</strong>
+              <ul>
+                <li>At most 20 automatic orders a day.</li>
+                <li>After 3 losing automatic trades in a row, no more automatic buys that day.</li>
+              </ul></li>
+            <li><strong>Your list.</strong> I buy symbols on my approved list.</li>
+            <li><strong>Exits are never blocked.</strong> None of these limits ever stops:
+              <ul>
+                <li>a sell</li>
+                <li>your stop</li>
+                <li>closing everything</li>
+              </ul></li>
+            <li><strong>Real money, when you say so.</strong> Real-money orders begin when you turn them on.</li>
             <li><strong>Your keys stay home.</strong> Your broker keys and sign-in stay in files on your own computer.</li>
-            <li><strong>Your account only.</strong> Orders go only to your own broker account.</li>
+            <li><strong>Your account.</strong> Orders go to your own broker account.</li>
           </ol>
           <!-- 2026-11-23 (owner t2029u, reviewer feedback: "are the trading rules fixed or variable?").
                Checked against the code on the Schwab server (main d7e8633):
@@ -435,15 +420,16 @@
                 <h4>You set these on my Workstation, any time</h4>
                 <ul>
                   <li>Which of your brokerage accounts I trade.</li>
-                  <li>The risk level for each account: Conservative, Normal, or Aggressive. Risk per trade follows the season: 1.5%, 2.5%, and 3.5%. The daily stop is 2.5%, 3.5%, and 5%. Total open risk is 4.5%, 7.5%, and 10.5%.</li>
+                  <li>The risk level for each account: Conservative, Normal, or Aggressive. (See the risk table below.)</li>
                   <li>A share price cap for new buys, set by you in Operator Controls. Left blank, there is no cap.</li>
-                  <li>Turning real-money orders on, once that has been enabled at setup, and whether I may trade on my own. Real-money orders stay off until you turn them on, and automatic trading starts off.</li>
+                  <li>Turning real-money orders on, once that has been enabled at setup, and whether I may trade on my own.</li>
+                  <li>Real-money orders stay off until you turn them on, and automatic trading starts off.</li>
                   <li>STOP ALL and FLATTEN ALL, whenever you choose.</li>
                 </ul>
               </div>
               <div class="rules-who__col">
                 <h4>Set with you when I&rsquo;m installed</h4>
-                <p>These live in a settings file on your computer, not on the dashboard. Each one has a starting value and a built-in limit, and changing one means editing that file and restarting me.</p>
+                <p>These live in a settings file on your computer, not on the dashboard. Each one has a starting value and a built-in limit. Changing one means editing that file and restarting me.</p>
                 <ul>
                   <li>How far below the buy price your protective stop sits: 3% to start, and never more than 7.5%.</li>
                   <li>Automatic trades: at most 20 a day and a pause after 3 losses in a row, to start.</li>
@@ -457,8 +443,7 @@
                   <li>No new buys in the first 15 minutes after the open.</li>
                   <li>When the main U.S. stock index is below its 200-day average, or the market's fear reading is above 25, I move to Conservative on my own. You can always choose the mode yourself.</li>
                   <li>My automatic buys follow the active risk mode, with a size cap of 20%, 35% or 50% of cash per buy.</li>
-                  <li>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
-                  <li>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
+                  <li>Even shares and no added shares, as in the rules above.</li>
                   <li>No limit ever blocks a sell, your stop, or closing everything.</li>
                 </ul>
               </div>
@@ -476,23 +461,12 @@
             <h2 id="what-we-do-title">What I do for you</h2>
           </div>
           <div class="prose">
-              <p class="prose__lead">
-                The watching, the sizing, the order entry and the protection: that&rsquo;s my side
-                of the room. You set the rules, and you stay in charge.
-              </p>
-              <p>
-                Nobody can watch the market all day and still have a life, and pressure has a way of
-                bending even good rules. I&rsquo;m built not to bend: no impulse buys, no oversized
-                positions, no skipped stops.
-              </p>
-              <p>
-                I sample prices through the session, check every idea against your risk limits,
-                and size the position. I put the trade on the Propose panel; APPROVE sends that
-                exact order to your broker, protective stop included. I send orders on my own only
-                when you have turned automatic trading on. Everything I do appears on the Operator
-                Workstation, in full view. You can step in, pause me or shut everything down at any
-                moment; I do my best work with an attentive audience.
-              </p>
+              <p class="prose__lead">I&rsquo;m built not to bend:</p>
+              <ul>
+                <li>no impulse buys</li>
+                <li>no oversized positions</li>
+                <li>no skipped stops</li>
+              </ul>
           </div>
         </div>
       </section>
@@ -504,41 +478,41 @@
             <p class="label rule-after">Section 03</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="how-it-works-title">How I work, in three steps</h2>
-            <p>
-              You set me up once. I watch and I prepare the trades. You stay in charge.
-            </p>
+            <p>You set me up once. I watch and I prepare the trades. You stay in charge.</p>
           </div>
           <ol class="stages">
             <li>
               <p class="label">Step one</p>
               <h3>You set the rules</h3>
-              <p>
-                On the Trading In row you pick which brokerage account I trade (up to four), and you choose Auto,
-                Conservative, Normal or Aggressive, which sets how much each buy may risk. Auto
-                follows the season. LIME Signalworks installs me with you on your computer, so you can watch
-                me work. Real-money orders begin when you turn them on.
-              </p>
+              <p>On the Trading In row you pick which brokerage account I trade (up to four), and you choose:</p>
+              <ul>
+                <li>Auto</li>
+                <li>Conservative</li>
+                <li>Normal</li>
+                <li>Aggressive</li>
+              </ul>
+              <p>Auto follows the season. LIME Signalworks installs me with you on your computer. Real-money orders begin when you turn them on.</p>
             </li>
             <li>
               <p class="label">Step two</p>
               <h3>I watch, and I propose</h3>
-              <p>
-                I track prices against their recent averages. When your rules say enter or exit, I
-                size the position and put it on the Propose panel. APPROVE sends that order
-                immediately, protective stop included. I trade on my own only if you turn LIVE AUTO
-                on, and even then automatic buys stay inside the same risk mode and limits as yours.
-                When your rules say nothing, I do nothing, gracefully.
-              </p>
+              <p>I track prices against their recent averages. When your rules say enter or exit:</p>
+              <ul>
+                <li>I size the position</li>
+                <li>I put it on the Propose panel</li>
+                <li>APPROVE sends that order immediately, protective stop included</li>
+              </ul>
+              <p>I trade on my own only if you turn LIVE AUTO on, and even then automatic buys stay inside the same risk mode and limits as yours. When your rules say nothing, I do nothing, gracefully.</p>
             </li>
             <li>
               <p class="label">Step three</p>
               <h3>You supervise</h3>
-              <p>
-                Every position, stop and order is on your screen, and I write every decision into a
-                Journal and Trade Record that you keep. Live trading and automatic trading each take
-                one click from you, and they stay off until you turn them on. STOP ALL halts me and
-                cancels pending buys, and leaves the protective stops in place.
-              </p>
+              <ul>
+                <li>Every position, stop and order is on your screen.</li>
+                <li>I write every decision into a Journal and Trade Record that you keep.</li>
+                <li>Live trading and automatic trading each take one click from you, and they stay off until you turn them on.</li>
+                <li>STOP ALL halts me and cancels pending buys, and leaves the protective stops in place.</li>
+              </ul>
             </li>
           </ol>
         </div>
@@ -551,100 +525,94 @@
             <p class="label rule-after">Section 08</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="protection-title">I count the cost before the prize.</h2>
-            <p>
-              Before I go after any gain, I&rsquo;ve already set what a single trade, or a single
-              difficult day, is allowed to cost. Limits first, then ambition.
-            </p>
+<p>Before I go after any gain, I&rsquo;ve already set what a single trade, or a single difficult day, is allowed to cost. Limits first, then ambition.</p>
           </div>
-          <ul class="guards">
-            <li>
-              <h3>A protective stop on every buy I make</h3>
-              <p>Every stock and ETF buy I make comes with a protective stop, held at your broker, so it keeps working even with your computer switched off.</p>
-            </li>
-            <li>
-              <h3>Conservative, Normal or Aggressive</h3>
-              <p>Each buy is capped by the mode: at most 20% of the cash on hand in Conservative, 35% in Normal, and 50% in Aggressive. My automatic buys follow the same mode.</p>
-            </li>
-            <li>
-              <h3>Risk per trade follows the season</h3>
-              <p>Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%. The daily stop is 2.5%, 3.5%, and 5%. Total open risk is 4.5%, 7.5%, and 10.5%. The tightest limit always wins.</p>
-              <div class="table-wrap">
-                <table class="data-table" data-risk-modes>
-                  <caption class="sr-only">Seasonal risk limits</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Mode</th>
-                      <th scope="col">Risk per trade</th>
-                      <th scope="col">Daily stop</th>
-                      <th scope="col">Total open risk</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Conservative</th>
-                      <td>1.5%</td>
-                      <td>2.5%</td>
-                      <td>4.5%</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Normal</th>
-                      <td>2.5%</td>
-                      <td>3.5%</td>
-                      <td>7.5%</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Aggressive</th>
-                      <td>3.5%</td>
-                      <td>5%</td>
-                      <td>10.5%</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p>When the main U.S. stock index is below its 200-day average, or the market's fear reading is above 25, I move to Conservative on my own. You can always choose the mode yourself.</p>
-            </li>
-            <li>
-              <h3>Even shares, at least 2</h3>
-              <p>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected. This is the same on Schwab and tastytrade.</p>
-            </li>
-            <li>
-              <h3>No added shares while a position is open</h3>
-              <p>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed. This is the same on Schwab and tastytrade.</p>
-            </li>
-            <li>
-              <h3>Daily stop</h3>
-              <p>My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive. When it is reached, I stop opening new trades for the day. No chasing.</p>
-            </li>
-            <li>
-              <h3>STOP ALL and FLATTEN ALL</h3>
-              <p>STOP ALL turns me off and cancels pending buys, and leaves the protective stops on positions you already hold. FLATTEN ALL is separate: it closes every open position, and you type a confirmation first. Both are always yours.</p>
-            </li>
-            <li>
-              <h3>Try me first, so you can judge me</h3>
-              <p>Your first month is $1: a walkthrough on your computer, while you supervise. Then $183.33 a month from day 30. Real-money orders begin when you turn them on.</p>
-            </li>
-          </ul>
-          <ul class="ticks">
-            <li>I refuse a symbol without measured price history; I never give it a guessed stop.</li>
-            <li>I run on your own computer. Your broker login stays with your broker.</li>
-            <li>Limits set how much a trade or a day is allowed to cost.</li>
-          </ul>
+          <div class="cost-block" id="limits">
+            <h3>Seasonal risk limits</h3>
+            <div class="table-wrap">
+              <table class="data-table" data-risk-modes>
+                <caption class="sr-only">Seasonal risk limits</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mode</th>
+                    <th scope="col">Risk per trade</th>
+                    <th scope="col">Daily stop</th>
+                    <th scope="col">Total open risk</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Conservative</th>
+                    <td>1.5%</td>
+                    <td>2.5%</td>
+                    <td>4.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Normal</th>
+                    <td>2.5%</td>
+                    <td>3.5%</td>
+                    <td>7.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Aggressive</th>
+                    <td>3.5%</td>
+                    <td>5%</td>
+                    <td>10.5%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Each buy is capped by the mode:</p>
+            <ul>
+              <li>at most 20% of the cash on hand in Conservative</li>
+              <li>35% in Normal</li>
+              <li>50% in Aggressive</li>
+            </ul>
+            <ul>
+              <li>My automatic buys follow the same mode.</li>
+              <li>The tightest limit always wins.</li>
+              <li>When the main U.S. stock index is below its 200-day average, or the market's fear reading is above 25, I move to Conservative on my own.</li>
+              <li>You can always choose the mode yourself.</li>
+            </ul>
+          </div>
+          <div class="cost-block">
+            <h3>STOP ALL and FLATTEN ALL</h3>
+            <ul>
+              <li><strong>STOP ALL</strong> turns me off and cancels pending buys, and leaves the protective stops on positions you already hold.</li>
+              <li><strong>FLATTEN ALL</strong> is separate: it closes every open position, and you type a confirmation first.</li>
+              <li>Both are always yours.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <!-- E5 — markets -->
-      <section class="section" id="markets" aria-labelledby="markets-title" data-voice="rosie">
+      <!-- A few more facts: the rules, checked -->
+      <section class="section evidence" id="evidence" aria-labelledby="evidence-title" data-voice="rosie">
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Section 05</p>
+            <p class="label rule-after">Rosie · Evidence</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
-            <h2 id="markets-title">Where the strength is.</h2>
-            <p>
-              Rosie sweeps every market &mdash; stocks and ETFs, crypto, gold, oil, bonds, and currencies &mdash;
-              to read where the strength is right now, and she turns her focus there.
-              The read lives right on her dashboard, so you always see where she&rsquo;s looking.
-            </p>
+            <h2 id="evidence-title">A few more facts</h2>
           </div>
+          <ul class="ticks">
+            <li>I refuse a symbol without measured price history; I never give it a guessed stop.</li>
+            <li>I run on your own computer. Your broker login stays with your broker.</li>
+            <li>The protective stop starts 3% below the entry price and can never be more than 7.5% below.</li>
+            <li>I send the stop together with the buy, for the same number of shares.</li>
+            <li>If you sell part of a position, I put the stop back on the shares you still hold, at the same price.</li>
+            <li>I don&rsquo;t use trailing stops: your protective stop does not follow the price.</li>
+            <li>Even shares and no added shares work the same on Schwab and tastytrade.</li>
+            <li>A position closes when:
+              <ul>
+                <li>you approve one of my exit proposals</li>
+                <li>I sell it on my own (only if you have turned on automatic trading)</li>
+                <li>you close it yourself</li>
+                <li>or the stop is reached</li>
+              </ul></li>
+            <li>My rules are checked by an automated suite before a change is shipped.</li>
+            <li>I show you the rules themselves, not a dated results sheet.</li>
+          </ul>
+          <p>These rules are from my written protection, sizing and order rules, checked by the LIME Signalworks automated test suite.</p>
         </div>
       </section>
 
@@ -655,15 +623,19 @@
           <div class="section__head">
             <p class="label rule-after">Section 06</p>
             <h2 id="lighthouse-title">The lighthouse turns.</h2>
-            <p>
-              The turning lighthouse in our logo is Rosie. Her beam sweeps every market
-              &mdash; stocks and ETFs, crypto, gold, oil, bonds, and currencies &mdash;
-              to read where the strength is right now, and she turns her focus there.
-            </p>
-            <p>
-              The read lives right on Rosie&rsquo;s dashboard, so you always see where
-              she&rsquo;s looking. When nothing leads, she waits.
-            </p>
+            <p>The turning lighthouse in our logo is Rosie. Her beam sweeps every market to read where the strength is right now, and she turns her focus there:</p>
+            <ul>
+              <li>stocks and ETFs</li>
+              <li>crypto</li>
+              <li>gold</li>
+              <li>oil</li>
+              <li>bonds</li>
+              <li>currencies</li>
+            </ul>
+            <ul>
+              <li>The read lives right on Rosie&rsquo;s dashboard, so you always see where she&rsquo;s looking.</li>
+              <li>When nothing leads, she waits.</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -675,29 +647,31 @@
             <p class="label rule-after">Section 03</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="evaluation-title">Judge me for yourself. Your first month is $1</h2>
-            <p>
-              Every new user starts with a one-month walkthrough on your computer for $1: the real
-              me, and real-money orders begin when you turn them on. Then $183.33 a month from day
-              30 (18 payments total, $3,300). LIME Signalworks sets it up with you, with Schwab and tastytrade. Whether I stay afterwards is entirely your call;
-              I&rsquo;m confident, not clingy.
-            </p>
+            <p>Every new user starts with a one-month walkthrough on your computer for $1: the real me.</p>
+            <ul>
+              <li>Real-money orders begin when you turn them on.</li>
+              <li>Then $183.33 a month from day 30 (18 payments total, $3,300).</li>
+              <li>LIME Signalworks sets it up with you, with Schwab and tastytrade.</li>
+              <li>Whether I stay afterwards is entirely your call.</li>
+              <li>I&rsquo;m confident, not clingy.</li>
+            </ul>
           </div>
 
           <ol class="stages" data-voice="rosie">
             <li>
               <p class="label">Stage one</p>
               <h3>Set up together</h3>
-              <p>
-                LIME Signalworks installs me with you on your computer, shows you around the Operator Workstation and sets your rules in place.
-              </p>
+              <p>LIME Signalworks:</p>
+              <ul>
+                <li>installs me with you on your computer</li>
+                <li>shows you around the Operator Workstation</li>
+                <li>sets your rules in place</li>
+              </ul>
             </li>
             <li>
               <p class="label">Stage two</p>
               <h3>Watch me work</h3>
-              <p>
-                You watch me work. Every proposal, order, stop and journal entry
-                is there for you to see. Real-money orders begin when you turn them on.
-              </p>
+              <p>Every proposal, order, stop and journal entry is there for you to see. Real-money orders begin when you turn them on.</p>
             </li>
             <li>
               <p class="label">Stage three</p>
@@ -723,10 +697,12 @@
             <p class="label rule-after">Section 04</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="pricing-title">A clear price. Then I&rsquo;m yours.</h2>
-            <p>
-              Your first month is $1, then $183.33 a month from day 30 (18 payments total,
-              $3,300), while you supervise. Then I&rsquo;m yours to keep. No surprises in pricing. What you see here is what you pay.
-            </p>
+            <ul>
+              <li>Your first month is $1.</li>
+              <li>Then $183.33 a month from day 30 (18 payments total, $3,300), while you supervise.</li>
+              <li>Then I&rsquo;m yours to keep.</li>
+              <li>What you see here is what you pay.</li>
+            </ul>
           </div>
 
           <div class="split">
@@ -735,7 +711,7 @@
                 <p class="label">{{PRICING_HEADING}}</p>
               </div>
               {{PRICING_TABLE}}
-              <p class="panel__note" data-pricing-status>{{PRICING_STATUS}}</p>
+              <div class="panel__note" data-pricing-status><ul>{{PRICING_STATUS}}</ul></div>
             </div>
 
             <div class="stack">
@@ -749,7 +725,7 @@
               </div>
             </div>
           </div>
-          <p class="panel__note">Want the chart tools only? See the <a href="/indicators/">LIME indicators</a>.</p>
+          <p class="panel__note">Want the chart tools? See the <a href="/indicators/">LIME indicators</a>.</p>
           <p class="panel__note">New to Schwab or tastytrade? <a href="/guides/opening-your-account/">Here's how to open your account.</a></p>
         </div>
       </section>
@@ -788,13 +764,16 @@
             <p class="label rule-after">Section 09</p>
             <h2 id="commitments-title">Straight talk, no theatrics</h2>
           </div>
-          <div class="prose">
-            <p data-voice="rosie">
-              <span>From me, Rosie: what I commit to is discipline you can see. I trade by
-              written rules, I keep hard risk limits, every stock and ETF buy I make comes with a protective stop, held at your broker, and I
-              keep a full record of every decision. Markets move in every direction; I don&rsquo;t
-              pretend to rule them. The rules I run, and the decisions about your account, stay yours.</span>
-            </p>
+          <div class="prose" data-voice="rosie">
+            <p><span>From me, Rosie: what I commit to is discipline you can see.</span></p>
+            <ul>
+              <li>I trade by written rules.</li>
+              <li>I keep hard risk limits.</li>
+              <li>Every stock and ETF buy I make comes with a protective stop, held at your broker.</li>
+              <li>I keep a full record of every decision.</li>
+              <li>Markets move in every direction; I don&rsquo;t pretend to rule them.</li>
+              <li>The rules I run, and the decisions about your account, stay yours.</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -808,27 +787,24 @@
             <h2 id="partners-title">For brokers and partners: I play well with others</h2>
           </div>
           <div class="prose" data-voice="rosie">
-            <p>
-              I&rsquo;m built to sit alongside a broker, never in place of one. I run on the
-              customer’s own computer, send orders through the broker’s own API, and leave the
-              broker login with the broker, where it belongs. My protective stops live at the broker, where your systems
-              can see them.
-            </p>
-            <p>
-              Brokers and educators who&rsquo;d like to offer me to their customers are most welcome.
-              On request, LIME Signalworks shares a security overview of how I handle data and
-              orders, and welcomes your security review.
-            </p>
+<p>I&rsquo;m built to sit alongside a broker, never in place of one.</p>
+            <ul>
+              <li>I run on the customer&rsquo;s own computer.</li>
+              <li>I send orders through the broker&rsquo;s own API.</li>
+              <li>I leave the broker login with the broker, where it belongs.</li>
+              <li>My protective stops live at the broker, where your systems can see them.</li>
+            </ul>
+            <p>Brokers and educators who&rsquo;d like to offer me to their customers are most welcome.</p>
+            <ul>
+              <li>On request, LIME Signalworks shares a security overview of how I handle data and orders, and welcomes your security review.</li>
+            </ul>
           </div>
           <div class="notice" data-security-standards>
             <span class="label">Security standards</span>
-            <p>
-              Access, change review, backups, and incident response are written policies.
-              On request, LIME Signalworks shares a security overview and welcomes a security review.
-            </p>
+            <p>Access, change review, backups, and incident response are written policies.</p>
           </div>
           <p class="anchor-row">
-            <a class="anchor-link" href="#contact">Start a partner conversation</a>
+            <a class="anchor-link" href="#contact">Start a partner conversation</a> <span class="anchor-note">— write harborcrew@limesignalworks.com</span>
           </p>
         </div>
       </section>
@@ -840,39 +816,36 @@
             <p class="label rule-after">Section 06</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="how-to-begin-title">Put me to work</h2>
-            <p>
-              Call or email LIME Signalworks today. They&rsquo;ll set me up with you on your computer
-              and start your first month for $1. I&rsquo;ll be ready when you are.
-            </p>
+            <p>Write harborcrew@limesignalworks.com. They&rsquo;ll set me up with you on your computer and start your first month for $1. I&rsquo;ll be ready when you are.</p>
           </div>
           <ol class="stages">
             <li>
               <p class="label">Individuals</p>
               <h3>Set me up</h3>
-              <p>
-                LIME Signalworks sets me up with you on your computer and starts your first month for $1.
-              </p>
+              <p>LIME Signalworks sets me up with you on your computer and starts your first month for $1.</p>
             </li>
             <li>
               <p class="label">Brokers and firms</p>
               <h3>Start a partner conversation</h3>
-              <p>
-                LIME Signalworks walks you through how I work, shares the security overview, and talks
-                about offering me to the people you serve.
-              </p>
+              <p>LIME Signalworks:</p>
+              <ul>
+                <li>walks you through how I work</li>
+                <li>shares the security overview</li>
+                <li>talks about offering me to the people you serve</li>
+              </ul>
             </li>
             <li>
               <p class="label">Just looking</p>
               <h3>Have a look at me</h3>
-              <p>
-                See my dashboard with sample data, or watch the short LIME Signalworks videos on
-                YouTube. If you'd like the full demo, just ask: LIME Signalworks will set the whole
-                thing up for you, for free, no strings attached.
-              </p>
+              <ul>
+                <li>See my dashboard with sample data.</li>
+                <li>Or watch the short LIME Signalworks videos on YouTube.</li>
+                <li>If you'd like the full demo, write harborcrew@limesignalworks.com and LIME Signalworks will set it up.</li>
+              </ul>
             </li>
           </ol>
           <p class="btn-row cta-final__row">
-            <a class="btn btn--primary" href="#contact">Call or email LIME Signalworks</a>
+            <a class="btn btn--primary" href="#contact">Write harborcrew@limesignalworks.com</a>
             <a class="btn btn--ghost" href="#demo">See me in action</a>
             {{YOUTUBE_CHANNEL_LINK}}
           </p>

@@ -46,32 +46,35 @@ export function renderMeetTheKwAlerts() {
             <h2>The tools</h2>
 
             <h3>KW Exhaustion™ + KW Rubber Band™</h3>
-            <p>KW Rubber Band™ is a daily reading, and its marks appear on price. When the wider market is softer, it looks for a stretch, a trigger, a stop area, and a target.</p>
-            <p>In the same script, you’ll also see when price has moved a long way from its average, and when that stretch is confirmed or later reclaimed. Those marks sit on the chart with KW Rubber Band™.</p>
-            <p>The same script also shows an exhaustion reading as lines in its own panel below the chart, when a move may be getting tired.</p>
+            <ul>
+              <li>KW Rubber Band™ is a daily reading, marked on price. When the wider market is softer, it looks for a stretch, a trigger, a stop area, and a target.</li>
+              <li>It also shows when price has moved far from its average, and when that stretch is confirmed or reclaimed.</li>
+              <li>An exhaustion reading appears as lines in a panel below the chart, when a move may be getting tired.</li>
+            </ul>
 
             <h3>KW Color Weather™</h3>
-            <p>KW Color Weather™ reads the market’s conditions, so you can see the backdrop before you decide. It sits in its own panel below the chart and shows a short table of the current weather reading.</p>
+            <p>KW Color Weather™ reads the market’s conditions, so you see the backdrop before you decide. A short table in a panel below the chart shows the current reading.</p>
 
             <h3>KW Sniper™</h3>
-            <p>KW Sniper™ checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area, and a first target, by written rules.</p>
+            <p>KW Sniper™ checks the daily trend and the major indexes first. Then it marks 5-minute entries, a stop area, and a first target, by written rules.</p>
 
             <h3>KW Notify™</h3>
-            <p>KW Notify™ is the alert companion to the exhaustion reading. It packages that same reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView.</p>
-            <p>Set the KW Notify™ alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires.</p>
+            <p>KW Notify™ is the alert companion to the exhaustion reading. It offers BUY, EXIT, and TRIM alert conditions you attach in TradingView. Set them, step away, and come back when one fires.</p>
 
             <h3>KW ScalpAlert+™</h3>
-            <p>KW ScalpAlert+™ is an overlay table for your chart. It lists up to ten symbols and a short-term bias for each one.</p>
+            <p>KW ScalpAlert+™ is an overlay table. It lists up to ten symbols and a short-term bias for each.</p>
 
             <h3>KW Swing+™</h3>
-            <p>KW Swing+™ is an overlay for your chart. It marks candidate swing setups and shows a small status table of the conditions behind them.</p>
+            <p>KW Swing+™ is an overlay. It marks candidate swing setups and shows a small table of the conditions behind them.</p>
           </div>
 
           <div class="section__head alerts-copy" id="two-packs">
             <h2>Two packs</h2>
-            <p>Harbor Light is the starter set: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™.</p>
-            <p>Harbor Heavy is all six scripts: everything in Harbor Light, plus KW Notify™, KW ScalpAlert+™, and KW Swing+™.</p>
-            <p>Both packs include Harbor Now, a daily read on the market. You never see the script source. Access is added to your TradingView username after you pay.</p>
+            <ul>
+              <li><strong>Harbor Light</strong> is the starter set: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™.</li>
+              <li><strong>Harbor Heavy</strong> is all six scripts: everything in Harbor Light, plus KW Notify™, KW ScalpAlert+™, and KW Swing+™.</li>
+            </ul>
+            <p>Both packs include Harbor Now, a daily read on the market. Access is added to your TradingView username after you pay.</p>
             <p>Choose monthly or yearly on the <a href="/indicators/">indicators page</a>.</p>
           </div>
 
@@ -79,11 +82,11 @@ export function renderMeetTheKwAlerts() {
             <h2>How access works</h2>
             <ol>
               <li>Choose Harbor Light or Harbor Heavy, monthly or yearly.</li>
-              <li>Send us a note and include the TradingView username that should receive access. We'll set you up.</li>
-              <li>We add that username to the invite-only scripts, usually the same day, and send a welcome email so you are not left wondering.</li>
+              <li>Send us a note with your TradingView username.</li>
+              <li>We add it to the invite-only scripts, usually the same day, and send a welcome email.</li>
               <li>In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts.</li>
             </ol>
-            <p>You will need a TradingView account. The tools work best on TradingView Essential or higher.</p>
+            <p>You’ll need a TradingView account. The tools work best on Essential or higher.</p>
           </div>
 
           <div class="section__head alerts-copy" id="when-you-are-ready-for-rosie">
@@ -92,7 +95,7 @@ export function renderMeetTheKwAlerts() {
           </div>
 
           <div class="section__head alerts-copy" id="close">
-            <p>If you have a question, write us at <a href="mailto:${HARBOR_CREW_EMAIL}">${HARBOR_CREW_EMAIL}</a>, and we will answer it plainly.</p>
+            <p>Questions? Write us at <a href="mailto:${HARBOR_CREW_EMAIL}">${HARBOR_CREW_EMAIL}</a>. We answer plainly.</p>
             <p>You’re in the right place. keelwisetrading.com and limesignalworks.com carry the same pages.</p>
             <p class="offer-risk" data-risk-note>Trading has risk. This is education, not advice.</p>
           </div>

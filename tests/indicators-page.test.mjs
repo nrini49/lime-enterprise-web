@@ -45,8 +45,8 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   ]) {
     assert.ok(text.includes(name), `missing script title: ${name}`);
   }
-  assert.match(text, /A shares tool that checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a first target, by written rules/);
-  assert.match(text, /Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart/);
+  assert.match(text, /A shares tool that, by written rules: checks the daily trend and the major indexes first then marks 5-minute entries, a stop area and a first target/);
+  assert.match(text, /Daily trend filters use the last completed daily bar\. Entries trigger on the 5-minute chart/);
   assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
   assert.match(text, /KW Rubber Band™ is a daily reading/);
   assert.match(text, /does not draw marks on the chart/);
@@ -59,7 +59,7 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   assert.match(text, /32% off/);
   assert.match(text, /\$3,300/);
   assert.match(text, /\$207/);
-  assert.match(text, /trades by her own written rules, with a protective stop at your broker on every buy she makes/);
+  assert.match(text, /She trades by her own written rules\. Every buy she makes comes with a protective stop at your broker/);
 });
 
 test('indicators: What you get says the indicators do not trade, and invites Rosie', () => {
@@ -219,7 +219,7 @@ test('indicators: live scripts link to their TradingView listings', () => {
 
 test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie pointer', () => {
   const text = visible();
-  assert.match(text, /Set the KW Notify™ alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires/);
+  assert.match(text, /Set the KW Notify™ alerts in TradingView\. Step away from the screen\. Come back when a BUY, EXIT or TRIM alert fires/);
   const harbor = $('[data-harbor-benefit]');
   assert.equal(harbor.length, 2);
   assert.match(norm(harbor.text()), /Includes the Harbor Now daily market note, a daily read on the market/);
@@ -233,7 +233,7 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
   const pointer = $('[data-rosie-pointer]');
   assert.equal(pointer.length, 1);
   assert.match(norm(pointer.text()), /If you'd rather have Rosie follow her rules for you, on your computer, see Rosie/);
-  assert.match(norm(pointer.text()), /trades by her own written rules, with a protective stop at your broker on every buy she makes/);
+  assert.match(norm(pointer.text()), /She trades by her own written rules\. Every buy she makes comes with a protective stop at your broker/);
   const rosieLink = pointer.find('a[href="/how-rosie-works/"]');
   assert.equal(rosieLink.length, 1);
   assert.equal(norm(rosieLink.text()), 'Rosie');

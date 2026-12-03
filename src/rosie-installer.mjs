@@ -36,9 +36,12 @@ export function renderInstallerButton() {
 export function renderSetupHelp() {
   return `<div class="setup-help" data-setup-help>
               <p class="setup-help__title">We’ll help you set it up</p>
-              <p>Setup needs your own Schwab or tastytrade connection. We’ll help you set it up, just <a href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>call or write to us</a>.</p>
+              <ul>
+                <li>Setup needs your own Schwab or tastytrade connection.</li>
+                <li>Write <a href="mailto:harborcrew@limesignalworks.com">harborcrew@limesignalworks.com</a> and we’ll help you set it up.</li>
+              </ul>
               <p class="btn-row">
-                <a class="btn btn--ghost" href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>Call or write to set up Rosie</a>
+                <a class="btn btn--ghost" href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>Write us to set up Rosie</a>
               </p>
             </div>`;
 }

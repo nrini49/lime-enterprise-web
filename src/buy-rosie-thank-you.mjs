@@ -24,14 +24,18 @@ export function renderRosieThankYou() {
           <div class="section__head">
             <p class="label rule-after">Rosie</p>
             <h1 id="page-title">You’re in. Here is how to install Rosie.</h1>
-            <p>Thank you. Your place with Rosie is set. If you chose the monthly plan, your first month is $1, and Rosie runs in practice mode during it. Your card is on file, and the next payment, $183.33, is charged from day 30. If you paid in full, your payment is in.</p>
-            <p>Rosie is a Windows application. It starts in practice mode, and real-money orders begin when you turn them on.</p>
+            <p>Thank you. Your place with Rosie is set.</p>
+            <ul>
+              <li><strong>Monthly plan:</strong> your first month is $1, and Rosie runs in practice mode during it. Your card is on file, and the next payment, $183.33, is charged from day 30.</li>
+              <li><strong>Paid in full:</strong> your payment is in.</li>
+            </ul>
+            <p>Rosie is a Windows app. It starts in practice mode, and real-money orders begin when you turn them on.</p>
           </div>
 
           <div class="section__head" id="download">
             <p class="label rule-after">01 · Download</p>
             <h2>Get the installer</h2>
-            <p>Download the Rosie installer zip to this Windows PC. It is one file, about 48 MB. You will set up Schwab or tastytrade during setup.</p>
+            <p>Download the installer zip to this Windows PC. It’s one file, about 48 MB.</p>
             <p class="btn-row">
               <a class="btn btn--primary" href="${esc(ROSIE_INSTALLER_HREF)}"${NEW_WINDOW} data-installer="download">Download the Rosie installer</a>
             </p>
@@ -42,13 +46,13 @@ export function renderRosieThankYou() {
             <p class="label rule-after">02 · Install</p>
             <h2>Set Rosie up on this PC</h2>
             <ol>
-              <li>In your Downloads folder, double-click the zip, click <strong>Extract all</strong>, then <strong>Extract</strong>.</li>
-              <li>In the new folder you will see <strong>START HERE</strong>, a short guide called <strong>What you will see</strong>, and a folder named <strong>Rosie files</strong>. Double-click <strong>START HERE</strong>.</li>
-              <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. If it only asks “Do you want to run this file?”, click <strong>Run</strong>.</li>
-              <li>Click <strong>Continue</strong> in the Rosie window. Setup takes about 45 minutes, with long quiet stretches. That is normal. Keep the window open.</li>
+              <li>In Downloads, double-click the zip. Click <strong>Extract all</strong>, then <strong>Extract</strong>.</li>
+              <li>In the new folder, double-click <strong>START HERE</strong>. (You’ll also see a short guide, <strong>What you will see</strong>, and a folder, <strong>Rosie files</strong>.)</li>
+              <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. If it asks “Do you want to run this file?”, click <strong>Run</strong>.</li>
+              <li>Click <strong>Continue</strong> in the Rosie window. Setup takes about 45 minutes, with long quiet stretches. That’s normal. Keep the window open.</li>
               <li>Answer the setup questions and set up Schwab or tastytrade. Rosie then opens in practice mode.</li>
             </ol>
-            <p>If Windows blocks the file and there is no “Run anyway” button, stop there. Do not change your security settings. <a href="/#contact">Call or write to us</a> and we will help.</p>
+            <p>No “Run anyway” button? Stop there and leave your security settings alone. <a href="/#contact">Write to us</a> and we’ll help.</p>
           </div>
 
           <div class="section__head" id="pc-code">
@@ -57,7 +61,7 @@ export function renderRosieThankYou() {
             <ol>
               <li>Sign in to Rosie. On the dashboard, find the box that shows <strong>This PC</strong> and a short code.</li>
               <li>Click <strong>Copy</strong>.</li>
-              <li>Use the button below to reach us. Call or write, and include the code, your name, the email you used when you ordered, and what you bought.</li>
+              <li>Use the button below to write to us. Include the code, your name, the email you used to order, and what you bought.</li>
             </ol>
             <p class="btn-row">
               <a class="btn btn--primary" href="${esc(PC_CODE_HREF)}" data-pc-code-mail>Send us your PC code</a>
@@ -67,16 +71,18 @@ export function renderRosieThankYou() {
           <div class="section__head" id="license">
             <p class="label rule-after">04 · License</p>
             <h2>What happens next</h2>
-            <p>If you chose the monthly plan, Rosie stays in practice mode during your first month. After your first $183.33 payment, we will email a signed license the same day so you can turn on live trading if you choose.</p>
-            <p>If you paid in full, we will email that license the same day we have your PC code.</p>
-            <p>The email will include a small license file. In Rosie, paste the license line or choose that file, then press <strong>Install license</strong>. Live trading can then be turned on, under your own broker account, when you choose. Real-money orders only start when you turn them on.</p>
-            <p>Harbor Light is included with Rosie. If you have not already given us your TradingView username, include it when you send the PC code and we will add access the same day.</p>
+            <ul>
+              <li><strong>Monthly plan:</strong> Rosie stays in practice mode during your first month. After your first $183.33 payment, we will email a signed license the same day.</li>
+              <li>If you paid in full, we will email that license the same day we have your PC code.</li>
+            </ul>
+            <p>The email has a small license file. In Rosie, paste the license line or choose the file, then press <strong>Install license</strong>. You can then turn on live trading, under your own broker account, when you choose. Real-money orders only start when you turn them on.</p>
+            <p>Harbor Light is included with Rosie. Send your TradingView username with the PC code and we’ll add access the same day.</p>
             <p class="plan-terms">Cancel, refund, and related rules are in the <a href="/terms/">terms</a>.</p>
           </div>
 
           <p class="btn-row">
             <a class="btn btn--ghost" href="/buy-rosie/"${NEW_WINDOW}>Back to Buy Rosie</a>
-            <a class="btn btn--ghost" href="#contact">Call or email LIME Signalworks</a>
+            <a class="btn btn--ghost" href="#contact">Write to LIME Signalworks</a>
           </p>
         </div>
       </section>
