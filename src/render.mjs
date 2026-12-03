@@ -15,7 +15,7 @@
  *   help/index.html           Rosie help: install steps, practice mode, setup help
  *   crew/index.html           Meet the Crew (first names and public ranks only)
  *   what-youll-need/index.html What you'll need (setup video and the five items)
- *   harbor-crew/index.html    The Harbor Crew (patch story and shirts coming soon; linked from the footer)
+ *   harbor-crew/index.html    The Harbor Crew (patch story and shirts; linked from the footer)
  *   meet-the-kw-alerts/index.html Meet the KW alerts (indicator video and the six scripts)
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
@@ -25,6 +25,7 @@
  *   404.html                   Branded not-found page (same shell; not in the menu)
  * All of these are generated output, committed so the site works with no build step.
  */
+import { renderBlocks } from './blocks.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -153,15 +154,7 @@ function renderPricingTable(pricing) {
               </tr>`,
     )
     .join('');
-  // Price block (2026-11-22, "snap and pop"): the first locked row shown large, the
-  // monthly row under it. Same figures as the table, nothing new.
-  const [lead, monthly] = pricing.rows;
-  return `<div class="price-hero" data-price-hero>
-            <span class="price-hero__term">${esc(lead.term)}</span>
-            <strong class="price-hero__amount">${esc(lead.price)}</strong>
-            <span class="price-hero__sub">${esc(monthly.term)}: <strong>${esc(monthly.price)}</strong></span>
-          </div>
-          <div class="table-wrap">
+  return `<div class="table-wrap">
             <table class="data-table" data-pricing-table>
               <caption class="sr-only">${esc(pricing.heading)}</caption>
               <thead>
@@ -236,7 +229,7 @@ function renderIndicators(indicators) {
     .map((ind, i) => {
       const technical = ind.technical
         ? `
-              <p class="artwork__tech"><span class="label">A little technical</span> ${esc(ind.technical)}</p>`
+              <div class="artwork__tech">${renderBlocks(ind.technical)}</div>`
         : '';
       return `
             <li class="artwork">
@@ -244,10 +237,8 @@ function renderIndicators(indicators) {
                 INDICATOR_ART[ind.art] || ''
               }
               </svg>
-              <p class="artwork__no label">No. ${i + 1}</p>
               <h3>${esc(ind.name)}</h3>
-              <p class="artwork__problem"><span class="label">The problem it solves</span> ${esc(ind.problem)}</p>
-              <p class="artwork__answer">${esc(ind.answer)}</p>${technical}
+              <div class="artwork__answer">${renderBlocks(ind.answer)}</div>${technical}
             </li>`;
     })
     .join('');
@@ -294,7 +285,7 @@ function renderPros(pros, sectionOrder) {
             <p class="label rule-after">${esc(eyebrow)}</p>
             <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="pros-title">${esc(pros.heading)}</h2>
-            <p>${esc(pros.body)}</p>
+            ${renderBlocks(pros.body)}
           </div>
           <div class="tiles pros__habits">
 ${habits}
@@ -377,8 +368,8 @@ const renderPageHead = (pg, videos) => `
           <h1 class="page-head__title" id="page-title">${esc(pg.heading)}</h1>
           ${
             pg.ledeVoice
-              ? `<div class="page-head__voice" data-voice="${esc(pg.ledeVoice)}"><span class="label voice-tag" data-voice-tag>From Rosie</span><p class="page-head__lede">${esc(pg.lede)}</p></div>`
-              : `<p class="page-head__lede">${esc(pg.lede)}</p>`
+              ? `<div class="page-head__voice" data-voice="${esc(pg.ledeVoice)}"><span class="label voice-tag" data-voice-tag>From Rosie</span>${renderBlocks(pg.lede, { pClass: 'page-head__lede' })}</div>`
+              : renderBlocks(pg.lede, { pClass: 'page-head__lede' })
           }${pg.ctas ? `
           <div class="btn-row">${renderButtons(pg.ctas)}</div>` : ''}${
             pg.hooks
@@ -503,7 +494,7 @@ function renderBlog(posts, library) {
     : `<div class="blog-empty" data-blog-empty>
             <p class="blog-empty__lead">No posts yet.</p>
             <p>Experiences, Tech Tips and comments will appear here as they are written.
-              Until then, you can <a href="#contact">call or email LIME Signalworks</a>.</p>
+              Until then, you can <a href="#contact">write to LIME Signalworks</a>.</p>
           </div>`;
   return `
       <section class="section blog" aria-labelledby="blog-posts-title" data-blog>
@@ -614,6 +605,7 @@ async function main() {
 
   const html = template
     .replaceAll('{{ROSIE_INTRO}}', esc(canonical.rosieIntro))
+    .replaceAll('{{ROSIE_INTRO_LIST}}', renderList(canonical.rosieIntroList))
     .replaceAll(
       '{{DEMO_CTA}}',
       `<a class="cta" href="${esc(canonical.demoUrl)}"${newWindow(canonical.demoUrl)}>${esc(canonical.demoCtaLabel)}</a>`,
@@ -641,11 +633,10 @@ async function main() {
     .replaceAll('{{MARKET_NOTICE}}', esc(marketReport.exampleNotice))
     .replaceAll('{{PRICING_HEADING}}', esc(pricing.heading))
     .replaceAll('{{PRICING_TABLE}}', renderPricingTable(pricing))
-    .replaceAll('{{PRICING_STATUS}}', esc(pricing.status))
+    .replaceAll('{{PRICING_STATUS}}', renderList(pricing.status))
     .replaceAll('{{PRICING_INCLUDES}}', renderList(pricing.includes))
     .replaceAll('{{PRICING_NOT}}', renderList(pricing.notThis))
     .replaceAll('{{START_CARDS}}', renderCards(startCards))
-    .replaceAll('{{PROS}}', renderPros(pros, sectionOrder))
     .replaceAll('{{INDICATORS}}', renderIndicators(indicators))
     .replaceAll('{{COPYRIGHT}}', esc(canonical.copyright))
     .replaceAll('{{LEGAL_NAV}}', legalNav());

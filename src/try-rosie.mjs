@@ -13,14 +13,30 @@ export function renderTryRosie() {
           <div class="section__head">
             <p class="label rule-after">Rosie</p>
             <h1 id="page-title">Try Rosie on your computer</h1>
-            <p>Meet Rosie on your Windows PC. Same Rosie, same rules, same dashboard. She starts in practice mode, and real-money orders begin when you turn them on.</p>
-            <p>Getting Rosie ready takes five things. <a href="/what-youll-need/">What you’ll need</a> has the short video and the list.</p>
+            <p>Meet Rosie on your Windows PC.</p>
+            <ul>
+              <li>Same Rosie</li>
+              <li>Same rules</li>
+              <li>Same dashboard</li>
+            </ul>
+            <ul>
+              <li>She starts in practice mode.</li>
+              <li>Real-money orders begin when you turn them on.</li>
+            </ul>
+            <p>Getting Rosie ready takes five things. <a href="/what-youll-need/">What you’ll need</a> has:</p>
+            <ul>
+              <li>the short video</li>
+              <li>the list</li>
+            </ul>
           </div>
 
           <div class="section__head" id="download">
             <p class="label rule-after">Download</p>
             <h2>Get the installer</h2>
-            <p>The installer is one file, about 48 MB. You will set up Schwab or tastytrade during setup.</p>
+            <ul>
+              <li>The installer is one file, about 48 MB.</li>
+              <li>You will set up Schwab or tastytrade during setup.</li>
+            </ul>
             ${renderInstallerButton()}
             ${renderSetupHelp()}
           </div>
@@ -28,10 +44,19 @@ export function renderTryRosie() {
           <div class="section__head">
             <p class="label rule-after">Next</p>
             <h2>Install steps and going live</h2>
-            <p>The <a href="/help/">Help</a> page has the install steps, how to send your PC code, and what happens when you are ready for a license.</p>
-            <p>When you are ready to buy, your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300).</p>
+            <p>The <a href="/help/">Help</a> page has:</p>
+            <ul>
+              <li>the install steps</li>
+              <li>how to send your PC code</li>
+              <li>what happens when you are ready for a license</li>
+            </ul>
+            <p>When you are ready to buy:</p>
+            <ul>
+              <li>your first month is $1</li>
+              <li>then $183.33 a month from day 30 (18 payments total, $3,300)</li>
+            </ul>
             <p class="btn-row">
-              <a class="btn btn--ghost" href="/try-rosie/">Your first month for $1</a>
+              <a class="btn btn--ghost" href="#contact">Your first month for $1</a>
               <a class="btn btn--ghost" href="/help/">Help with Rosie</a>
             </p>
           </div>

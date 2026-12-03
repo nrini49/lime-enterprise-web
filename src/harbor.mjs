@@ -344,13 +344,13 @@ export const HARBOR_GUIDE = {
   habits: [
     ['The date comes first.',
       'Every edition is stamped with the close it describes. Last Tuesday\'s report is history, not ' +
-      'news. When the newest edition is more than a few days old, the page says so right at the top.'],
+      'news. If the newest edition is a few days old, the page says so at the top.'],
     ['Mood before numbers.',
-      'The headline and its one-line summary give the shape of the day in a single breath: broad ' +
-      'green, broad red, mixed, calm or jumpy. Take in the weather of the day before any single figure.'],
+      'The headline gives the shape of the day in a breath: broad green, broad red, mixed, calm or ' +
+      'jumpy. Take in the weather before any single figure.'],
     ['Four funds, side by side.',
-      'The broad market, big tech, the industrials, and small boats, side by side, show whether a move was broad or narrow. One green fund among ' +
-      'four red ones is a narrow day, and the report says so plainly.'],
+      'The broad market, big tech, the industrials and small boats show whether a move was broad or ' +
+      'narrow. One green fund among four red ones is a narrow day.'],
     ['Volatility is the room temperature.',
       'The swell rising or easing shows how nervous the market felt. It colors the day.'],
     ['A week tells a story.',
@@ -360,8 +360,7 @@ export const HARBOR_GUIDE = {
       "Harbor Now sits beside the written rules and the operator's Workstation as background."],
   ],
   close:
-    'Read that way, Harbor Now is good company: a clear, honest, dated picture of the day, and ' +
-    'nothing pretending to be more.',
+    'Read that way, Harbor Now is good company: a clear, honest, dated picture of the day.',
 };
 
 export const guideText = (g = HARBOR_GUIDE) =>
@@ -1085,7 +1084,7 @@ ${after}
           <!-- Harbor pages carry no phone number (they must show no digit runs), so they link
                to the contact block on the home page. The one results note is the About results
                link in the legal nav, not a repeated disclaimer here. -->
-          <p class="foot__phone"><a class="anchor-link" href="/#contact">Call or email LIME Signalworks</a></p>
+          <p class="foot__phone"><a class="anchor-link" href="/#contact">Write to LIME Signalworks</a></p>
           <p class="foot__twin">You're in the right place. keelwisetrading.com and limesignalworks.com carry the same pages, and LIME Signalworks is the flagship behind them.</p>
           <p class="foot__copyright">${esc(canonical.copyright)}</p>
           ${legalNav({ social: false })}

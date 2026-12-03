@@ -5,6 +5,7 @@
  */
 import { NEW_WINDOW } from './site.mjs';
 import { INDICATOR_CHECKOUT, checkoutHref } from './indicator-checkout.mjs';
+import { renderBlocks } from './blocks.mjs';
 
 const esc = (s) =>
   String(s)
@@ -32,7 +33,7 @@ function renderPlans(plans) {
                 <span class="price-hero__amount">${esc(plan.price)}</span>
                 <span class="price-hero__term">${esc(plan.period)}</span>
               </p>
-              <p class="panel__note">${esc(plan.note)}</p>
+              ${renderBlocks(plan.note, { pClass: 'panel__note' })}
               <p class="btn-row"><a class="btn btn--primary" ${checkoutAttrs(url, plan.checkoutKey)} data-checkout="${esc(plan.id)}">${esc(plan.button)}</a></p>
             </article>`;
     })
@@ -47,8 +48,8 @@ function renderPackTools(tools = []) {
                 (tool) => `
             <li class="artwork">
               <h3>${esc(tool.name)}</h3>
-              <p>${esc(tool.text)}</p>
-              ${tool.useLine ? `<p>${esc(tool.useLine)}</p>` : ''}
+              ${renderBlocks(tool.text)}
+              ${tool.useLine ? renderBlocks(tool.useLine) : ''}
               ${tool.href ? `<p><a href="${esc(tool.href)}"${NEW_WINDOW}>${esc(tool.linkLabel || 'View on TradingView')}</a></p>` : ''}
             </li>`,
               )
@@ -64,18 +65,18 @@ function renderPacks(offer) {
             ${renderPlans(offer.plans)}
           </div>
             ${renderTermsLine(offer)}
-          <p>${esc(offer.rosieIncluded)}</p>`;
+          ${renderBlocks(offer.rosieIncluded)}`;
   }
   const blocks = packs
     .map((pack) => {
       const benefit = pack.showHarborBenefit ? renderLinkedLine(offer.harborBenefit, 'pack-benefit', 'data-harbor-benefit') : '';
-      const after = pack.afterPlans ? `<p>${esc(pack.afterPlans)}</p>` : '';
+      const after = pack.afterPlans ? renderBlocks(pack.afterPlans) : '';
       return `
           <article class="pack" id="${esc(pack.id)}-pack" data-pack="${esc(pack.id)}">
             <div class="section__head">
               <p class="label rule-after">${esc(pack.name)}</p>
               <h3>${esc(pack.name)}</h3>
-              <p>${esc(pack.intro)}</p>
+              ${renderBlocks(pack.intro)}
             </div>
             ${renderPackTools(pack.tools)}
 ${benefit}
@@ -119,7 +120,7 @@ function renderFaq(offer) {
       (item) => `
             <div class="faq__item">
               <h3 class="faq__q">${esc(item.q)}</h3>
-              <p class="faq__a">${esc(item.a)}</p>
+              ${renderBlocks(item.a, { pClass: 'faq__a' })}
             </div>`,
     )
     .join('');
@@ -129,6 +130,18 @@ function renderFaq(offer) {
 
 function renderLinkedLine(line, className = '', attr = '') {
   if (!line || !line.text) return '';
+  if (Array.isArray(line.items)) {
+    const attrs = `href="${esc(line.href)}"${/^(https?:)?\/\//i.test(line.href) ? NEW_WINDOW : ''}`;
+    const lis = line.items
+      .map((t) => {
+        const i = t.indexOf(line.linkText);
+        return i === -1
+          ? `<li>${esc(t)}</li>`
+          : `<li>${esc(t.slice(0, i))}<a ${attrs}>${esc(line.linkText)}</a>${esc(t.slice(i + line.linkText.length))}</li>`;
+      })
+      .join('\n            ');
+    return `          <ul${className ? ` class="${className}"` : ''}${attr ? ` ${attr}` : ''}>${lis}</ul>`;
+  }
   const cls = className ? ` class="${className}"` : '';
   const extra = attr ? ` ${attr}` : '';
   if (!line.href || !line.linkText) return `          <p${cls}${extra}>${esc(line.text)}</p>`;
@@ -139,6 +152,9 @@ function renderLinkedLine(line, className = '', attr = '') {
   if (i === -1) return `          <p${cls}${extra}><a ${attrs}>${esc(line.linkText)}</a> ${esc(line.text)}</p>`;
   const before = line.text.slice(0, i);
   const after = line.text.slice(i + line.linkText.length);
+  const linked = `<p>${esc(before)}<a ${attrs}>${esc(line.linkText)}</a>${esc(after)}</p>`;
+  // An optional short list under the line (2026-12-03), kept inside the same marked block.
+  if (line.more) return `          <div${cls}${extra}>${linked}\n          ${renderBlocks(line.more, { indent: '          ' })}</div>`;
   return `          <p${cls}${extra}>${esc(before)}<a ${attrs}>${esc(line.linkText)}</a>${esc(after)}</p>`;
 }
 
@@ -153,20 +169,36 @@ function renderTermsLine(offer) {
 }
 
 export function renderIndicatorConfirmation(copy) {
-  const paras = copy.body.map((p) => `<p>${esc(p)}</p>`).join('\n            ');
+  // Lines starting with "- " group into one bulleted list.
+  const paras = [];
+  let items = [];
+  const flush = () => {
+    if (items.length) paras.push(`<ul>${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`);
+    items = [];
+  };
+  for (const line of copy.body) {
+    if (line.startsWith('- ')) items.push(line.slice(2));
+    else {
+      flush();
+      paras.push(`<p>${esc(line)}</p>`);
+    }
+  }
+  flush();
+  const parasHtml = paras.join('\n            ');
   return `
       <section class="section legal-page" aria-labelledby="page-title" data-confirm>
         <div class="shell">
           <div class="section__head">
             <p class="label rule-after">Indicators</p>
             <h1 id="page-title">${esc(copy.heading)}</h1>
-            ${paras}
+            ${parasHtml}
             <p class="plan-terms">Cancel, refund, and related rules are in the <a href="/terms/#indicators">terms</a>.</p>
           </div>
           <p class="btn-row">
             <a class="btn btn--primary" href="/indicators/">Back to the indicators</a>
-            <a class="btn btn--ghost" href="#contact">Call or email LIME Signalworks</a>
+            <a class="btn btn--ghost" href="#contact">Write to us</a>
           </p>
+          <p>harborcrew@limesignalworks.com</p>
         </div>
       </section>
 `;
@@ -177,7 +209,7 @@ export function renderIndicatorsOffer(offer) {
     .map((step, i) => `
             <li>
               <p class="label">Step ${i + 1}</p>
-              <p>${esc(step)}</p>
+              ${renderBlocks(step)}
             </li>`)
     .join('');
   const close = offer.showGift ? offer.closeWithGift : offer.close;
@@ -190,9 +222,9 @@ export function renderIndicatorsOffer(offer) {
             <p class="label rule-after">What you get</p>
             <h2 id="bundle-title">What you get</h2>
             <p>${esc(offer.opening)}</p>
+            ${renderBlocks(offer.bundleIntro)}
 ${renderLinkedLine(offer.openingInvite, '', 'data-opening-invite')}
-            <p>${esc(offer.bundleIntro)}</p>
-            <p data-kw-alerts-link>Watch <a href="/meet-the-kw-alerts/">Meet the KW alerts</a> for a short look at each tool.</p>
+            <p data-kw-alerts-link>Watch <a href="/meet-the-kw-alerts/">Meet the KW alerts</a>.</p>
           </div>
           ${hasPacks ? '' : `<ul class="gallery gallery--offer">
             ${(offer.tools || [])
@@ -200,16 +232,16 @@ ${renderLinkedLine(offer.openingInvite, '', 'data-opening-invite')}
                 (tool) => `
             <li class="artwork">
               <h3>${esc(tool.name)}</h3>
-              <p>${esc(tool.text)}</p>
-              ${tool.useLine ? `<p>${esc(tool.useLine)}</p>` : ''}
+              ${renderBlocks(tool.text)}
+              ${tool.useLine ? renderBlocks(tool.useLine) : ''}
               ${tool.href ? `<p><a href="${esc(tool.href)}"${NEW_WINDOW}>${esc(tool.linkLabel || 'View on TradingView')}</a></p>` : ''}
             </li>`,
               )
               .join('')}
           </ul>
 ${renderLinkedLine(offer.harborBenefit, 'pack-benefit', 'data-harbor-benefit')}
-          <p>${esc(offer.sourceNote)}</p>`}
-          ${hasPacks ? `<p>${esc(offer.sourceNote)}</p>` : ''}
+          ${renderBlocks(offer.sourceNote)}`}
+          ${hasPacks ? renderBlocks(offer.sourceNote) : ''}
         </div>
       </section>
       <section class="section" id="plans" aria-labelledby="plans-title">
@@ -230,7 +262,7 @@ ${renderLinkedLine(offer.harborBenefit, 'pack-benefit', 'data-harbor-benefit')}
           <ol class="stages">
             ${steps}
           </ol>
-          <p data-plan-limits>${esc(offer.accessNote)}</p>
+          <div data-plan-limits>${renderBlocks(offer.accessNote)}</div>
         </div>
       </section>
       <section class="section" id="rosie-upsell" aria-labelledby="rosie-upsell-title">
@@ -239,7 +271,7 @@ ${renderLinkedLine(offer.harborBenefit, 'pack-benefit', 'data-harbor-benefit')}
             <p class="label rule-after">Rosie</p>
             <h2 id="rosie-upsell-title">${esc(offer.rosieHeading)}</h2>
 ${renderLinkedLine(offer.rosiePointer, '', 'data-rosie-pointer')}
-            <p>${esc(offer.rosieBody)}</p>
+            ${renderBlocks(offer.rosieBody)}
           </div>
         </div>
       </section>
@@ -247,12 +279,13 @@ ${renderLinkedLine(offer.rosiePointer, '', 'data-rosie-pointer')}
         <div class="shell">
           <div class="section__head">
             <h2 id="close-title">Choose a plan</h2>
-            <p>${esc(close)}</p>
+            ${renderBlocks(close)}
           </div>
           <p class="btn-row cta-final__row">
             <a class="btn btn--primary" href="#plans">Choose a plan</a>
-            <a class="btn btn--ghost" href="#contact">Call or email LIME Signalworks</a>
+            <a class="btn btn--ghost" href="#contact">Write to us</a>
           </p>
+          <p>harborcrew@limesignalworks.com</p>
           <p class="offer-risk" data-risk-note>${esc(offer.risk)}</p>
         </div>
       </section>
