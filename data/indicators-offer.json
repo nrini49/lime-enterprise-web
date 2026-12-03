@@ -55,7 +55,7 @@
       "price": "$69",
       "period": "a month",
       "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Pay $69 a month",
+      "button": "Ask for your access · $69 a month",
       "checkoutKey": "monthly"
     },
     {
@@ -64,7 +64,7 @@
       "price": "$559",
       "period": "a year",
       "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Pay $559 for a year",
+      "button": "Ask for your access · $559 for a year",
       "checkoutKey": "yearly"
     }
   ],
@@ -72,7 +72,7 @@
   "gift": {
     "heading": "Gift a year",
     "body": [
-      "Give a year of Harbor Light. At checkout, enter your recipient's name and email and add a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
+      "Give a year of Harbor Light. Send us a note with your recipient's name and email, and a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
       "This gift is Harbor Light for one year, at the same $559 yearly price. It does not include Rosie."
     ],
     "button": "Give a year for $559",
@@ -82,13 +82,13 @@
   "accessHeading": "How access works",
   "accessSteps": [
     "Choose monthly or yearly.",
-    "Pay on this site and enter the TradingView username that should receive access.",
+    "Send us a note and include the TradingView username that should receive access. We'll set you up.",
     "We add that username to the invite-only scripts, usually the same day, and send a welcome email so you are not left wondering.",
     "In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts."
   ],
   "accessStepsWithGift": [
     "Choose monthly or yearly, or give the year as a gift.",
-    "Pay on this site. For your own membership, enter the TradingView username that should receive access. For a gift, enter the recipient’s name and email, and a short note if you like.",
+    "Send us a note and we'll set you up. For your own membership, include the TradingView username that should receive access. For a gift, include the recipient’s name and email, and a short note if you like.",
     "We add a paid member’s username to the invite-only scripts, usually the same day, and send a welcome email so you are not left wondering. For a gift, we email the recipient how to claim it, and we add their username the same day they reply.",
     "In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts."
   ],
@@ -134,7 +134,7 @@
   ],
   "giftFaq": {
     "q": "Can I give it as a gift?",
-    "a": "Yes. You can buy the $559 year as a gift, at that same price, and include a short note. At checkout, enter the recipient’s name and email. They don’t need a TradingView username yet. We’ll email them how to claim it, and their 12 months start the day they claim. Gifts can be claimed for six months from purchase. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts."
+    "a": "Yes. You can buy the $559 year as a gift, at that same price, and include a short note. Send us a note with the recipient’s name and email. They don’t need a TradingView username yet. We’ll email them how to claim it, and their 12 months start the day they claim. Gifts can be claimed for six months from purchase. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts."
   },
   "termsLine": "See terms and the 7-day refund.",
   "termsHref": "/terms/#indicators",
@@ -206,7 +206,7 @@
           "price": "$69",
           "period": "a month",
           "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-          "button": "Pay $69 a month",
+          "button": "Ask for your access · $69 a month",
           "checkoutKey": "light-monthly"
         },
         {
@@ -215,7 +215,7 @@
           "price": "$559",
           "period": "a year",
           "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-          "button": "Pay $559 for a year",
+          "button": "Ask for your access · $559 for a year",
           "checkoutKey": "light-yearly"
         }
       ],
@@ -241,7 +241,9 @@
         },
         {
           "name": "KW Swing+™",
-          "text": "An overlay for a stock or ETF chart. It marks candidate swing setups and shows a small status table of the conditions behind them."
+          "text": "An overlay for a stock or ETF chart. It marks candidate swing setups and shows a small status table of the conditions behind them.",
+          "href": "https://www.tradingview.com/script/8Zql7JOk-KW-Swing/",
+          "linkLabel": "View KW Swing+™ on TradingView"
         }
       ],
       "showHarborBenefit": true,
@@ -252,7 +254,7 @@
           "price": "$99",
           "period": "a month",
           "note": "Harbor Heavy, billed monthly: all six scripts. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-          "button": "Pay $99 a month",
+          "button": "Ask for your access · $99 a month",
           "checkoutKey": "heavy-monthly"
         },
         {
@@ -261,7 +263,7 @@
           "price": "$799",
           "period": "a year",
           "note": "Harbor Heavy for twelve months. That is 32% off versus paying month to month — you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-          "button": "Pay $799 for a year",
+          "button": "Ask for your access · $799 for a year",
           "checkoutKey": "heavy-yearly"
         }
       ]
