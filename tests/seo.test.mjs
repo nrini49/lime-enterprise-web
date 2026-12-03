@@ -177,8 +177,8 @@ test('seo: robots.txt allows public pages, lists the sitemap, and the sitemap co
   }
 });
 
-test('seo: How Rosie Works lists the three live scripts and drops the old names', () => {
-  const html = read('how-rosie-works/index.html');
+test('seo: the Indicators page lists the three live scripts and drops the old names', () => {
+  const html = read('indicators/index.html');
   assert.match(html, /Three TradingView indicators/);
   assert.match(html, /KW Sniper™/);
   assert.match(html, /KW Exhaustion™ \+ KW Rubber Band™/);

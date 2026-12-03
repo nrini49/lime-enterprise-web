@@ -48,7 +48,7 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
     const expected = sectionOrder.filter((s) => s.page === p.id).map((s) => s.id);
     const rendered = $('main section[id]').map((_, el) => $(el).attr('id')).get();
     if (p.id === 'indicators') {
-      assert.deepEqual(rendered, ['bundle', 'plans', 'access', 'rosie-upsell', 'close', 'faq'], `${p.file}: sales sections`);
+      assert.deepEqual(rendered, ['indicators', 'bundle', 'plans', 'access', 'rosie-upsell', 'close', 'faq'], `${p.file}: sales sections`);
       continue;
     }
     if (p.id === 'harbor' && rendered[0] === 'news-to-sectors') {
@@ -59,12 +59,14 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
   }
 });
 
-test('site: Home is the short page; How Rosie Works ends with the indicators', () => {
+test('site: Home is the short page; How Rosie Works ends with Partners', () => {
   const words = (file) => norm(load(file)('main').text()).split(' ').length;
   const home = words('index.html');
   const how = words('how-rosie-works/index.html');
   assert.ok(home < how, `Home (${home} words) is shorter than How Rosie Works (${how})`);
-  assert.equal(load('how-rosie-works/index.html')('main section[id]').last().attr('id'), 'indicators');
+  assert.equal(load('how-rosie-works/index.html')('main section[id]').last().attr('id'), 'partners');
+  const $ind = load('indicators/index.html');
+  assert.equal($ind('main section[id]').first().attr('id'), 'indicators');
 });
 
 test('site: links to another page and its sections resolve', () => {
