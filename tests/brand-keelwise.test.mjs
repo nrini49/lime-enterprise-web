@@ -143,7 +143,9 @@ test('keelwise build: Meet the KW alerts page uses Keelwise Trading™ and keeps
 
 test('keelwise build: Meet Harbor Now video stays on the Harbor Now page', () => {
   const html = readFileSync(path.join(out, 'harbor-now/index.html'), 'utf8');
+  assert.match(html, /Our read of the market three times a day: before the open, at midday, and after the close\./);
   assert.match(html, /data-meet-harbor-now/);
+  assert.match(html, /thumbnailUrl":"https:\/\/www\.keelwisetrading\.com\/harbor-now\/meet-harbor-now-poster\.png"/);
   assert.match(html, /<h2 class="hn-h">Meet Harbor Now \(1:23\)<\/h2>/);
   assert.match(html, /src="\/harbor-now\/meet-harbor-now\.mp4"/);
   assert.match(html, /poster="\/harbor-now\/meet-harbor-now-poster\.png"/);
