@@ -57,7 +57,7 @@ test('harbor-crew: the story walks the patch and says we rally around it', () =>
 
 test('harbor-crew: shirts are coming soon for about $25, by note with size and color; no checkout', () => {
   const text = visible();
-  assert.match(text, /Harbor Crew shirts with the patch are coming soon, and they’ll be easy on the wallet, about \$25\. Want one\? Send us a note at harborcrew@limesignalworks\.com with your shirt size and color\./);
+  assert.match(text, /Harbor Crew shirts with the patch are coming soon, about \$25\. Want one\? Send a note to harborcrew@limesignalworks\.com with your shirt size and color\./);
   assert.doesNotMatch(text, /\$25 or less/);
   assert.deepEqual(SIZES, ['Small', 'Medium', 'Large', 'XL', '2XL', '3XL']);
   assert.match(text, /Sizes: Small, Medium, Large, XL, 2XL, 3XL\./);
