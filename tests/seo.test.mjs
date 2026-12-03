@@ -175,7 +175,7 @@ test('seo: How Rosie Works lists the three live scripts and drops the old names'
   const html = read('how-rosie-works/index.html');
   assert.match(html, /Three TradingView indicators/);
   assert.match(html, /KW Sniper™/);
-  assert.match(html, /KW Exhaustion™ \+ Rubber Band™/);
+  assert.match(html, /KW Exhaustion™ \+ KW Rubber Band™/);
   assert.match(html, /KW Notify™/);
   assert.doesNotMatch(html, /LIME Sniper/);
   assert.doesNotMatch(html, /LIME 4/);

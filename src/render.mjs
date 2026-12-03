@@ -53,8 +53,9 @@ const externalLink = (url, label, className) =>
 /**
  * Video links (2026-11-01). Every URL comes from canonical.videos in data/homepage.json,
  * the one place to change them. A video whose url is still null never renders a link of
- * its own: the tour button falls back to the existing YouTube channel with an honest
- * label, so a visitor never meets a broken or invented video link. Always a new window.
+ * its own: the tour button falls back to the business YouTube channel when one is set,
+ * and is omitted when channelUrl is empty, so a visitor never meets a broken, invented,
+ * or personal-handle link. Always a new window.
  */
 const PLAY_ICON =
   '<svg class="video-cta__icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">' +
@@ -62,8 +63,9 @@ const PLAY_ICON =
   '<path d="M10 8.2v7.6L16 12z" fill="currentColor" /></svg>';
 
 function videoLink(video, channelUrl, kind) {
-  const real = typeof video.url === 'string' && video.url.length > 0;
+  const real = typeof video?.url === 'string' && video.url.length > 0;
   const href = real ? video.url : channelUrl;
+  if (!href) return '';
   const label = real ? video.label : video.fallbackLabel || video.label;
   return (
     `<a class="video-cta" href="${esc(href)}" target="_blank" rel="noopener noreferrer" ` +
@@ -71,6 +73,19 @@ function videoLink(video, channelUrl, kind) {
     `${PLAY_ICON}<span class="video-cta__label">${esc(label)}</span>` +
     `<span class="ext" aria-hidden="true">&#8599;</span>` +
     `<span class="sr-only"> (opens in a new tab)</span></a>`
+  );
+}
+
+function videoRow(video, channelUrl, kind, rowId) {
+  const inner = videoLink(video, channelUrl, kind);
+  return inner ? `<p class="video-row" data-video-row="${esc(rowId)}">${inner}</p>` : '';
+}
+
+function youtubeChannelLink(channelUrl) {
+  if (!channelUrl) return '';
+  return (
+    `<a class="anchor-link" href="${esc(channelUrl)}" target="_blank" rel="noopener noreferrer">` +
+    `Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a>`
   );
 }
 
@@ -595,7 +610,8 @@ async function main() {
       '{{DEMO_CTA}}',
       `<a class="cta" href="${esc(canonical.demoUrl)}"${newWindow(canonical.demoUrl)}>${esc(canonical.demoCtaLabel)}</a>`,
     )
-    .replaceAll('{{TOUR_LINK}}', videoLink(canonical.videos.tour, canonical.videos.channelUrl, 'tour'))
+    .replaceAll('{{TOUR_LINK_OPENING}}', videoRow(canonical.videos.tour, canonical.videos.channelUrl, 'tour', 'opening'))
+    .replaceAll('{{TOUR_LINK_DEMO}}', videoRow(canonical.videos.tour, canonical.videos.channelUrl, 'tour', 'demo'))
     .replaceAll('{{HERO_DISPLAY}}', heroDisplay(home.hero.display))
     .replaceAll('{{HERO_CTAS}}', renderButtons(home.hero.ctas))
     .replaceAll('{{HERO_CHIPS}}', home.hero.chips.map((c) => `<li>${CHECK}<span>${esc(c)}</span></li>`).join(''))
@@ -603,7 +619,7 @@ async function main() {
     // 2026-11-22 (owner t1998u): a video beside Rosie's rules and two beside the story.
     .replaceAll('{{RULES_VIDEOS}}', renderVideoCards(videosFor('home-rules'), 'video-cards--hero video-cards--aside'))
     .replaceAll('{{STORY_VIDEOS}}', renderVideoCards(videosFor('home-story'), 'video-cards--hero video-cards--aside'))
-    .replaceAll('{{YOUTUBE_CHANNEL_URL}}', esc(canonical.videos.channelUrl))
+    .replaceAll('{{YOUTUBE_CHANNEL_LINK}}', youtubeChannelLink(canonical.videos.channelUrl))
     .replaceAll('{{DEMO_DISCLOSURE}}', esc(canonical.demoDisclosure))
     .replaceAll('{{DEMO_ASK}}', esc(canonical.demoAsk))
     .replaceAll('{{CONTACT_EMAIL}}', contactLink(`mailto:${canonical.contact.email}`, canonical.contact.email, 'contact-email'))
@@ -894,7 +910,7 @@ async function main() {
     const file = 'buy-rosie/thank-you/index.html';
     const body = linkAcross(renderRosieThankYou(), 'buy-rosie-thank-you');
     const thanksTitle = 'You’re in — next steps for Rosie — LIME Signalworks';
-    const thanksDescription = 'Thank you. Download the Rosie installer and send your PC code so we can prepare your licence.';
+    const thanksDescription = 'Thank you. Download the Rosie installer and send your PC code so we can prepare your license.';
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
         .replaceAll('{{PAGE_TITLE}}', esc(thanksTitle))

@@ -351,7 +351,7 @@ export const HARBOR_GUIDE = {
       'The broad market, big tech, the industrials, and small boats, side by side, show whether a move was broad or narrow. One green fund among ' +
       'four red ones is a narrow day, and the report says so plainly.'],
     ['Volatility is the room temperature.',
-      'The swell rising or easing shows how nervous the market felt. It colours the day; it predicts nothing.'],
+      'The swell rising or easing shows how nervous the market felt. It colors the day; it predicts nothing.'],
     ['A week tells a story.',
       'One edition is a snapshot. Five in a row, from the archive, show whether calm is settling in ' +
       'or jitters are building.'],

@@ -166,14 +166,14 @@
             <div class="opening__text">
             <p class="opening__lead">Picture an ordinary Tuesday. <span class="owner-name" data-owner-name>Noal</span> is at his daughter's recital, then at a long lunch with an old friend, phone face-down on the table. I'm on the job: I've already placed a protective stop with his broker, I keep the risk small, and I tell him the truth, even on the days that don't go well. He built me for himself, and he built me so you can have me too.</p>
             {{STORY_VIDEOS}}
-            <p class="video-row" data-video-row="opening">{{TOUR_LINK}}</p>
+            {{TOUR_LINK_OPENING}}
             </div>
             <!-- Brokers (2026-11-01, owner direction): the two brokers Rosie works with now,
                  in her own voice. Schwab and tastytrade are named (Dec 1, 2026: tastytrade sits alongside Schwab). -->
             <div class="brokers-note" data-voice="rosie" data-brokers>
               <p class="label voice-tag" data-voice-tag>From Rosie</p>
               <p class="brokers-note__line">I work with <strong>Schwab</strong> and <strong>tastytrade</strong>, so orders go to your own account.</p>
-              <p class="brokers-note__line">I'm built for a personal account you care about, typically about a thousand to ten thousand dollars, with the rules you set and a protective stop at your broker on every buy I make.</p>
+              <p class="brokers-note__line">I'm built for a personal account you care about, with the rules you set and a protective stop at your broker on every buy I make.</p>
               <p class="brokers-note__line brokers-note__eval">During your first month for $1, I walk you through Rosie on your computer, with Schwab and tastytrade. Real-money orders begin when you turn them on.</p>
             </div>
             </div>
@@ -289,7 +289,7 @@
               </tbody>
             </table>
           </div>
-          <p>When SPY is below its 200-day average, or VIX is above 25, I move to Conservative on my own. You can always choose the mode yourself.</p>
+          <p>When the main U.S. stock index is below its 200-day average, or the market's fear reading is above 25, I move to Conservative on my own. You can always choose the mode yourself.</p>
         </div>
       </section>
 
@@ -346,7 +346,7 @@
                 <p class="cta-block__disclosure" data-demo-disclosure>{{DEMO_DISCLOSURE}}</p>
               </div>
               <p class="demo-ask" data-demo-ask>{{DEMO_ASK}} <a class="anchor-link" href="#contact">Ask for the full demo</a></p>
-              <p class="video-row" data-video-row="demo">{{TOUR_LINK}}</p>
+              {{TOUR_LINK_DEMO}}
 
               <div class="hero__actions">
                 <a class="hero-action hero-action--quiet" href="#what-we-do">Meet me</a>
@@ -455,7 +455,7 @@
                   <li>Every buy I make is a limit order with one protective stop held at your broker.</li>
                   <li>No stop is ever wider than 7.5%. If a stock&rsquo;s ordinary overnight moves would need more room than that, I don&rsquo;t buy it.</li>
                   <li>No new buys in the first 15 minutes after the open.</li>
-                  <li>When SPY is below its 200-day average, or VIX is above 25, I move to Conservative on my own. You can always choose the mode yourself.</li>
+                  <li>When the main U.S. stock index is below its 200-day average, or the market's fear reading is above 25, I move to Conservative on my own. You can always choose the mode yourself.</li>
                   <li>My automatic buys follow the active risk mode, with a size cap of 20%, 35% or 50% of cash per buy.</li>
                   <li>Every buy is an even number of shares, at least 2. My own buys round down to the nearest even number that fits the risk and cash rules, and I skip the trade if even two shares don't fit. A typed manual buy with an odd number is refused, not changed. Sells, exits and stops are not affected.</li>
                   <li>While a position is open, I won't add more shares of that symbol, at a loss or a gain. You can buy that symbol again once the position is closed.</li>
@@ -601,7 +601,7 @@
                   </tbody>
                 </table>
               </div>
-              <p>When SPY is below its 200-day average, or VIX is above 25, I move to Conservative on my own. You can always choose the mode yourself.</p>
+              <p>When the main U.S. stock index is below its 200-day average, or the market's fear reading is above 25, I move to Conservative on my own. You can always choose the mode yourself.</p>
             </li>
             <li>
               <h3>Even shares, at least 2</h3>
@@ -874,7 +874,7 @@
           <p class="btn-row cta-final__row">
             <a class="btn btn--primary" href="#contact">Call or email LIME Signalworks</a>
             <a class="btn btn--ghost" href="#demo">See me in action</a>
-            <a class="anchor-link" href="{{YOUTUBE_CHANNEL_URL}}" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+            {{YOUTUBE_CHANNEL_LINK}}
           </p>
         </div>
       </section>

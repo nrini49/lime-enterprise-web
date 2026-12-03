@@ -110,7 +110,7 @@ export function indicatorsApplicationJsonLd() {
   return [
     indicatorApp(
       'Harbor Light',
-      'Harbor Light for TradingView: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + Rubber Band™.',
+      'Harbor Light for TradingView: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™.',
       monthYear('69.00', '559.00'),
     ),
     indicatorApp(
