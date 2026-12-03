@@ -1596,6 +1596,32 @@ html {
   padding-block: var(--space-8) var(--space-16);
 }
 
+/* Self-hosted setup video on /what-youll-need/. */
+.page-video {
+  margin: var(--space-6) 0 var(--space-8);
+  max-width: 46rem;
+}
+
+.page-video__player {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b1416;
+  border-radius: var(--radius-md);
+}
+
+.need-list {
+  max-width: 46rem;
+}
+
+.need-list > li + li {
+  margin-top: var(--space-3);
+}
+
+.need-list__note {
+  margin: var(--space-2) 0 0;
+}
+
 .legal-updated {
   font-size: var(--text-sm);
 }

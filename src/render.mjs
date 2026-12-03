@@ -13,6 +13,7 @@
  *   buy-rosie/thank-you/       Confirmation after a Rosie payment (installer download)
  *   try-rosie/index.html      Public Rosie download, practice mode
  *   help/index.html           Rosie help: install steps, practice mode, setup help
+ *   what-youll-need/index.html What you'll need (setup video and the five items)
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
  *   blog/<slug>/index.html     One page per daily post (data/blog.json posts with "page": true)
@@ -32,6 +33,7 @@ import { renderRosieThankYou } from './buy-rosie-thank-you.mjs';
 import { renderTryRosie } from './try-rosie.mjs';
 import { renderRosieHelp } from './help-page.mjs';
 import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION } from './opening-account-guide.mjs';
+import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
 import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
@@ -977,6 +979,42 @@ async function main() {
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null)),
       { path: GUIDE_PATH, title: GUIDE_TITLE, description: GUIDE_DESCRIPTION, contact: canonical.contact },
+    );
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    console.log(`built ${file}`);
+  }
+
+  {
+    const file = NEED_FILE;
+    const body = linkAcross(renderWhatYoullNeed(), 'what-youll-need');
+    const extras = [
+      {
+        '@type': 'VideoObject',
+        name: 'What you’ll need',
+        description: NEED_DESCRIPTION,
+        thumbnailUrl: `${SITE_ORIGIN}${NEED_POSTER}`,
+        contentUrl: `${SITE_ORIGIN}${NEED_VIDEO}`,
+        duration: 'PT1M9S',
+      },
+    ];
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(NEED_TITLE))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(NEED_DESCRIPTION))
+        .replaceAll('{{BRAND_LINK}}', brandLink(null))
+        .replaceAll('{{NAV}}', siteNav(pages, null)),
+      {
+        path: NEED_PATH,
+        title: NEED_TITLE,
+        description: NEED_DESCRIPTION,
+        ogImage: NEED_POSTER,
+        extras,
+        contact: canonical.contact,
+      },
     );
     assertSingleH1(out, file);
     assertUniqueIds(out);
