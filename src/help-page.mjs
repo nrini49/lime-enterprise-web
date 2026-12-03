@@ -15,6 +15,7 @@ export function renderRosieHelp() {
             <p class="label rule-after">LIME Signalworks</p>
             <h1 id="page-title">Help with Rosie</h1>
             <p>Install steps, practice mode, and how to reach us. Setup needs your own Schwab or tastytrade connection. We’ll help you set it up.</p>
+            <p>Getting Rosie ready takes five things. <a href="/what-youll-need/">What you’ll need</a> has the short video and the list.</p>
           </div>
 
           <div class="section__head" id="download">

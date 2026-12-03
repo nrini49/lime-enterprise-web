@@ -114,3 +114,15 @@ test('keelwise build: crew page keeps harborcrew@limesignalworks.com', () => {
   assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
   assert.doesNotMatch(html, /Shrimp/);
 });
+
+test('keelwise build: What you\'ll need page uses Keelwise Trading and keeps the LIME inbox', () => {
+  const html = readFileSync(path.join(out, 'what-youll-need/index.html'), 'utf8');
+  assert.match(html, /<title>What you’ll need — Keelwise Trading/);
+  assert.match(html, /<p class="label rule-after">Keelwise Trading<\/p>/);
+  assert.match(html, /canonical" href="https:\/\/www\.keelwisetrading\.com\/what-youll-need\//);
+  assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 1);
+  assert.match(html, /<p class="foot__twin">Keelwise Trading is owned by LIME Signalworks LLC\.<\/p>/);
+  assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
+  assert.match(html, /src="\/assets\/video\/what-youll-need\.mp4"/);
+});
+
