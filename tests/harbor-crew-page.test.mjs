@@ -144,7 +144,9 @@ test('harbor-crew: Meet the crew is one hover panel that shows every name when c
 test('harbor-crew: the shared hover-panel files are present, and the page loads them once', () => {
   const sharedCss = readFileSync(path.join(root, 'assets/css/hover-panel.css'), 'utf8');
   const sharedJs = readFileSync(path.join(root, 'assets/js/hover-panel.js'), 'utf8');
-  assert.match(sharedCss, /grid-template-rows:\s*0fr/, 'collapsed by default');
+  assert.match(sharedCss, /grid-template-rows:\s*minmax\(0,\s*0fr\)/, 'collapsed by default');
+  assert.match(sharedCss, /grid-auto-rows:\s*0/, 'every row collapses, not just the first');
+  assert.match(sharedCss, /grid-template-rows:\s*minmax\(0,\s*1fr\)/, 'open state shows every child');
   assert.match(sharedCss, /\.hover-panel:hover > \.hover-panel__body/);
   assert.match(sharedCss, /\.hover-panel:focus-within > \.hover-panel__body/);
   assert.match(sharedCss, /\.hover-panel\.is-open > \.hover-panel__body/);
