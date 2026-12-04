@@ -18,8 +18,10 @@ Static site for limesignalworks.com, in four pages (split from the single homepa
 page link. The output is plain HTML/CSS/assets with root-relative links: `npm run export`
 copies the files to upload into `dist/` (with an `.htaccess` that repeats `scripts/redirects.json`'s
 redirects for Apache, plus HTTPS, the apex-to-www redirect, a branded 404, and
-blocks for source folders). `npm run package:godaddy` builds that set into a zip for
-GoDaddy `public_html`. Neither command uploads anything.
+blocks for source folders). `npm run package:godaddy` builds the **limesignalworks.com landing package**
+into a zip for GoDaddy `public_html` (since 2026-12-04 Keelwise Trading is the main site and
+limesignalworks.com is one landing page; see "Landing package" below). `npm run package:godaddy:full`
+zips the old full site. Neither command uploads anything.
 
 This repository is **not** Site 1 (`lime-web-public`, `limesignalworks.com`). Nothing here deploys
 to, reads from, or links into Site 1; the sister-site link buttons were removed.
@@ -67,7 +69,9 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
 - `data/blog.json` — blog posts, newest first; empty until a real post exists
 - `scripts/export-static.mjs` — `npm run export`: copies the uploadable site into `dist/`
 - `scripts/redirects.json` — path redirects (old URLs). `scripts/htaccess.mjs` / `scripts/write-htaccess.mjs` turn that list into `.htaccess`
-- `scripts/package-godaddy.mjs` — `npm run package:godaddy`: build, export, and zip for `public_html`
+- `scripts/package-godaddy.mjs` — `npm run package:godaddy`: build, export, and zip the landing package for `public_html` (`--full` for the old full site)
+- `src/landing.mjs`, `scripts/export-landing.mjs`, `scripts/htaccess-landing.mjs`, `scripts/landing-redirects.json` — the limesignalworks.com landing page, its 404, robots, sitemap, and the old-page → Keelwise 301s (`scripts/redirects.json` is untouched: the Keelwise brand build shares it)
+- `scripts/check-landing-apache.mjs` — runs the package's `.htaccess` in a local Apache and checks ~50 addresses (optionally sweeps every old page against a Keelwise build)
 - `404.html` — **generated artifact**, branded not-found page, same shell as the other pages
 - `.htaccess` — **generated artifact**, Apache rules for GoDaddy; do not hand-edit
 - `assets/css/fonts.css` — `@font-face` rules for the three self-hosted OFL 1.1 families
@@ -179,7 +183,7 @@ npm install          # cheerio, playwright (dev only; no runtime deps)
 npm run build           # regenerate the four pages, 404.html, and .htaccess
 npm test                # build, then run every suite in tests/
 npm run export          # copy the uploadable static site into dist/
-npm run package:godaddy # build, export, and zip dist/limesignalworks-public_html.zip
+npm run package:godaddy # build the landing package and zip dist/limesignalworks-public_html.zip
 npm run serve           # serve the repo root on http://localhost:4173
 ```
 
@@ -274,3 +278,18 @@ node scripts/publish-blog.mjs --from /workspace/blog --push      # publish: buil
   Actions). `scripts/business-pages.mjs` turns every business `/blog/...` page into a redirect page
   (meta refresh + canonical + `location.replace`) to the matching www page once that page is live. Daily posts do not take comments (comments need the PHP host).
 - Tests: `tests/blog-daily.test.mjs`.
+
+## Landing package (limesignalworks.com)
+
+Keelwise Trading (https://www.keelwisetrading.com) is the main site. limesignalworks.com is one
+landing page with a "Visit Keelwise Trading" button. The page sources stay in this repo (the Keelwise
+build still needs them); the LIME package simply does not ship them, and `.htaccess` sends every old
+address to the same page on Keelwise with a 301.
+
+- Kept on limesignalworks.com, never redirected: `/` (landing), `/download/` (Rosie-Update.exe, served from
+  `harbor-now/_download/` on the host), `/contact-api/`, `/comments-api/`, `google51a6ef7a736f12ff.html`,
+  `/.well-known/`, `robots.txt`, `sitemap.xml` (landing only), `/assets/`, and mail/cPanel paths.
+- **Upload by unzipping OVER public_html (merge).** The zip has no `download/` or `harbor-now/`, so the exe and
+  the host's per-folder `.htaccess` there are left alone. Never empty public_html first, and never use an
+  FTP "mirror --delete" of the zip.
+- Check it: `node scripts/package-godaddy.mjs /tmp/lime.zip && node scripts/check-landing-apache.mjs`

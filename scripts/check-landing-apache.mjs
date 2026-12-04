@@ -1,0 +1,192 @@
+#!/usr/bin/env node
+/**
+ * Run the landing package's .htaccess in a real Apache (no root needed) and check a list of
+ * addresses. Needs apache2 (apache2ctl / /usr/sbin/apache2), openssl and curl on the machine.
+ *
+ *   node scripts/export-landing.mjs dist && node scripts/check-landing-apache.mjs [dist]
+ *
+ * It serves a COPY of the package over HTTPS on 127.0.0.1:8443 with a self-signed certificate,
+ * adds a pretend host folder harbor-now/_download/Rosie-Update.exe (the way the real host has
+ * it), and prints one line per address. Exit code 1 if any line fails. Uploads nothing.
+ */
+import { spawnSync, spawn } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readdirSync, statSync } from 'node:fs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const argv = process.argv.slice(2);
+const opt = (name) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
+const dist = path.resolve(argv.find((a, i) => !a.startsWith('--') && !argv[i - 1]?.startsWith('--')) || path.join(root, 'dist'));
+// Optional full sweep: --lime-full <dir of the old full LIME export> --keelwise <dir of a Keelwise build>.
+// Every old page file must redirect to a file that exists in the Keelwise build.
+const limeFull = opt('--lime-full') && path.resolve(opt('--lime-full'));
+const keelwiseDir = opt('--keelwise') && path.resolve(opt('--keelwise'));
+const KW = 'https://www.keelwisetrading.com';
+const PORT = 8443;
+
+const apache = ['/usr/sbin/apache2', '/usr/sbin/httpd'].find((p) => existsSync(p));
+if (!apache) {
+  console.log('SKIP: no apache2 found on this machine');
+  process.exit(0);
+}
+const modDir = ['/usr/lib/apache2/modules', '/usr/lib64/httpd/modules'].find((p) => existsSync(p));
+
+const tmp = mkdtempSync(path.join(os.tmpdir(), 'landing-apache-'));
+const docroot = path.join(tmp, 'public_html');
+cpSync(dist, docroot, { recursive: true });
+// Pretend host state: the exe and the host's per-folder .htaccess, uploaded by the GitHub Action.
+mkdirSync(path.join(docroot, 'harbor-now/_download'), { recursive: true });
+writeFileSync(path.join(docroot, 'harbor-now/_download/Rosie-Update.exe'), 'MZ-pretend-exe');
+writeFileSync(path.join(docroot, 'harbor-now/_download/Rosie-Update.exe.sha256'), 'abc  Rosie-Update.exe\n');
+// Leftovers from the old full site that unzip-over leaves behind: they must still redirect.
+mkdirSync(path.join(docroot, 'how-rosie-works'), { recursive: true });
+writeFileSync(path.join(docroot, 'how-rosie-works/index.html'), 'OLD LIME PAGE');
+mkdirSync(path.join(docroot, 'harbor-now/2026-12-03'), { recursive: true });
+writeFileSync(path.join(docroot, 'harbor-now/2026-12-03/index.html'), 'OLD HARBOR EDITION');
+mkdirSync(path.join(docroot, '.well-known/acme-challenge'), { recursive: true });
+writeFileSync(path.join(docroot, '.well-known/acme-challenge/token'), 'token-ok');
+
+spawnSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=localhost',
+  '-keyout', path.join(tmp, 'k.pem'), '-out', path.join(tmp, 'c.pem')], { stdio: 'ignore' });
+
+const mods = ['mpm_event', 'authz_core', 'authz_host', 'dir', 'mime', 'rewrite', 'alias', 'headers', 'env', 'setenvif', 'filter', 'ssl']
+  .map((m) => `LoadModule ${m}_module ${modDir}/mod_${m}.so`).join('\n');
+writeFileSync(path.join(tmp, 'httpd.conf'), `
+ServerRoot "${tmp}"
+PidFile "${tmp}/pid"
+Listen 127.0.0.1:${PORT}
+ServerName localhost
+${mods}
+ErrorLog "${tmp}/error.log"
+LogLevel warn
+DocumentRoot "${docroot}"
+TypesConfig /etc/mime.types
+<VirtualHost 127.0.0.1:${PORT}>
+  SSLEngine on
+  SSLCertificateFile "${tmp}/c.pem"
+  SSLCertificateKeyFile "${tmp}/k.pem"
+  DocumentRoot "${docroot}"
+</VirtualHost>
+<Directory "${docroot}">
+  AllowOverride All
+  Require all granted
+</Directory>
+`);
+
+const server = spawn(apache, ['-f', path.join(tmp, 'httpd.conf'), '-X'], {
+  stdio: ['ignore', 'ignore', process.env.DEBUG_APACHE ? 'inherit' : 'ignore'],
+});
+const stop = () => { server.kill(); rmSync(tmp, { recursive: true, force: true }); };
+process.on('exit', stop);
+await new Promise((r) => setTimeout(r, 1500));
+
+function get(host, p, extra = []) {
+  const res = spawnSync('curl', ['-sk', '-o', '-', '-D', '-', '-m', '10', '--resolve', `${host}:${PORT}:127.0.0.1`,
+    ...extra, `https://${host}:${PORT}${p}`], { encoding: 'utf8' });
+  const [head, ...rest] = res.stdout.split(/\r?\n\r?\n/);
+  const status = Number((head.match(/^HTTP\/[\d.]+ (\d+)/m) || [])[1]);
+  const loc = (head.match(/^location:\s*(.+)$/im) || [])[1]?.trim();
+  return { status, loc, body: rest.join('\n\n') };
+}
+
+const WWW = 'www.limesignalworks.com';
+// [path, expected status, expected Location, or a body marker]
+const cases = [
+  ['/', 200, { body: 'Visit Keelwise Trading' }],
+  ['/index.html', 200, { body: 'Visit Keelwise Trading' }],
+  ['/how-rosie-works/', 301, { loc: `${KW}/how-rosie-works/` }],
+  ['/how-rosie-works', 301, { loc: `${KW}/how-rosie-works/` }],
+  ['/how-rosie-works/index.html', 301, { loc: `${KW}/how-rosie-works/index.html` }],
+  ['/indicators/', 301, { loc: `${KW}/indicators/` }],
+  ['/indicators/thanks/', 301, { loc: `${KW}/indicators/thanks/` }],
+  ['/try-rosie/', 301, { loc: `${KW}/try-rosie/` }],
+  ['/buy-rosie/', 301, { loc: `${KW}/#evaluation` }],
+  ['/buy-rosie/thank-you/', 301, { loc: `${KW}/buy-rosie/thank-you/` }],
+  ['/help/', 301, { loc: `${KW}/help/` }],
+  ['/what-youll-need/', 301, { loc: `${KW}/what-youll-need/` }],
+  ['/meet-the-kw-alerts/', 301, { loc: `${KW}/meet-the-kw-alerts/` }],
+  ['/harbor-crew/', 301, { loc: `${KW}/harbor-crew/` }],
+  ['/guides/opening-your-account/', 301, { loc: `${KW}/guides/opening-your-account/` }],
+  ['/harbor-now/', 301, { loc: `${KW}/harbor-now/` }],
+  ['/harbor-now/2026-12-03/', 301, { loc: `${KW}/harbor-now/2026-12-03/` }],
+  ['/harbor-now/graphics/week-strip.png', 301, { loc: `${KW}/harbor-now/graphics/week-strip.png` }],
+  ['/harbor-now/today-in-the-harbor/2026-12-03-rollup.md', 301, { loc: `${KW}/harbor-now/` }],
+  ['/harbor-now/_blog/x/', 301, { loc: `${KW}/blog/` }],
+  ['/blog/', 301, { loc: `${KW}/blog/` }],
+  ['/blog/why-our-lighthouse-turns/', 301, { loc: `${KW}/blog/why-our-lighthouse-turns/` }],
+  ['/blog/rosie-risk-modes/', 301, { loc: `${KW}/blog/` }],
+  ['/rosie-demo/', 301, { loc: `${KW}/rosie-demo/` }],
+  ['/rosie-demo-schwab/', 301, { loc: `${KW}/rosie-demo-schwab/` }],
+  ['/privacy/', 301, { loc: `${KW}/privacy/` }],
+  ['/terms/', 301, { loc: `${KW}/terms/` }],
+  ['/privacy-policy', 301, { loc: `${KW}/privacy/` }],
+  ['/about-lime', 301, { loc: `${KW}/` }],
+  ['/get-rosie', 301, { loc: `${KW}/#evaluation` }],
+  ['/m/anything/else', 301, { loc: `${KW}/` }],
+  ['/data/harbor/x.json', 302, { loc: `${KW}/harbor-now/` }],
+  ['/help/?utm_source=x', 301, { loc: `${KW}/help/?utm_source=x` }],
+  // Kept, never redirected:
+  ['/download/Rosie-Update.exe', 200, { body: 'MZ-pretend-exe' }],
+  ['/download/Rosie-Update.exe.sha256', 200, { body: 'abc  Rosie-Update.exe' }],
+  ['/download/Rosie-Update.exe?x=1', 200, { body: 'MZ-pretend-exe' }],
+  ['/download/nothing.exe', 404, {}],
+  ['/harbor-now/_download/Rosie-Update.exe', 200, { body: 'MZ-pretend-exe' }],
+  ['/google51a6ef7a736f12ff.html', 200, { body: 'google-site-verification' }],
+  ['/robots.txt', 200, { body: 'Disallow: /download/' }],
+  ['/sitemap.xml', 200, { body: `https://${WWW}/</loc>` }],
+  ['/.well-known/acme-challenge/token', 200, { body: 'token-ok' }],
+  ['/assets/css/site.css', 200, {}],
+  ['/assets/img/lighthouse-poster.png', 200, {}],
+  ['/contact-api/index.php', 'not-redirect', {}],
+  ['/comments-api/index.php', 'not-redirect', {}],
+  ['/contact-api/', 'not-redirect', {}],
+  ['/no-such-page/', 404, { body: 'Visit Keelwise Trading' }],
+  ['/data/principles.json', 403, {}],
+  ['/src/seo.mjs', 403, {}],
+];
+
+let bad = 0;
+for (const [p, want, expect] of cases) {
+  const r = get(WWW, p);
+  let ok = want === 'not-redirect' ? r.status !== 301 && r.status !== 302 && !(r.loc || '').includes('keelwise') : r.status === want;
+  if (expect.loc && r.loc !== expect.loc) ok = false;
+  if (expect.body && !r.body.includes(expect.body)) ok = false;
+  if (!ok) bad++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${String(r.status).padEnd(3)} ${p}${r.loc ? `  ->  ${r.loc}` : ''}`);
+}
+// The Host header must carry no port, or the apex rule's ^limesignalworks\.com$ test cannot match.
+const apex = get('limesignalworks.com', '/help/', ['-H', 'Host: limesignalworks.com']);
+const apexOk = apex.status === 308 && apex.loc === `https://${WWW}/help/`;
+if (!apexOk) bad++;
+console.log(`${apexOk ? 'ok  ' : 'FAIL'} ${apex.status} apex /help/  ->  ${apex.loc}`);
+let swept = 0;
+if (limeFull && keelwiseDir) {
+  const KEEP = /^(assets\/|comments-api\/|contact-api\/|google51a6ef7a736f12ff\.html$|robots\.txt$|sitemap\.xml$|404\.html$|index\.html$|\.htaccess$)/;
+  const walk = (d, base = '') => readdirSync(d).flatMap((n) => {
+    const rel = base ? `${base}/${n}` : n;
+    return statSync(path.join(d, n)).isDirectory() ? walk(path.join(d, n), rel) : [rel];
+  });
+  for (const rel of walk(limeFull).filter((f) => !KEEP.test(f))) {
+    // A page folder is requested by its folder address, any other file by its own name.
+    const urlPath = '/' + (rel.endsWith('/index.html') ? rel.slice(0, -'index.html'.length) : rel);
+    const r = get(WWW, urlPath.split('/').map(encodeURIComponent).join('/'));
+    const target = r.loc && r.loc.startsWith(`${KW}/`) ? r.loc.slice(KW.length).split('#')[0].split('?')[0] : null;
+    let exists = false;
+    if (target !== null) {
+      const f = path.join(keelwiseDir, target);
+      exists = existsSync(f) && (statSync(f).isFile() || existsSync(path.join(f, 'index.html')));
+    }
+    swept++;
+    if (r.status !== 301 || !exists) {
+      bad++;
+      console.log(`FAIL sweep ${r.status} ${urlPath}  ->  ${r.loc} (target exists in Keelwise build: ${exists})`);
+    }
+  }
+  console.log(`sweep: ${swept} old LIME files checked against ${keelwiseDir}`);
+}
+console.log(`${cases.length + 1} checks, ${bad} failed`);
+stop();
+process.exit(bad ? 1 : 0);
