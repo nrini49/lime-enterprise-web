@@ -1010,19 +1010,40 @@ test('dom: start cards are working in-page anchors, one per destination', () => 
 
 /* ---------- identity ---------- */
 
-test('dom: the masthead names this unit "LIME Enterprise" and keeps the wordmark', () => {
+test('dom: the masthead shows only the LIME Signalworks wordmark, no "LIME Enterprise" line', () => {
   const brand = norm($('.brand').text());
   assert.ok(brand.includes('LIME Signalworks'), 'the LIME Signalworks wordmark must remain');
-  const unit = $('[data-site-unit]');
-  assert.equal(unit.length, 1, 'exactly one unit label');
-  assert.ok(
-    norm(unit.text()).includes('LIME Enterprise'),
-    `unit label must read "LIME Enterprise", got: ${norm(unit.text())}`,
-  );
+  assert.equal($('[data-site-unit]').length, 0, 'no unit label under the wordmark');
+  assert.equal($('.brand__unit').length, 0, 'no brand__unit line under the wordmark');
   assert.ok(
     $('title').text().includes('LIME Enterprise'),
     'the document title must identify LIME Enterprise',
   );
+});
+
+test('site: no LIME page header or footer says "LIME Enterprise"', async () => {
+  const { readdirSync, readFileSync, statSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const root = new URL('..', import.meta.url).pathname;
+  const skip = new Set(['node_modules', '.git', 'tests', 'src', 'scripts', 'data', 'docs', 'comments-api', 'contact-api']);
+  const pages = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      if (skip.has(name) || name.startsWith('.')) continue;
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (name.endsWith('.html')) pages.push(p);
+    }
+  };
+  walk(root);
+  assert.ok(pages.length > 10, 'found built pages');
+  const bad = [];
+  for (const p of pages) {
+    const html = readFileSync(p, 'utf8');
+    const parts = [...html.matchAll(/<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>/gi)].map((m) => m[0]);
+    if (parts.some((x) => x.includes('LIME Enterprise'))) bad.push(p.slice(root.length));
+  }
+  assert.deepEqual(bad, [], 'pages with "LIME Enterprise" in header/footer');
 });
 
 /* ---------- dark default and no persistence ---------- */
@@ -1453,6 +1474,13 @@ function customerText(file, html) {
     // in harbor-now.test.mjs; this scan covers the remaining chrome (footer, key).
     $h('.hn-panel, [data-harbor-cluster], .hn-canon, [data-harbor-archive], [data-harbor-notice]').remove();
     working = $h.html();
+  }
+  if (file === 'blog/index.html') {
+    // Each post card on the blog index carries the post's full text, written as on
+    // its own page (/blog/<slug>/), which this scan does not cover either.
+    const $b = cheerio.load(working);
+    $b('[data-blog-card-body]').remove();
+    working = $b.html();
   }
   const meta = [...working.matchAll(/<meta\b[^>]*name="description"[^>]*>/gi)]
     .map((m) => m[0].match(/content="([^"]*)"/i)?.[1] || '')

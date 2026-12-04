@@ -1038,7 +1038,7 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
       <div class="shell masthead__inner">
         <video class="masthead__logo masthead__lighthouse" src="/assets/img/lighthouse-loop.mp4" poster="/assets/img/lighthouse-poster.png" width="92" height="92" muted loop playsinline preload="metadata" role="img" aria-label="LIME Signalworks logo: a lighthouse shining over the sea" data-header-logo="lighthouse"></video>
         <a class="brand" ${brandLink('harbor')}>
-          <span class="brand__name">LIME Signalworks<span class="brand__unit">LIME Enterprise</span></span>
+          <span class="brand__name">LIME Signalworks</span>
         </a>
         <nav class="masthead__nav" aria-label="Site pages">${siteNav(pages, current ? 'harbor' : null)}</nav>
         <img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261202w" width="92" height="92" alt="Rosie: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" />
@@ -1055,7 +1055,7 @@ ${after}
     <footer class="foot">
       <div class="shell foot__grid">
         <div>
-          <p class="label">LIME Signalworks LLC · LIME Enterprise</p>
+          <p class="label">LIME Signalworks LLC</p>
           <p class="foot__note">Harbor Now is the daily market report from LIME Signalworks: a dated, plain-language summary written after the close.</p>
           <p class="foot__harbor"><a class="anchor-link hn-foot-link" href="/">Back to the home page</a></p>
           <!-- Harbor pages carry no phone number (they must show no digit runs), so they link

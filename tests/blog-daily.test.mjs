@@ -114,7 +114,7 @@ test('blog-daily: every daily post has its own page, an index entry, the risk no
     assert.equal($('[data-risk-note]').length, 1);
     assert.equal($('[data-comments]').length, 0, 'daily posts do not take comments');
     assert.equal($('a[data-all-posts][href="/blog/"]').length, 1);
-    assert.equal(index(`[data-blog-entry="${p.id}"] a[href="/blog/${p.id}/"]`).length, 2, 'index links the post');
+    assert.equal(index(`[data-blog-entry="${p.id}"] a[href="/blog/${p.id}/"]`).length, 1, 'index links the post once, from inside the open card (the card itself opens in place)');
     assert.deepEqual(copyProblems($('main').text()), [], `${file} keeps the copy rules`);
   }
   const ids = blog.posts.map((p) => p.id);
