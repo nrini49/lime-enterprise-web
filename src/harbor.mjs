@@ -795,11 +795,16 @@ export function checkCanon() {
   if (problems.length) throw new HarborVoiceError(`Harbor Now canon:\n    - ${problems.join('\n    - ')}`);
 }
 
+
+/** Extra space after every third item on long public lists (7+). */
+const ticksClass = (count, extras = '') =>
+  `ticks${extras}${count >= 7 ? ' list-groups-of-3' : ''}`;
+
 const renderCanon = () =>
   CANON.map(
     ([h, items]) => `
               <h3>${esc(h)}</h3>
-              <ul class="ticks">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`,
+              <ul class="${ticksClass(items.length)}">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`,
   ).join('');
 
 /* ---------- page pieces ---------- */
@@ -889,7 +894,7 @@ function renderBrief(b) {
             <div class="panel__head">
               <p class="label">${esc(b.heading)}</p>
             </div>
-            <ul class="ticks hn-list">${items}
+            <ul class="${ticksClass(b.items.length, ' hn-list')}">${items}
             </ul>
             ${bottom}
             ${note}
@@ -904,7 +909,7 @@ function renderEditionBody(ed, headingLevel = 'h1') {
   const cluster = ed.cluster.length
     ? `
           <h2 class="hn-h">${ed.schema ? "The operator's watch lists" : 'Cluster behavior'}</h2>
-          <ul class="ticks hn-list" data-harbor-cluster>${ed.cluster.map((c) => `
+          <ul class="${ticksClass(ed.cluster.length, ' hn-list')}" data-harbor-cluster>${ed.cluster.map((c) => `
             <li>${esc(c)}</li>`).join('')}
           </ul>`
     : '';
@@ -913,7 +918,7 @@ function renderEditionBody(ed, headingLevel = 'h1') {
           <div class="hn-conv" data-harbor-convergence>
             <p class="label">Where Rosie's signals line up</p>
             <p>${esc(ed.convergence.summary)}</p>
-            <ul class="ticks hn-list">${ed.convergence.items.map((c) => `
+            <ul class="${ticksClass(ed.convergence.items.length, ' hn-list')}">${ed.convergence.items.map((c) => `
               <li>${esc(c)}</li>`).join('')}
             </ul>
             <p class="hn-conv__key"><a class="anchor-link" href="#how-to-read">How to read Harbor Now</a></p>
@@ -925,7 +930,7 @@ function renderEditionBody(ed, headingLevel = 'h1') {
               <p class="flag">Dated report — not real-time data</p>
             </div>
             <${headingLevel} class="hn-title">${esc(ed.title)}</${headingLevel}>
-            ${ed.lead ? `<ul class="ticks hn-list hn-lead" data-harbor-lead>${ed.lead.map((l) => `
+            ${ed.lead ? `<ul class="${ticksClass(ed.lead.length, ' hn-list hn-lead')}" data-harbor-lead>${ed.lead.map((l) => `
               <li>${esc(l)}</li>`).join('')}
             </ul>` : `<p class="hn-tag">${esc(ed.tag)}</p>`}${conv}
             ${renderTable(ed)}
