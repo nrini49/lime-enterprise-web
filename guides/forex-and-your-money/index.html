@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- data-theme is set in the markup so the dark palette is the default on first paint
+     (no flash of light), even with JavaScript disabled and whatever the operating
+     system prefers. The toggle switches to light for the current page view. -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forex and Your Money — LIME Signalworks</title>
+    <meta
+      name="description"
+      content="A plain guide to currency trading: what forex is, when markets are open around the clock, what moves currencies, seasons and timing, what it costs, and why a separate OANDA account sits next to your stock account."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.limesignalworks.com/guides/forex-and-your-money/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LIME Signalworks" />
+    <meta property="og:title" content="Forex and Your Money — LIME Signalworks" />
+    <meta property="og:description" content="A plain guide to currency trading: what forex is, when markets are open around the clock, what moves currencies, seasons and timing, what it costs, and why a separate OANDA account sits next to your stock account." />
+    <meta property="og:url" content="https://www.limesignalworks.com/guides/forex-and-your-money/" />
+    <meta property="og:image" content="https://www.limesignalworks.com/assets/img/rosie-portrait.png?v=20261202w" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Forex and Your Money — LIME Signalworks" />
+    <meta name="twitter:description" content="A plain guide to currency trading: what forex is, when markets are open around the clock, what moves currencies, seasons and timing, what it costs, and why a separate OANDA account sits next to your stock account." />
+    <meta name="twitter:image" content="https://www.limesignalworks.com/assets/img/rosie-portrait.png?v=20261202w" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"LIME Signalworks LLC","url":"https://www.limesignalworks.com/","logo":"https://www.limesignalworks.com/assets/img/lighthouse-poster.png","sameAs":["https://www.facebook.com/profile.php?id=61596691006977"],"email":"contact@limesignalworks.com","telephone":"+1-380-200-0288","address":{"@type":"PostalAddress","streetAddress":"2722 Erie Ave, Suite 219","addressLocality":"Cincinnati","addressRegion":"OH","postalCode":"45208","addressCountry":"US"}}]}</script>
+    <!-- Declares dark as the default rendering scheme so a light operating system does
+         not paint the canvas or form controls light before the stylesheet applies. The
+         light palette is reached only through the toggle, via the color-scheme property. -->
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1416" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f6b45'/%3E%3Cg stroke='%23f4f6f4' stroke-width='2.5' fill='none' stroke-linecap='square'%3E%3Cpath d='M6 21l7-7 5 5 8-8'/%3E%3Cpath d='M6 26h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <!-- Self-hosted OFL 1.1 typefaces. No external font service is contacted. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/inter-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/archivo-latin.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/hover-panel.css" />
+    <script>document.documentElement.classList.add('hover-panel-js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- E1 — header and primary call to action -->
+    <header class="masthead">
+      <div class="shell masthead__inner">
+        <!-- Header logos (2026-11-01), the same two as the Rosie Operator Workstation header:
+             the lighthouse mark on the left and Rosie's portrait on the right, equal squares
+             (92px wide screens, 56px tablets, 48px phones, as on the workstation). The
+             lighthouse is the workstation's own looping video; it shows its first frame as a
+             still poster and only plays when app.js starts it (never under reduced motion). -->
+        <video
+          class="masthead__logo masthead__lighthouse"
+          src="/assets/img/lighthouse-loop.mp4"
+          poster="/assets/img/lighthouse-poster.png"
+          width="92"
+          height="92"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          role="img"
+          aria-label="LIME Signalworks logo: a lighthouse shining over the sea"
+          data-header-logo="lighthouse"
+        ></video>
+        <a class="brand" href="/">
+          <span class="brand__name"
+            >LIME Signalworks<span class="brand__unit" data-site-unit>LIME Enterprise</span></span
+          >
+        </a>
+
+        <nav class="masthead__nav" aria-label="Site pages"><a href="/" data-page-link="home">Home</a>
+          <a href="/how-rosie-works/" data-page-link="how-rosie-works">How Rosie Works</a>
+          <a href="/indicators/" data-page-link="indicators">Indicators</a>
+          <a href="/harbor-now/" data-page-link="harbor">Harbor Now</a>
+          <a href="/blog/" data-page-link="blog">Blog</a>
+          <a href="/crew/" data-page-link="crew">Crew</a></nav>
+
+        <img
+          class="masthead__logo masthead__rosie"
+          src="/assets/img/rosie-portrait.png?v=20261202w"
+          width="92"
+          height="92"
+          alt="Rosie: a line-art portrait of a woman beside a small multicolored bar chart"
+          data-header-logo="rosie"
+        />
+
+        <!-- The theme toggle is created by assets/js/app.js, the same script that makes it
+             work. It is deliberately absent from the served markup so that a visitor with
+             JavaScript disabled is never shown a control that cannot do anything. -->
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section legal-page" aria-labelledby="page-title" data-guide="forex-and-your-money">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">LIME Signalworks</p>
+          </div>
+          <div class="prose">
+            <h1 id="page-title">Forex and Your Money</h1>
+            <h2>What forex is</h2>
+            <p>Currency trading (forex) means buying one country's money with another's, like euros with dollars.</p>
+            <h2>Around the clock</h2>
+            <p>When one market sleeps, another wakes up.</p>
+            <ul class="list-groups-of-3">
+              <li>Currencies trade from Sunday 5 PM to Friday 5 PM Eastern, following the sun from Tokyo to London to New York.</li>
+              <li>Weekends are closed.</li>
+              <li>The busiest window is 8 AM to noon Eastern, when London and New York are both open.</li>
+              <li>US stocks trade weekdays 9:30 AM to 4 PM Eastern.</li>
+            </ul>
+            <h2>What moves currencies</h2>
+            <ul class="list-groups-of-3">
+              <li>The gap in interest rates between countries, and what each central bank does next.</li>
+              <li>Jobs and inflation reports.</li>
+              <li>When fear rises, the yen and the Swiss franc often jump.</li>
+              <li>The Canadian dollar often follows oil.</li>
+            </ul>
+            <h2>Seasons and timing</h2>
+            <ul class="list-groups-of-3">
+              <li>Time of day matters more than the calendar. 8 to 11 AM Eastern is the busiest window. Evenings and Sunday night are quiet.</li>
+              <li>Big central-bank and inflation news days move currencies most.</li>
+              <li>The holiday week usually moves less, and January usually moves more.</li>
+              <li>Most calendar patterns are only a gentle lean, never a reason to trade on their own.</li>
+            </ul>
+            <p>Banks often hold for minutes, everyday traders for hours, and hedge funds often for weeks.</p>
+            <h2>What it costs</h2>
+            <ul class="list-groups-of-3">
+              <li>No commission. The only cost is the small gap between the buy and sell price (the "spread").</li>
+              <li>On 1,000 euros (a little over $1,000), that gap is about 14 cents.</li>
+              <li>Holding a trade overnight can add a small daily fee or credit.</li>
+              <li>You set aside about $2 for every $100 traded. OANDA lends the rest.</li>
+              <li>Each tiny price move is worth about 10 cents on that trade, up or down.</li>
+              <li>Trades can be as small as 1 unit, so you pick a size that fits your budget.</li>
+            </ul>
+            <h2>Why a separate OANDA account</h2>
+            <p>Your Schwab or tastytrade account stays as it is for stocks. OANDA is a second account, only for currencies.</p>
+            <h2>Good to know</h2>
+            <ul>
+              <li>Margin works both ways. Gains and losses can grow faster than with stocks.</li>
+              <li>Start with a free OANDA <a href="https://www.oanda.com/us-en/skills-and-insights/education/platforms-and-tools/oanda-platforms/how-to-create-oanda-demo-account/" target="_blank" rel="noopener noreferrer">practice account</a>. It uses pretend money, so you can learn before any real money moves.</li>
+              <li>Then start small.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- E12 — footer -->
+    <footer class="foot">
+      <div class="shell foot__grid">
+        <div>
+          <p class="label">LIME Signalworks LLC · LIME Enterprise</p>
+          <p class="foot__note">
+            Rosie is a product of LIME Signalworks LLC. LIME Signalworks also offers the
+            <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report, Harbor Now, is published on this
+            site.
+          </p>
+          <p class="foot__harbor"><a class="anchor-link" href="/harbor-now/" data-harbor-link>Daily market report</a></p>
+          <!-- Contact is the footer block at #contact. Telephone works; the contact@ mailbox is not in this block until it works. The form takes pack, plan and an optional TradingView username. -->
+          <div class="contact" id="contact" data-contact>
+            <p class="contact__line">Telephone: <a class="contact__link" href="tel:+13802000288" data-contact-phone>+1 380-200-0288</a> · Office: 2722 Erie Ave, Suite 219, Cincinnati, OH 45208 · By appointment.</p>
+            
+            <form class="contact-form" data-contact-form action="/contact-api/index.php" method="post">
+              <p class="contact-form__intro">Send a message and we will get back to you. If you are writing about a pack, choose it and add your TradingView username so we can set up access.</p>
+              <p class="contact-form__field">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-pack">What is this about?</label>
+                <select id="contact-pack" name="pack"><option value="">Please choose</option><option value="light">Harbor Light</option><option value="heavy">Harbor Heavy</option><option value="rosie">Rosie</option><option value="question">A question</option></select>
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-plan">Plan</label>
+                <select id="contact-plan" name="plan"><option value="">No plan yet</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-tradingview">TradingView username <span class="contact-form__optional">(optional)</span></label>
+                <input id="contact-tradingview" name="tradingview" type="text" autocomplete="username" maxlength="64">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" required maxlength="4000" rows="6"></textarea>
+              </p>
+              <p class="contact-form__trap" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </p>
+              <p class="contact-form__buttons">
+                <button type="submit" class="btn btn--primary">Send message</button>
+              </p>
+              <p class="contact-form__status" role="status" data-contact-status></p>
+            </form>
+          </div>
+          <p class="foot__disclaimer" data-footer-disclaimer>General market education from LIME Signalworks, shared for learning. Trading carries risk, including the loss of money. Your own plan and choices are always yours.</p>
+          <p class="foot__twin">You're in the right place. keelwisetrading.com and limesignalworks.com carry the same pages, and LIME Signalworks is the flagship behind them.</p>
+          <p class="foot__copyright">© 2026 LIME Signalworks LLC.</p>
+          <nav class="foot__support" aria-label="Help">
+            <a href="/help/">Help</a>
+            <a href="/try-rosie/">Download Rosie</a>
+            <a href="/crew/">Crew</a>
+            <a href="/harbor-crew/">Harbor Crew</a>
+          </nav>
+          <nav class="foot__legal" aria-label="Legal">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Use</a>
+            <a href="/terms/#about-results">About results</a>
+          </nav>
+          <nav class="foot__social" aria-label="Social">
+            <a href="https://www.facebook.com/profile.php?id=61596691006977" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/hover-panel.js" defer></script>
+    <script src="/assets/js/contact-form.js" defer></script>
+  </body>
+</html>

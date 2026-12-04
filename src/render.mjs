@@ -21,7 +21,9 @@
  *   blog/index.html            Blog (from data/blog.json)
  *   blog/<slug>/index.html     One page per daily post (data/blog.json posts with "page": true)
  *   privacy/index.html         Privacy Policy (from data/legal.json; not in the menu)
- *   terms/index.html           Terms of Use (from data/legal.json; not in the menu)
+ *   guides/opening-your-account/ Opening a Schwab or tastytrade account
+   guides/forex-and-your-money/ Forex and Your Money (plain forex guide)
+   terms/index.html           Terms of Use (from data/legal.json; not in the menu)
  *   404.html                   Branded not-found page (same shell; not in the menu)
  * All of these are generated output, committed so the site works with no build step.
  */
@@ -37,6 +39,7 @@ import { renderRosieThankYou } from './buy-rosie-thank-you.mjs';
 import { renderTryRosie } from './try-rosie.mjs';
 import { renderRosieHelp } from './help-page.mjs';
 import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION } from './opening-account-guide.mjs';
+import { renderForexAndYourMoney, FOREX_GUIDE_FILE, FOREX_GUIDE_PATH, FOREX_GUIDE_TITLE, FOREX_GUIDE_DESCRIPTION } from './forex-and-your-money.mjs';
 import { renderCrewPage } from './crew-page.mjs';
 import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
 import { renderMeetTheKwAlerts, PAGE_FILE as ALERTS_FILE, PAGE_PATH as ALERTS_PATH, PAGE_TITLE as ALERTS_TITLE, PAGE_DESCRIPTION as ALERTS_DESCRIPTION, VIDEO_SRC as ALERTS_VIDEO, VIDEO_POSTER as ALERTS_POSTER } from './meet-the-kw-alerts.mjs';
@@ -997,6 +1000,25 @@ async function main() {
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null)),
       { path: GUIDE_PATH, title: GUIDE_TITLE, description: GUIDE_DESCRIPTION, contact: canonical.contact },
+    );
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    console.log(`built ${file}`);
+  }
+
+  {
+    const file = FOREX_GUIDE_FILE;
+    const body = linkAcross(renderForexAndYourMoney(), 'forex-and-your-money');
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(FOREX_GUIDE_TITLE))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(FOREX_GUIDE_DESCRIPTION))
+        .replaceAll('{{BRAND_LINK}}', brandLink(null))
+        .replaceAll('{{NAV}}', siteNav(pages, null)),
+      { path: FOREX_GUIDE_PATH, title: FOREX_GUIDE_TITLE, description: FOREX_GUIDE_DESCRIPTION, contact: canonical.contact },
     );
     assertSingleH1(out, file);
     assertUniqueIds(out);

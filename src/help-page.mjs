@@ -62,6 +62,8 @@ export function renderRosieHelp() {
             <h2>Questions</h2>
             <h3>New to Schwab or tastytrade?</h3>
             <p><a href="/guides/opening-your-account/">Here's how to open your account.</a></p>
+            <h3>Curious about currencies?</h3>
+            <p><a href="/guides/forex-and-your-money/">Here's a plain guide to forex and your money.</a></p>
             <h3>How do I buy Rosie?</h3>
             <p>Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300).</p>
             <p class="btn-row">
