@@ -117,6 +117,7 @@ test('export: public_html set has the pages and .htaccess, not source or preview
       'help/index.html',
       'crew/index.html',
       'guides/opening-your-account/index.html',
+      'guides/forex-and-your-money/index.html',
       'what-youll-need/index.html',
       'meet-the-kw-alerts/index.html',
       'harbor-now/index.html',
