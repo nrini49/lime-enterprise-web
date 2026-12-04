@@ -63,7 +63,7 @@ export function renderForexAndYourMoney() {
             <h2>Good to know</h2>
             <ul>
               <li>Margin works both ways. Gains and losses can grow faster than with stocks.</li>
-              <li>Start with a free OANDA <a href="${OANDA_PRACTICE_URL}" target="_blank" rel="noopener noreferrer">practice account</a>. It uses pretend money, so you can learn before any real money moves.</li>
+              <li>Open your OANDA account first. Then try it free in a <a href="${OANDA_PRACTICE_URL}" target="_blank" rel="noopener noreferrer">practice account</a>. It uses pretend money, so you can learn before any real money moves.</li>
               <li>Then start small.</li>
             </ul>
           </div>

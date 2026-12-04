@@ -68,9 +68,12 @@ test('forex guide: public wording covers the agreed points, with the explainer f
   assert.match(text, /Schwab or tastytrade account stays as it is for stocks/);
   assert.match(text, /OANDA is a second account, only for currencies/);
   assert.match(text, /Margin works both ways/);
+  assert.match(text, /Open your OANDA account first/);
+  assert.match(text, /Then try it free in a practice account/);
   assert.match(text, /practice account/);
   assert.match(text, /pretend money/);
   assert.match(text, /Then start small/);
+  assert.doesNotMatch(text, /Start with a free OANDA/);
 
   assert.doesNotMatch(body, /\bRosie\b/);
   assert.doesNotMatch(text, /\$3,000|\$3000/);
