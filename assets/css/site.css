@@ -1438,6 +1438,14 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   margin-bottom: 1.1em;
 }
 
+/* FAQ question groups: the same pause as content lists, after every third
+   question on groups of five or more. Four or fewer stay tight.
+   Covers the Help page (#faq .faq-questions) and the Indicators FAQ (.faq). */
+.faq-questions:not(:has(> .faq-item:nth-child(4):last-child)) > .faq-item:nth-child(3n):not(:last-child),
+.faq:not(:has(> .faq__item:nth-child(4):last-child)) > .faq__item:nth-child(3n):not(:last-child) {
+  margin-bottom: 1.1em;
+}
+
 /* ---------- Notice ---------- */
 
 .notice {
