@@ -1367,11 +1367,26 @@ html {
   background: var(--color-text-faint);
 }
 
-/* Long bullet lists (7+ items): a little air after every third item so the eye
-   can rest. Add class="list-groups-of-3" to the ul/ol. Do not use on archives,
-   nav, galleries, or name lists. Safe inside hover panels (margins are on the
-   list items, not on the panel body). */
-.list-groups-of-3 > li:nth-child(3n):not(:last-child) {
+/* Content lists: a little air after every third item so the eye can rest,
+   on lists of five or more. Lists of one to four have no extra gap
+   (four is the exception: no space after the third line).
+   No gap after the last item.
+   Scoped to lists in main page content. Opt out with class="list-tight".
+   Layout lists (nav, header/footer, galleries, card grids, archives,
+   name lists, chips, and the landing page link row) are excluded.
+   .list-groups-of-3 is kept and still works as an explicit opt-in;
+   it also skips lists of exactly four items.
+   Safe inside hover panels (margins are on the list items, not the panel). */
+main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(.cards):not(.btn-row):not(.stages):not(.gallery):not(.ww-cards):not(.hero-chips):not(.hc-symbols):not(.hc-names):not(.blog-strip__list):not(.blog-list):not(.hn-arch):not(.landing__more):not(:has(> li:nth-child(4):last-child)) > li:nth-child(3n):not(:last-child),
+.list-groups-of-3:not(:has(> li:nth-child(4):last-child)) > li:nth-child(3n):not(:last-child) {
+  margin-bottom: 1.1em;
+}
+
+/* FAQ question groups: the same pause as content lists, after every third
+   question on groups of five or more. Four or fewer stay tight.
+   Covers the Help page (#faq .faq-questions) and the Indicators FAQ (.faq). */
+.faq-questions:not(:has(> .faq-item:nth-child(4):last-child)) > .faq-item:nth-child(3n):not(:last-child),
+.faq:not(:has(> .faq__item:nth-child(4):last-child)) > .faq__item:nth-child(3n):not(:last-child) {
   margin-bottom: 1.1em;
 }
 
