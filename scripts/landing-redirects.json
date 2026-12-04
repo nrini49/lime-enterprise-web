@@ -1,0 +1,80 @@
+{
+  "_comment": "Old limesignalworks.com public paths -> the same path on Keelwise Trading (decision 2026-12-04). Used ONLY by scripts/export-landing.mjs / package-godaddy.mjs for the limesignalworks.com landing package. scripts/redirects.json is untouched because the Keelwise brand build shares it. ':path*' keeps the rest of the path (so /blog/<any-post>/ and /harbor-now/<any-edition>/ land on the same page). Order matters: first match wins. The legacy rules in scripts/redirects.json are merged in after these, with their destinations moved to Keelwise.",
+  "origin": "https://www.keelwisetrading.com",
+  "redirects": [
+    {
+      "source": "/blog/rosie-risk-modes",
+      "destination": "/blog/",
+      "note": "Post exists on main but not yet on the Keelwise mirror branch; change to the same path once the mirror syncs."
+    },
+    {
+      "source": "/harbor-now/_blog/:path*",
+      "destination": "/blog/"
+    },
+    {
+      "source": "/harbor-now/today-in-the-harbor/:path*",
+      "destination": "/harbor-now/",
+      "note": "source notes, not pages"
+    },
+    {
+      "source": "/harbor-now/:path*",
+      "destination": "/harbor-now/:path*"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/blog/:path*"
+    },
+    {
+      "source": "/guides/:path*",
+      "destination": "/guides/:path*"
+    },
+    {
+      "source": "/indicators/:path*",
+      "destination": "/indicators/:path*"
+    },
+    {
+      "source": "/buy-rosie/thank-you/:path*",
+      "destination": "/buy-rosie/thank-you/:path*"
+    },
+    {
+      "source": "/how-rosie-works/:path*",
+      "destination": "/how-rosie-works/:path*"
+    },
+    {
+      "source": "/try-rosie/:path*",
+      "destination": "/try-rosie/:path*"
+    },
+    {
+      "source": "/help/:path*",
+      "destination": "/help/:path*"
+    },
+    {
+      "source": "/what-youll-need/:path*",
+      "destination": "/what-youll-need/:path*"
+    },
+    {
+      "source": "/meet-the-kw-alerts/:path*",
+      "destination": "/meet-the-kw-alerts/:path*"
+    },
+    {
+      "source": "/harbor-crew/:path*",
+      "destination": "/harbor-crew/:path*"
+    },
+    {
+      "source": "/rosie-demo-schwab/:path*",
+      "destination": "/rosie-demo-schwab/:path*"
+    },
+    {
+      "source": "/rosie-demo/:path*",
+      "destination": "/rosie-demo/:path*"
+    },
+    {
+      "source": "/privacy/:path*",
+      "destination": "/privacy/:path*"
+    },
+    {
+      "source": "/terms/:path*",
+      "destination": "/terms/:path*"
+    }
+  ]
+}

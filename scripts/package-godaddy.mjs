@@ -1,14 +1,20 @@
 #!/usr/bin/env node
 /**
- * Build the site and pack only the public files into a zip meant for GoDaddy
+ * Build the limesignalworks.com package and pack it into a zip meant for GoDaddy
  * public_html. Does not upload or change DNS.
  *
- *   npm run package:godaddy
- *   node scripts/package-godaddy.mjs [path/to/output.zip]
+ *   npm run package:godaddy                       the LANDING package (default, since 2026-12-04)
+ *   npm run package:godaddy:full                  the old full LIME site (all pages)
+ *   node scripts/package-godaddy.mjs [--full] [path/to/output.zip]
  *
- * The zip has index.html, 404.html, and .htaccess at its root, so unzip it
- * into public_html (after backing up the placeholder index). It does not
- * include /preview/evidence/, source, tests, data, or node_modules.
+ * Default: Keelwise Trading is the main site, and limesignalworks.com is one landing page. The
+ * zip has index.html (the landing page), 404.html, robots.txt, sitemap.xml and .htaccess at its
+ * root, plus assets/, contact-api/, comments-api/ and the Search Console file. See
+ * scripts/export-landing.mjs. It does not contain download/, downloads/, harbor-now/ or keelwise/, so unzip it OVER
+ * public_html (merge) and the Rosie-Update.exe download keeps working.
+ *
+ * --full: the previous behavior (every page, via scripts/export-static.mjs). It does not include
+ * /preview/evidence/, source, tests, data, or node_modules.
  */
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +25,9 @@ import { existsSync } from 'node:fs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'dist');
 const defaultZip = path.join(outDir, 'limesignalworks-public_html.zip');
-const zipPath = path.resolve(process.argv[2] || defaultZip);
+const args = process.argv.slice(2);
+const full = args.includes('--full');
+const zipPath = path.resolve(args.find((a) => !a.startsWith('--')) || defaultZip);
 
 function run(command, args) {
   const res = spawnSync(command, args, { cwd: root, stdio: 'inherit' });
@@ -28,9 +36,13 @@ function run(command, args) {
   }
 }
 
-run(process.execPath, [path.join(root, 'src', 'render.mjs')]);
-run(process.execPath, [path.join(root, 'scripts', 'write-htaccess.mjs')]);
-run(process.execPath, [path.join(root, 'scripts', 'export-static.mjs')]);
+if (full) {
+  run(process.execPath, [path.join(root, 'src', 'render.mjs')]);
+  run(process.execPath, [path.join(root, 'scripts', 'write-htaccess.mjs')]);
+  run(process.execPath, [path.join(root, 'scripts', 'export-static.mjs')]);
+} else {
+  run(process.execPath, [path.join(root, 'scripts', 'export-landing.mjs')]);
+}
 
 if (!existsSync(path.join(outDir, 'index.html')) || !existsSync(path.join(outDir, '.htaccess'))) {
   console.error('export did not produce index.html and .htaccess in dist/');
@@ -45,12 +57,16 @@ import hashlib, os, sys, zipfile
 src, dest = sys.argv[1], sys.argv[2]
 files = []
 for dirpath, dirnames, filenames in os.walk(src):
-    dirnames[:] = sorted(d for d in dirnames if d not in {'.', '..'})
+    dirnames[:] = sorted(d for d in dirnames if d not in {'.', '..', 'keelwise'})
     for name in filenames:
         if name.endswith('.zip'):
             continue
         full = os.path.join(dirpath, name)
         rel = os.path.relpath(full, src).replace(os.sep, '/')
+        # Never pack /keelwise/: after the move, that folder is Keelwise's own site
+        # under public_html/keelwise and an unzip must not touch it.
+        if rel == 'keelwise' or rel.startswith('keelwise/'):
+            continue
         files.append((rel, full))
 files.sort()
 with zipfile.ZipFile(dest, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
