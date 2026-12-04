@@ -46,15 +46,14 @@ test('forex guide: public wording covers the agreed points, with the explainer f
   assert.match(text, /Sunday 5 PM to Friday 5 PM Eastern/);
   assert.match(text, /Tokyo to London to New York/);
   assert.match(text, /Weekends are closed/);
-  assert.match(text, /8 AM to noon Eastern, when London and New York are both open/);
+  assert.match(text, /The busiest window is the morning, 8 to 11 AM Eastern, when London and New York are both open/);
   assert.match(text, /US stocks trade weekdays 9:30 AM to 4 PM Eastern/);
   assert.match(text, /interest rates between countries/);
   assert.match(text, /Jobs and inflation reports/);
   assert.match(text, /yen and the Swiss franc/);
   assert.match(text, /Canadian dollar often follows oil/);
-  assert.match(text, /Time of day matters more than the calendar/);
-  assert.match(text, /8 to 11 AM Eastern is the busiest window/);
-  assert.match(text, /Evenings and Sunday night are quiet/);
+  assert.match(text, /Time of day matters more than the calendar. Evenings and Sunday night are quiet/);
+    assert.match(text, /Evenings and Sunday night are quiet/);
   assert.match(text, /central-bank and inflation news days/);
   assert.match(text, /holiday week usually moves less, and January usually moves more/);
   assert.match(text, /gentle lean, never a reason to trade on their own/);
