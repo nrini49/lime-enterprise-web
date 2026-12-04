@@ -44,4 +44,15 @@ describe('list spacing', () => {
       assert.ok(block.includes(`:not(.${cls})`), `default rule excludes .${cls}`);
     }
   });
+
+  test('FAQ question groups use the same five-or-more, skip-four rule', () => {
+    assert.match(
+      css,
+      /\.faq-questions:not\(:has\(> \.faq-item:nth-child\(4\):last-child\)\) > \.faq-item:nth-child\(3n\):not\(:last-child\)/,
+    );
+    assert.match(
+      css,
+      /\.faq:not\(:has\(> \.faq__item:nth-child\(4\):last-child\)\) > \.faq__item:nth-child\(3n\):not\(:last-child\)/,
+    );
+  });
 });

@@ -144,5 +144,14 @@ test('help: One computer per Schwab login sits near the setup questions, with th
     faq.find('h3').eq(1).next('p').next('p').text().trim(),
     "The move usually takes about a week, and trading pauses until it's done. It's best to close any open options first.",
   );
+  const faqItems = faq.find('.faq-questions > .faq-item');
+  assert.equal(faqItems.length, 4);
+  assert.deepEqual(
+    faqItems.toArray().map((el) => $(el).find('h3').first().text().trim()),
+    ['New to Schwab or tastytrade?', 'Prefer tastytrade?', 'How do I buy Rosie?', 'LIME indicators?'],
+  );
+  if (4 >= 5) {
+    assert.equal(faqItems.eq(2).find('h3').text().trim(), 'Curious about currencies?');
+  }
   assert.doesNotMatch(visible('help/index.html'), /\bpaper\b|\bbeta\b|\btesting\b/);
 });
