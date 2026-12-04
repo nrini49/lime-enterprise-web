@@ -62,6 +62,9 @@ export function renderRosieHelp() {
             <h2>Questions</h2>
             <h3>New to Schwab or tastytrade?</h3>
             <p><a href="/guides/opening-your-account/">Here's how to open your account.</a></p>
+            <h3>Prefer tastytrade?</h3>
+            <p>Opening a tastytrade account is simple, and tastytrade moves your account over for you. Rosie works with tastytrade too.</p>
+            <p>The move usually takes about a week, and trading pauses until it's done. It's best to close any open options first.</p>
             <h3>How do I buy Rosie?</h3>
             <p>Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300).</p>
             <p class="btn-row">
