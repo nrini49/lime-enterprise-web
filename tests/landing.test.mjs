@@ -77,12 +77,13 @@ test('htaccess: keep rules sit above the redirects, and the download rewrite sta
   const merged = mergeRedirects(await json('scripts/landing-redirects.json'), await json('scripts/redirects.json'));
   const t = landingHtaccessText(merged);
   const iDownload = t.indexOf('RewriteRule ^download/(Rosie-Update');
-  const iKeep = t.indexOf('RewriteRule ^(download|harbor-now/_download|contact-api');
+  const iKeep = t.indexOf('RewriteRule ^(download|downloads|harbor-now/_download|contact-api');
   const iFirstRedirect = t.indexOf('RewriteRule ^blog/rosie-risk-modes');
   assert.ok(iDownload > 0 && iDownload < iKeep && iKeep < iFirstRedirect);
   assert.match(t, /google51a6ef7a736f12ff/);
   assert.match(t, /\\\.well-known/);
   assert.match(t, /ErrorDocument 404 \/404\.html/);
+  assert.match(t, /\^\(download\|downloads\|harbor-now\/_download/);
 });
 
 test('package: export writes the landing page and does not ship download/, harbor-now/ or old pages', async () => {
@@ -93,7 +94,7 @@ test('package: export writes the landing page and does not ship download/, harbo
     for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', '.htaccess', 'google51a6ef7a736f12ff.html', 'assets/css/site.css', 'contact-api/index.php', 'comments-api/index.php']) {
       await access(path.join(out, f));
     }
-    for (const gone of ['download', 'harbor-now', 'blog', 'how-rosie-works', 'privacy', 'terms', 'indicators']) {
+    for (const gone of ['download', 'downloads', 'harbor-now', 'blog', 'how-rosie-works', 'privacy', 'terms', 'indicators']) {
       await assert.rejects(access(path.join(out, gone)), gone);
     }
     assert.equal(await readFile(path.join(out, 'index.html'), 'utf8'), landingHtml());

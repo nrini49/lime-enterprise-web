@@ -287,9 +287,10 @@ build still needs them); the LIME package simply does not ship them, and `.htacc
 address to the same page on Keelwise with a 301.
 
 - Kept on limesignalworks.com, never redirected: `/` (landing), `/download/` (Rosie-Update.exe, served from
-  `harbor-now/_download/` on the host), `/contact-api/`, `/comments-api/`, `google51a6ef7a736f12ff.html`,
+  `harbor-now/_download/` on the host), `/downloads/` (Rosie-Setup-*.zip under `/downloads/rosie/<hash>/`, also
+  already on the host), `/contact-api/`, `/comments-api/`, `google51a6ef7a736f12ff.html`,
   `/.well-known/`, `robots.txt`, `sitemap.xml` (landing only), `/assets/`, and mail/cPanel paths.
-- **Upload by unzipping OVER public_html (merge).** The zip has no `download/` or `harbor-now/`, so the exe and
-  the host's per-folder `.htaccess` there are left alone. Never empty public_html first, and never use an
+- **Upload by unzipping OVER public_html (merge).** The zip has no `download/`, `downloads/` or `harbor-now/`, so the exe,
+  the setup zips, and the host's per-folder `.htaccess` there are left alone. Never empty public_html first, and never use an
   FTP "mirror --delete" of the zip.
 - Check it: `node scripts/package-godaddy.mjs /tmp/lime.zip && node scripts/check-landing-apache.mjs`

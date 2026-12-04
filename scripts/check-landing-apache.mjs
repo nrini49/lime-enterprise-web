@@ -41,6 +41,10 @@ cpSync(dist, docroot, { recursive: true });
 mkdirSync(path.join(docroot, 'harbor-now/_download'), { recursive: true });
 writeFileSync(path.join(docroot, 'harbor-now/_download/Rosie-Update.exe'), 'MZ-pretend-exe');
 writeFileSync(path.join(docroot, 'harbor-now/_download/Rosie-Update.exe.sha256'), 'abc  Rosie-Update.exe\n');
+// Pretend host state: the Rosie setup zip, already on the host at public_html/downloads/rosie/<hash>/.
+const SETUP_ZIP = 'downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
+mkdirSync(path.dirname(path.join(docroot, SETUP_ZIP)), { recursive: true });
+writeFileSync(path.join(docroot, SETUP_ZIP), 'PK-pretend-zip');
 // Leftovers from the old full site that unzip-over leaves behind: they must still redirect.
 mkdirSync(path.join(docroot, 'how-rosie-works'), { recursive: true });
 writeFileSync(path.join(docroot, 'how-rosie-works/index.html'), 'OLD LIME PAGE');
@@ -134,6 +138,8 @@ const cases = [
   ['/download/Rosie-Update.exe?x=1', 200, { body: 'MZ-pretend-exe' }],
   ['/download/nothing.exe', 404, {}],
   ['/harbor-now/_download/Rosie-Update.exe', 200, { body: 'MZ-pretend-exe' }],
+  ['/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip', 200, { body: 'PK-pretend-zip' }],
+  ['/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip?x=1', 200, { body: 'PK-pretend-zip' }],
   ['/google51a6ef7a736f12ff.html', 200, { body: 'google-site-verification' }],
   ['/robots.txt', 200, { body: 'Disallow: /download/' }],
   ['/sitemap.xml', 200, { body: `https://${WWW}/</loc>` }],

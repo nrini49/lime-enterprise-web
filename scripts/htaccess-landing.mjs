@@ -29,7 +29,8 @@ export const KEEP_PATHS = [
   '/sitemap.xml',
   '/google51a6ef7a736f12ff.html', // Search Console verification
   '/download/', // Rosie-Update.exe and its .sha256 (customer emails link here)
-  '/harbor-now/_download/', // where the download files physically live (uploaded over FTPS)
+  '/downloads/', // Rosie-Setup-*.zip under /downloads/rosie/<hash>/ (on the host, not in the zip)
+  '/harbor-now/_download/', // where the update exe physically lives (uploaded over FTPS)
   '/contact-api/',
   '/comments-api/',
   '/assets/', // landing page assets, and images linked from customer emails
@@ -111,11 +112,12 @@ ErrorDocument 404 /404.html
   RewriteCond %{DOCUMENT_ROOT}/harbor-now/_download/$1 -f
   RewriteRule ^download/(Rosie-Update\\.exe(?:\\.sha256)?)$ /harbor-now/_download/$1 [L]
 
-  # Keep working here, never redirected: the download link (and the folder it is served from),
+  # Keep working here, never redirected: the update exe (/download/, served from harbor-now/_download/),
+  # the Rosie setup zips (/downloads/rosie/<hash>/Rosie-Setup-*.zip, already on the host),
   # the contact and comments endpoints, Search Console verification, robots and sitemap, the
   # landing page and its assets, certificate and mail paths.
   RewriteRule ^(index\\.html|404\\.html|robots\\.txt|sitemap\\.xml|google51a6ef7a736f12ff\\.html)$ - [L]
-  RewriteRule ^(download|harbor-now/_download|contact-api|comments-api|assets|\\.well-known|mail|webmail|autodiscover|autoconfig|cpanel|cgi-bin)(/|$) - [L]
+  RewriteRule ^(download|downloads|harbor-now/_download|contact-api|comments-api|assets|\\.well-known|mail|webmail|autodiscover|autoconfig|cpanel|cgi-bin)(/|$) - [L]
 
   # If the whole repo is uploaded by mistake, do not serve source or internals.
   RewriteRule ^(src|tests|scripts|node_modules)(/|$) - [F,L]

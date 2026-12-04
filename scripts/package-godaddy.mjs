@@ -10,7 +10,7 @@
  * Default: Keelwise Trading is the main site, and limesignalworks.com is one landing page. The
  * zip has index.html (the landing page), 404.html, robots.txt, sitemap.xml and .htaccess at its
  * root, plus assets/, contact-api/, comments-api/ and the Search Console file. See
- * scripts/export-landing.mjs. It does not contain download/ or harbor-now/, so unzip it OVER
+ * scripts/export-landing.mjs. It does not contain download/, downloads/ or harbor-now/, so unzip it OVER
  * public_html (merge) and the Rosie-Update.exe download keeps working.
  *
  * --full: the previous behavior (every page, via scripts/export-static.mjs). It does not include

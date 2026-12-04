@@ -14,10 +14,12 @@
  * Their sources stay in the repo, so the Keelwise brand build and history are untouched; only the
  * LIME package leaves them out, and .htaccess redirects the old addresses.
  *
- * NOT in the zip, on purpose: download/ and harbor-now/. The Rosie-Update.exe lives on the host in
- * harbor-now/_download/ (uploaded by a GitHub Action over FTPS) and is served at /download/... by an
- * .htaccess rule. Unzip this package OVER public_html (merge, never "delete everything first") so
- * those files and the host's per-folder .htaccess are left alone. Nothing here uploads anything.
+ * NOT in the zip, on purpose: download/, downloads/ and harbor-now/. The Rosie-Update.exe lives on
+ * the host in harbor-now/_download/ (uploaded by a GitHub Action over FTPS) and is served at
+ * /download/... by an .htaccess rule. The Rosie-Setup-*.zip files live on the host in
+ * public_html/downloads/rosie/<hash>/. Unzip this package OVER public_html (merge, never "delete
+ * everything first") so those files and the host's per-folder .htaccess are left alone. Nothing here
+ * uploads anything.
  *
  * The normal full-site export (scripts/export-static.mjs) is unchanged: build-brand.mjs uses it.
  */
