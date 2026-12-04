@@ -1234,6 +1234,7 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.match(text, /a personal account you care about/i);
   assert.doesNotMatch(text, /thousand to ten thousand dollars/);
   assert.match(text, /installs me with you on your computer/i);
+  assert.match(text, /Turn on your computer, and Rosie starts herself\. Nothing to open, every morning\./);
   assert.match(text, /real-money orders begin when you turn them on/i);
   assert.doesNotMatch(homeText, /paper-trading API|no self-serve download|practice mode|dry run/i);
 });
