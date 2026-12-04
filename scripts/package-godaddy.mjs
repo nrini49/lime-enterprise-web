@@ -10,7 +10,7 @@
  * Default: Keelwise Trading is the main site, and limesignalworks.com is one landing page. The
  * zip has index.html (the landing page), 404.html, robots.txt, sitemap.xml and .htaccess at its
  * root, plus assets/, contact-api/, comments-api/ and the Search Console file. See
- * scripts/export-landing.mjs. It does not contain download/, downloads/ or harbor-now/, so unzip it OVER
+ * scripts/export-landing.mjs. It does not contain download/, downloads/, harbor-now/ or keelwise/, so unzip it OVER
  * public_html (merge) and the Rosie-Update.exe download keeps working.
  *
  * --full: the previous behavior (every page, via scripts/export-static.mjs). It does not include
@@ -57,12 +57,16 @@ import hashlib, os, sys, zipfile
 src, dest = sys.argv[1], sys.argv[2]
 files = []
 for dirpath, dirnames, filenames in os.walk(src):
-    dirnames[:] = sorted(d for d in dirnames if d not in {'.', '..'})
+    dirnames[:] = sorted(d for d in dirnames if d not in {'.', '..', 'keelwise'})
     for name in filenames:
         if name.endswith('.zip'):
             continue
         full = os.path.join(dirpath, name)
         rel = os.path.relpath(full, src).replace(os.sep, '/')
+        # Never pack /keelwise/: after the move, that folder is Keelwise's own site
+        # under public_html/keelwise and an unzip must not touch it.
+        if rel == 'keelwise' or rel.startswith('keelwise/'):
+            continue
         files.append((rel, full))
 files.sort()
 with zipfile.ZipFile(dest, 'w', compression=zipfile.ZIP_DEFLATED) as zf:

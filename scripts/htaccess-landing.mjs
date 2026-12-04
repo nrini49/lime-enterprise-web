@@ -124,6 +124,18 @@ ErrorDocument 404 /404.html
   RewriteRule ^(package(-lock)?\\.json|README\\.md|CNAME|\\.gitignore)$ - [F,L]
   RewriteRule ^\\.git - [F,L]
 
+  # Host guard (Gump, 2026-12-04). A RewriteCond covers only the next RewriteRule, not a block,
+  # and <If> can behave oddly in .htaccess, so this pair sits just above the redirects: any host
+  # that does not end in limesignalworks.com (www, business, the apex after its 308, and so on)
+  # stops here and is served as-is. That way the rules cannot loop if keelwisetrading.com still
+  # shares this folder, or later reads this .htaccess for any other reason.
+  RewriteCond %{HTTP_HOST} !limesignalworks\\.com$ [NC]
+  RewriteRule ^ - [L]
+
+  # After Keelwise moves to /public_html/keelwise, that folder would otherwise be a second copy
+  # of the site at limesignalworks.com/keelwise/. Send it to the real Keelwise host in one hop.
+  RewriteRule ^keelwise(?:/(.*))?$ https://www.keelwisetrading.com/$1 [R=301,L]
+
   # Every old public page → the same page on Keelwise Trading (301). First match wins.
 ${rules}
 

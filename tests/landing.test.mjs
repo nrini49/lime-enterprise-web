@@ -73,17 +73,23 @@ test('redirects: every destination is on Keelwise, none overlaps a kept path, no
   }
 });
 
-test('htaccess: keep rules sit above the redirects, and the download rewrite stays', async () => {
+test('htaccess: keep rules sit above the host guard and the redirects, and the download rewrite stays', async () => {
   const merged = mergeRedirects(await json('scripts/landing-redirects.json'), await json('scripts/redirects.json'));
   const t = landingHtaccessText(merged);
   const iDownload = t.indexOf('RewriteRule ^download/(Rosie-Update');
   const iKeep = t.indexOf('RewriteRule ^(download|downloads|harbor-now/_download|contact-api');
+  const iGuardCond = t.indexOf('RewriteCond %{HTTP_HOST} !limesignalworks\\.com$ [NC]');
+  const iGuardRule = t.indexOf('RewriteRule ^ - [L]');
+  const iKeelwiseFolder = t.indexOf('RewriteRule ^keelwise(?:/(.*))?$ https://www.keelwisetrading.com/$1 [R=301,L]');
   const iFirstRedirect = t.indexOf('RewriteRule ^blog/rosie-risk-modes');
-  assert.ok(iDownload > 0 && iDownload < iKeep && iKeep < iFirstRedirect);
+  assert.ok(iDownload > 0 && iDownload < iKeep, 'download rewrite then keep list');
+  assert.ok(iKeep < iGuardCond && iGuardCond < iGuardRule && iGuardRule < iKeelwiseFolder && iKeelwiseFolder < iFirstRedirect, 'guard then /keelwise/ then page redirects');
   assert.match(t, /google51a6ef7a736f12ff/);
-  assert.match(t, /\\\.well-known/);
-  assert.match(t, /ErrorDocument 404 \/404\.html/);
+  assert.match(t, /\\.well-known/);
+  assert.match(t, /ErrorDocument 404 \/404.html/);
   assert.match(t, /\^\(download\|downloads\|harbor-now\/_download/);
+  assert.doesNotMatch(t, /<If[\s"(]/); // no <If> blocks (Gump: they can behave oddly in .htaccess)
+  assert.doesNotMatch(t, /^\s*Redirect(?:Match)?\s/m); // redirects are all mod_rewrite, so the host guard covers them
 });
 
 test('package: export writes the landing page and does not ship download/, harbor-now/ or old pages', async () => {
@@ -94,7 +100,7 @@ test('package: export writes the landing page and does not ship download/, harbo
     for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', '.htaccess', 'google51a6ef7a736f12ff.html', 'assets/css/site.css', 'contact-api/index.php', 'comments-api/index.php']) {
       await access(path.join(out, f));
     }
-    for (const gone of ['download', 'downloads', 'harbor-now', 'blog', 'how-rosie-works', 'privacy', 'terms', 'indicators']) {
+    for (const gone of ['download', 'downloads', 'harbor-now', 'keelwise', 'blog', 'how-rosie-works', 'privacy', 'terms', 'indicators']) {
       await assert.rejects(access(path.join(out, gone)), gone);
     }
     assert.equal(await readFile(path.join(out, 'index.html'), 'utf8'), landingHtml());

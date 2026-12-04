@@ -290,7 +290,10 @@ address to the same page on Keelwise with a 301.
   `harbor-now/_download/` on the host), `/downloads/` (Rosie-Setup-*.zip under `/downloads/rosie/<hash>/`, also
   already on the host), `/contact-api/`, `/comments-api/`, `google51a6ef7a736f12ff.html`,
   `/.well-known/`, `robots.txt`, `sitemap.xml` (landing only), `/assets/`, and mail/cPanel paths.
-- **Upload by unzipping OVER public_html (merge).** The zip has no `download/`, `downloads/` or `harbor-now/`, so the exe,
-  the setup zips, and the host's per-folder `.htaccess` there are left alone. Never empty public_html first, and never use an
+- **Upload by unzipping OVER public_html (merge).** The zip has no `download/`, `downloads/`, `harbor-now/` or `keelwise/`,
+  so the exe, the setup zips, Gump's `/public_html/keelwise` folder (Keelwise's own site, once it has moved), and the host's
+  per-folder `.htaccess` there are left alone. Never empty public_html first, and never use an
   FTP "mirror --delete" of the zip.
+- Redirects to Keelwise fire only when the host ends in `limesignalworks.com` (a guard just above the rule list). `/keelwise/`
+  on that host 301s to the same path on https://www.keelwisetrading.com, so the subfolder is not a second copy of the site.
 - Check it: `node scripts/package-godaddy.mjs /tmp/lime.zip && node scripts/check-landing-apache.mjs`

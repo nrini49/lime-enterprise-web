@@ -52,6 +52,10 @@ mkdirSync(path.join(docroot, 'harbor-now/2026-12-03'), { recursive: true });
 writeFileSync(path.join(docroot, 'harbor-now/2026-12-03/index.html'), 'OLD HARBOR EDITION');
 mkdirSync(path.join(docroot, '.well-known/acme-challenge'), { recursive: true });
 writeFileSync(path.join(docroot, '.well-known/acme-challenge/token'), 'token-ok');
+// Pretend post-move state: Keelwise lives in public_html/keelwise/ (LIME must redirect this away).
+mkdirSync(path.join(docroot, 'keelwise/how-rosie-works'), { recursive: true });
+writeFileSync(path.join(docroot, 'keelwise/index.html'), 'KEELWISE HOME IN SUBFOLDER');
+writeFileSync(path.join(docroot, 'keelwise/how-rosie-works/index.html'), 'KEELWISE HOW ROSIE WORKS');
 
 spawnSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=localhost',
   '-keyout', path.join(tmp, 'k.pem'), '-out', path.join(tmp, 'c.pem')], { stdio: 'ignore' });
@@ -88,8 +92,12 @@ process.on('exit', stop);
 await new Promise((r) => setTimeout(r, 1500));
 
 function get(host, p, extra = []) {
+  // Send Host without a port, like a real browser on 443. Otherwise the host guard
+  // (`!limesignalworks\.com$`) would see "www.limesignalworks.com:8443" and skip the redirects.
+  const hasHost = extra.some((a, i) => a === '-H' && String(extra[i + 1] || '').toLowerCase().startsWith('host:'));
+  const headers = hasHost ? extra : ['-H', `Host: ${host}`, ...extra];
   const res = spawnSync('curl', ['-sk', '-o', '-', '-D', '-', '-m', '10', '--resolve', `${host}:${PORT}:127.0.0.1`,
-    ...extra, `https://${host}:${PORT}${p}`], { encoding: 'utf8' });
+    ...headers, `https://${host}:${PORT}${p}`], { encoding: 'utf8' });
   const [head, ...rest] = res.stdout.split(/\r?\n\r?\n/);
   const status = Number((head.match(/^HTTP\/[\d.]+ (\d+)/m) || [])[1]);
   const loc = (head.match(/^location:\s*(.+)$/im) || [])[1]?.trim();
@@ -129,6 +137,10 @@ const cases = [
   ['/privacy-policy', 301, { loc: `${KW}/privacy/` }],
   ['/about-lime', 301, { loc: `${KW}/` }],
   ['/get-rosie', 301, { loc: `${KW}/#evaluation` }],
+  ['/keelwise', 301, { loc: `${KW}/` }],
+  ['/keelwise/', 301, { loc: `${KW}/` }],
+  ['/keelwise/how-rosie-works/', 301, { loc: `${KW}/how-rosie-works/` }],
+  ['/keelwise/harbor-now/', 301, { loc: `${KW}/harbor-now/` }],
   ['/m/anything/else', 301, { loc: `${KW}/` }],
   ['/data/harbor/x.json', 302, { loc: `${KW}/harbor-now/` }],
   ['/help/?utm_source=x', 301, { loc: `${KW}/help/?utm_source=x` }],
@@ -163,11 +175,43 @@ for (const [p, want, expect] of cases) {
   if (!ok) bad++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${String(r.status).padEnd(3)} ${p}${r.loc ? `  ->  ${r.loc}` : ''}`);
 }
-// The Host header must carry no port, or the apex rule's ^limesignalworks\.com$ test cannot match.
-const apex = get('limesignalworks.com', '/help/', ['-H', 'Host: limesignalworks.com']);
+const apex = get('limesignalworks.com', '/help/');
 const apexOk = apex.status === 308 && apex.loc === `https://${WWW}/help/`;
 if (!apexOk) bad++;
 console.log(`${apexOk ? 'ok  ' : 'FAIL'} ${apex.status} apex /help/  ->  ${apex.loc}`);
+
+const biz = get('business.limesignalworks.com', '/help/');
+const bizOk = biz.status === 301 && biz.loc === `${KW}/help/`;
+if (!bizOk) bad++;
+console.log(`${bizOk ? 'ok  ' : 'FAIL'} ${biz.status} business.limesignalworks.com /help/  ->  ${biz.loc}`);
+
+// Same docroot, Keelwise hosts: the guard must not redirect (no loops). Leftover pages are served.
+const kwHosts = ['www.keelwisetrading.com', 'keelwisetrading.com'];
+const kwCases = [
+  ['/how-rosie-works/', 200, 'OLD LIME PAGE'],
+  ['/harbor-now/2026-12-03/', 200, 'OLD HARBOR EDITION'],
+  ['/help/', 404, null],
+  ['/buy-rosie/', 404, null],
+  ['/get-rosie', 404, null],
+  ['/about-lime', 404, null],
+  ['/blog/', 404, null],
+  ['/keelwise/', 200, 'KEELWISE HOME IN SUBFOLDER'],
+  ['/keelwise/how-rosie-works/', 200, 'KEELWISE HOW ROSIE WORKS'],
+  ['/download/Rosie-Update.exe', 200, 'MZ-pretend-exe'],
+  ['/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip', 200, 'PK-pretend-zip'],
+];
+let kwCount = 0;
+for (const host of kwHosts) {
+  for (const [path_, want, body] of kwCases) {
+    const r = get(host, path_);
+    const redirected = r.status === 301 || r.status === 302 || /keelwisetrading\.com/i.test(r.loc || '');
+    let ok = r.status === want && !redirected;
+    if (body && !r.body.includes(body)) ok = false;
+    if (!ok) bad++;
+    kwCount++;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${String(r.status).padEnd(3)} ${host} ${path_}${r.loc ? `  ->  ${r.loc}` : ''}`);
+  }
+}
 let swept = 0;
 if (limeFull && keelwiseDir) {
   const KEEP = /^(assets\/|comments-api\/|contact-api\/|google51a6ef7a736f12ff\.html$|robots\.txt$|sitemap\.xml$|404\.html$|index\.html$|\.htaccess$)/;
@@ -193,6 +237,6 @@ if (limeFull && keelwiseDir) {
   }
   console.log(`sweep: ${swept} old LIME files checked against ${keelwiseDir}`);
 }
-console.log(`${cases.length + 1} checks, ${bad} failed`);
+console.log(`${cases.length + 2 + kwCount} checks, ${bad} failed`);
 stop();
 process.exit(bad ? 1 : 0);
