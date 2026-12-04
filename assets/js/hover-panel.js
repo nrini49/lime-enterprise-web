@@ -116,4 +116,7 @@
   document.querySelectorAll('.hover-panel').forEach(bind);
   openHash();
   window.addEventListener('hashchange', openHash);
+  // Panels marked hover-panel--wait-js fold only after this line runs, so a
+  // missing or slow script leaves them open (see hover-panel.css).
+  document.documentElement.classList.add('hover-panel-ready');
 })();

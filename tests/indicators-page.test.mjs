@@ -274,3 +274,28 @@ test('indicators: Harbor Light and Harbor Heavy are offered, and the page never 
   assert.equal($('[data-pack="harbor-set"]').length, 0);
   assert.equal($('h2#plans-title').text().trim(), 'Choose a pack');
 });
+
+test('indicators: each question answer sits in its own hover panel', () => {
+  const html = readFileSync(new URL('../indicators/index.html', import.meta.url), 'utf8');
+  const $ = cheerio.load(html);
+  const items = $('#faq .faq__item');
+  assert.ok(items.length >= 1);
+  items.each((_, el) => {
+    const item = $(el);
+    assert.ok(item.hasClass('hover-panel'));
+    assert.equal(item.children('.hover-panel__heading').find('.faq__q').length, 1);
+    assert.ok(item.children('.hover-panel__body').find('.faq__a').length >= 1);
+  });
+  assert.match(html, /\/assets\/css\/hover-panel\.css/);
+  assert.match(html, /\/assets\/js\/hover-panel\.js/);
+});
+
+test('indicators: question panels start open until hover-panel.js runs', () => {
+  const html = readFileSync(new URL('../indicators/index.html', import.meta.url), 'utf8');
+  assert.match(html, /class="faq__item hover-panel hover-panel--wait-js"/);
+  assert.doesNotMatch(html, /hover-panel-ready/);
+  const css = readFileSync(new URL('../assets/css/hover-panel.css', import.meta.url), 'utf8');
+  assert.match(css, /html:not\(\.hover-panel-ready\) \.hover-panel\.hover-panel--wait-js > \.hover-panel__body/);
+  const js = readFileSync(new URL('../assets/js/hover-panel.js', import.meta.url), 'utf8');
+  assert.match(js, /classList\.add\('hover-panel-ready'\)/);
+});
