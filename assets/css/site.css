@@ -1367,6 +1367,14 @@ html {
   background: var(--color-text-faint);
 }
 
+/* Long bullet lists (7+ items): a little air after every third item so the eye
+   can rest. Add class="list-groups-of-3" to the ul/ol. Do not use on archives,
+   nav, galleries, or name lists. Safe inside hover panels (margins are on the
+   list items, not on the panel body). */
+.list-groups-of-3 > li:nth-child(3n):not(:last-child) {
+  margin-bottom: 1.1em;
+}
+
 /* ---------- Notice ---------- */
 
 .notice {

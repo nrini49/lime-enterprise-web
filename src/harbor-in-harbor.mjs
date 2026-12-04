@@ -124,7 +124,8 @@ export function renderMarkdown(md, { skipHeading = '' } = {}) {
         const items = lines
           .map((l) => `<li>${inlineMarkdown(l.replace(/^[-*]\s+/, ''))}</li>`)
           .join('');
-        return `<ul class="ticks hn-list">${items}</ul>`;
+        const cls = lines.length >= 7 ? 'ticks hn-list list-groups-of-3' : 'ticks hn-list';
+        return `<ul class="${cls}">${items}</ul>`;
       }
       return `<p>${inlineMarkdown(lines.join(' '))}</p>`;
     })
