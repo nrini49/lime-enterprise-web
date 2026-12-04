@@ -136,5 +136,24 @@ test('help: One computer per Schwab login sits near the setup questions, with th
   const ids = $('[data-rosie-help] .section__head[id]').toArray().map((el) => $(el).attr('id'));
   assert.match(norm($('[data-rosie-help] #install').text()), /set up Schwab or tastytrade/);
   assert.deepEqual(ids, ['download', 'install', 'pc-code', 'schwab-login', 'faq']);
+  const faq = $('[data-rosie-help] #faq');
+  assert.equal(faq.find('h3').eq(1).text().trim(), 'Prefer tastytrade?');
+  assert.equal(
+    faq.find('h3').eq(1).next('p').text().trim(),
+    'Opening a tastytrade account is simple, and tastytrade moves your account over for you. Rosie works with tastytrade too.',
+  );
+  assert.equal(
+    faq.find('h3').eq(1).next('p').next('p').text().trim(),
+    "The move usually takes about a week, and trading pauses until it's done. It's best to close any open options first.",
+  );
+  const faqItems = faq.find('.faq-questions > .faq-item');
+  assert.equal(faqItems.length, 5);
+  assert.deepEqual(
+    faqItems.toArray().map((el) => $(el).find('h3').first().text().trim()),
+    ['New to Schwab or tastytrade?', 'Prefer tastytrade?', 'Curious about currencies?', 'How do I buy Rosie?', 'LIME indicators?'],
+  );
+  if (5 >= 5) {
+    assert.equal(faqItems.eq(2).find('h3').text().trim(), 'Curious about currencies?');
+  }
   assert.doesNotMatch(visible('help/index.html'), /\bpaper\b|\bbeta\b|\btesting\b/);
 });
