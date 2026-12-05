@@ -23,7 +23,7 @@ const visible = () => {
 const PLAN_LIMITS =
   'Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.';
 
-test('indicators: the sales page is built and is in the shared menu', () => {
+test('indicators: the sales page is built; its tab is off the LIME menu', () => {
   assert.equal(offer.showGift, false, 'gift stays hidden until checkout works');
   assert.ok(existsSync(path.join(root, 'indicators/index.html')));
   assert.equal($('h1').length, 1);
@@ -31,9 +31,10 @@ test('indicators: the sales page is built and is in the shared menu', () => {
   const nav = $('.masthead__nav a')
     .map((_, el) => ({ text: norm($(el).text()), href: $(el).attr('href'), current: $(el).attr('aria-current') || null }))
     .get();
-  assert.equal(nav.find((l) => l.text === 'Indicators').current, 'page');
-  assert.equal(nav.find((l) => l.text === 'Indicators').href, '#main');
+  assert.equal(nav.find((l) => l.text === 'Indicators'), undefined, 'Indicators stays at its URL but is not a LIME tab');
   assert.ok(nav.some((l) => l.text === 'Home' && l.href === '/'));
+  assert.ok(nav.some((l) => l.text === 'Harbor Crew' && l.href === '/harbor-crew/'));
+  assert.equal(nav.length, 2);
 });
 
 test('indicators: the moved How Rosie Works section sits at the top, above the existing offer', () => {

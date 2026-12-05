@@ -1,7 +1,8 @@
 /**
- * Footer contact form: pack, plan, and an optional TradingView username, plus
- * name, email and message. Pay buttons on /indicators/ pre-fill pack and plan
- * with /?pack=&plan=#contact. Submissions go to contact-api/ on the GoDaddy host.
+ * Footer contact form: topic (pack), and an optional TradingView username, plus
+ * name, email and message. Pay buttons on /indicators/ pre-fill the topic
+ * with /?pack=&plan=#contact (plan is no longer a form field). Submissions go
+ * to contact-api/ on the GoDaddy host.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -39,12 +40,8 @@ export function renderContactForm(config = loadContactForm()) {
                 <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120">
               </p>
               <p class="contact-form__field">
-                <label for="contact-pack">What is this about?</label>
+                <label for="contact-pack">Topic</label>
                 <select id="contact-pack" name="pack">${options(config.packs)}</select>
-              </p>
-              <p class="contact-form__field">
-                <label for="contact-plan">Plan</label>
-                <select id="contact-plan" name="plan">${options(config.plans)}</select>
               </p>
               <p class="contact-form__field">
                 <label for="contact-tradingview">TradingView username <span class="contact-form__optional">(optional)</span></label>

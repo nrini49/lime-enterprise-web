@@ -1,6 +1,7 @@
 /**
- * Footer contact form and Pay-button pre-fill: pack, plan, and an optional
- * TradingView username, with buttons linking to /?pack=&plan=#contact.
+ * Footer contact form and Pay-button pre-fill: topic (pack) and an optional
+ * TradingView username. Pay buttons may still carry /?pack=&plan=#contact;
+ * only pack is applied, because the Plan field is gone.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -30,12 +31,15 @@ function formOf(page) {
 test('contact form: homepage and /indicators/ share the same footer fields', () => {
   for (const page of ['index.html', 'indicators/index.html', 'privacy/index.html']) {
     const { $, form } = formOf(page);
+    assert.equal(norm($('#contact .contact__title').first().text()), 'Contact us');
     assert.equal(form.attr('action'), '/contact-api/index.php');
     assert.equal((form.attr('method') || 'get').toLowerCase(), 'post');
     assert.equal(form.find('input[name="name"]').length, 1);
     assert.equal(form.find('input[name="email"]').attr('type'), 'email');
     assert.equal(form.find('select[name="pack"]').length, 1);
-    assert.equal(form.find('select[name="plan"]').length, 1);
+    assert.equal(norm(form.find('label[for="contact-pack"]').text()), 'Topic');
+    assert.equal(form.find('select[name="plan"]').length, 0);
+    assert.equal(form.find('#contact-plan').length, 0);
     assert.equal(form.find('input[name="tradingview"]').length, 1);
     assert.equal(form.find('textarea[name="message"]').length, 1);
     assert.equal(form.find('input[name="website"]').length, 1);
@@ -46,7 +50,7 @@ test('contact form: homepage and /indicators/ share the same footer fields', () 
   }
 });
 
-test('contact form: pack and plan options include Harbor Light and Harbor Heavy', () => {
+test('contact form: topic options include Harbor Light and Harbor Heavy, and there is no Plan field', () => {
   const $ = load('index.html');
   const packValues = $('[data-contact-form] select[name="pack"] option')
     .toArray()
@@ -62,10 +66,7 @@ test('contact form: pack and plan options include Harbor Light and Harbor Heavy'
   assert.ok(!packLabels.includes('The Harbor Set'));
   assert.ok(packLabels.includes('Rosie'));
   assert.ok(packLabels.includes('A question'));
-  const planValues = $('[data-contact-form] select[name="plan"] option')
-    .toArray()
-    .map((el) => $(el).attr('value'));
-  assert.deepEqual(planValues, ['', 'monthly', 'yearly']);
+  assert.equal($('[data-contact-form] select[name="plan"]').length, 0);
 });
 
 test('contact form: Pay buttons pre-fill pack and plan, and stay in the same window', () => {

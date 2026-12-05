@@ -39,7 +39,7 @@ test('what-youll-need: page is built, indexable, and not in the main menu', () =
   const labels = $('.masthead__nav a')
     .map((_, el) => norm($(el).text()))
     .get();
-  assert.deepEqual(labels, ['Home', 'How Rosie Works', 'Indicators', 'Harbor Now', 'Blog', 'Harbor Crew']);
+  assert.deepEqual(labels, ['Home', 'Harbor Crew']);
   assert.equal($('.masthead__nav a[aria-current]').length, 0);
   assert.equal($('.masthead__nav a[href*="what-youll-need"]').length, 0);
   assert.equal($('form, input, textarea, select').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0);

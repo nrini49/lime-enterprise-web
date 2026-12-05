@@ -1,7 +1,10 @@
 /**
- * The site pages (Home, How Rosie Works, Indicators, Harbor Now and Blog) share one
- * masthead menu. The pages and their order live in data/homepage.json (pages); this
- * module turns them into the same <nav> links on every page, including Harbor Now.
+ * The site pages share one masthead menu. The pages and their order live in
+ * data/homepage.json (pages). Only Home and Harbor Crew appear as tabs
+ * (2026-12-05, owner): How Rosie Works, Indicators, Harbor Now and Blog stay
+ * live, keep their URLs, and stay in the sitemap, but their tabs belong on
+ * the Keelwise site. This module turns the menu pages into the same <nav>
+ * links on every page, including Harbor Now and the mobile menu.
  *
  * Links are root-relative ("/how-rosie-works/"), folder + index.html, so the output runs
  * as plain static files on GoDaddy, which serves index.html for a folder.
@@ -21,9 +24,16 @@ const esc = (s) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-/** The shared masthead menu. currentId is the page being rendered, or null. */
+/** Tabs that stay on the LIME site menu. Other listed pages stay live. */
+export const MENU_PAGE_IDS = new Set(['home', 'harbor-crew']);
+
+export function menuPages(pages) {
+  return pages.filter((p) => MENU_PAGE_IDS.has(p.id));
+}
+
+/** The shared masthead menu (desktop and mobile). currentId is the page being rendered, or null. */
 export function siteNav(pages, currentId) {
-  return pages
+  return menuPages(pages)
     .map((p) =>
       p.id === currentId
         ? `<a href="#main" aria-current="page" data-page-link="${esc(p.id)}">${esc(p.nav)}</a>`

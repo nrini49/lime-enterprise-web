@@ -1,5 +1,5 @@
 /**
- * Public Harbor Crew page at /harbor-crew/: patch story, the crew (first names and roles),
+ * Public Harbor Crew page at /harbor-crew/: patch story, the crew (titles and first names, no last names),
  * and the shirts (by note, no checkout).
  */
 import test from 'node:test';
@@ -62,8 +62,7 @@ test('harbor-crew: shirts are about $25, by note with size and color; no checkou
   assert.deepEqual(SIZES, ['Small', 'Medium', 'Large', 'XL', '2XL', '3XL']);
   assert.match(text, /Sizes: Small, Medium, Large, XL, 2XL, 3XL\./);
   assert.match(text, /Colors: Green, Blue, Gray, Black, White, Khaki\./);
-  assert.match(text, /name tag/i);
-  assert.match(text, /optional/i);
+  assert.match(text, /Include your name in a note for a matching name tag\./);
   assert.equal($('[data-harbor-crew] a[href^="mailto:"]').length, 0, 'no mailto until the mailbox is confirmed');
   const note = $('[data-harbor-crew] [data-harbor-crew-note]');
   assert.equal(note.length, 1);
@@ -74,10 +73,17 @@ test('harbor-crew: shirts are about $25, by note with size and color; no checkou
   assert.doesNotMatch(text, /\b(buy now|add to cart|checkout|pay now)\b/i);
 });
 
-test('harbor-crew: seven crew by first name and role, introduced as AI crew alongside Noal', () => {
+test('harbor-crew: seven crew by title and first name, introduced as AI crew alongside Noal', () => {
   const cards = $('[data-crew-member]');
   assert.equal(cards.length, 7);
   assert.deepEqual(cards.map((_, el) => $(el).attr('data-crew-member')).get(), CREW.map((c) => c.id));
+  assert.deepEqual(
+    cards.map((_, el) => norm($(el).find('h3').first().text())).get(),
+    ['Cmdr. noal', 'Chief Bubba', 'Lt. Dan', 'Ensign Gump', 'Ms. Chocolate', 'Ms. Jenny', 'Ensign Forrest'],
+    'each crew member is shown with the public title and first name, no last names',
+  );
+  assert.match(norm($('[data-crew-member="noal"] h3').text()), /noal/);
+  assert.doesNotMatch(norm($('[data-crew-member="noal"] h3').text()), /Noal/);
   const text = visible();
   assert.match(text, /Noal and a crew of AI assistants/);
   assert.doesNotMatch(text, /\b(CDR|MAJ|1LT|2LT|WO1|Shrimp)\b/);
@@ -180,8 +186,9 @@ test('harbor-crew: shirt pictures keep their size', () => {
   }
 });
 
-test('harbor-crew: panel copy never carries a last name or a new rank', () => {
+test('harbor-crew: panel copy never carries a last name or an unapproved rank', () => {
   const panelText = norm($('[data-harbor-crew-panel]').text());
   for (const name of ['Rechtman', 'Rini', 'Sean']) assert.doesNotMatch(panelText, new RegExp(name, 'i'));
-  assert.doesNotMatch(panelText, /\b(CDR|MAJ|1LT|2LT|WO1|SN|PO3|SA|Captain|Commander|Major|Lieutenant|Chief)\b/);
+  // Approved public titles (2026-12-05): Cmdr., Chief, Lt., Ensign, Ms. Ban other ranks.
+  assert.doesNotMatch(panelText, /\b(CDR|MAJ|1LT|2LT|WO1|SN|PO3|SA|Captain|Commander|Major|Lieutenant)\b/);
 });

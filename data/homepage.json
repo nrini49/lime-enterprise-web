@@ -1,7 +1,7 @@
 {
   "revision": "site2-claim-audit-2026-11-13",
   "canonical": {
-    "rosieIntro": "Hi, I'm Rosie, a rule-based trading assistant.",
+    "rosieIntro": "Hi, I'm Rosie. I place rules-based trades automatically for you, in any account you choose.",
     "demoUrl": "/rosie-demo-schwab/",
     "demoCtaLabel": "Open the Rosie demo",
     "demoDisclosure": "Demo with sample data. Buttons are display only; nothing connects to a broker.",
@@ -51,9 +51,9 @@
       "_libraryComment": "2026-11-30: the sales pages show The Steady Hand (G7WIsoKyC1E) and At the Helm (pBUAwrPCVLQ). Home carries both, Steady Hand first, At the Helm second. How Rosie Works carries At the Helm. Every blog post shows The Steady Hand at the top and At the Helm at the bottom. Titles are the plain video names. Shown as self-hosted thumbnails (assets/img/video/<id>.jpg) that link to YouTube in a new window: no embedded player, no autoplay, nothing loaded from YouTube until clicked. The previous library, including two spiritual pieces, was removed from every page."
     },
     "_aboutResultsComment": "2026-11-29: one soft results note, and only there: the About results section on /terms/#about-results, linked from the footer. Repeated disclaimers, paper/practice status talk, and not-a-promise lines stay off customer-facing pages.",
-    "_ruleBasedComment": "2026-11-22 (owner, t1983u): the phrase 'rule-based' appears exactly once on the site, in Rosie's introduction just below the Home opener. Less is more.",
+    "_ruleBasedComment": "2026-12-05 (owner): Rosie's introduction uses 'rules-based' once, in 'I place rules-based trades automatically for you, in any account you choose.'",
     "rosieIntroList": [
-      "I help you place trades under the risk rules you set.",
+      "I place trades automatically, under the risk rules you set.",
       "I attach one broker-held stop to every buy I make."
     ]
   },
@@ -67,8 +67,7 @@
       "description": "Rosie is an automated trading operator from LIME Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.",
       "hero": {
         "display": [
-          "I monitor your trades.",
-          "You enjoy your day."
+          "Rosie monitors your trades continuously, while you enjoy your life."
         ],
         "ctas": [
           {
@@ -83,7 +82,7 @@
           }
         ],
         "chips": [
-          "Schwab and tastytrade"
+          "Schwab, tastytrade and OANDA"
         ]
       }
     },

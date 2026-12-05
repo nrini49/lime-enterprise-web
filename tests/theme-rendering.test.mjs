@@ -679,15 +679,18 @@ test('rendered: the page menu and every anchor reach their target', async () => 
       const nav = await page.$$eval('.masthead__nav a', (els) =>
         els.map((el) => [el.textContent.trim(), el.getAttribute('href'), el.getAttribute('target')]),
       );
-      assert.equal(nav.length, 6, `${pg.label}: six page links`);
+      assert.equal(nav.length, 2, `${pg.label}: Home and Harbor Crew`);
       for (const [text, href, target] of nav) {
         if (href === '#main') continue;
         assert.ok(href.startsWith('/') && href.endsWith('/'), `${pg.label}: ${text} links a page folder`);
         // 2026-11-22: the site's own pages open in the same window.
         assert.equal(target, null, `${pg.label}: ${text} opens in the same window`);
       }
-      await page.click('.masthead__nav a[aria-current="page"]');
-      assert.equal(new URL(page.url()).hash, '#main', `${pg.label}: the current page entry stays put`);
+      const current = await page.$('.masthead__nav a[aria-current="page"]');
+      if (current) {
+        await page.click('.masthead__nav a[aria-current="page"]');
+        assert.equal(new URL(page.url()).hash, '#main', `${pg.label}: the current page entry stays put`);
+      }
 
       for (const href of await page.$$eval('main a[href^="#"]', (els) => els.map((el) => el.getAttribute('href')))) {
         const exists = await page.evaluate((sel) => Boolean(document.querySelector(sel)), href);
@@ -834,7 +837,7 @@ test('rendered: the page is complete and usable with JavaScript disabled', async
       '#pricing',
       '#how-to-begin',
       '[data-pricing-table]',
-      '.masthead__nav a[href="/how-rosie-works/"]',
+      '.masthead__nav a[href="/harbor-crew/"]',
     ]) {
       assert.ok(await page.locator(selector).isVisible(), `${selector} must render without JS`);
     }
