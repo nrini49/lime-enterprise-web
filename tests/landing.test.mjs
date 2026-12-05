@@ -55,7 +55,7 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   assert.equal(money.find('a.lpanel__link').attr('href'), `${KW}/how-rosie-works/`);
   assert.equal(money.find('a.lpanel__link').text(), 'See how Rosie works');
   assert.equal(money.find('a.lpanel__link').attr('target'), '_blank');
-  assert.match(money.find('img').attr('src'), /rosie-eyes/);
+  assert.match(money.find('img').attr('src'), /rosie-harbor/);
   assert.match($('.lpanel:nth-child(2) img').attr('src'), /team-at-workstation/);
   assert.match($('.lp-bottom__art img').attr('src'), /lime-hammer-space/);
   const page = landingHtml();
@@ -76,7 +76,7 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
     'Curious about world currencies (forex)? Try it on a free OANDA practice account. You approve each practice trade, and every one carries a safety net kept at OANDA.',
   ]);
   const pics = [
-    'rosie-eyes', 'team-at-workstation', 'trading-desk-spotlight', 'night-drive',
+    'rosie-harbor', 'team-at-workstation', 'trading-desk-spotlight', 'night-drive',
     'couple-with-tablet', 'rosie-flowers', 'lighthouse-green-beam', 'harbor-fair-and-storm',
     'crew-at-screens', 'breakfast-table', 'family-around-laptop',
   ];
@@ -92,7 +92,8 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   assert.equal(indicators.find('figcaption').text(), 'Rosie stays calm and reads the market’s weather.');
   assert.doesNotMatch(page, /hammer-cockpit-pilot|Trading world currencies/);
   assert.doesNotMatch(page, /rosie-meditating/);
-  assert.equal(money.find('img').first().attr('alt'), 'A smiling woman with auburn hair and freckles looks toward you in warm light.');
+  assert.equal(money.find('img').first().attr('alt'), 'A smiling woman with strawberry-blonde hair, hazel-green eyes and red lips stands in front of a harbor at sunrise.');
+  assert.doesNotMatch(page, /rosie-eyes/);
   const support = $('.lpanel:nth-child(11)');
   assert.equal(support.find('h2').text(), 'Your support crew');
   assert.equal(support.find('.lpanel__text').text(), "You're never on your own, any day of the week.");
