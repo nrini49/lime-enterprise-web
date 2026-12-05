@@ -55,7 +55,7 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   assert.equal(money.find('a.lpanel__link').attr('href'), `${KW}/how-rosie-works/`);
   assert.equal(money.find('a.lpanel__link').text(), 'See how Rosie works');
   assert.equal(money.find('a.lpanel__link').attr('target'), '_blank');
-  assert.match(money.find('img').attr('src'), /family-green-charts/);
+  assert.match(money.find('img').attr('src'), /rosie-eyes/);
   assert.match($('.lpanel:nth-child(2) img').attr('src'), /team-at-workstation/);
   assert.match($('.lp-bottom__art img').attr('src'), /lime-hammer-space/);
   const page = landingHtml();
@@ -76,8 +76,8 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
     'Curious about world currencies (forex)? Try it on a free OANDA practice account. You approve each practice trade, and every one carries a safety net kept at OANDA.',
   ]);
   const pics = [
-    'family-green-charts', 'team-at-workstation', 'trading-desk-spotlight', 'night-drive',
-    'couple-with-tablet', 'rosie-meditating', 'lighthouse-green-beam', 'harbor-fair-and-storm',
+    'rosie-eyes', 'team-at-workstation', 'trading-desk-spotlight', 'night-drive',
+    'couple-with-tablet', 'rosie-flowers', 'lighthouse-green-beam', 'harbor-fair-and-storm',
     'crew-at-screens', 'breakfast-table', 'family-around-laptop',
   ];
   pics.forEach((stem, i) => {
@@ -86,11 +86,13 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   const indicators = $('.lpanel:nth-child(6)');
   assert.equal(indicators.find('h2').text(), 'Indicators');
   const indSrcs = indicators.find('img').map((_, img) => $(img).attr('src')).get();
-  assert.match(indSrcs[0], /rosie-meditating/);
+  assert.match(indSrcs[0], /rosie-flowers/);
   assert.match(indSrcs[1], /crystal-lime-hammer/);
-  assert.equal(indicators.find('img').first().attr('alt'), 'A woman with dark braided hair, in a teal dress, sits calmly in a glowing forest, seen from behind.');
+  assert.equal(indicators.find('img').first().attr('alt'), 'A woman with a long braid, in a teal dress, sits calmly in a sunlit flower garden, seen from behind.');
   assert.equal(indicators.find('figcaption').text(), 'Rosie stays calm and reads the market’s weather.');
   assert.doesNotMatch(page, /hammer-cockpit-pilot|Trading world currencies/);
+  assert.doesNotMatch(page, /rosie-meditating/);
+  assert.equal(money.find('img').first().attr('alt'), 'A smiling woman with auburn hair and freckles looks toward you in warm light.');
   const support = $('.lpanel:nth-child(11)');
   assert.equal(support.find('h2').text(), 'Your support crew');
   assert.equal(support.find('.lpanel__text').text(), "You're never on your own, any day of the week.");
