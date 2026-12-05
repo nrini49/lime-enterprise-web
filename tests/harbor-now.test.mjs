@@ -57,6 +57,48 @@ const visible = ($) => {
   return norm(c('body').text());
 };
 
+// After PR #106 (2026-12-03) new close editions use the three funds in data/harbor-config.json.
+// Editions published before that date still carry DIA. The table renderer already skips a missing fund;
+// these helpers keep the tests in step with that rule instead of assuming every page still has four rows.
+const harborConfig = JSON.parse(readFileSync(path.join(root, 'data/harbor-config.json'), 'utf8'));
+const LIVE_INDEX_FUNDS = harborConfig.index_funds.map((f) => f.symbol);
+const DIA_DROPPED_ON = '2026-12-03';
+const expectedMarketSymbols = (d) => (d >= DIA_DROPPED_ON ? LIVE_INDEX_FUNDS : ['SPY', 'QQQ', 'DIA', 'IWM']);
+
+// The index leads with a News-to-Sectors brief only when that brief is dated after the latest close edition
+// (src/harbor.mjs). Once a later close lands, the brief stays on its dated page.
+const briefDates = readdirSync(dataDir)
+  .filter((f) => /^\d{4}-\d{2}-\d{2}\.brief\.json$/.test(f))
+  .map((f) => f.slice(0, 10))
+  .sort();
+const latestClose = dates.at(-1);
+const briefsOnIndex = briefDates.filter((d) => d > latestClose);
+
+const assertDec2Brief = (brief, label) => {
+  assert.equal(brief.length, 1, `${label} has one brief`);
+  const text = norm(brief.text());
+  assert.match(text, /News to Sectors — Wed, Dec 2/);
+  assert.match(text, /Typically up: Energy has typically gone up about 2% that day, about 9 out of 10 times/);
+  assert.match(text, /Most other sectors and the S&P 500 have typically finished a little higher, about 6 out of 10 times, with Real Estate and airlines about a coin flip/);
+  assert.match(text, /Airlines finished higher about 5 out of 10 times/);
+  assert.doesNotMatch(text, /Real Estate and airlines were about a coin flip/);
+  assert.doesNotMatch(text, /on big oil-up days/);
+  assert.doesNotMatch(text, /Typically down: Airlines/);
+  assert.match(text, /Typically up: Health Care has typically finished a little higher on Fed hike days, about 6 out of 10 times/);
+  assert.match(text, /On days the Fed has raised rates, the S&P 500 has typically finished a little lower, going up about 4 out of 10 times/);
+  assert.match(text, /The day before the announcement, it has typically drifted a little higher, about 6 out of 10 times/);
+  assert.match(text, /That pattern is for the announcement day itself, December 9, and for the day before it, not for today/);
+  assert.match(text, /On monthly jobs-report days, the S&P 500 has typically been only a little changed, finishing higher about 6 out of 10 times/);
+  assert.match(text, /There is no measured count yet for this kind of headline/);
+  assert.doesNotMatch(text, /Typically down: Information Technology has typically gone down/);
+  assert.match(text, /Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&P 500 typically a little higher, with Real Estate and airlines about a coin flip/);
+  assert.doesNotMatch(text, /general education note/);
+  assert.doesNotMatch(text, /History, not advice/);
+  assert.equal(brief.find('.hn-brief__bottom').length, 1, `${label} has a bottom line`);
+  assert.doesNotMatch(text, /\b(XLE|XLI|XLY|XLF|XLK|XLU|XLRE|SPY|QQQ)\b/);
+  assert.doesNotMatch(text, /\b(helps|weighs on|often helps)\b/i);
+};
+
 test('harbor: the copied lime-web-public archive is 47 editions; anything newer comes from the daily publisher', () => {
   const legacy = dates.filter((d) => !raw(d).schema);
   assert.equal(legacy.length, 47);
@@ -96,33 +138,17 @@ test('harbor: the index and every archive date have a built page', () => {
 test('harbor: a News-to-Sectors brief renders on the index and its dated page, with no tickers', () => {
   const $index = load('harbor-now/index.html');
   const $page = load('harbor-now/2026-12-02/index.html');
-  for (const [label, $] of [['index', $index], ['dated page', $page]]) {
-    const brief = $('[data-harbor-brief]');
-    assert.equal(brief.length, 1, `${label} has one brief`);
-    const text = norm(brief.text());
-    assert.match(text, /News to Sectors — Wed, Dec 2/);
-    assert.match(text, /Typically up: Energy has typically gone up about 2% that day, about 9 out of 10 times/);
-    assert.match(text, /Most other sectors and the S&P 500 have typically finished a little higher, about 6 out of 10 times, with Real Estate and airlines about a coin flip/);
-    assert.match(text, /Airlines finished higher about 5 out of 10 times/);
-    assert.doesNotMatch(text, /Real Estate and airlines were about a coin flip/);
-    assert.doesNotMatch(text, /on big oil-up days/);
-    assert.doesNotMatch(text, /Typically down: Airlines/);
-    assert.match(text, /Typically up: Health Care has typically finished a little higher on Fed hike days, about 6 out of 10 times/);
-    assert.match(text, /On days the Fed has raised rates, the S&P 500 has typically finished a little lower, going up about 4 out of 10 times/);
-    assert.match(text, /The day before the announcement, it has typically drifted a little higher, about 6 out of 10 times/);
-    assert.match(text, /That pattern is for the announcement day itself, December 9, and for the day before it, not for today/);
-    assert.match(text, /On monthly jobs-report days, the S&P 500 has typically been only a little changed, finishing higher about 6 out of 10 times/);
-    assert.match(text, /There is no measured count yet for this kind of headline/);
-    assert.doesNotMatch(text, /Typically down: Information Technology has typically gone down/);
-    assert.match(text, /Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&P 500 typically a little higher, with Real Estate and airlines about a coin flip/);
-    assert.doesNotMatch(text, /general education note/);
-    assert.doesNotMatch(text, /History, not advice/);
-    assert.equal(brief.find('.hn-brief__bottom').length, 1, `${label} has a bottom line`);
-    assert.doesNotMatch(text, /\b(XLE|XLI|XLY|XLF|XLK|XLU|XLRE|SPY|QQQ)\b/);
-    assert.doesNotMatch(text, /\b(helps|weighs on|often helps)\b/i);
-  }
-  assert.equal($index('[data-harbor-brief]').attr('id'), 'news-to-sectors');
+  assertDec2Brief($page('[data-harbor-brief]'), 'dated page');
   assert.ok(existsSync(path.join(root, 'harbor-now/2026-12-02/index.html')));
+
+  // The index shows a brief only while that brief is newer than the latest close edition.
+  if (briefsOnIndex.includes('2026-12-02')) {
+    assertDec2Brief($index('[data-harbor-brief]'), 'index');
+    assert.equal($index('[data-harbor-brief]').attr('id'), 'news-to-sectors');
+  } else {
+    assert.equal($index('[data-harbor-brief]').length, 0, 'index has no brief once a later close edition exists');
+  }
+  assert.equal($index('[data-harbor-brief]').length, briefsOnIndex.length, 'index brief count matches briefs dated after the latest close');
 });
 
 test('harbor: the index lists every edition, newest first, each linking to its page', () => {
@@ -196,12 +222,12 @@ test('harbor: each edition page shows its own date and its market table', () => 
     assert.ok($('title').text().includes(prettyDate(d)), `${d}: title names the date`);
     assert.equal($('h1').length, 1, `${d}: one h1`);
     const syms = $('[data-harbor-table] tbody th .sym').map((_, el) => $(el).attr('data-symbol') || $(el).text()).get();
-    assert.deepEqual(syms, ['SPY', 'QQQ', 'DIA', 'IWM'], `${d}: market table`);
+    assert.deepEqual(syms, expectedMarketSymbols(d), `${d}: market table`);
     const r = raw(d);
     const text = visible($);
     // Legacy editions carry prices; daily editions in words mode carry none.
     for (const k of ['spy', 'qqq', 'dia', 'iwm']) {
-      if (r.weather[k].price) assert.ok(text.includes(r.weather[k].price), `${d}: ${k} price`);
+      if (r.weather[k]?.price) assert.ok(text.includes(r.weather[k].price), `${d}: ${k} price`);
     }
     assert.ok(text.includes(r.weather.sentiment.label), `${d}: sentiment`);
     const ed = voiced(d);
@@ -663,7 +689,7 @@ test('harbor: the situation report uses the latest edition, with no example or s
     assert.ok(!text.includes(word), `situation report still says "${word}"`);
   }
   const tableSyms = section.find('[data-harbor-table] .sym').map((_, el) => $(el).attr('data-symbol')).get();
-  assert.deepEqual(tableSyms, ['SPY', 'QQQ', 'DIA', 'IWM']);
+  assert.deepEqual(tableSyms, expectedMarketSymbols(latest));
 });
 
 test('harbor: framing has no first-person "my" and no ticker symbols', () => {
@@ -756,9 +782,11 @@ test('harbor: Today in the harbor sits under today\'s brief, with only filled sl
   assert.throws(() => checkInHarborCopy('She ran it on paper first.', 'x.md'), InHarborCopyError);
 
   const byDate = await loadInHarbor(root);
-  assert.equal(latestInHarborDate(byDate), '2026-12-03');
+  const latestHarbor = latestInHarborDate(byDate);
+  assert.ok(latestHarbor, 'at least one Today in the harbor day is present');
+  assert.ok(latestHarbor >= '2026-12-03', 'the panel has moved on from the first days of copy');
   assert.deepEqual(Object.keys(byDate['2026-12-02'].slots), ['rollup']);
-  assert.deepEqual(Object.keys(byDate['2026-12-03'].slots).sort(), ['midday', 'overnight']);
+  assert.deepEqual(Object.keys(byDate['2026-12-03'].slots).sort(), ['midday', 'overnight', 'rollup']);
 
   const $index = load('harbor-now/index.html');
   const $page = load('harbor-now/2026-12-02/index.html');
@@ -766,11 +794,15 @@ test('harbor: Today in the harbor sits under today\'s brief, with only filled sl
   const indexPanel = $index('[data-harbor-in-harbor]');
   assert.equal(indexPanel.length, 1, 'index has the Today in the harbor panel');
   assert.equal(indexPanel.attr('id'), 'today-in-the-harbor');
-  assert.equal(indexPanel.attr('data-date'), '2026-12-03');
+  assert.equal(indexPanel.attr('data-date'), latestHarbor);
   assert.match(norm(indexPanel.find('.panel__head .hn-title').first().text()), /Today in the harbor/);
-  assert.equal(indexPanel.find('[data-harbor-slot="overnight"]').length, 1);
-  assert.equal(indexPanel.find('[data-harbor-slot="midday"]').length, 1);
-  assert.equal(indexPanel.find('[data-harbor-slot="rollup"]').length, 0, 'index shows only the slots written for the latest day');
+  for (const slot of ['overnight', 'midday', 'rollup']) {
+    assert.equal(
+      indexPanel.find(`[data-harbor-slot="${slot}"]`).length,
+      byDate[latestHarbor].slots[slot] ? 1 : 0,
+      `index shows ${slot} only when it was written for ${latestHarbor}`,
+    );
+  }
 
   const $ = $page;
   const panel = $('[data-harbor-in-harbor]');
@@ -799,7 +831,16 @@ test('harbor: Today in the harbor sits under today\'s brief, with only filled sl
       : $index(el).is('[data-harbor-guide]') ? 'guide'
       : 'archive')
     .get();
-  assert.deepEqual(indexOrder, ['brief', 'in-harbor', 'feature', 'latest', 'key', 'guide', 'archive']);
+  const expectedIndexOrder = [
+    ...(briefsOnIndex.length ? ['brief'] : []),
+    'in-harbor',
+    'feature',
+    'latest',
+    'key',
+    'guide',
+    'archive',
+  ];
+  assert.deepEqual(indexOrder, expectedIndexOrder);
 
   const arch = $index('[data-harbor-archive] li').has('a[data-harbor-edition][href="/harbor-now/2026-12-02/"]');
   assert.equal(arch.length, 1, 'December 2 is in the archive');
