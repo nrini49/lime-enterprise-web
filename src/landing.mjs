@@ -54,6 +54,20 @@ export const LANDING_PANELS = [
   { title: 'Harbor Now', text: 'A daily market note after every close, included with every Harbor pack.', img: 'harbor-now', alt: 'Meet Harbor Now: the daily market note', url: `${KEELWISE_ORIGIN}/harbor-now/`, cta: 'Read Harbor Now' },
   { title: 'The Harbor Crew', text: 'Real people, ready to help.', img: 'harbor-crew', alt: 'The Harbor Crew patch beside the list of crew members', url: `${KEELWISE_ORIGIN}/harbor-crew/`, cta: 'Meet the crew' },
   { title: 'Blog and guides', text: 'Plain-word reading for every step, from opening your account to setting your stops.', img: 'blog-guides', alt: 'The newest blog posts and the guide to opening your account', url: `${KEELWISE_ORIGIN}/blog/`, cta: 'Start reading' },
+  {
+    title: 'Your support crew',
+    text: "You're never on your own.",
+    items: [
+      'Our watch desk keeps an eye on every Rosie, every trading day.',
+      'Our crew can see that your Rosie is running and healthy.',
+      "Fresh improvements every month, installed for you once they're tested.",
+      'A friendly crew ready to help, one email away: harborcrew@limesignalworks.com',
+    ],
+    img: 'harbor-crew',
+    alt: 'The Harbor Crew patch beside the list of crew members',
+    url: `${KEELWISE_ORIGIN}/harbor-crew/`,
+    cta: 'See your crew',
+  },
 ];
 export const BOTTOM_PICTURE = { img: 'practice-account', alt: 'The Try Rosie page: Rosie starts in practice mode on your computer' };
 export const HERO_VIDEO = { src: '/assets/video/meet-harbor-now.mp4', poster: '/assets/img/video/meet-harbor-now-poster.png' };
@@ -150,6 +164,13 @@ const HOME_STYLE = `
       .lp-bottom img { display: block; width: 100%; height: 22rem; object-fit: cover; object-position: top center; }
       .lp-bottom .btn--big { margin-top: 0; }
       .landing--home .btn::after { content: none; }
+      .lpanel__list { margin: 0; padding: 0 0 0 1.15em; color: var(--color-text-muted); display: grid; gap: 0.65em; font-size: var(--text-base); line-height: 1.5; }
+      .lpanel__list a { color: var(--color-primary); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
+      .lpanel__list a:hover { color: var(--color-primary-hover); }
+      .lpanel__list a[href^="mailto:"] { display: inline-block; font-size: 0.9375em; white-space: nowrap; }
+      @media (min-width: 62.01rem) {
+        .lp-grid .lpanel:nth-child(10) { grid-column: 2; }
+      }
       @media (max-width: 62rem) { .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 40rem) {
         .lp-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
@@ -163,7 +184,18 @@ function pic(img, alt, extra = '') {
   return `<picture><source type="image/webp" srcset="${IMG}${img}.webp" /><img src="${IMG}${img}.jpg" alt="${esc(alt)}" loading="lazy"${extra} /></picture>`;
 }
 
+function withMailto(text) {
+  const mail = 'harborcrew@limesignalworks.com';
+  return esc(text).replaceAll(mail, `<a href="mailto:${mail}">${mail}</a>`);
+}
+
+function panelItems(items) {
+  if (!items || !items.length) return '';
+  return `<ul class="lpanel__list">${items.map((t) => `<li>${withMailto(t)}</li>`).join('')}</ul>`;
+}
+
 function panelHtml(p) {
+  const list = panelItems(p.items);
   return `        <article class="hover-panel lpanel${p.wide ? ' lpanel--wide' : ''}">
           <div class="hover-panel__heading">
             <h2>${esc(p.title)}</h2>
@@ -173,6 +205,7 @@ function panelHtml(p) {
           </div>
           <div class="hover-panel__body">
             <div class="lpanel__content">
+              ${list}
               <figure>${pic(p.img, p.alt)}</figure>
               <a class="lpanel__link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.cta)}</a>
             </div>

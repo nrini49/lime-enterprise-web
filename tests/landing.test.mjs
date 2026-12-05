@@ -14,11 +14,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = async (f) => JSON.parse(await readFile(path.join(root, f), 'utf8'));
 const KW = 'https://www.keelwisetrading.com';
 
-test('landing page: one headline, nine hover panels, one big button to Keelwise, small footer links', () => {
+test('landing page: one headline, ten hover panels, one big button to Keelwise, small footer links', () => {
   const $ = load(landingHtml());
   assert.equal($('h1').length, 1);
   assert.equal($('h1').text(), 'Trade the markets all day, without watching the screen.');
-  assert.equal($('.lpanel').length, 9);
+  assert.equal($('.lpanel').length, 10);
   $('.lpanel').each((_, el) => {
     assert.equal($(el).find('h2').length, 1);
     assert.equal($(el).find('img').length, 1);
@@ -37,6 +37,20 @@ test('landing page: one headline, nine hover panels, one big button to Keelwise,
   assert.equal(cta.attr('target'), '_blank');
   assert.match(cta.attr('rel'), /noopener/);
   assert.equal($('.lpanel:nth-child(4) a.lpanel__link').attr('href'), `${KW}/rosie-demo/`);
+  const support = $('.lpanel:nth-child(10)');
+  assert.equal(support.find('h2').text(), 'Your support crew');
+  assert.equal(support.find('.lpanel__text').text(), "You're never on your own.");
+  const lines = support.find('.lpanel__list li').map((_, li) => $(li).text()).get();
+  assert.deepEqual(lines, [
+    'Our watch desk keeps an eye on every Rosie, every trading day.',
+    'Our crew can see that your Rosie is running and healthy.',
+    "Fresh improvements every month, installed for you once they're tested.",
+    'A friendly crew ready to help, one email away: harborcrew@limesignalworks.com',
+  ]);
+  assert.equal(support.find('a[href="mailto:harborcrew@limesignalworks.com"]').text(), 'harborcrew@limesignalworks.com');
+  assert.equal(support.find('a.lpanel__link').attr('href'), `${KW}/harbor-crew/`);
+  assert.equal(support.find('a.lpanel__link').text(), 'See your crew');
+  assert.equal(support.find('a.lpanel__link').attr('target'), '_blank');
   assert.match($('.foot').text(), /Keelwise Trading is a subsidiary of LIME Signalworks LLC\./);
   assert.equal($('[data-contact]').attr('href'), 'mailto:contact@limesignalworks.com');
   const legal = $('.foot__legal a').map((_, a) => $(a).attr('href')).get();
