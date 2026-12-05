@@ -27,7 +27,7 @@ export const SHIRTS = [
 ];
 
 export const CREW = [
-  { id: 'noal', name: 'Cmdr. noal', role: 'Founder and leader of the crew', bio: 'Founded the company. Designs the KW indicators and decides where Rosie goes next.' },
+  { id: 'noal', name: 'Cmdr. Noal', role: 'Founder and leader of the crew', bio: 'Founded the company. Designs the KW indicators and decides where Rosie goes next.' },
   { id: 'bubba', name: 'Chief Bubba', role: 'Developer, second in command', bio: 'Builds Rosie and keeps her running.' },
   { id: 'dan', name: 'Lt. Dan', role: 'Sales and marketing', bio: 'Writes the pages, posts and videos; makes the artwork.' },
   { id: 'gump', name: 'Ensign Gump', role: 'Communications', bio: 'Writes Harbor Now, the guides and the welcome emails.' },
