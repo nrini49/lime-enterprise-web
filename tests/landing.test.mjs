@@ -44,11 +44,10 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
     'Your money stays in your own Schwab, tastytrade or OANDA account, in your name.',
     'Rosie can only buy and sell. She has no capability to withdraw, transfer or send your money anywhere.',
     'We never hold your money or see your password. You sign in on your broker\'s own page.',
-    'Every stock Rosie buys gets a stop held right at your broker.',
-    'Rosie pauses new buys for the day if your daily loss limit is reached.',
-    'One click on STOP ALL turns her off any time.',
+    'Every stock Rosie buys gets a safety net, kept by your own broker, that sells if the price drops too far.',
+    'If your daily loss limit is reached, Rosie takes a break from buying until tomorrow.',
+    "One click on STOP ALL, and she stops. You're always in charge.",
     "We'll never ask for your password, or ask you to send money from your account. Anyone who does isn't us.",
-    'Want to start risk-free? Try Rosie in practice mode first, or on an OANDA practice account for forex.',
   ]);
   assert.equal(money.find('a.lpanel__link').attr('href'), `${KW}/how-rosie-works/`);
   assert.equal(money.find('a.lpanel__link').text(), 'See how Rosie works');
@@ -56,10 +55,14 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   assert.ok(money.find('ul').hasClass('lpanel__list--groups'));
   assert.equal($('.lpanel:nth-child(4) h2').text(), 'Risk modes');
   assert.equal($('.lpanel:nth-child(4) .lpanel__text').text(), 'Conservative, Normal or Aggressive. You pick the pace.');
+  assert.equal($('.lpanel:nth-child(3) .lpanel__text').text(), "Everything in one calm view: one-touch power, a safety net on every stock she buys, and one button to sell the stocks on Rosie's list, whenever you like.");
+  assert.equal($('.lpanel:nth-child(6) .lpanel__text').text(), "KW Color Weather™ shows the market’s mood at a glance, and KW Sniper™ points out the moment it's time to act.");
+  assert.equal($('.lpanel:nth-child(11) .lpanel__list li').eq(2).text(), 'Tailscale, a private and secure line, keeps your Rosie safe.');
+
   const demo = $('.lpanel:nth-child(5)');
   assert.equal(demo.find('h2').text(), 'Try the demo');
   assert.deepEqual(demo.find('.lpanel__list li').map((_, li) => $(li).text()).get(), [
-    'Keep your Schwab account just as it is. Try Rosie in practice mode first, risk-free. Trading forex? Add a free OANDA practice account too.',
+    'Keep your Schwab account just as it is. Try Rosie in practice mode first, risk-free. Trading world currencies (forex)? Add a free OANDA practice account too.',
   ]);
   const support = $('.lpanel:nth-child(11)');
   assert.equal(support.find('h2').text(), 'Your support crew');
@@ -68,7 +71,7 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   assert.deepEqual(lines, [
     'Reach our crew any day of the week, right from Grok Bot, or email harborcrew@limesignalworks.com.',
     'Our watch desk keeps an eye on every Rosie, every trading day.',
-    'Tailscale keeps your Rosie connection private and secure.',
+    'Tailscale, a private and secure line, keeps your Rosie safe.',
     "Fresh improvements every month, perfected and installed for you.",
   ]);
   assert.equal(support.find('a[href="mailto:harborcrew@limesignalworks.com"]').text(), 'harborcrew@limesignalworks.com');
@@ -91,7 +94,7 @@ test('landing and 404 copy follow the wording rules', () => {
     const $ = load(html);
     $('script, style').remove();
     const text = $('body').text() + ' ' + $('title').text() + ' ' + $('meta[name=description]').attr('content');
-    for (const bad of [/\bIB\b/, /Interactive Brokers/i, /vercel/i, /redis/i, /upstash/i, /chrome remote desktop/i, /Tastytrade/, /cartel/i, /discord/i, /rechtman/i, /coming soon/i, /on its way/i, /not available yet/i, /\bpaper\b/i, /\bstale\b/i, /\blate\b/i, /not ready/i, /moved because/i, /sorry/i, /guarantee/i, /\bNoal\b/]) {
+    for (const bad of [/\bIB\b/, /Interactive Brokers/i, /vercel/i, /redis/i, /upstash/i, /chrome remote desktop/i, /Tastytrade/, /cartel/i, /discord/i, /rechtman/i, /coming soon/i, /on its way/i, /not available yet/i, /\bpaper\b/i, /\bstale\b/i, /\blate\b/i, /not ready/i, /moved because/i, /sorry/i, /guarantee/i, /\bNoal\b/, /perplexity/i]) {
       assert.doesNotMatch(text, bad, String(bad));
     }
   }
