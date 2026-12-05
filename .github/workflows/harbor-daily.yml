@@ -118,6 +118,16 @@ jobs:
           git add data/harbor harbor-now
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "Harbor Now: edition for ${{ steps.gen.outputs.date }}"
+          # The gates build also rewrites sitemap.xml (it adds the new edition URL).
+          # This job commits only data/harbor and harbor-now, then uploads harbor-now/.
+          # Restore the sitemap so git pull --rebase can run; a blanket stash or reset
+          # would risk touching the edition commit. Fail loudly if anything else is leftover.
+          git checkout -- sitemap.xml
+          if ! git diff --quiet || ! git diff --cached --quiet; then
+            echo "::error::Unexpected leftover changes after the edition commit:"
+            git status --short
+            exit 1
+          fi
           git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
