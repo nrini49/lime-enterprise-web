@@ -204,7 +204,7 @@ test('blog: the pinned first post is shown in full, by Noal, with a link to shar
   assert.equal($('[data-blog-posts] > li > article.hover-panel').length, 1, 'only the first post is an article hover-panel; the others are hover cards');
   assert.equal(first.find('[inert]').length, 0, 'inert is not in the static markup (no-JS must stay usable)');
   assert.equal(
-    norm(first.find('.hover-panel__body > div > p').not('.btn-row').text()),
+    norm(first.find('> article > .hover-panel__body > div > p').not('.btn-row').text()),
     "Rules you wrote on a calm day, kept on a loud one. Whether Rosie follows those rules can be checked in the record. Whether a rule is worth having shows up over many trades, in real markets, in your own records. That's where you come in. Tell us what you saw: a stop that saved you, a rule that felt too tight, a day you didn't have to watch. Your experience is the test.",
   );
   const share = first.find('a[data-share-experience]');

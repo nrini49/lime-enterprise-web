@@ -27,17 +27,32 @@ test('comments: every full post has a comments section with rules and the not-ad
   for (const p of full) {
     const sec = $(`[data-blog-post="${p.id}"] [data-comments="${p.id}"]`);
     assert.equal(sec.length, 1, `${p.id} has a comments section`);
-    // 2026-12-01 (Noal): the list and the form each sit in a panel that starts closed.
-    const listPanel = sec.find('details[data-comments-panel]');
-    const formPanel = sec.find('details[data-comment-form-panel]');
+    // 2026-12-04 (Noal): the list and the form each sit in a hover panel.
+    // They stay open until hover-panel.js runs (hover-panel--wait-js).
+    const listPanel = sec.find('[data-comments-panel]');
+    const formPanel = sec.find('[data-comment-form-panel]');
     assert.equal(listPanel.length, 1, `${p.id} has a Comments & Rules panel`);
     assert.equal(formPanel.length, 1, `${p.id} has an Add a comment panel`);
-    assert.equal(listPanel.attr('open'), undefined, 'Comments & Rules panel starts closed');
-    assert.equal(formPanel.attr('open'), undefined, 'Add a comment panel starts closed');
-    assert.equal(norm(listPanel.find('summary .comments__title').text()), 'Comments & Rules');
-    assert.equal(norm(formPanel.find('summary .comments__title').text()), 'Add a comment');
+    assert.ok(listPanel.hasClass('hover-panel') && listPanel.hasClass('hover-panel--wait-js'));
+    assert.ok(formPanel.hasClass('hover-panel') && formPanel.hasClass('hover-panel--wait-js'));
+    assert.equal(listPanel.attr('hidden'), undefined, 'Comments & Rules is visible');
+    assert.ok(formPanel.is('[hidden]'), 'Add a comment stays hidden until comments.js confirms the API');
+    assert.equal(listPanel.find('details, summary').length, 0);
+    assert.equal(formPanel.find('details, summary').length, 0);
+    assert.equal(norm(listPanel.find('> .hover-panel__heading .comments__title').text()), 'Comments & Rules');
+    assert.equal(norm(formPanel.find('> .hover-panel__heading .comments__title').text()), 'Add a comment');
+    assert.equal(
+      norm(formPanel.find('> .hover-panel__heading .comments__lede').text()),
+      'Write a kind, on-topic note about this post.',
+    );
+    assert.equal(
+      norm(listPanel.find('> .hover-panel__heading .comments__lede').text()),
+      'Read the comments, and the simple rules that keep this space kind.',
+    );
     assert.ok(formPanel.index() < listPanel.index(), `${p.id}: Add a comment is above the Comments & Rules panel`);
     assert.equal(formPanel.find('[data-comment-form-holder]').length, 1);
+    assert.equal(formPanel.find('> .hover-panel__body [data-comment-form-holder]').length, 1);
+    assert.ok(listPanel.find('> .hover-panel__body [data-comment-rules]').length === 1);
     assert.equal(listPanel.find('[data-comment-rules]').length, 1);
     assert.match(norm(sec.find('[data-comment-rules]').text()), /^Comment rules: be kind, stay on topic, no ads/);
     assert.match(norm(sec.find('[data-comment-rules]').text()), /never post account numbers, keys or passwords/);
@@ -252,4 +267,45 @@ test('api: the moderator can hide, show and delete any comment', { skip: !hasPhp
   for (let i = 0; i < 6; i++) tries.push((await post({ action: 'mod_login', password: `wrong guess ${i}` })).status);
   // The earlier try before any password existed counts too: 5 wrong in 15 minutes, then a wait.
   assert.deepEqual(tries, [403, 403, 403, 403, 429, 429]);
+});
+test('comments: both boxes are hover panels that stay open until hover-panel.js runs', () => {
+  const html = read('blog/index.html');
+  const $ = cheerio.load(html);
+  const panels = $('[data-comments] .comments__panel');
+  assert.ok(panels.length >= 2);
+  panels.each((_, el) => {
+    const panel = $(el);
+    assert.ok(panel.hasClass('hover-panel'));
+    assert.ok(panel.hasClass('hover-panel--wait-js'));
+    assert.equal(panel.children('.hover-panel__heading').length, 1);
+    assert.equal(panel.children('.hover-panel__body').length, 1);
+    assert.ok(panel.find('> .hover-panel__heading .comments__title').text().trim());
+    assert.ok(panel.find('> .hover-panel__heading .comments__lede').text().trim());
+  });
+  assert.doesNotMatch(html, /hover-panel-ready/);
+  assert.match(html, /\/assets\/css\/hover-panel\.css/);
+  assert.match(html, /\/assets\/js\/hover-panel\.js/);
+  assert.equal($('[data-comments] .comments__panel [inert]').length, 0, 'inert is only set by the script');
+  const css = read('assets/css/hover-panel.css');
+  assert.match(css, /html:not\(\.hover-panel-ready\) \.hover-panel\.hover-panel--wait-js > \.hover-panel__body/);
+  const siteCss = read('assets/css/site.css');
+  assert.doesNotMatch(siteCss.replace(/\/\*[\s\S]*?\*\//g, ''), /caret|chevron|\\2212|content: '\+'/i);
+  assert.doesNotMatch(siteCss, /comments__summary::before/);
+  const js = read('assets/js/hover-panel.js');
+  assert.match(js, /classList\.add\('hover-panel-ready'\)/);
+});
+
+test('comments: typing in the form keeps the panel open after the mouse leaves', () => {
+  const css = read('assets/css/hover-panel.css');
+  assert.match(
+    css,
+    /html\.hover-panel-js \.hover-panel:hover > \.hover-panel__body,\s*html\.hover-panel-js \.hover-panel:focus-within > \.hover-panel__body/,
+    'CSS :focus-within keeps the body open while a field inside has focus',
+  );
+  const js = read('assets/js/hover-panel.js');
+  assert.match(js, /panel\.matches\(':focus-within'\)/);
+  assert.match(js, /panel\.contains\(document\.activeElement\)/);
+  assert.ok(!/listPanel\.open/.test(read('assets/js/comments.js')), 'posting no longer uses the details open property');
+  assert.match(read('assets/js/comments.js'), /listPanel\.classList\.add\('is-open'\)/);
+  assert.match(js, /panel\.closest\('\.comments'\)/, 'comment panels are left out of the one-card-at-a-time group');
 });

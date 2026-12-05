@@ -404,25 +404,41 @@ export const COMMENT_RULES =
   'Comment rules: be kind, stay on topic, no ads, and never post account numbers, keys or passwords. Comments are public, and the site owner may hide or remove any comment.';
 export const COMMENT_NOTICE =
   'General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.';
+export const COMMENT_FORM_LEDE =
+  'Write a kind, on-topic note about this post.';
+export const COMMENT_LIST_LEDE =
+  'Read the comments, and the simple rules that keep this space kind.';
 function renderComments(p) {
-  // 2026-12-01 (Noal): the comment list and the "Add a comment" form each sit in their own
-  // panel, closed by default, so the post itself is not pushed down the page.
+  // 2026-12-04 (Noal): the comment list and the "Add a comment" form each sit in
+  // their own hover panel. The heading (title plus one sentence) stays visible;
+  // the rest opens on mouse rollover, keyboard focus, or a tap on phones. No carets.
+  // Panels use hover-panel--wait-js so they stay open until hover-panel.js runs.
   // "Add a comment" comes first; the comments panel is titled "Comments & Rules".
   return `<section class="comments" aria-labelledby="${esc(p.id)}-comments-title" data-comments="${esc(p.id)}">
-                  <details class="comments__panel" data-comment-form-panel hidden>
-                    <summary class="comments__summary"><span class="comments__title">Add a comment</span></summary>
-                    <div class="comments__panel-body" data-comment-form-holder></div>
-                  </details>
-                  <details class="comments__panel" data-comments-panel>
-                    <summary class="comments__summary"><span id="${esc(p.id)}-comments-title" class="comments__title">Comments &amp; Rules</span> <span class="comments__count" data-comment-count></span></summary>
-                    <div class="comments__panel-body">
+                  <div class="comments__panel hover-panel hover-panel--wait-js" data-comment-form-panel hidden>
+                    <div class="hover-panel__heading">
+                      <span class="comments__title">Add a comment</span>
+                      <p class="comments__lede">${esc(COMMENT_FORM_LEDE)}</p>
+                    </div>
+                    <div class="hover-panel__body">
+                      <div class="comments__panel-body" data-comment-form-holder></div>
+                    </div>
+                  </div>
+                  <div class="comments__panel hover-panel hover-panel--wait-js" data-comments-panel>
+                    <div class="hover-panel__heading">
+                      <span id="${esc(p.id)}-comments-title" class="comments__title">Comments &amp; Rules</span> <span class="comments__count" data-comment-count></span>
+                      <p class="comments__lede">${esc(COMMENT_LIST_LEDE)}</p>
+                    </div>
+                    <div class="hover-panel__body">
+                      <div class="comments__panel-body">
                       <p class="comments__rules" data-comment-rules>${esc(COMMENT_RULES)}</p>
                       <p class="comments__notice" data-comment-notice>${esc(COMMENT_NOTICE)}</p>
                       <div class="comments__app" data-comments-app aria-live="polite">
                         <p class="comment-empty">Comments need JavaScript turned on in your browser.</p>
                       </div>
+                      </div>
                     </div>
-                  </details>
+                  </div>
                 </section>`;
 }
 
@@ -479,9 +495,9 @@ function renderBlog(posts, library) {
                 ${renderBody(p.body)}
                 ${renderBlogVideo(library, 'blog-bottom')}
                 <p class="btn-row blog-post__share"><a class="btn btn--ghost" href="#contact" data-share-experience>Share your experience</a></p>
-                ${renderComments(p)}
                 ${i === 0 ? '</div></div>' : ''}
               </article>
+                ${renderComments(p)}
             </li>`
       : `
             <li class="blog-list__item"${p.page ? ` data-blog-entry="${esc(p.id)}"` : ''}>${p.page && p.body ? `
