@@ -55,6 +55,7 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   assert.ok(money.find('ul').hasClass('lpanel__list--groups'));
   assert.equal($('.lpanel:nth-child(4) h2').text(), 'Risk modes');
   assert.equal($('.lpanel:nth-child(4) .lpanel__text').text(), 'Conservative, Normal or Aggressive. You pick the pace.');
+  assert.equal($('.lpanel:nth-child(10) .lpanel__text').text(), 'Plain-word reading for every step, from opening your account to setting your safety nets.');
   assert.equal($('.lpanel:nth-child(3) .lpanel__text').text(), "Everything in one calm view: one-touch power, a safety net on every stock she buys, and one button to sell the stocks on Rosie's list, whenever you like.");
   assert.equal($('.lpanel:nth-child(6) .lpanel__text').text(), "KW Color Weather™ shows the market’s mood at a glance, and KW Sniper™ points out the moment it's time to act.");
   assert.equal($('.lpanel:nth-child(11) .lpanel__list li').eq(2).text(), 'Tailscale, a private and secure line, keeps your Rosie safe.');

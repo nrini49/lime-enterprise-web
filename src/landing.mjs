@@ -19,10 +19,10 @@ export const SUBSIDIARY_LINE = 'Keelwise Trading is a subsidiary of LIME Signalw
 /** Exact words on the page, kept in one place so tests can pin them. */
 export const LANDING_COPY = {
   title: 'LIME Signalworks: trade the markets all day, without watching the screen',
-  description: 'Rosie follows your plan in your own account, with your stops and daily loss limit on guard all day. Visit Keelwise Trading to meet her.',
+  description: 'Rosie follows your plan in your own account, with your safety nets and daily loss limit on guard all day. Visit Keelwise Trading to meet her.',
   welcome: 'Welcome',
   headline: 'Trade the markets all day, without watching the screen.',
-  line: "Rosie follows your plan in your own account, with your stops and daily loss limit on guard all day. You're always at the helm.",
+  line: "Rosie follows your plan in your own account, with your safety nets and daily loss limit on guard all day. You're always at the helm.",
   bottomLine: 'A computer, an account, and a simple step-by-step setup. Then turn Rosie on and get on with your day.',
   button: 'Visit Keelwise Trading',
   buttonUrl: `${KEELWISE_ORIGIN}/`,
@@ -70,7 +70,7 @@ export const LANDING_PANELS = [
   { title: 'Meet the KW Alerts', text: 'KW Exhaustion\u2122 and KW Rubber Band\u2122 give a heads-up when a move runs out of steam or stretches too far.', img: 'kw-alerts', alt: 'The Meet the KW Alerts page, with its video and the alert tools', url: `${KEELWISE_ORIGIN}/meet-the-kw-alerts/`, cta: 'Meet the alerts' },
   { title: 'Harbor Now', text: 'A daily market note after every close, included with every Harbor pack.', img: 'harbor-now', alt: 'Meet Harbor Now: the daily market note', url: `${KEELWISE_ORIGIN}/harbor-now/`, cta: 'Read Harbor Now' },
   { title: 'The Harbor Crew', text: 'Real people, ready to help.', img: 'harbor-crew', alt: 'The Harbor Crew patch beside the list of crew members', url: `${KEELWISE_ORIGIN}/harbor-crew/`, cta: 'Meet the crew' },
-  { title: 'Blog and guides', text: 'Plain-word reading for every step, from opening your account to setting your stops.', img: 'blog-guides', alt: 'The newest blog posts and the guide to opening your account', url: `${KEELWISE_ORIGIN}/blog/`, cta: 'Start reading' },
+  { title: 'Blog and guides', text: 'Plain-word reading for every step, from opening your account to setting your safety nets.', img: 'blog-guides', alt: 'The newest blog posts and the guide to opening your account', url: `${KEELWISE_ORIGIN}/blog/`, cta: 'Start reading' },
   {
     title: 'Your support crew',
     text: "You're never on your own, any day of the week.",
