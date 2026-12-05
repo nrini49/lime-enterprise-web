@@ -169,3 +169,24 @@ test('blog: every full post shows The Steady Hand at the top and At the Helm at 
     assert.equal(index(`[data-blog-entry="${p.id}"] [data-blog-video]`).length, 0, `teaser for ${p.id} has no video cards`);
   }
 });
+
+test('blog-daily: the risk-modes post uses Noal’s cash-only levels, not a cash-only-for-stocks promise', () => {
+  const post = blog.posts.find((p) => p.id === 'rosie-risk-modes');
+  assert.ok(post, 'the risk-modes post is in data/blog.json');
+  const levels = 'cash-only mode until an account reaches $3,000 for forex or $5,000 for futures, since both use margin';
+  const hay = [post.summary, ...(post.body || []).filter((b) => typeof b === 'string')].join(' ');
+  assert.match(hay, new RegExp(levels.replace(/\$/g, '\\$')));
+  assert.doesNotMatch(hay, /cash only for stocks/i);
+  assert.doesNotMatch(hay, /For stocks, she starts with cash only/);
+  assert.doesNotMatch(hay, /It comes later, once your account is ready for it/);
+  const page = load('blog/rosie-risk-modes/index.html');
+  const text = norm(page('[data-blog-summary]').text() + ' ' + page('article').text());
+  const meta = page('meta[name=description]').attr('content') || '';
+  assert.match(text, new RegExp(levels.replace(/\$/g, '\\$')));
+  assert.match(meta, new RegExp(levels.replace(/\$/g, '\\$')));
+  assert.doesNotMatch(text + ' ' + meta, /cash only for stocks/i);
+  const index = load('blog/index.html');
+  const teaser = norm(index('[data-blog-entry="rosie-risk-modes"]').text());
+  assert.match(teaser, new RegExp(levels.replace(/\$/g, '\\$')));
+  assert.doesNotMatch(teaser, /cash only for stocks/i);
+});
