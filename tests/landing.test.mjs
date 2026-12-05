@@ -52,6 +52,12 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   assert.equal(money.find('a.lpanel__link').attr('href'), `${KW}/how-rosie-works/`);
   assert.equal(money.find('a.lpanel__link').text(), 'See how Rosie works');
   assert.equal(money.find('a.lpanel__link').attr('target'), '_blank');
+  assert.match(money.find('img').attr('src'), /family-green-charts/);
+  assert.equal($('.lpanel:nth-child(2) img').attr('src').includes('how-rosie-works'), true);
+  assert.match($('.lp-bottom__art img').attr('src'), /lime-hammer-space/);
+  const page = landingHtml();
+  assert.doesNotMatch(page, /perplexity/i);
+
   assert.ok(money.find('ul').hasClass('lpanel__list--groups'));
   assert.equal($('.lpanel:nth-child(4) h2').text(), 'Risk modes');
   assert.equal($('.lpanel:nth-child(4) .lpanel__text').text(), 'Conservative, Normal or Aggressive. You pick the pace.');

@@ -57,8 +57,8 @@ export const LANDING_PANELS = [
       'One click on STOP ALL, and she stops. You\'re always in charge.',
       "We'll never ask for your password, or ask you to send money from your account. Anyone who does isn't us.",
     ],
-    img: 'rosie-portrait',
-    alt: 'Rosie\u2019s portrait',
+    img: 'family-green-charts',
+    alt: 'A family stands together, looking at glowing green charts under a lime-green hammer in the night sky.',
     url: `${KEELWISE_ORIGIN}/how-rosie-works/`,
     cta: 'See how Rosie works',
   },
@@ -86,7 +86,7 @@ export const LANDING_PANELS = [
     cta: 'See your crew',
   },
 ];
-export const BOTTOM_PICTURE = { img: 'practice-account', alt: 'The Try Rosie page: Rosie starts in practice mode on your computer' };
+export const BOTTOM_ART = { img: 'lime-hammer-space', alt: 'A glowing lime hammer streaks through the stars.' };
 export const HERO_VIDEO = { src: '/assets/video/meet-harbor-now.mp4', poster: '/assets/img/video/meet-harbor-now-poster.png' };
 
 const esc = (s) =>
@@ -174,11 +174,14 @@ const HOME_STYLE = `
       .lpanel--wide img { object-fit: contain; background: #0b1020; height: auto; aspect-ratio: 8 / 1; }
       .lpanel__link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--color-primary); text-decoration: none; border-bottom: 1px solid currentColor; justify-self: start; }
       .lpanel__link:hover { color: var(--color-primary-hover); }
-      .lp-bottom { padding: var(--space-8) var(--space-5) var(--space-16); }
-      .lp-bottom__inner { max-width: 62rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
-      .lp-bottom__line { font: 700 clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem)/1.25 var(--font-display); color: var(--color-text); margin: 0 0 var(--space-6); }
-      .lp-bottom figure { margin: 0; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); }
-      .lp-bottom img { display: block; width: 100%; height: 22rem; object-fit: cover; object-position: top center; }
+      .lp-bottom { position: relative; isolation: isolate; overflow: hidden; padding: var(--space-16) var(--space-5); background: #0b1416; }
+      .lp-bottom__art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+      .lp-bottom__art picture, .lp-bottom__art source { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+      .lp-bottom__art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; }
+      .lp-bottom__shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, color-mix(in oklab, var(--color-bg) 82%, transparent) 0%, color-mix(in oklab, var(--color-bg) 68%, transparent) 38%, color-mix(in oklab, var(--color-bg) 42%, transparent) 68%, color-mix(in oklab, var(--color-bg) 28%, transparent) 100%); }
+      .lp-bottom__inner { position: relative; z-index: 2; max-width: 62rem; margin-inline: auto; }
+      .lp-bottom__copy { max-width: 28rem; }
+      .lp-bottom__line { font: 700 clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem)/1.25 var(--font-display); color: var(--color-text); margin: 0 0 var(--space-6); text-shadow: 0 2px 16px color-mix(in oklab, var(--color-bg) 70%, transparent); }
       .lp-bottom .btn--big { margin-top: 0; }
       .landing--home .btn::after { content: none; }
       .lpanel__list { margin: 0; padding: 0 0 0 1.15em; color: var(--color-text-muted); display: grid; gap: 0.65em; font-size: var(--text-base); line-height: 1.5; }
@@ -206,8 +209,10 @@ const HOME_STYLE = `
         .lp-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
         .lp-grid .lpanel:nth-child(11):last-child { grid-column: auto; width: auto; }
         .lp-hero { padding-top: var(--space-8); }
-        .lp-bottom__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-        .lp-bottom img { height: 16rem; }
+        .lp-bottom { padding: var(--space-12) var(--space-5); }
+        .lp-bottom__copy { max-width: 24rem; }
+        .lp-bottom__shade { background: linear-gradient(180deg, color-mix(in oklab, var(--color-bg) 72%, transparent) 0%, color-mix(in oklab, var(--color-bg) 58%, transparent) 45%, color-mix(in oklab, var(--color-bg) 70%, transparent) 100%); }
+        .lp-bottom__art img { object-position: 70% 50%; }
       }
 `;
 
@@ -361,12 +366,13 @@ ${panels}
         </div>
       </section>
       <section class="lp-bottom" aria-label="Get started">
+        <div class="lp-bottom__art" aria-hidden="true">${pic(BOTTOM_ART.img, '')}</div>
+        <div class="lp-bottom__shade" aria-hidden="true"></div>
         <div class="lp-bottom__inner">
-          <div>
+          <div class="lp-bottom__copy">
             <p class="lp-bottom__line" data-bottom-line>${esc(c.bottomLine)}</p>
             <a class="btn btn--primary btn--big" href="${esc(c.buttonUrl)}" target="_blank" rel="noopener" data-landing-cta>${esc(c.button)}</a>
           </div>
-          <figure>${pic(BOTTOM_PICTURE.img, BOTTOM_PICTURE.alt)}</figure>
         </div>
       </section>
     </main>
