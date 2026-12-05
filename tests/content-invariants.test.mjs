@@ -1313,13 +1313,13 @@ const EVEN_SHARES =
 const EVEN_SHARES_HOME =
   "Every buy is an even number of shares, at least 2.";
 const NO_ADD =
-  "No added shares while a position is open. Buy again once it's closed.";
+  "Adding shares to an open position starts turned off.";
 const ADD_CHOICE =
   "Adding to a position is your individual choice.";
 const REAL_MONEY_HOME =
   "You control when real-money orders begin.";
 
-test('rules: Home shows the short rules plus even shares and no added shares, linking to the full list', () => {
+test('rules: Home shows the short rules plus even shares and the add-to-position setting, linking to the full list', () => {
   const home = cheerio.load(readPage('index.html'));
   const intro = home('#opening [data-rosie-intro]');
   const card = intro.next();
@@ -1329,7 +1329,7 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
   assert.equal(lines.length, 5, `5 rules on Home, got ${lines.length}`);
   assert.ok(lines.includes(EVEN_SHARES_HOME), 'home lists the even-share rule, without the skip-the-trade phrase');
   assert.ok(!lines.some((l) => /skip the trade/i.test(l)), 'home no longer says skip the trade');
-  assert.ok(lines.includes(NO_ADD), 'home lists the no-added-shares rule');
+  assert.ok(lines.includes(NO_ADD), 'home lists that adding shares starts turned off');
   assert.ok(lines.includes(ADD_CHOICE), 'home lists that adding to a position is the operator\'s choice');
   assert.ok(lines.includes(REAL_MONEY_HOME), 'home says you control when real-money orders begin');
   for (const l of lines) {
@@ -1346,7 +1346,7 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
   assert.equal(full.length, 16, `16 rules on How Rosie Works, got ${full.length}`);
   const howText = norm(how('main').text());
   assert.ok(howText.includes(EVEN_SHARES), 'How Rosie Works states the even-share rule');
-  assert.ok(howText.includes(NO_ADD), 'How Rosie Works states the no-added-shares rule');
+  assert.ok(howText.includes(NO_ADD), 'How Rosie Works states that adding shares starts turned off');
   assert.match(norm(how('#evidence').text()), /same on Schwab/);
   assert.match(norm(how('#evidence').text()), /on Schwab/);
   // 2026-12-03: the seasonal table states these figures once, in the protection section.
