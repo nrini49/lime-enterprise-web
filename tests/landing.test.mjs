@@ -44,20 +44,22 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
     'Your money stays in your own Schwab, tastytrade or OANDA account, in your name.',
     'Rosie can only buy and sell. She has no capability to withdraw, transfer or send your money anywhere.',
     'We never hold your money or see your password. You sign in on your broker\'s own page.',
-    'New buys use your cash, not borrowed money, and your stops are held right at your broker.',
+    'Every stock Rosie buys gets a stop held right at your broker.',
     'Rosie pauses new buys for the day if your daily loss limit is reached.',
     'One click on STOP ALL turns her off any time.',
     "We'll never ask for your password, or ask you to send money from your account. Anyone who does isn't us.",
-    'Want to start risk-free? Try Rosie on a tastytrade or OANDA practice account first.',
+    'Want to start risk-free? Try Rosie in practice mode first, or on an OANDA practice account for forex.',
   ]);
   assert.equal(money.find('a.lpanel__link').attr('href'), `${KW}/how-rosie-works/`);
   assert.equal(money.find('a.lpanel__link').text(), 'See how Rosie works');
   assert.equal(money.find('a.lpanel__link').attr('target'), '_blank');
   assert.ok(money.find('ul').hasClass('lpanel__list--groups'));
+  assert.equal($('.lpanel:nth-child(4) h2').text(), 'Risk modes');
+  assert.equal($('.lpanel:nth-child(4) .lpanel__text').text(), 'Conservative, Normal or Aggressive. You pick the pace.');
   const demo = $('.lpanel:nth-child(5)');
   assert.equal(demo.find('h2').text(), 'Try the demo');
   assert.deepEqual(demo.find('.lpanel__list li').map((_, li) => $(li).text()).get(), [
-    'Keep your Schwab account just as it is. Add a tastytrade or OANDA practice account on the side, and test your own ideas with Rosie risk-free.',
+    'Keep your Schwab account just as it is. Try Rosie in practice mode first, risk-free. Trading forex? Add a free OANDA practice account too.',
   ]);
   const support = $('.lpanel:nth-child(11)');
   assert.equal(support.find('h2').text(), 'Your support crew');
