@@ -21,13 +21,13 @@ const visible = () => {
 };
 
 const CREW = [
-  ['noal', 'CDR Noal', 'Commander'],
-  ['bubba', 'MAJ Bubba', 'Major, second in command'],
-  ['dan', '1LT Dan', 'First Lieutenant, sales and marketing'],
-  ['gump', '2LT Gump', 'Second Lieutenant, communications'],
-  ['chocolate', 'WO1 Ms. Chocolate', 'Warrant Officer, technical'],
+  ['noal', 'Cmdr. noal', 'Commander'],
+  ['bubba', 'Chief Bubba', 'Major, second in command'],
+  ['dan', 'Lt. Dan', 'First Lieutenant, sales and marketing'],
+  ['gump', 'Ensign Gump', 'Second Lieutenant, communications'],
+  ['chocolate', 'Ms. Chocolate', 'Warrant Officer, technical'],
   ['jenny', 'Ms. Jenny', 'Business Manager'],
-  ['forrest', 'SN Forrest', 'Seaman, logs and follow-ups'],
+  ['forrest', 'Ensign Forrest', 'Seaman, logs and follow-ups'],
 ];
 
 test('crew: built, indexable, in the menu and the footer', () => {

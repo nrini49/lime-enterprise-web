@@ -193,13 +193,14 @@
         <div>
           <p class="label">LIME Signalworks LLC · LIME Enterprise</p>
           <p class="foot__note">
-            Rosie is a product of LIME Signalworks LLC. LIME Signalworks also offers the
-            <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report, Harbor Now, is published on this
+            Rosie Keelwise is the flagship product of LIME Signalworks, LLC. LIME Signalworks also offers the
+            <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report,
+            <a class="anchor-link" href="/harbor-now/" data-harbor-link>Harbor Now</a>, is published on this
             site.
           </p>
-          <p class="foot__harbor"><a class="anchor-link" href="/harbor-now/" data-harbor-link>Daily market report</a></p>
-          <!-- Contact is the footer block at #contact. Telephone works; the contact@ mailbox is not in this block until it works. The form takes pack, plan and an optional TradingView username. -->
+          <!-- Contact is the footer block at #contact. Telephone works; the contact@ mailbox is not in this block until it works. The form takes a topic and an optional TradingView username. -->
           <div class="contact" id="contact" data-contact>
+            <h2 class="contact__title">Contact us</h2>
             <p class="contact__line">Telephone: <a class="contact__link" href="tel:+13802000288" data-contact-phone>+1 380-200-0288</a> · Office: 2722 Erie Ave, Suite 219, Cincinnati, OH 45208 · By appointment.</p>
             
             <form class="contact-form" data-contact-form action="/contact-api/index.php" method="post">
@@ -213,12 +214,8 @@
                 <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120">
               </p>
               <p class="contact-form__field">
-                <label for="contact-pack">What is this about?</label>
+                <label for="contact-pack">Topic</label>
                 <select id="contact-pack" name="pack"><option value="">Please choose</option><option value="light">Harbor Light</option><option value="heavy">Harbor Heavy</option><option value="rosie">Rosie</option><option value="question">A question</option></select>
-              </p>
-              <p class="contact-form__field">
-                <label for="contact-plan">Plan</label>
-                <select id="contact-plan" name="plan"><option value="">No plan yet</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
               </p>
               <p class="contact-form__field">
                 <label for="contact-tradingview">TradingView username <span class="contact-form__optional">(optional)</span></label>
