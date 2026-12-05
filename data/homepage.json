@@ -352,7 +352,7 @@
       }
     ],
     "includes": [
-      "Rosie on your computer, for a personal account you care about; cash only, no margin.",
+      "Rosie on your computer, for a personal account you care about; cash-only mode until an account reaches $3,000 for forex or $5,000 for futures.",
       "Risk limits by season (Conservative, Normal, Aggressive): per trade 1.5%, 2.5%, 3.5%; daily stop 2.5%, 3.5%, 5%; total open risk 4.5%, 7.5%, 10.5%.",
       "Each buy capped at 20%, 35% or 50% of cash.",
       "The daily market report, and setup help by email."
