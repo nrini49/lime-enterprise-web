@@ -1244,7 +1244,8 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.match(text, /20% of cash on hand/);
   assert.match(text, /35% in Normal/);
   assert.match(text, /50% in Aggressive/);
-  assert.match(text, /Cash only/);
+  assert.match(text, /For stocks, I start with cash only/);
+  assert.match(text, /starting with cash only for stocks/);
   assert.match(text, /Three manual buys a day/);
   assert.match(text, /a reason, a target and an exit/i);
   assert.doesNotMatch(text, /2 shares and \$500/);
