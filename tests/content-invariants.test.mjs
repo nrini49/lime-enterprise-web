@@ -1292,6 +1292,8 @@ const EVEN_SHARES_HOME =
   "Every buy is an even number of shares, at least 2.";
 const NO_ADD =
   "No added shares while a position is open. Buy again once it's closed.";
+const ADD_CHOICE =
+  "Adding to a position is your individual choice.";
 const REAL_MONEY_HOME =
   "You control when real-money orders begin.";
 
@@ -1302,13 +1304,14 @@ test('rules: Home shows the short rules plus even shares and no added shares, li
   assert.equal(card.attr('data-rules'), 'home', 'the rules card comes right after Rosie\'s intro');
   assert.equal(card.attr('data-voice'), 'rosie');
   const lines = card.find('.rules-list > li').map((_, el) => norm(home(el).text())).get();
-  assert.equal(lines.length, 4, `4 rules on Home, got ${lines.length}`);
+  assert.equal(lines.length, 5, `5 rules on Home, got ${lines.length}`);
   assert.ok(lines.includes(EVEN_SHARES_HOME), 'home lists the even-share rule, without the skip-the-trade phrase');
   assert.ok(!lines.some((l) => /skip the trade/i.test(l)), 'home no longer says skip the trade');
   assert.ok(lines.includes(NO_ADD), 'home lists the no-added-shares rule');
+  assert.ok(lines.includes(ADD_CHOICE), 'home lists that adding to a position is the operator\'s choice');
   assert.ok(lines.includes(REAL_MONEY_HOME), 'home says you control when real-money orders begin');
   for (const l of lines) {
-    if (l === EVEN_SHARES || l === EVEN_SHARES_HOME || l === NO_ADD || l === REAL_MONEY_HOME) continue;
+    if (l === EVEN_SHARES || l === EVEN_SHARES_HOME || l === NO_ADD || l === ADD_CHOICE || l === REAL_MONEY_HOME) continue;
     assert.ok(l.split(/\s+/).length <= 20, `one short line each: "${l}"`);
   }
   const more = card.find('a[href="/how-rosie-works/#rules"]');
