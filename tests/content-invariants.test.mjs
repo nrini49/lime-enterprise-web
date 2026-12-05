@@ -1016,9 +1016,12 @@ test('dom: the masthead shows only the LIME Signalworks wordmark, no "LIME Enter
   assert.equal($('[data-site-unit]').length, 0, 'no unit label under the wordmark');
   assert.equal($('.brand__unit').length, 0, 'no brand__unit line under the wordmark');
   assert.ok(
-    $('title').text().includes('LIME Enterprise'),
-    'the document title must identify LIME Enterprise',
+    $('title').text().includes('LIME Signalworks'),
+    'the document title must identify LIME Signalworks',
   );
+  assert.ok(!$('title').text().includes('LIME Enterprise'), 'the document title must not say LIME Enterprise');
+  assert.ok(!($('meta[property="og:title"]').attr('content') || '').includes('LIME Enterprise'), 'og:title must not say LIME Enterprise');
+  assert.ok(!($('meta[name="twitter:title"]').attr('content') || '').includes('LIME Enterprise'), 'twitter:title must not say LIME Enterprise');
 });
 
 test('site: no LIME page header or footer says "LIME Enterprise"', async () => {
