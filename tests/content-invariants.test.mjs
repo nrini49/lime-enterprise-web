@@ -1223,7 +1223,11 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.match(text, /20% of cash on hand/);
   assert.match(text, /35% in Normal/);
   assert.match(text, /50% in Aggressive/);
-  assert.match(text, /Cash only/);
+  assert.match(text, /Cash only to start/);
+  assert.match(text, /Forex needs at least \$3,000 and futures at least \$5,000, since both use margin/);
+  assert.match(text, /cash-only mode until an account reaches \$3,000 for forex or \$5,000 for futures/);
+  assert.doesNotMatch(text, /never on margin/i);
+  assert.doesNotMatch(text, /cash only, no margin/i);
   assert.match(text, /Three manual buys a day/);
   assert.match(text, /a reason, a target and an exit/i);
   assert.doesNotMatch(text, /2 shares and \$500/);
@@ -1310,6 +1314,13 @@ test('rules: Home shows the short rules plus even shares and the add-to-position
   assert.ok(lines.includes(NO_ADD), 'home lists that adding shares starts turned off');
   assert.ok(lines.includes(ADD_CHOICE), 'home lists that adding to a position is the operator\'s choice');
   assert.ok(lines.includes(REAL_MONEY_HOME), 'home says you control when real-money orders begin');
+  assert.deepEqual(lines, [
+    EVEN_SHARES_HOME,
+    NO_ADD,
+    ADD_CHOICE,
+    "My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive.",
+    REAL_MONEY_HOME,
+  ], 'the two adding lines sit next to each other, then the daily stop and real-money lines');
   for (const l of lines) {
     if (l === EVEN_SHARES || l === EVEN_SHARES_HOME || l === NO_ADD || l === ADD_CHOICE || l === REAL_MONEY_HOME) continue;
     assert.ok(l.split(/\s+/).length <= 20, `one short line each: "${l}"`);
@@ -1327,6 +1338,8 @@ test('rules: Home shows the short rules plus even shares and the add-to-position
   assert.ok(howText.includes(NO_ADD), 'How Rosie Works states that adding shares starts turned off');
   assert.match(norm(how('#evidence').text()), /same on Schwab/);
   assert.match(norm(how('#evidence').text()), /on Schwab/);
+  assert.match(norm(how('#evidence').text()), /Even shares and the adding setting work the same on Schwab and tastytrade\./);
+  assert.doesNotMatch(norm(how('#evidence').text()), /no added shares work the same/);
   // 2026-12-03: the seasonal table states these figures once, in the protection section.
   assert.equal(how('[data-risk-modes]').length, 1, 'the protection section has the seasonal table');
   how('[data-risk-modes]').each((_, table) => {

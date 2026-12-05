@@ -181,7 +181,7 @@
                   <li><strong>A cap on every buy.</strong> At most 20% of cash on hand in Conservative, 35% in Normal, 50% in Aggressive. The tightest limit always wins.</li>
                   <li><strong>Even shares, at least 2.</strong> Every buy is an even number of shares, at least 2; if two don't fit, I skip the trade. My buys round down to the nearest even number; a typed odd-number buy is refused. Sells, exits and stops are unaffected.</li>
                   <li><strong>Adding shares to an open position starts turned off.</strong></li>
-                  <li><strong>Cash only.</strong> Never on margin.</li>
+                  <li><strong>Cash only to start.</strong> Forex needs at least $3,000 and futures at least $5,000, since both use margin. Below those levels Rosie runs in cash-only mode.</li>
                   <li><strong>Three manual buys a day.</strong> At most 3 by hand per account per New York trading day; a fourth is refused.</li>
                   <li><strong>A reason, a target and an exit</strong> on every manual trade.</li>
                   <li><strong>Your own share price cap.</strong> Set in Operator Controls; blank means no cap.</li>
@@ -443,7 +443,7 @@
             <li>The protective stop starts 3% below the entry price and can never be more than 7.5% below.</li>
             <li>If you sell part of a position, I put the stop back on the shares you still hold, at the same price.</li>
             <li>No trailing stops: your protective stop does not follow the price.</li>
-            <li>Even shares and no added shares work the same on Schwab and tastytrade.</li>
+            <li>Even shares and the adding setting work the same on Schwab and tastytrade.</li>
             <li>A position closes when:
               <ul>
                 <li>you approve my exit proposal</li>
