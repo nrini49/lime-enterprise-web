@@ -14,11 +14,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = async (f) => JSON.parse(await readFile(path.join(root, f), 'utf8'));
 const KW = 'https://www.keelwisetrading.com';
 
-test('landing page: one headline, ten hover panels, one big button to Keelwise, small footer links', () => {
+test('landing page: one headline, eleven hover panels, one big button to Keelwise, small footer links', () => {
   const $ = load(landingHtml());
   assert.equal($('h1').length, 1);
   assert.equal($('h1').text(), 'Trade the markets all day, without watching the screen.');
-  assert.equal($('.lpanel').length, 10);
+  assert.equal($('.lpanel').length, 11);
   $('.lpanel').each((_, el) => {
     assert.equal($(el).find('h2').length, 1);
     assert.equal($(el).find('img').length, 1);
@@ -36,8 +36,30 @@ test('landing page: one headline, ten hover panels, one big button to Keelwise, 
   assert.equal(cta.text(), 'Visit Keelwise Trading');
   assert.equal(cta.attr('target'), '_blank');
   assert.match(cta.attr('rel'), /noopener/);
-  assert.equal($('.lpanel:nth-child(4) a.lpanel__link').attr('href'), `${KW}/rosie-demo/`);
-  const support = $('.lpanel:nth-child(10)');
+  assert.equal($('.lpanel:nth-child(5) a.lpanel__link').attr('href'), `${KW}/rosie-demo/`);
+  const money = $('.lpanel:nth-child(1)');
+  assert.equal(money.find('h2').text(), 'Your money stays yours');
+  assert.equal(money.find('.lpanel__text').text(), "Rosie trades for you. She can't move your money.");
+  assert.deepEqual(money.find('.lpanel__list li').map((_, li) => $(li).text()).get(), [
+    'Your money stays in your own Schwab, tastytrade or OANDA account, in your name.',
+    'Rosie can only buy and sell. She has no capability to withdraw, transfer or send your money anywhere.',
+    'We never hold your money or see your password. You sign in on your broker\'s own page.',
+    'New buys use your cash, not borrowed money, and your stops are held right at your broker.',
+    'Rosie pauses new buys for the day if your daily loss limit is reached.',
+    'One click on STOP ALL turns her off any time.',
+    "We'll never ask for your password, or ask you to send money from your account. Anyone who does isn't us.",
+    'Want to start risk-free? Try Rosie on a tastytrade or OANDA practice account first.',
+  ]);
+  assert.equal(money.find('a.lpanel__link').attr('href'), `${KW}/how-rosie-works/`);
+  assert.equal(money.find('a.lpanel__link').text(), 'See how Rosie works');
+  assert.equal(money.find('a.lpanel__link').attr('target'), '_blank');
+  assert.ok(money.find('ul').hasClass('lpanel__list--groups'));
+  const demo = $('.lpanel:nth-child(5)');
+  assert.equal(demo.find('h2').text(), 'Try the demo');
+  assert.deepEqual(demo.find('.lpanel__list li').map((_, li) => $(li).text()).get(), [
+    'Keep your Schwab account just as it is. Add a tastytrade or OANDA practice account on the side, and test your own ideas with Rosie risk-free.',
+  ]);
+  const support = $('.lpanel:nth-child(11)');
   assert.equal(support.find('h2').text(), 'Your support crew');
   assert.equal(support.find('.lpanel__text').text(), "You're never on your own, any day of the week.");
   const lines = support.find('.lpanel__list li').map((_, li) => $(li).text()).get();

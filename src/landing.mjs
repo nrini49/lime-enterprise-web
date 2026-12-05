@@ -45,10 +45,28 @@ export const LANDING_COPY = {
 /** The nine panels, in Dan's order. Words are Dan's (landing-copy-v1.md), used as written. */
 const IMG = '/assets/img/landing/';
 export const LANDING_PANELS = [
+  {
+    title: 'Your money stays yours',
+    text: "Rosie trades for you. She can't move your money.",
+    items: [
+      'Your money stays in your own Schwab, tastytrade or OANDA account, in your name.',
+      'Rosie can only buy and sell. She has no capability to withdraw, transfer or send your money anywhere.',
+      "We never hold your money or see your password. You sign in on your broker's own page.",
+      'New buys use your cash, not borrowed money, and your stops are held right at your broker.',
+      'Rosie pauses new buys for the day if your daily loss limit is reached.',
+      'One click on STOP ALL turns her off any time.',
+      "We'll never ask for your password, or ask you to send money from your account. Anyone who does isn't us.",
+      'Want to start risk-free? Try Rosie on a tastytrade or OANDA practice account first.',
+    ],
+    img: 'rosie-portrait',
+    alt: 'Rosie\u2019s portrait',
+    url: `${KEELWISE_ORIGIN}/how-rosie-works/`,
+    cta: 'See how Rosie works',
+  },
   { title: 'How Rosie Works', text: 'She trades your plan, in your own account, while you live your life.', img: 'how-rosie-works', alt: 'The How Rosie Works page, with Rosie\u2019s portrait and her opening cards', url: `${KEELWISE_ORIGIN}/how-rosie-works/`, cta: 'See how she works' },
   { title: 'The Rosie dashboard', text: 'Everything in one calm view: one-touch power, a stop on every buy, and Flatten All when you want out.', img: 'rosie-dashboard-buttons', alt: 'The row of Rosie dashboard buttons: Power, Rosie, Route, Auto, Flatten All and Stop All, shown with sample data', url: `${KEELWISE_ORIGIN}/rosie-demo-schwab/`, cta: 'Meet the dashboard', wide: true },
   { title: 'Risk modes', text: 'Conservative, Normal or Aggressive. You pick the pace, using cash only.', img: 'risk-modes', alt: 'A table of the Conservative, Normal and Aggressive risk modes', url: `${KEELWISE_ORIGIN}/how-rosie-works/#limits`, cta: 'See the three modes' },
-  { title: 'Try the demo', text: 'Click around Rosie with sample data. No sign-up needed.', img: 'demo-dashboard', alt: 'Rosie\u2019s Operator Workstation showing sample account, positions and stops', url: `${KEELWISE_ORIGIN}/rosie-demo/`, cta: 'Open the demo' },
+  { title: 'Try the demo', text: 'Click around Rosie with sample data. No sign-up needed.', items: ['Keep your Schwab account just as it is. Add a tastytrade or OANDA practice account on the side, and test your own ideas with Rosie risk-free.'], img: 'demo-dashboard', alt: 'Rosie\u2019s Operator Workstation showing sample account, positions and stops', url: `${KEELWISE_ORIGIN}/rosie-demo/`, cta: 'Open the demo' },
   { title: 'Indicators', text: 'KW Color Weather\u2122 shows the market\u2019s mood at a glance, and KW Sniper\u2122 marks the moment a setup lines up.', img: 'indicators', alt: 'The indicators page, with the Harbor Light pack and its chart tools', url: `${KEELWISE_ORIGIN}/indicators/`, cta: 'See the indicators' },
   { title: 'Meet the KW Alerts', text: 'KW Exhaustion\u2122 and KW Rubber Band\u2122 give a heads-up when a move runs out of steam or stretches too far.', img: 'kw-alerts', alt: 'The Meet the KW Alerts page, with its video and the alert tools', url: `${KEELWISE_ORIGIN}/meet-the-kw-alerts/`, cta: 'Meet the alerts' },
   { title: 'Harbor Now', text: 'A daily market note after every close, included with every Harbor pack.', img: 'harbor-now', alt: 'Meet Harbor Now: the daily market note', url: `${KEELWISE_ORIGIN}/harbor-now/`, cta: 'Read Harbor Now' },
@@ -169,12 +187,25 @@ const HOME_STYLE = `
       .lpanel__list a:hover { color: var(--color-primary-hover); }
       .lpanel__mail { display: inline-block; font-size: 0.9375em; white-space: nowrap; }
       .lpanel__list a[href^="mailto:"] { font-size: inherit; }
+      .lpanel__list--groups li:nth-child(3n) { margin-bottom: 0.95em; }
       @media (min-width: 62.01rem) {
-        .lp-grid .lpanel:nth-child(10) { grid-column: 2; }
+        .lp-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .lp-grid .lpanel { grid-column: span 2; }
+        .lp-grid .lpanel:nth-child(10):nth-last-child(2) { grid-column: 2 / span 2; }
+        .lp-grid .lpanel:nth-child(11):last-child { grid-column: 4 / span 2; }
       }
-      @media (max-width: 62rem) { .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 62rem) {
+        .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .lp-grid .lpanel { grid-column: auto; }
+        .lp-grid .lpanel:nth-child(11):last-child {
+          grid-column: 1 / -1;
+          width: calc((100% - var(--space-5)) / 2);
+          justify-self: center;
+        }
+      }
       @media (max-width: 40rem) {
         .lp-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+        .lp-grid .lpanel:nth-child(11):last-child { grid-column: auto; width: auto; }
         .lp-hero { padding-top: var(--space-8); }
         .lp-bottom__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
         .lp-bottom img { height: 16rem; }
@@ -197,7 +228,8 @@ function withMailto(text) {
 
 function panelItems(items) {
   if (!items || !items.length) return '';
-  return `<ul class="lpanel__list">${items.map((t) => `<li>${withMailto(t)}</li>`).join('')}</ul>`;
+  const grouped = items.length !== 4 ? ' lpanel__list--groups' : '';
+  return `<ul class="lpanel__list${grouped}">${items.map((t) => `<li>${withMailto(t)}</li>`).join('')}</ul>`;
 }
 
 function panelHtml(p) {
