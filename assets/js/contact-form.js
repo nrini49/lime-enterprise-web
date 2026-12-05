@@ -1,8 +1,9 @@
 /**
- * Contact form: pre-fill pack and plan from /?pack=&plan=#contact, then send
- * the message to /contact-api/index.php on the GoDaddy host. The form in the
- * markup still posts without JavaScript; this script only adds the pre-fill
- * and an in-page status message.
+ * Contact form: pre-fill the topic from /?pack=#contact (a leftover plan
+ * query is ignored now that the Plan field is gone), then send the message
+ * to /contact-api/index.php on the GoDaddy host. The form in the markup still
+ * posts without JavaScript; this script only adds the pre-fill and an in-page
+ * status message.
  */
 (function () {
   'use strict';

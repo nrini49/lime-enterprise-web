@@ -51,6 +51,15 @@ test('keelwise build: subsidiary line is in the footer and on privacy and terms'
   }
 });
 
+test('keelwise build: flagship line names Rosie as the product of Keelwise Trading', () => {
+  for (const rel of ['index.html', 'harbor-now/index.html', 'indicators/index.html', 'harbor-crew/index.html']) {
+    const html = readFileSync(path.join(out, rel), 'utf8');
+    assert.match(html, /Rosie is the flagship product of Keelwise Trading\./, `${rel} flagship`);
+    assert.doesNotMatch(html, /flagship product of Keelwise Trading, LLC/, `${rel} must not rewrite the LLC name`);
+    assert.doesNotMatch(html, /Rosie Keelwise is the flagship product of LIME/, `${rel} source flagship line must be rewritten`);
+  }
+});
+
 test('keelwise build: copyright line is © 2026 LIME Signalworks LLC.', () => {
   for (const rel of ['index.html', 'harbor-now/index.html', 'indicators/index.html', 'privacy/index.html', 'terms/index.html']) {
     const html = readFileSync(path.join(out, rel), 'utf8');

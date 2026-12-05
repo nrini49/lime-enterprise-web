@@ -34,7 +34,6 @@ describe('list spacing', () => {
       'gallery',
       'ww-cards',
       'hero-chips',
-      'hc-symbols',
       'hc-names',
       'blog-strip__list',
       'blog-list',
@@ -54,5 +53,11 @@ describe('list spacing', () => {
       css,
       /\.faq:not\(:has\(> \.faq__item:nth-child\(4\):last-child\)\) > \.faq__item:nth-child\(3n\):not\(:last-child\)/,
     );
+  });
+
+  test('the Harbor Crew patch symbols list is included in the default content-list rule', () => {
+    const start = css.indexOf('main :is(ul, ol)');
+    const block = css.slice(start, css.indexOf('{', start));
+    assert.ok(!block.includes(':not(.hc-symbols)'), '.hc-symbols must get the every-third gap');
   });
 });
