@@ -18,21 +18,19 @@ export const SUBSIDIARY_LINE = 'Keelwise Trading is a subsidiary of LIME Signalw
 
 /** Exact words on the page, kept in one place so tests can pin them. */
 export const LANDING_COPY = {
-  title: 'LIME Signalworks: everything we make is at Keelwise Trading',
-  description: 'Everything LIME Signalworks makes now lives at Keelwise Trading. Visit Keelwise Trading to meet Rosie.',
+  title: 'LIME Signalworks: trade the markets all day, without watching the screen',
+  description: 'Rosie follows your plan in your own account, with your stops and daily loss limit on guard all day. Visit Keelwise Trading to meet her.',
   welcome: 'Welcome',
-  headline: 'Everything we make now lives at Keelwise Trading.',
-  line: 'Rosie, Harbor Now, and all our guides are there.',
+  headline: 'Trade the markets all day, without watching the screen.',
+  line: "Rosie follows your plan in your own account, with your stops and daily loss limit on guard all day. You're always at the helm.",
+  bottomLine: 'A computer, an account, and a simple step-by-step setup. Then turn Rosie on and get on with your day.',
   button: 'Visit Keelwise Trading',
   buttonUrl: `${KEELWISE_ORIGIN}/`,
-  links: [
-    { label: 'Harbor Now', url: `${KEELWISE_ORIGIN}/harbor-now/` },
-    { label: 'How Rosie Works', url: `${KEELWISE_ORIGIN}/how-rosie-works/` },
-  ],
   risk: 'Trading carries risk, including the loss of money.',
   legal: [
-    { label: 'Privacy Policy', url: `${KEELWISE_ORIGIN}/privacy/` },
-    { label: 'Terms of Use', url: `${KEELWISE_ORIGIN}/terms/` },
+    { label: 'Help', url: `${KEELWISE_ORIGIN}/help/` },
+    { label: 'Privacy', url: `${KEELWISE_ORIGIN}/privacy/` },
+    { label: 'Terms', url: `${KEELWISE_ORIGIN}/terms/` },
   ],
   notFound: {
     title: 'Page not found | LIME Signalworks',
@@ -42,6 +40,23 @@ export const LANDING_COPY = {
     homeLabel: 'LIME Signalworks home',
   },
 };
+
+
+/** The nine panels, in Dan's order. Words are Dan's (landing-copy-v1.md), used as written. */
+const IMG = '/assets/img/landing/';
+export const LANDING_PANELS = [
+  { title: 'How Rosie Works', text: 'She trades your plan, in your own account, while you live your life.', img: 'how-rosie-works', alt: 'The How Rosie Works page, with Rosie\u2019s portrait and her opening cards', url: `${KEELWISE_ORIGIN}/how-rosie-works/`, cta: 'See how she works' },
+  { title: 'The Rosie dashboard', text: 'Everything in one calm view: one-touch power, a stop on every buy, and Flatten All when you want out.', img: 'rosie-dashboard-buttons', alt: 'The row of Rosie dashboard buttons: Power, Rosie, Route, Auto, Flatten All and Stop All, shown with sample data', url: `${KEELWISE_ORIGIN}/how-rosie-works/#demo`, cta: 'Meet the dashboard', wide: true },
+  { title: 'Risk modes', text: 'Conservative, Normal or Aggressive. You pick the pace, using cash only.', img: 'risk-modes', alt: 'A table of the Conservative, Normal and Aggressive risk modes', url: `${KEELWISE_ORIGIN}/how-rosie-works/#limits`, cta: 'See the three modes' },
+  { title: 'Try the demo', text: 'Click around Rosie with sample data. No sign-up needed.', img: 'demo-dashboard', alt: 'Rosie\u2019s Operator Workstation showing sample account, positions and stops', url: `${KEELWISE_ORIGIN}/rosie-demo-schwab/`, cta: 'Open the demo' },
+  { title: 'Indicators', text: 'KW Color Weather\u2122 shows the market\u2019s mood at a glance, and KW Sniper\u2122 marks the moment a setup lines up.', img: 'indicators', alt: 'The indicators page, with the Harbor Light pack and its chart tools', url: `${KEELWISE_ORIGIN}/indicators/`, cta: 'See the indicators' },
+  { title: 'Meet the KW Alerts', text: 'KW Exhaustion\u2122 and KW Rubber Band\u2122 give a heads-up when a move runs out of steam or stretches too far.', img: 'kw-alerts', alt: 'The Meet the KW Alerts page, with its video and the alert tools', url: `${KEELWISE_ORIGIN}/meet-the-kw-alerts/`, cta: 'Meet the alerts' },
+  { title: 'Harbor Now', text: 'A daily market note after every close, included with every Harbor pack.', img: 'harbor-now', alt: 'Meet Harbor Now: the daily market note', url: `${KEELWISE_ORIGIN}/harbor-now/`, cta: 'Read Harbor Now' },
+  { title: 'The Harbor Crew', text: 'Real people, ready to help.', img: 'harbor-crew', alt: 'The Harbor Crew patch beside the list of crew members', url: `${KEELWISE_ORIGIN}/harbor-crew/`, cta: 'Meet the crew' },
+  { title: 'Blog and guides', text: 'Plain-word reading for every step, from opening your account to setting your stops.', img: 'blog-guides', alt: 'The newest blog posts and the guide to opening your account', url: `${KEELWISE_ORIGIN}/blog/`, cta: 'Start reading' },
+];
+export const BOTTOM_PICTURE = { img: 'practice-account', alt: 'The Try Rosie page: Rosie starts in practice mode on your computer' };
+export const HERO_VIDEO = { src: '/assets/video/meet-harbor-now.mp4', poster: '/assets/img/video/meet-harbor-now-poster.png' };
 
 const esc = (s) =>
   String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -96,6 +111,74 @@ const STYLE = `
         .landing .btn--big { width: 100%; padding-inline: 1.25rem; }
       }
 `;
+
+
+const HOME_STYLE = `
+      /* Home page only. Dark palette from the shared site CSS; never a light background. */
+      .landing--home main { display: block; place-items: initial; padding: 0; text-align: left; background: var(--color-bg); }
+      .lp-hero {
+        padding: var(--space-12) var(--space-5) var(--space-8); text-align: center;
+        background: radial-gradient(60rem 28rem at 50% 0%, color-mix(in oklab, var(--color-accent) 16%, transparent), transparent 70%), var(--color-bg);
+      }
+      .lp-hero__inner { max-width: 52rem; margin-inline: auto; display: grid; justify-items: center; gap: var(--space-5); }
+      .lp-hero .landing__badge { width: 96px; height: 96px; border-radius: 18px; }
+      .lp-hero h1 { max-width: 16em; }
+      .lp-hero .landing__line { max-width: 34em; }
+      .lp-video { width: 100%; max-width: 46rem; margin: var(--space-3) 0 0; border: 1px solid var(--color-border); border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--shadow-md); }
+      .lp-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+      .lp-panels { padding: var(--space-8) var(--space-5); }
+      .lp-grid { max-width: 72rem; margin-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+      .lpanel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; overflow: hidden; transition: border-color .2s ease, background-color .2s ease; }
+      .lpanel:hover, .lpanel:focus-within, .lpanel.is-open { border-color: var(--color-primary); background: var(--color-surface-2); }
+      .lpanel .hover-panel__heading { padding: var(--space-5); display: grid; gap: var(--space-2); }
+      .lpanel h2 { font: 700 var(--text-lg)/1.25 var(--font-display); color: var(--color-text); margin: 0; }
+      .lpanel__text { margin: 0; color: var(--color-text-muted); font-size: var(--text-base); line-height: 1.5; }
+      .lpanel__hint { font: 700 var(--text-xs)/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--color-primary); margin-top: var(--space-1); }
+      .lpanel__hint--tap { display: none; }
+      @media (hover: none) { .lpanel__hint--hover { display: none; } .lpanel__hint--tap { display: inline; } }
+      .lpanel:hover .lpanel__hint, .lpanel:focus-within .lpanel__hint, .lpanel.is-open .lpanel__hint { visibility: hidden; }
+      .lpanel__content { padding: 0 var(--space-5) var(--space-5); display: grid; gap: var(--space-4); }
+      .lpanel figure { margin: 0; border: 1px solid var(--color-border); border-radius: 10px; overflow: hidden; background: var(--color-bg); }
+      .lpanel img { display: block; width: 100%; height: 13rem; object-fit: cover; object-position: top center; }
+      .lpanel--wide img { object-fit: contain; background: #0b1020; height: auto; aspect-ratio: 8 / 1; }
+      .lpanel__link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--color-primary); text-decoration: none; border-bottom: 1px solid currentColor; justify-self: start; }
+      .lpanel__link:hover { color: var(--color-primary-hover); }
+      .lp-bottom { padding: var(--space-8) var(--space-5) var(--space-16); }
+      .lp-bottom__inner { max-width: 62rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+      .lp-bottom__line { font: 700 clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem)/1.25 var(--font-display); color: var(--color-text); margin: 0 0 var(--space-6); }
+      .lp-bottom figure { margin: 0; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); }
+      .lp-bottom img { display: block; width: 100%; height: 22rem; object-fit: cover; object-position: top center; }
+      .lp-bottom .btn--big { margin-top: 0; }
+      .landing--home .btn::after { content: none; }
+      @media (max-width: 62rem) { .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 40rem) {
+        .lp-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+        .lp-hero { padding-top: var(--space-8); }
+        .lp-bottom__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+        .lp-bottom img { height: 16rem; }
+      }
+`;
+
+function pic(img, alt, extra = '') {
+  return `<picture><source type="image/webp" srcset="${IMG}${img}.webp" /><img src="${IMG}${img}.jpg" alt="${esc(alt)}" loading="lazy"${extra} /></picture>`;
+}
+
+function panelHtml(p) {
+  return `        <article class="hover-panel lpanel${p.wide ? ' lpanel--wide' : ''}">
+          <div class="hover-panel__heading">
+            <h2>${esc(p.title)}</h2>
+            <p class="lpanel__text">${esc(p.text)}</p>
+            <span class="lpanel__hint lpanel__hint--hover">Hover to see it</span>
+            <span class="lpanel__hint lpanel__hint--tap">Tap to see it</span>
+          </div>
+          <div class="hover-panel__body">
+            <div class="lpanel__content">
+              <figure>${pic(p.img, p.alt)}</figure>
+              <a class="lpanel__link" href="${esc(p.url)}">${esc(p.cta)}</a>
+            </div>
+          </div>
+        </article>`;
+}
 
 const HEAD_COMMON = `    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -160,17 +243,19 @@ const badgeScript = `    <script>
 
 export function landingHtml() {
   const c = LANDING_COPY;
-  const more = c.links
-    .map((l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`)
-    .join('\n          ');
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [organizationJsonLd({ email: CONTACT_EMAIL })],
   });
+  const head = HEAD_COMMON.replace(
+    '<link rel="stylesheet" href="/assets/css/site.css" />',
+    '<link rel="stylesheet" href="/assets/css/site.css" />\n    <link rel="stylesheet" href="/assets/css/hover-panel.css" />',
+  ).replace('    </style>', `${HOME_STYLE}    </style>`);
+  const panels = LANDING_PANELS.map(panelHtml).join('\n');
   return `<!doctype html>
 <html lang="en" data-theme="dark">
   <head>
-${HEAD_COMMON}
+${head}
     <title>${esc(c.title)}</title>
     <meta name="description" content="${esc(c.description)}" />
     <meta name="robots" content="index, follow" />
@@ -186,23 +271,38 @@ ${HEAD_COMMON}
     <meta name="twitter:description" content="${esc(c.description)}" />
     <script type="application/ld+json">${ld}</script>
   </head>
-  <body class="landing">
+  <body class="landing landing--home">
     <a class="skip-link" href="#main">Skip to content</a>
     <main id="main">
-      <div class="landing__card">
-        ${badge}
-        <p class="landing__name">LIME Signalworks</p>
-        <p class="landing__welcome" data-welcome>${esc(c.welcome)}</p>
-        <h1>${esc(c.headline)}</h1>
-        <p class="landing__line">${esc(c.line)}</p>
-        <a class="btn btn--primary btn--big" href="${esc(c.buttonUrl)}" data-landing-cta>${esc(c.button)}</a>
-        <ul class="landing__more" aria-label="More at Keelwise Trading">
-          ${more}
-        </ul>
-      </div>
+      <section class="lp-hero" aria-labelledby="top-title">
+        <div class="lp-hero__inner">
+          ${badge}
+          <p class="landing__name">LIME Signalworks</p>
+          <h1 id="top-title">${esc(c.headline)}</h1>
+          <p class="landing__line">${esc(c.line)}</p>
+          <figure class="lp-video">
+            <video src="${HERO_VIDEO.src}" poster="${HERO_VIDEO.poster}" controls playsinline preload="metadata" data-hero-video aria-label="Meet Harbor Now: a short video"></video>
+          </figure>
+        </div>
+      </section>
+      <section class="lp-panels" aria-label="What you will find at Keelwise Trading" data-hover-panel-single>
+        <div class="lp-grid">
+${panels}
+        </div>
+      </section>
+      <section class="lp-bottom" aria-label="Get started">
+        <div class="lp-bottom__inner">
+          <div>
+            <p class="lp-bottom__line" data-bottom-line>${esc(c.bottomLine)}</p>
+            <a class="btn btn--primary btn--big" href="${esc(c.buttonUrl)}" data-landing-cta>${esc(c.button)}</a>
+          </div>
+          <figure>${pic(BOTTOM_PICTURE.img, BOTTOM_PICTURE.alt)}</figure>
+        </div>
+      </section>
     </main>
 ${footer()}
 ${badgeScript}
+    <script src="/assets/js/hover-panel.js" defer></script>
   </body>
 </html>
 `;

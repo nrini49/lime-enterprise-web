@@ -14,22 +14,33 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = async (f) => JSON.parse(await readFile(path.join(root, f), 'utf8'));
 const KW = 'https://www.keelwisetrading.com';
 
-test('landing page: one headline, one big button to Keelwise, at most three small links', () => {
+test('landing page: one headline, nine hover panels, one big button to Keelwise, small footer links', () => {
   const $ = load(landingHtml());
   assert.equal($('h1').length, 1);
-  assert.equal($('h1').text(), 'Everything we make now lives at Keelwise Trading.');
+  assert.equal($('h1').text(), 'Trade the markets all day, without watching the screen.');
+  assert.equal($('.lpanel').length, 9);
+  $('.lpanel').each((_, el) => {
+    assert.equal($(el).find('h2').length, 1);
+    assert.equal($(el).find('img').length, 1);
+    assert.ok($(el).find('img').attr('alt'));
+    const href = $(el).find('a.lpanel__link').attr('href');
+    assert.ok(href.startsWith(`${KW}/`), href);
+  });
+  assert.equal($('.lp-hero video[data-hero-video]').length, 1);
+  assert.equal($('[data-bottom-line]').text(), 'A computer, an account, and a simple step-by-step setup. Then turn Rosie on and get on with your day.');
   const cta = $('[data-landing-cta]');
   assert.equal(cta.length, 1);
   assert.equal(cta.attr('href'), `${KW}/`);
   assert.equal(cta.text(), 'Visit Keelwise Trading');
-  assert.ok($('.landing__more a').length <= 3);
-  $('.landing__more a').each((_, a) => assert.ok($(a).attr('href').startsWith(`${KW}/`)));
   assert.match($('.foot').text(), /Keelwise Trading is a subsidiary of LIME Signalworks LLC\./);
   assert.equal($('[data-contact]').attr('href'), 'mailto:contact@limesignalworks.com');
   const legal = $('.foot__legal a').map((_, a) => $(a).attr('href')).get();
-  assert.deepEqual(legal, [`${KW}/privacy/`, `${KW}/terms/`]);
+  assert.deepEqual(legal, [`${KW}/help/`, `${KW}/privacy/`, `${KW}/terms/`]);
   assert.equal($('link[rel=canonical]').attr('href'), 'https://www.limesignalworks.com/');
   assert.match($('meta[name=viewport]').attr('content'), /width=device-width/);
+  // No carets or arrow icons in the panels.
+  assert.equal($('.lpanel svg').length, 0);
+  assert.doesNotMatch($('.lpanel').text(), /[\u2190-\u21ff\u25b6\u25bc\u2304\u203a\u00bb]/);
 });
 
 test('landing and 404 copy follow the wording rules', () => {
@@ -37,11 +48,10 @@ test('landing and 404 copy follow the wording rules', () => {
     const $ = load(html);
     $('script, style').remove();
     const text = $('body').text() + ' ' + $('title').text() + ' ' + $('meta[name=description]').attr('content');
-    for (const bad of [/\bIB\b/, /Interactive Brokers/i, /vercel/i, /redis/i, /upstash/i, /chrome remote desktop/i, /Tastytrade/, /\blate\b/i, /not ready/i, /moved because/i, /sorry/i, /guarantee/i, /\bNoal\b/]) {
+    for (const bad of [/\bIB\b/, /Interactive Brokers/i, /vercel/i, /redis/i, /upstash/i, /chrome remote desktop/i, /Tastytrade/, /cartel/i, /discord/i, /rechtman/i, /coming soon/i, /on its way/i, /not available yet/i, /\bpaper\b/i, /\bstale\b/i, /\blate\b/i, /not ready/i, /moved because/i, /sorry/i, /guarantee/i, /\bNoal\b/]) {
       assert.doesNotMatch(text, bad, String(bad));
     }
   }
-  assert.ok(LANDING_COPY.links.length <= 3);
 });
 
 test('only the landing page is in the sitemap, and robots points at it', () => {
