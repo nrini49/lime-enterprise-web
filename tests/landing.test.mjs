@@ -21,8 +21,11 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   assert.equal($('.lpanel').length, 11);
   $('.lpanel').each((_, el) => {
     assert.equal($(el).find('h2').length, 1);
-    assert.equal($(el).find('img').length, 1);
-    assert.ok($(el).find('img').attr('alt'));
+    const nImg = $(el).find('h2').text() === 'Indicators' ? 2 : 1;
+    assert.equal($(el).find('img').length, nImg);
+    $(el).find('img').each((__, img) => {
+      assert.ok($(img).attr('alt'));
+    });
     const href = $(el).find('a.lpanel__link').attr('href');
     assert.ok(href.startsWith(`${KW}/`), href);
     assert.equal($(el).find('a.lpanel__link').attr('target'), '_blank');
@@ -74,12 +77,19 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   ]);
   const pics = [
     'family-green-charts', 'team-at-workstation', 'trading-desk-spotlight', 'night-drive',
-    'couple-with-tablet', 'crystal-lime-hammer', 'lighthouse-green-beam', 'harbor-fair-and-storm',
+    'couple-with-tablet', 'rosie-meditating', 'lighthouse-green-beam', 'harbor-fair-and-storm',
     'crew-at-screens', 'breakfast-table', 'family-around-laptop',
   ];
   pics.forEach((stem, i) => {
-    assert.match($('.lpanel').eq(i).find('img').attr('src'), new RegExp(stem));
+    assert.match($('.lpanel').eq(i).find('img').first().attr('src'), new RegExp(stem));
   });
+  const indicators = $('.lpanel:nth-child(6)');
+  assert.equal(indicators.find('h2').text(), 'Indicators');
+  const indSrcs = indicators.find('img').map((_, img) => $(img).attr('src')).get();
+  assert.match(indSrcs[0], /rosie-meditating/);
+  assert.match(indSrcs[1], /crystal-lime-hammer/);
+  assert.equal(indicators.find('img').first().attr('alt'), 'A woman with dark braided hair, in a teal dress, sits calmly in a glowing forest, seen from behind.');
+  assert.equal(indicators.find('figcaption').text(), 'Rosie stays calm and reads the market’s weather.');
   assert.doesNotMatch(page, /hammer-cockpit-pilot|Trading world currencies/);
   const support = $('.lpanel:nth-child(11)');
   assert.equal(support.find('h2').text(), 'Your support crew');

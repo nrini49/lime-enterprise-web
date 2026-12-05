@@ -66,7 +66,18 @@ export const LANDING_PANELS = [
   { title: 'The Rosie dashboard', text: "Everything in one calm view: one-touch power, a safety net on every stock she buys, and one button to sell the stocks on Rosie's list, whenever you like.", img: 'trading-desk-spotlight', alt: 'A person sits at a trading desk under the glow of a lime-green hammer.', url: `${KEELWISE_ORIGIN}/rosie-demo-schwab/`, cta: 'Meet the dashboard' },
   { title: 'Risk modes', text: 'Conservative, Normal or Aggressive. You pick the pace.', img: 'night-drive', alt: 'A night drive along a city road, with a lime-green guide on the windshield.', url: `${KEELWISE_ORIGIN}/how-rosie-works/#limits`, cta: 'See the three modes' },
   { title: 'Try the demo', text: 'Click around Rosie with sample data. No sign-up needed.', items: ['Keep your Schwab account just as it is. Try Rosie in practice mode first, risk-free.', 'Curious about world currencies (forex)? Try it on a free OANDA practice account. You approve each practice trade, and every one carries a safety net kept at OANDA.'], img: 'couple-with-tablet', alt: 'A smiling couple looks at a tablet together.', url: `${KEELWISE_ORIGIN}/rosie-demo/`, cta: 'Open the demo' },
-  { title: 'Indicators', text: "KW Color Weather\u2122 shows the market\u2019s mood at a glance, and KW Sniper\u2122 points out the moment it's time to act.", img: 'crystal-lime-hammer', alt: 'A crystal lime-green hammer floats in the night sky.', url: `${KEELWISE_ORIGIN}/indicators/`, cta: 'See the indicators' },
+  {
+    title: 'Indicators',
+    text: "KW Color Weather\u2122 shows the market\u2019s mood at a glance, and KW Sniper\u2122 points out the moment it's time to act.",
+    img: 'crystal-lime-hammer',
+    alt: 'A crystal lime-green hammer floats in the night sky.',
+    figures: [
+      { img: 'rosie-meditating', alt: 'A woman with dark braided hair, in a teal dress, sits calmly in a glowing forest, seen from behind.', caption: 'Rosie stays calm and reads the market\u2019s weather.' },
+      { img: 'crystal-lime-hammer', alt: 'A crystal lime-green hammer floats in the night sky.' },
+    ],
+    url: `${KEELWISE_ORIGIN}/indicators/`,
+    cta: 'See the indicators',
+  },
   { title: 'Meet the KW Alerts', text: 'KW Exhaustion\u2122 and KW Rubber Band\u2122 give a heads-up when a move runs out of steam or stretches too far.', img: 'lighthouse-green-beam', alt: 'A lighthouse on the rocks sends out a green beam.', url: `${KEELWISE_ORIGIN}/meet-the-kw-alerts/`, cta: 'Meet the alerts' },
   { title: 'Harbor Now', text: 'A daily market note after every close, included with every Harbor pack.', img: 'harbor-fair-and-storm', alt: 'Boats in a harbor, with fair weather on one side and a storm on the other.', url: `${KEELWISE_ORIGIN}/harbor-now/`, cta: 'Read Harbor Now' },
   { title: 'The Harbor Crew', text: 'Real people, ready to help.', img: 'crew-at-screens', alt: 'A crew works together at green-lit desks under a LIME hammer sign.', url: `${KEELWISE_ORIGIN}/harbor-crew/`, cta: 'Meet the crew' },
@@ -169,7 +180,9 @@ const HOME_STYLE = `
       @media (hover: none) { .lpanel__hint--hover { display: none; } .lpanel__hint--tap { display: inline; } }
       .lpanel:hover .lpanel__hint, .lpanel:focus-within .lpanel__hint, .lpanel.is-open .lpanel__hint { visibility: hidden; }
       .lpanel__content { padding: 0 var(--space-5) var(--space-5); display: grid; gap: var(--space-4); }
+      .lpanel__pics { display: grid; gap: var(--space-3); }
       .lpanel figure { margin: 0; border: 1px solid var(--color-border); border-radius: 10px; overflow: hidden; background: var(--color-bg); }
+      .lpanel figcaption { padding: var(--space-3) var(--space-4); font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); background: var(--color-bg); border-top: 1px solid var(--color-border); }
       .lpanel img { display: block; width: 100%; height: 13rem; object-fit: cover; object-position: center; }
       .lpanel--wide img { object-fit: contain; background: #0b1020; height: auto; aspect-ratio: 8 / 1; }
       .lpanel__link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--color-primary); text-decoration: none; border-bottom: 1px solid currentColor; justify-self: start; }
@@ -236,6 +249,15 @@ function panelItems(items) {
   return `<ul class="lpanel__list${grouped}">${items.map((t) => `<li>${withMailto(t)}</li>`).join('')}</ul>`;
 }
 
+
+function panelFigures(p) {
+  const figs = p.figures && p.figures.length ? p.figures : [{ img: p.img, alt: p.alt, caption: p.caption }];
+  return `<div class="lpanel__pics">${figs.map((f) => {
+    const cap = f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : '';
+    return `<figure>${pic(f.img, f.alt)}${cap}</figure>`;
+  }).join('')}</div>`;
+}
+
 function panelHtml(p) {
   const list = panelItems(p.items);
   return `        <article class="hover-panel lpanel${p.wide ? ' lpanel--wide' : ''}">
@@ -248,7 +270,7 @@ function panelHtml(p) {
           <div class="hover-panel__body">
             <div class="lpanel__content">
               ${list}
-              <figure>${pic(p.img, p.alt)}</figure>
+              ${panelFigures(p)}
               <a class="lpanel__link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.cta)}</a>
             </div>
           </div>
