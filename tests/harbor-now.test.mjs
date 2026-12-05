@@ -345,6 +345,11 @@ test('harbor: every link and asset on the pages resolves to a built file', () =>
         assert.match(ref, /^https:\/\/www\.limesignalworks\.com\/harbor-now\//, `${rel}: harbor canonical is a www URL`);
         return;
       }
+      if (ref === 'https://www.keelwisetrading.com/harbor-now/') {
+        assert.equal($(el).attr('target'), '_blank', `${rel}: Harbor Now on Keelwise opens in a new window`);
+        assert.equal($(el).attr('rel'), 'noopener noreferrer', `${rel}: Harbor Now on Keelwise is noopener`);
+        return;
+      }
       assert.ok(!/^(https?:)?\/\//.test(ref), `${rel}: off-origin reference ${ref}`);
       if (ref.startsWith('#')) {
         assert.ok(ids.has(ref.slice(1)), `${rel}: anchor ${ref} has no target`);
@@ -378,8 +383,10 @@ test('harbor: heading levels never skip on any page', () => {
 test('home: the footer links to the daily market report', () => {
   const link = homepage('[data-harbor-link]');
   assert.equal(link.length, 1);
-  assert.equal(link.attr('href'), '/harbor-now/');
-  assert.equal(norm(link.text()), 'Harbor Now');
+  assert.equal(link.attr('href'), 'https://www.keelwisetrading.com/harbor-now/');
+  assert.equal(norm(link.text()), 'keelwisetrading.com');
+  assert.equal(link.attr('target'), '_blank');
+  assert.equal(link.attr('rel'), 'noopener noreferrer');
   assert.equal(link.closest('footer').length, 1);
   const contact = homepage('#contact');
   assert.equal(norm(contact.find('.contact__title').first().text()), 'Contact us');

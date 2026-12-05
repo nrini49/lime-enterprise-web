@@ -1058,8 +1058,8 @@ ${after}
           <p class="label">LIME Signalworks LLC</p>
           <p class="foot__note">
             Rosie Keelwise is the flagship product of LIME Signalworks, LLC. LIME Signalworks also offers the
-            <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report, Harbor Now, is published on this
-            site.
+            <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report, Harbor Now, is published on
+            <a href="https://www.keelwisetrading.com/harbor-now/" target="_blank" rel="noopener noreferrer" data-harbor-link>keelwisetrading.com</a>.
           </p>
           <p class="foot__harbor"><a class="anchor-link hn-foot-link" href="/">Back to the home page</a></p>
           <!-- Harbor pages carry no phone number (they must show no digit runs), so they link

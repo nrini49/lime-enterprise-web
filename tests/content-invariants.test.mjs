@@ -638,16 +638,18 @@ test('dom: every mention of real-time data is negated', () => {
 
 const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61596691006977';
 // Off-origin links go to specific YouTube watch URLs, to a business YouTube
-// channel when one is set in canonical.videos.channelUrl, or to the public
-// Facebook Page, and open in a new window with noopener noreferrer. A personal
-// YouTube handle is not used.
-test('dom: the only off-origin destinations are YouTube and the Facebook Page (the demo is on this site)', () => {
+// channel when one is set in canonical.videos.channelUrl, to the public
+// Facebook Page, or to Harbor Now on keelwisetrading.com, and open in a new
+// window with noopener noreferrer. A personal YouTube handle is not used.
+test('dom: the only off-origin destinations are YouTube, the Facebook Page, and Harbor Now on Keelwise (the demo is on this site)', () => {
   const links = $('a[href^="http"]');
   const hrefs = links.map((_, el) => $(el).attr('href')).get();
   assert.ok(hrefs.includes(FACEBOOK_PAGE_URL), 'the Facebook Page link is present');
+  const HARBOR_NOW_KW = 'https://www.keelwisetrading.com/harbor-now/';
+  assert.ok(hrefs.includes(HARBOR_NOW_KW), 'the Harbor Now link on keelwisetrading.com is present');
   for (const href of hrefs) {
-    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL;
-    assert.ok(ok, `off-origin link that is not YouTube or Facebook: ${href}`);
+    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === HARBOR_NOW_KW;
+    assert.ok(ok, `off-origin link that is not YouTube, Facebook, or Harbor Now on Keelwise: ${href}`);
     assert.doesNotMatch(href, /noel|rini/i, `YouTube link must not be a personal handle: ${href}`);
   }
   // 2026-11-22 (owner direction, t1970u): plus one link per video card, each to a real
@@ -656,7 +658,7 @@ test('dom: the only off-origin destinations are YouTube and the Facebook Page (t
   const cards = $('a.video-card').map((_, el) => $(el).attr('href')).get();
   for (const href of cards) assert.ok(library.has(href), `video card for a listed video: ${href}`);
   const extras = hrefs.filter((h) => !library.has(h));
-  assert.ok(extras.length <= 4, `only the Facebook Page, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
+  assert.ok(extras.length <= 5, `only the Facebook Page, Harbor Now on Keelwise, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
   links.each((_, el) => {
     assert.equal($(el).attr('target'), '_blank', 'off-site links open in a new window');
     assert.equal($(el).attr('rel'), 'noopener noreferrer');
