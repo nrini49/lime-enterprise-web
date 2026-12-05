@@ -45,7 +45,7 @@ test('landing page: one headline, ten hover panels, one big button to Keelwise, 
     'Reach our crew any day of the week, right from Grok Bot, or email harborcrew@limesignalworks.com.',
     'Our watch desk keeps an eye on every Rosie, every trading day.',
     'Tailscale keeps your Rosie connection private and secure.',
-    "Fresh improvements every month, installed for you once they're tested.",
+    "Fresh improvements every month, perfected and installed for you.",
   ]);
   assert.equal(support.find('a[href="mailto:harborcrew@limesignalworks.com"]').text(), 'harborcrew@limesignalworks.com');
   assert.equal(support.find('a.lpanel__link').attr('href'), `${KW}/harbor-crew/`);

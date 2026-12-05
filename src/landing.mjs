@@ -61,7 +61,7 @@ export const LANDING_PANELS = [
       'Reach our crew any day of the week, right from Grok Bot, or email harborcrew@limesignalworks.com.',
       'Our watch desk keeps an eye on every Rosie, every trading day.',
       'Tailscale keeps your Rosie connection private and secure.',
-      "Fresh improvements every month, installed for you once they're tested.",
+      "Fresh improvements every month, perfected and installed for you.",
     ],
     img: 'harbor-crew',
     alt: 'The Harbor Crew patch beside the list of crew members',
