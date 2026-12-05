@@ -9,6 +9,7 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
+import { menuPages } from '../src/site.mjs';
 import {
   PAGE_FILE,
   PAGE_PATH,
@@ -20,7 +21,7 @@ import {
 } from '../src/meet-the-kw-alerts.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const menuLabels = JSON.parse(readFileSync(path.join(root, 'data/homepage.json'), 'utf8')).pages.map((p) => p.nav);
+const menuLabels = menuPages(JSON.parse(readFileSync(path.join(root, 'data/homepage.json'), 'utf8')).pages).map((p) => p.nav);
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'));
 const visible = (file) => {

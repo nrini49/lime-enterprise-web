@@ -1,6 +1,6 @@
 /**
  * Public page at /harbor-crew/: the story of the Harbor Crew shoulder patch,
- * the crew (first names and roles only), and the shirts.
+ * the crew (titles and first names, no last names), and the shirts.
  * Symbolism comes only from what the patch art shows, plus the crew's own notes
  * (Rosie is the lighthouse; LIME Signalworks is named for signals).
  * No checkout or pay button: shirts are by note to harborcrew@ (size, color, optional name tag).
@@ -27,13 +27,13 @@ export const SHIRTS = [
 ];
 
 export const CREW = [
-  { id: 'noal', name: 'Noal', role: 'Founder and leader of the crew', bio: 'Founded the company. Designs the KW indicators and decides where Rosie goes next.' },
-  { id: 'bubba', name: 'Bubba', role: 'Developer, second in command', bio: 'Builds Rosie and keeps her running.' },
-  { id: 'dan', name: 'Dan', role: 'Sales and marketing', bio: 'Writes the pages, posts and videos; makes the artwork.' },
-  { id: 'gump', name: 'Gump', role: 'Communications', bio: 'Writes Harbor Now, the guides and the welcome emails.' },
+  { id: 'noal', name: 'Cmdr. noal', role: 'Founder and leader of the crew', bio: 'Founded the company. Designs the KW indicators and decides where Rosie goes next.' },
+  { id: 'bubba', name: 'Chief Bubba', role: 'Developer, second in command', bio: 'Builds Rosie and keeps her running.' },
+  { id: 'dan', name: 'Lt. Dan', role: 'Sales and marketing', bio: 'Writes the pages, posts and videos; makes the artwork.' },
+  { id: 'gump', name: 'Ensign Gump', role: 'Communications', bio: 'Writes Harbor Now, the guides and the welcome emails.' },
   { id: 'chocolate', name: 'Ms. Chocolate', role: 'Technical', bio: 'Knows the KW indicators inside and out.' },
-  { id: 'jenny', name: 'Jenny', role: 'Business manager', bio: 'Runs the office: billing, the calendar, and your messages.' },
-  { id: 'forrest', name: 'Forrest', role: 'Logs and follow-ups', bio: 'Keeps the Ship’s Log and every follow-up.' },
+  { id: 'jenny', name: 'Ms. Jenny', role: 'Business manager', bio: 'Runs the office: billing, the calendar, and your messages.' },
+  { id: 'forrest', name: 'Ensign Forrest', role: 'Logs and follow-ups', bio: 'Keeps the Ship’s Log and every follow-up.' },
 ];
 
 const esc = (s) =>
@@ -110,7 +110,7 @@ export function renderHarborCrewPage() {
             <p><strong>Sizes:</strong> ${SIZES.join(', ')}.</p>
             <p><strong>Colors:</strong> ${SHIRTS.map((s) => s.label).join(', ')}.</p>
             <h3>Add a name tag</h3>
-            <p>Optional: put your first name in your note for a small name tag.</p>
+            <p>Include your name in a note for a matching name tag.</p>
             <p class="btn-row"><a class="btn btn--ghost" href="#contact" data-harbor-crew-note>Write to us</a></p>
           </div>
         </div>

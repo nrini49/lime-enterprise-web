@@ -86,7 +86,7 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
         await page.waitForFunction(() => document.querySelector('[data-nav-toggle]').getAttribute('aria-expanded') === 'true');
         const labels = await page.locator('.masthead__nav a').allInnerTexts();
         // 2026-11-22: the same four-page menu as every other page.
-        assert.deepEqual(labels.map((s) => s.trim()), ['Home', 'How Rosie Works', 'Indicators', 'Harbor Now', 'Blog', 'Harbor Crew']);
+        assert.deepEqual(labels.map((s) => s.trim()), ['Home', 'Harbor Crew']);
         for (const link of await page.locator('.masthead__nav a').all()) {
           assert.ok(await link.isVisible());
           const linkBox = await link.boundingBox();
@@ -136,7 +136,7 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
         const links = await page.locator('.masthead__nav a').evaluateAll((els) =>
           els.map((el) => [el.textContent.trim(), el.getAttribute('href')]),
         );
-        assert.deepEqual(links.map((l) => l[0]), ['Home', 'How Rosie Works', 'Indicators', 'Harbor Now', 'Blog', 'Harbor Crew']);
+        assert.deepEqual(links.map((l) => l[0]), ['Home', 'Harbor Crew']);
         for (const [, href] of links) assert.ok(href === '#main' || /^\/([a-z-]+\/)?$/.test(href), href);
         for (const link of await page.locator('.masthead__nav a').all()) {
           assert.ok(await link.isVisible());
@@ -150,10 +150,14 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
         assert.ok(lastBox, 'the last link can be focused');
         assert.ok(lastBox.y >= 0 && lastBox.y + lastBox.height <= 800, 'the last link is in view');
 
-        // The current page's own entry closes the menu and stays on the page.
-        await page.click('.masthead__nav a[aria-current="page"]');
-        await page.waitForFunction(() => location.hash === '#main');
-        await page.waitForFunction(() => document.querySelector('[data-nav-toggle]').getAttribute('aria-expanded') === 'false');
+        // On a tab page, the current entry closes the menu and stays put.
+        // Pages whose tabs moved to Keelwise have no current menu entry.
+        const current = page.locator('.masthead__nav a[aria-current="page"]');
+        if (await current.count()) {
+          await current.click();
+          await page.waitForFunction(() => location.hash === '#main');
+          await page.waitForFunction(() => document.querySelector('[data-nav-toggle]').getAttribute('aria-expanded') === 'false');
+        }
         await context.close();
       }
     });

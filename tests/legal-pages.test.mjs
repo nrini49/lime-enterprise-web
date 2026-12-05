@@ -8,6 +8,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
+import { menuPages } from '../src/site.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const legal = JSON.parse(readFileSync(path.join(root, 'data/legal.json'), 'utf8'));
@@ -50,7 +51,7 @@ test('legal: both pages are built, dark by default, one h1 each, and stay out of
       .get();
     assert.deepEqual(
       nav.map((l) => [l.text, l.href, l.current]),
-      site.pages.map((pg) => [pg.nav, pg.path, null]),
+      menuPages(site.pages).map((pg) => [pg.nav, pg.path, null]),
       `${p.file} keeps the four-link menu and does not add itself`,
     );
   }

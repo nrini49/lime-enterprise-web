@@ -10,6 +10,7 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
+import { menuPages } from '../src/site.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(path.join(root, 'data/homepage.json'), 'utf8'));
@@ -23,18 +24,19 @@ test('site: each menu page is built to its folder', () => {
   for (const p of pages) assert.ok(existsSync(path.join(root, p.file)), `${p.file} exists`);
 });
 
-test('site: every page has the same menu, with itself marked current', () => {
+test('site: every page has the same menu, with itself marked current when it is a tab', () => {
+  const menu = menuPages(pages);
   for (const p of pages) {
     const $ = load(p.file);
     const links = $('.masthead__nav a')
       .map((_, el) => ({ text: norm($(el).text()), href: $(el).attr('href'), current: $(el).attr('aria-current') || null, target: $(el).attr('target') || null }))
       .get();
-    assert.deepEqual(links.map((l) => l.text), pages.map((x) => x.nav), `${p.file}: menu labels`);
+    assert.deepEqual(links.map((l) => l.text), menu.map((x) => x.nav), `${p.file}: menu labels`);
     links.forEach((l, i) => {
-      if (pages[i].id === p.id) {
+      if (menu[i].id === p.id) {
         assert.deepEqual([l.href, l.current], ['#main', 'page'], `${p.file}: own entry`);
       } else {
-        assert.deepEqual([l.href, l.current, l.target], [pages[i].path, null, null], `${p.file}: link to ${pages[i].id}`);
+        assert.deepEqual([l.href, l.current, l.target], [menu[i].path, null, null], `${p.file}: link to ${menu[i].id}`);
       }
     });
     assert.equal($('.masthead__nav').attr('aria-label'), 'Site pages');

@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
 import * as cheerio from 'cheerio';
+import { menuPages } from '../src/site.mjs';
 import { htaccessText, redirectRule } from '../scripts/htaccess.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -71,7 +72,7 @@ test('404: branded page, dark default, noindex, no forms, no promises', () => {
     .get();
   assert.deepEqual(
     nav.map((l) => [l.text, l.href, l.current]),
-    data.pages.map((p) => [p.nav, p.path, null]),
+    menuPages(data.pages).map((p) => [p.nav, p.path, null]),
   );
   const body = $('body').text().toLowerCase();
   for (const name of ['sean', 'rechtman']) assert.ok(!body.includes(name), `404 names "${name}"`);
