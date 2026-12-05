@@ -44,16 +44,28 @@
     else body.setAttribute('inert', '');
   }
 
+  // Panels in a comment box, or nested inside another panel, are not part of
+  // a [data-hover-panel-single] group (blog cards). Closing them would collapse
+  // a post the reader is still using, or close a comment form they are typing in.
+  function isGroupPeer(panel) {
+    if (panel.closest('.comments')) return false;
+    return !panel.parentElement.closest('.hover-panel');
+  }
+
+  function closeOthersInGroup(panel) {
+    var group = panel.closest('[data-hover-panel-single]');
+    if (!group || !isGroupPeer(panel)) return;
+    group.querySelectorAll('.hover-panel.is-open').forEach(function (other) {
+      if (other !== panel && isGroupPeer(other) && !other.contains(panel) && !panel.contains(other)) {
+        setExpanded(other, false);
+      }
+    });
+  }
+
   function setExpanded(panel, open) {
     var heading = headingOf(panel);
     if (open) {
-      // Inside a [data-hover-panel-single] group, opening one panel closes the others.
-      var group = panel.closest('[data-hover-panel-single]');
-      if (group) {
-        group.querySelectorAll('.hover-panel.is-open').forEach(function (other) {
-          if (other !== panel) setExpanded(other, false);
-        });
-      }
+      closeOthersInGroup(panel);
       panel.classList.add('is-open');
     }
     else panel.classList.remove('is-open');
@@ -85,12 +97,7 @@
 
     if (fineHover()) {
       panel.addEventListener('mouseenter', function () {
-        var group = panel.closest('[data-hover-panel-single]');
-        if (group) {
-          group.querySelectorAll('.hover-panel.is-open').forEach(function (other) {
-            if (other !== panel) setExpanded(other, false);
-          });
-        }
+        closeOthersInGroup(panel);
         heading.setAttribute('aria-expanded', 'true');
         syncInert(panel);
       });

@@ -99,6 +99,9 @@ test('hover panels on Harbor Now and /blog/ collapse fully and show all content 
         const out = [];
         const panels = [...document.querySelectorAll('.hover-panel')];
         for (const panel of panels) {
+          // The "Add a comment" box stays hidden until comments.js confirms the API,
+          // so it has no layout to measure here.
+          if (panel.hasAttribute('hidden') || panel.closest('[hidden]')) continue;
           const body = panel.querySelector(':scope > .hover-panel__body');
           const heading = panel.querySelector(':scope > .hover-panel__heading');
           const id =

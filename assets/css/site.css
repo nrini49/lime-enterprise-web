@@ -3303,16 +3303,17 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   margin-top: 1rem;
 }
 
-/* ---------- Blog comments in closed panels (2026-12-01, Noal) ---------- */
+/* ---------- Blog comments in hover panels (2026-12-04, Noal) ----------
+ * Open/close behaviour comes from the shared hover-panel class
+ * (assets/css/hover-panel.css + assets/js/hover-panel.js). No carets.
+ * A title and one sentence stay visible; the form or the comments open
+ * on rollover. :focus-within in hover-panel.css keeps the form open
+ * while someone is typing, even after the mouse leaves. */
 .comments__panel { border: 1px solid var(--color-divider); border-radius: var(--radius-md, 10px); margin: 0 0 var(--space-3); background: var(--color-surface, transparent); }
 .comments__panel[hidden] { display: none; }
-.comments__summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.5rem; padding: var(--space-3) var(--space-4); font-family: var(--font-display); font-size: var(--text-base); }
-.comments__summary::-webkit-details-marker { display: none; }
-.comments__summary::before { content: '+'; display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; border-radius: 50%; border: 1px solid var(--color-divider); color: var(--color-primary); font-weight: 700; line-height: 1; }
-.comments__panel[open] > .comments__summary::before { content: '\2212'; }
-.comments__summary:hover { color: var(--color-primary); }
-.comments__summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-.comments__summary .comments__title { font-size: inherit; margin: 0; }
+.comments__panel > .hover-panel__heading { padding: var(--space-3) var(--space-4); }
+.comments__panel > .hover-panel__heading .comments__title { font-size: var(--text-base); margin: 0; }
+.comments__lede { margin: 0.35rem 0 0; font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400; color: var(--color-text-muted); line-height: 1.45; }
 .comments__count { color: var(--color-text-muted); font-size: var(--text-sm); }
 .comments__panel-body { padding: 0 var(--space-4) var(--space-4); }
 .comments__panel-body .comments__app { margin-top: var(--space-3); }
