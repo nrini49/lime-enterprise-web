@@ -129,7 +129,10 @@ test('legal: built LIME pages do not say they carry the same pages as keelwisetr
     const $ = load(file);
     assert.equal($('footer .foot__twin').length, 0, `${file} has no twin-site footer line`);
     assert.doesNotMatch(norm($.root().text()), samePages, `${file} has no same-pages wording`);
-    assert.equal($('footer a[href*="keelwisetrading.com"]').length, 0, `${file} has no keelwisetrading.com link`);
+    const kw = $('footer a[href="https://www.keelwisetrading.com/harbor-now/"]');
+    assert.equal(kw.length, 1, `${file} has the Harbor Now keelwisetrading.com link`);
+    assert.equal(kw.attr('target'), '_blank');
+    assert.equal(kw.attr('rel'), 'noopener noreferrer');
   }
 });
 
