@@ -25,6 +25,8 @@ test('landing page: one headline, nine hover panels, one big button to Keelwise,
     assert.ok($(el).find('img').attr('alt'));
     const href = $(el).find('a.lpanel__link').attr('href');
     assert.ok(href.startsWith(`${KW}/`), href);
+    assert.equal($(el).find('a.lpanel__link').attr('target'), '_blank');
+    assert.match($(el).find('a.lpanel__link').attr('rel'), /noopener/);
   });
   assert.equal($('.lp-hero video[data-hero-video]').length, 1);
   assert.equal($('[data-bottom-line]').text(), 'A computer, an account, and a simple step-by-step setup. Then turn Rosie on and get on with your day.');
@@ -32,6 +34,9 @@ test('landing page: one headline, nine hover panels, one big button to Keelwise,
   assert.equal(cta.length, 1);
   assert.equal(cta.attr('href'), `${KW}/`);
   assert.equal(cta.text(), 'Visit Keelwise Trading');
+  assert.equal(cta.attr('target'), '_blank');
+  assert.match(cta.attr('rel'), /noopener/);
+  assert.equal($('.lpanel:nth-child(4) a.lpanel__link').attr('href'), `${KW}/rosie-demo/`);
   assert.match($('.foot').text(), /Keelwise Trading is a subsidiary of LIME Signalworks LLC\./);
   assert.equal($('[data-contact]').attr('href'), 'mailto:contact@limesignalworks.com');
   const legal = $('.foot__legal a').map((_, a) => $(a).attr('href')).get();

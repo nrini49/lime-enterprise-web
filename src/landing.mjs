@@ -46,9 +46,9 @@ export const LANDING_COPY = {
 const IMG = '/assets/img/landing/';
 export const LANDING_PANELS = [
   { title: 'How Rosie Works', text: 'She trades your plan, in your own account, while you live your life.', img: 'how-rosie-works', alt: 'The How Rosie Works page, with Rosie\u2019s portrait and her opening cards', url: `${KEELWISE_ORIGIN}/how-rosie-works/`, cta: 'See how she works' },
-  { title: 'The Rosie dashboard', text: 'Everything in one calm view: one-touch power, a stop on every buy, and Flatten All when you want out.', img: 'rosie-dashboard-buttons', alt: 'The row of Rosie dashboard buttons: Power, Rosie, Route, Auto, Flatten All and Stop All, shown with sample data', url: `${KEELWISE_ORIGIN}/how-rosie-works/#demo`, cta: 'Meet the dashboard', wide: true },
+  { title: 'The Rosie dashboard', text: 'Everything in one calm view: one-touch power, a stop on every buy, and Flatten All when you want out.', img: 'rosie-dashboard-buttons', alt: 'The row of Rosie dashboard buttons: Power, Rosie, Route, Auto, Flatten All and Stop All, shown with sample data', url: `${KEELWISE_ORIGIN}/rosie-demo-schwab/`, cta: 'Meet the dashboard', wide: true },
   { title: 'Risk modes', text: 'Conservative, Normal or Aggressive. You pick the pace, using cash only.', img: 'risk-modes', alt: 'A table of the Conservative, Normal and Aggressive risk modes', url: `${KEELWISE_ORIGIN}/how-rosie-works/#limits`, cta: 'See the three modes' },
-  { title: 'Try the demo', text: 'Click around Rosie with sample data. No sign-up needed.', img: 'demo-dashboard', alt: 'Rosie\u2019s Operator Workstation showing sample account, positions and stops', url: `${KEELWISE_ORIGIN}/rosie-demo-schwab/`, cta: 'Open the demo' },
+  { title: 'Try the demo', text: 'Click around Rosie with sample data. No sign-up needed.', img: 'demo-dashboard', alt: 'Rosie\u2019s Operator Workstation showing sample account, positions and stops', url: `${KEELWISE_ORIGIN}/rosie-demo/`, cta: 'Open the demo' },
   { title: 'Indicators', text: 'KW Color Weather\u2122 shows the market\u2019s mood at a glance, and KW Sniper\u2122 marks the moment a setup lines up.', img: 'indicators', alt: 'The indicators page, with the Harbor Light pack and its chart tools', url: `${KEELWISE_ORIGIN}/indicators/`, cta: 'See the indicators' },
   { title: 'Meet the KW Alerts', text: 'KW Exhaustion\u2122 and KW Rubber Band\u2122 give a heads-up when a move runs out of steam or stretches too far.', img: 'kw-alerts', alt: 'The Meet the KW Alerts page, with its video and the alert tools', url: `${KEELWISE_ORIGIN}/meet-the-kw-alerts/`, cta: 'Meet the alerts' },
   { title: 'Harbor Now', text: 'A daily market note after every close, included with every Harbor pack.', img: 'harbor-now', alt: 'Meet Harbor Now: the daily market note', url: `${KEELWISE_ORIGIN}/harbor-now/`, cta: 'Read Harbor Now' },
@@ -174,7 +174,7 @@ function panelHtml(p) {
           <div class="hover-panel__body">
             <div class="lpanel__content">
               <figure>${pic(p.img, p.alt)}</figure>
-              <a class="lpanel__link" href="${esc(p.url)}">${esc(p.cta)}</a>
+              <a class="lpanel__link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.cta)}</a>
             </div>
           </div>
         </article>`;
@@ -197,7 +197,7 @@ const HEAD_COMMON = `    <meta charset="utf-8" />
 
 function footer() {
   const legal = LANDING_COPY.legal
-    .map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`)
+    .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
     .join('\n            ');
   return `    <footer class="foot">
       <div class="shell">
@@ -294,7 +294,7 @@ ${panels}
         <div class="lp-bottom__inner">
           <div>
             <p class="lp-bottom__line" data-bottom-line>${esc(c.bottomLine)}</p>
-            <a class="btn btn--primary btn--big" href="${esc(c.buttonUrl)}" data-landing-cta>${esc(c.button)}</a>
+            <a class="btn btn--primary btn--big" href="${esc(c.buttonUrl)}" target="_blank" rel="noopener" data-landing-cta>${esc(c.button)}</a>
           </div>
           <figure>${pic(BOTTOM_PICTURE.img, BOTTOM_PICTURE.alt)}</figure>
         </div>
@@ -328,7 +328,7 @@ ${HEAD_COMMON}
         <p class="landing__name">LIME Signalworks</p>
         <h1>${esc(n.headline)}</h1>
         <p class="landing__line">${esc(n.line)}</p>
-        <a class="btn btn--primary btn--big" href="${esc(c.buttonUrl)}" data-landing-cta>${esc(c.button)}</a>
+        <a class="btn btn--primary btn--big" href="${esc(c.buttonUrl)}" target="_blank" rel="noopener" data-landing-cta>${esc(c.button)}</a>
         <ul class="landing__more">
           <li><a href="/">${esc(n.homeLabel)}</a></li>
         </ul>
