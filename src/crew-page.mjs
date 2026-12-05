@@ -7,10 +7,10 @@
 const CREW = [
   {
     id: 'noal',
-    name: 'Cmdr. noal',
+    name: 'Cmdr. Noal',
     rank: 'Commander',
     patch: '/assets/img/crew/cdr-noal.jpg',
-    alt: 'Rank patch for Cmdr. noal',
+    alt: 'Rank patch for Cmdr. Noal',
     bio: 'Noal founded the company and leads the crew. He designs the KW indicators and decides where Rosie goes next.',
   },
   {

@@ -79,11 +79,11 @@ test('harbor-crew: seven crew by title and first name, introduced as AI crew alo
   assert.deepEqual(cards.map((_, el) => $(el).attr('data-crew-member')).get(), CREW.map((c) => c.id));
   assert.deepEqual(
     cards.map((_, el) => norm($(el).find('h3').first().text())).get(),
-    ['Cmdr. noal', 'Chief Bubba', 'Lt. Dan', 'Ensign Gump', 'Ms. Chocolate', 'Ms. Jenny', 'Ensign Forrest'],
+    ['Cmdr. Noal', 'Chief Bubba', 'Lt. Dan', 'Ensign Gump', 'Ms. Chocolate', 'Ms. Jenny', 'Ensign Forrest'],
     'each crew member is shown with the public title and first name, no last names',
   );
-  assert.match(norm($('[data-crew-member="noal"] h3').text()), /noal/);
-  assert.doesNotMatch(norm($('[data-crew-member="noal"] h3').text()), /Noal/);
+  assert.match(norm($('[data-crew-member="noal"] h3').text()), /Noal/);
+  assert.doesNotMatch(norm($('[data-crew-member="noal"] h3').text()), /Cmdr\. noal/);
   const text = visible();
   assert.match(text, /Noal and a crew of AI assistants/);
   assert.doesNotMatch(text, /\b(CDR|MAJ|1LT|2LT|WO1|Shrimp)\b/);

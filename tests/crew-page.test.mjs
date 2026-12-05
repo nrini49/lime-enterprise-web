@@ -21,7 +21,7 @@ const visible = () => {
 };
 
 const CREW = [
-  ['noal', 'Cmdr. noal', 'Commander'],
+  ['noal', 'Cmdr. Noal', 'Commander'],
   ['bubba', 'Chief Bubba', 'Major, second in command'],
   ['dan', 'Lt. Dan', 'First Lieutenant, sales and marketing'],
   ['gump', 'Ensign Gump', 'Second Lieutenant, communications'],
