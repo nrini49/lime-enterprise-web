@@ -74,7 +74,7 @@
       "checkoutKey": "yearly"
     }
   ],
-  "rosieIncluded": "If you later become a Rosie member, Harbor Light is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie.",
+  "rosieIncluded": "If you later become a Rosie member, Harbor Heavy is included with Rosie, and you are not asked to keep paying for the indicators on top of Rosie.",
   "gift": {
     "heading": "Gift a year",
     "body": [
@@ -112,7 +112,7 @@
   "rosieBody": [
     "If you start Rosie within 12 months:",
     "- we apply up to three months of what you have already paid for the indicators (at most $207) toward Rosie\u2019s $3,300",
-    "- Rosie includes Harbor Light",
+    "- Rosie includes Harbor Heavy",
     "Rosie: first month $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report."
   ],
   "close": [
@@ -147,7 +147,7 @@
     },
     {
       "q": "What if I want Rosie later?",
-      "a": "Rosie is a separate product. She trades by her own written rules, with a protective stop at your broker on every buy she makes. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes Harbor Light."
+      "a": "Rosie is a separate product. She trades by her own written rules, with a protective stop at your broker on every buy she makes. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes Harbor Heavy."
     },
     {
       "q": "Do these tools place trades?",
