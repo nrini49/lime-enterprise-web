@@ -56,12 +56,12 @@ export const LANDING_PANELS = [
   { title: 'Blog and guides', text: 'Plain-word reading for every step, from opening your account to setting your stops.', img: 'blog-guides', alt: 'The newest blog posts and the guide to opening your account', url: `${KEELWISE_ORIGIN}/blog/`, cta: 'Start reading' },
   {
     title: 'Your support crew',
-    text: "You're never on your own.",
+    text: "You're never on your own, any day of the week.",
     items: [
+      'Reach our crew any day of the week, right from Grok Bot, or email harborcrew@limesignalworks.com.',
       'Our watch desk keeps an eye on every Rosie, every trading day.',
-      'Our crew can see that your Rosie is running and healthy.',
+      'Tailscale keeps your Rosie connection private and secure.',
       "Fresh improvements every month, installed for you once they're tested.",
-      'A friendly crew ready to help, one email away: harborcrew@limesignalworks.com',
     ],
     img: 'harbor-crew',
     alt: 'The Harbor Crew patch beside the list of crew members',
@@ -167,7 +167,8 @@ const HOME_STYLE = `
       .lpanel__list { margin: 0; padding: 0 0 0 1.15em; color: var(--color-text-muted); display: grid; gap: 0.65em; font-size: var(--text-base); line-height: 1.5; }
       .lpanel__list a { color: var(--color-primary); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
       .lpanel__list a:hover { color: var(--color-primary-hover); }
-      .lpanel__list a[href^="mailto:"] { display: inline-block; font-size: 0.9375em; white-space: nowrap; }
+      .lpanel__mail { display: inline-block; font-size: 0.9375em; white-space: nowrap; }
+      .lpanel__list a[href^="mailto:"] { font-size: inherit; }
       @media (min-width: 62.01rem) {
         .lp-grid .lpanel:nth-child(10) { grid-column: 2; }
       }
@@ -186,7 +187,12 @@ function pic(img, alt, extra = '') {
 
 function withMailto(text) {
   const mail = 'harborcrew@limesignalworks.com';
-  return esc(text).replaceAll(mail, `<a href="mailto:${mail}">${mail}</a>`);
+  const link = `<a href="mailto:${mail}">${mail}</a>`;
+  // Keep a trailing period with the address so it cannot wrap onto its own line.
+  return esc(text).replace(
+    /harborcrew@limesignalworks\.com(\.?)/g,
+    (_m, dot) => `<span class="lpanel__mail">${link}${dot}</span>`,
+  );
 }
 
 function panelItems(items) {

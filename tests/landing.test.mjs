@@ -39,13 +39,13 @@ test('landing page: one headline, ten hover panels, one big button to Keelwise, 
   assert.equal($('.lpanel:nth-child(4) a.lpanel__link').attr('href'), `${KW}/rosie-demo/`);
   const support = $('.lpanel:nth-child(10)');
   assert.equal(support.find('h2').text(), 'Your support crew');
-  assert.equal(support.find('.lpanel__text').text(), "You're never on your own.");
+  assert.equal(support.find('.lpanel__text').text(), "You're never on your own, any day of the week.");
   const lines = support.find('.lpanel__list li').map((_, li) => $(li).text()).get();
   assert.deepEqual(lines, [
+    'Reach our crew any day of the week, right from Grok Bot, or email harborcrew@limesignalworks.com.',
     'Our watch desk keeps an eye on every Rosie, every trading day.',
-    'Our crew can see that your Rosie is running and healthy.',
+    'Tailscale keeps your Rosie connection private and secure.',
     "Fresh improvements every month, installed for you once they're tested.",
-    'A friendly crew ready to help, one email away: harborcrew@limesignalworks.com',
   ]);
   assert.equal(support.find('a[href="mailto:harborcrew@limesignalworks.com"]').text(), 'harborcrew@limesignalworks.com');
   assert.equal(support.find('a.lpanel__link').attr('href'), `${KW}/harbor-crew/`);
