@@ -46,7 +46,16 @@
 
   function setExpanded(panel, open) {
     var heading = headingOf(panel);
-    if (open) panel.classList.add('is-open');
+    if (open) {
+      // Inside a [data-hover-panel-single] group, opening one panel closes the others.
+      var group = panel.closest('[data-hover-panel-single]');
+      if (group) {
+        group.querySelectorAll('.hover-panel.is-open').forEach(function (other) {
+          if (other !== panel) setExpanded(other, false);
+        });
+      }
+      panel.classList.add('is-open');
+    }
     else panel.classList.remove('is-open');
     if (heading) heading.setAttribute('aria-expanded', open ? 'true' : 'false');
     syncInert(panel);
@@ -76,6 +85,12 @@
 
     if (fineHover()) {
       panel.addEventListener('mouseenter', function () {
+        var group = panel.closest('[data-hover-panel-single]');
+        if (group) {
+          group.querySelectorAll('.hover-panel.is-open').forEach(function (other) {
+            if (other !== panel) setExpanded(other, false);
+          });
+        }
         heading.setAttribute('aria-expanded', 'true');
         syncInert(panel);
       });

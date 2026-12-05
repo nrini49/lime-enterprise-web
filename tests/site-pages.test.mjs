@@ -201,7 +201,7 @@ test('blog: the pinned first post is shown in full, by Noal, with a link to shar
   assert.equal(first.find('> article > .hover-panel__heading').length, 1);
   assert.equal(first.find('> article > .hover-panel__body').length, 1);
   assert.equal(first.find('> article > .hover-panel__body > *').length, 1, 'body has one wrapper so the collapse animation can close');
-  assert.equal($('[data-blog-posts] .hover-panel').length, 1, 'only the first panel is a hover-panel');
+  assert.equal($('[data-blog-posts] > li > article.hover-panel').length, 1, 'only the first post is an article hover-panel; the others are hover cards');
   assert.equal(first.find('[inert]').length, 0, 'inert is not in the static markup (no-JS must stay usable)');
   assert.equal(
     norm(first.find('.hover-panel__body > div > p').not('.btn-row').text()),

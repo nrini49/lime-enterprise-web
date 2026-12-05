@@ -484,14 +484,25 @@ function renderBlog(posts, library) {
               </article>
             </li>`
       : `
-            <li class="blog-list__item"${p.page ? ` data-blog-entry="${esc(p.id)}"` : ''}>
+            <li class="blog-list__item"${p.page ? ` data-blog-entry="${esc(p.id)}"` : ''}>${p.page && p.body ? `
+              <div class="hover-panel hover-panel--wait-js blog-card-panel">
+                <div class="hover-panel__heading">
+                <p class="label"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.author ? ` · By <span data-attribution>${esc(p.author)}</span>` : ''}</p>
+                <h3>${esc(p.title)}</h3>
+                <p>${esc(p.summary)}</p>
+                </div>
+                <div class="hover-panel__body"><div data-blog-card-body>
+                ${renderBody(p.body)}
+                <p class="blog-list__more"><a href="${esc(p.url)}">Open this post on its own page</a></p>
+                </div></div>
+              </div>` : `
               <p class="label"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.author ? ` · By <span data-attribution>${esc(p.author)}</span>` : ''}</p>
               <h3><a href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.title)}</a></h3>
               <p>${esc(p.summary)}</p>${p.page ? `
-              <p class="blog-list__more"><a href="${esc(p.url)}">Read the post</a></p>` : ''}
+              <p class="blog-list__more"><a href="${esc(p.url)}">Read the post</a></p>` : ''}`}
             </li>`;
   const list = posts.length
-    ? `<ul class="blog-list" data-blog-posts>${ordered.map(item).join('')}
+    ? `<ul class="blog-list" data-blog-posts data-hover-panel-single>${ordered.map(item).join('')}
           </ul>`
     : `<div class="blog-empty" data-blog-empty>
             <p class="blog-empty__lead">No posts yet.</p>
