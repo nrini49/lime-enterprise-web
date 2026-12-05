@@ -53,7 +53,7 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   assert.equal(money.find('a.lpanel__link').text(), 'See how Rosie works');
   assert.equal(money.find('a.lpanel__link').attr('target'), '_blank');
   assert.match(money.find('img').attr('src'), /family-green-charts/);
-  assert.equal($('.lpanel:nth-child(2) img').attr('src').includes('how-rosie-works'), true);
+  assert.match($('.lpanel:nth-child(2) img').attr('src'), /team-at-workstation/);
   assert.match($('.lp-bottom__art img').attr('src'), /lime-hammer-space/);
   const page = landingHtml();
   assert.doesNotMatch(page, /perplexity/i);
@@ -69,8 +69,18 @@ test('landing page: one headline, eleven hover panels, one big button to Keelwis
   const demo = $('.lpanel:nth-child(5)');
   assert.equal(demo.find('h2').text(), 'Try the demo');
   assert.deepEqual(demo.find('.lpanel__list li').map((_, li) => $(li).text()).get(), [
-    'Keep your Schwab account just as it is. Try Rosie in practice mode first, risk-free. Trading world currencies (forex)? Add a free OANDA practice account too.',
+    'Keep your Schwab account just as it is. Try Rosie in practice mode first, risk-free.',
+    'Curious about world currencies (forex)? Try it on a free OANDA practice account. You approve each practice trade, and every one carries a safety net kept at OANDA.',
   ]);
+  const pics = [
+    'family-green-charts', 'team-at-workstation', 'trading-desk-spotlight', 'night-drive',
+    'couple-with-tablet', 'crystal-lime-hammer', 'lighthouse-green-beam', 'harbor-fair-and-storm',
+    'crew-at-screens', 'breakfast-table', 'family-around-laptop',
+  ];
+  pics.forEach((stem, i) => {
+    assert.match($('.lpanel').eq(i).find('img').attr('src'), new RegExp(stem));
+  });
+  assert.doesNotMatch(page, /hammer-cockpit-pilot|Trading world currencies/);
   const support = $('.lpanel:nth-child(11)');
   assert.equal(support.find('h2').text(), 'Your support crew');
   assert.equal(support.find('.lpanel__text').text(), "You're never on your own, any day of the week.");
