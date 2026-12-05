@@ -93,7 +93,7 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
   assert.match(text, /The chart should feel alive\. These invite-only TradingView tools mark the moment on your chart\./);
   assert.match(text, /Harbor Heavy is all six scripts/);
   assert.match(text, /See Rosie and let her take the helm\./);
-  assert.match(text, /You.re in the right place\. keelwisetrading\.com and limesignalworks\.com carry the same pages/);
+  assert.doesNotMatch(text, /carry the same pages|flagship behind them/i);
   assert.equal(norm($('[data-risk-note]').text()), 'Trading has risk. This is education, not advice.');
   assert.equal($('[data-meet-the-kw-alerts] a[href^="mailto:"]').length, 0, 'no mailto until the mailbox is confirmed');
   assert.match(text, /harborcrew@limesignalworks\.com/);
