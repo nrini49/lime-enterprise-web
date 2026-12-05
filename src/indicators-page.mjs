@@ -108,6 +108,8 @@ function renderGift(offer) {
       </section>`;
 }
 
+/** Each answer sits in the shared hover panel (assets/css/hover-panel.css + js):
+ * the question stays visible; the answer opens on hover, focus or tap. */
 function renderFaq(offer) {
   const items = [...offer.faq];
   if (offer.showGift) {
@@ -118,9 +120,15 @@ function renderFaq(offer) {
   return items
     .map(
       (item) => `
-            <div class="faq__item">
-              <h3 class="faq__q">${esc(item.q)}</h3>
-              ${renderBlocks(item.a, { pClass: 'faq__a' })}
+            <div class="faq__item hover-panel hover-panel--wait-js" data-faq-panel>
+              <div class="hover-panel__heading">
+                <h3 class="faq__q">${esc(item.q)}</h3>
+              </div>
+              <div class="hover-panel__body">
+                <div class="hover-panel__inner">
+                  ${renderBlocks(item.a, { pClass: 'faq__a' })}
+                </div>
+              </div>
             </div>`,
     )
     .join('');
