@@ -94,8 +94,6 @@ test('legal: footer links appear on every built page, including Harbor editions 
   }
 });
 
-const TWIN_SITE_LINE =
-  "You're in the right place. keelwisetrading.com and limesignalworks.com carry the same pages, and LIME Signalworks is the flagship behind them.";
 
 function builtSitePages() {
   const files = [
@@ -124,15 +122,13 @@ function builtSitePages() {
   return files;
 }
 
-test('legal: every built site page carries the twin-site footer line as plain text, not links', () => {
+test('legal: built LIME pages do not say they carry the same pages as keelwisetrading.com', () => {
+  const samePages = /carry the same pages|flagship behind them/i;
   for (const file of builtSitePages()) {
     const $ = load(file);
-    const line = $('footer .foot__twin');
-    assert.equal(line.length, 1, `${file} has one twin-site footer line`);
-    assert.equal(norm(line.text()), TWIN_SITE_LINE, `${file} twin-site wording`);
-    assert.equal(line.find('a').length, 0, `${file} does not link the twin-site domains`);
+    assert.equal($('footer .foot__twin').length, 0, `${file} has no twin-site footer line`);
+    assert.doesNotMatch(norm($.root().text()), samePages, `${file} has no same-pages wording`);
     assert.equal($('footer a[href*="keelwisetrading.com"]').length, 0, `${file} has no keelwisetrading.com link`);
-    assert.equal($('footer a[href*="limesignalworks.com"]').length, 0, `${file} has no limesignalworks.com link`);
   }
 });
 
