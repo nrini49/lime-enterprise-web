@@ -641,17 +641,20 @@ test('dom: every mention of real-time data is negated', () => {
 /* ---------- links off this surface ---------- */
 
 const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61596691006977';
+const LIME_ORIGIN = 'https://www.limesignalworks.com/';
 // Off-origin links go to specific YouTube watch URLs, to a business YouTube
-// channel when one is set in canonical.videos.channelUrl, or to the public
-// Facebook Page, and open in a new window with noopener noreferrer. A personal
-// YouTube handle is not used.
-test('dom: the only off-origin destinations are YouTube and the Facebook Page (the demo is on this site)', () => {
+// channel when one is set in canonical.videos.channelUrl, to the public
+// Facebook Page, or (2026-12-06, owner) back to the LIME Signalworks site from
+// the welcome subline, and open in a new window with noopener noreferrer. A
+// personal YouTube handle is not used.
+test('dom: the only off-origin destinations are YouTube, the Facebook Page, and LIME Signalworks', () => {
   const links = $('a[href^="http"]');
   const hrefs = links.map((_, el) => $(el).attr('href')).get();
   assert.ok(hrefs.includes(FACEBOOK_PAGE_URL), 'the Facebook Page link is present');
+  assert.ok(hrefs.includes(LIME_ORIGIN), 'the welcome back-link to LIME Signalworks is present');
   for (const href of hrefs) {
-    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL;
-    assert.ok(ok, `off-origin link that is not YouTube or Facebook: ${href}`);
+    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === LIME_ORIGIN;
+    assert.ok(ok, `off-origin link that is not YouTube, Facebook or LIME Signalworks: ${href}`);
     assert.doesNotMatch(href, /noel|rini/i, `YouTube link must not be a personal handle: ${href}`);
   }
   // 2026-11-22 (owner direction, t1970u): plus one link per video card, each to a real
@@ -660,7 +663,7 @@ test('dom: the only off-origin destinations are YouTube and the Facebook Page (t
   const cards = $('a.video-card').map((_, el) => $(el).attr('href')).get();
   for (const href of cards) assert.ok(library.has(href), `video card for a listed video: ${href}`);
   const extras = hrefs.filter((h) => !library.has(h));
-  assert.ok(extras.length <= 4, `only the Facebook Page, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
+  assert.ok(extras.length <= 5, `only the Facebook Page, LIME Signalworks, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
   links.each((_, el) => {
     assert.equal($(el).attr('target'), '_blank', 'off-site links open in a new window');
     assert.equal($(el).attr('rel'), 'noopener noreferrer');
@@ -745,16 +748,23 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.doesNotMatch($('meta[name="description"]').attr('content'), /Rosie Keelwise/);
   assert.match(norm($('#opening h1').text()), /The Harbor developer team built Rosie so you can stop watching/);
   assert.doesNotMatch(norm($('#opening h1').text()), /Rosie Keelwise/);
-  // 2026-12-05 (owner): the welcome pill says Rosie Keelwise. Title, description and
-  // the rest of the body still use Rosie. She is never called an LLC.
+  // 2026-12-06 (owner): the welcome headline is "Welcome to Rosie Keelwise Trading"
+  // and the subline "From LIME Signalworks, LLC" links back to limesignalworks.com.
+  // Title, description and the rest of the body still use Rosie. She is never called an LLC.
   const intro = $('main [data-rosie-intro] .rosie-intro__text');
   assert.equal(intro.length, 1, 'one Rosie introduction');
   assert.equal(norm(intro.text()), ROSIE_INTRO, 'the introduction is word for word as approved');
   assert.equal($('main p').not('.label').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome]').text()),
-    'Welcome to Rosie Keelwise, our automated trading operator from LIME Signalworks, who never blinks.',
+    'Welcome to Rosie Keelwise Trading From LIME Signalworks, LLC.',
   );
+  const back = $('[data-welcome] a.hero__welcome-back');
+  assert.equal(back.length, 1, 'one back-link in the welcome');
+  assert.equal(back.attr('href'), 'https://www.limesignalworks.com/');
+  assert.equal(back.attr('target'), '_blank');
+  assert.match(back.attr('rel') || '', /noopener/);
+  assert.equal(norm(back.text()), 'LIME Signalworks, LLC');
   assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise,? LLC|Keelwise LLC/, 'Rosie is never called an LLC');
   const bodyWithoutWelcome = norm($('main').clone().find('[data-welcome]').remove().end().text());
   assert.doesNotMatch(bodyWithoutWelcome, /Rosie Keelwise/);
@@ -1457,9 +1467,9 @@ function customerFacingFiles() {
     'terms/index.html',
     '404.html',
     'harbor-now/index.html',
-    'rosie-demo/index.html',
-    'rosie-demo-schwab/index.html',
   ];
+  // The sample-data demo pictures have their own tests. They use "practice"
+  // and other operator wording, so they are not part of this marketing-copy scan.
   const harborDir = path.join(root, 'harbor-now');
   for (const d of readdirSync(harborDir)) {
     if (existsSync(path.join(harborDir, d, 'index.html'))) files.push(`harbor-now/${d}/index.html`);

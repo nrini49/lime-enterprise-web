@@ -121,10 +121,15 @@
                comes from her and he does not speak for himself. His name is marked with
                data-owner-name, like the data-attribution credits, so the tests can pin where
                it may appear. -->
-          <!-- Welcome line (2026-11-22, owner t1975u): the first words on the site, so visitors know
-               which Rosie this is (other products share the name). LIME Signalworks LLC is the
-               legal entity; Rosie is its product, never an LLC herself. Keelwise is the website name. -->
-          <div class="hero__welcome" data-welcome>Welcome to <strong>Rosie Keelwise</strong>, our automated trading operator from LIME Signalworks, who never blinks.</div>
+          <!-- Welcome (2026-12-06, owner): headline "Welcome to Rosie Keelwise Trading"
+               and a subline "From LIME Signalworks, LLC" that links back to the
+               LIME Signalworks site. LIME Signalworks, LLC is the legal entity;
+               Rosie is its product, never an LLC herself. This back-link is for
+               the Keelwise mirror only. -->
+          <div class="hero__welcome" data-welcome>
+            <div class="hero__welcome-title">Welcome to <strong>Rosie Keelwise Trading</strong></div>
+            <div class="hero__welcome-sub">From <a class="hero__welcome-back" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">LIME Signalworks, LLC</a>.</div>
+          </div>
           <div class="opening__col" data-voice="rosie">
             <p class="label opening__label voice-tag" data-voice-tag>From Rosie</p>
             <!-- Hero (2026-12-05, owner): display line, the Harbor team h1, buttons,
