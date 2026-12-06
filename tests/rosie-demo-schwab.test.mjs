@@ -101,3 +101,41 @@ test('schwab demo: the Trade Ticket says it is a demo picture, and no note promi
   assert.match(note.text(), /Nothing on this page can place an order/);
   assert.ok(!/(^|\. )Click a (row|column)/.test(text), 'no note tells the visitor to click a row or column here');
 });
+
+test('schwab demo: the sample figures agree with each other and the sample account is selected', () => {
+  const money = (label) => {
+    const el = $(`.ov-label, .stat-label, .aa-k`).filter((_, n) => $(n).text().trim() === label).first();
+    assert.ok(el.length, `${label} is present`);
+    return el.next().text().trim();
+  };
+  assert.equal(money('Total Account Value'), '$24,000.00');
+  assert.equal(money('Net Liquidation'), '$24,000.00');
+  assert.match($('.stat, [data-field="net_liquidation"], .acct-sum-grid').text() + $('details[data-state-id="panel-account-summary"]').text(), /\$24,000\.00/);
+  assert.equal($('details[data-state-id="panel-account-summary"] .panel-head .meta, details[data-state-id="panel-account-summary"]').text().includes('Value: $24,000.00') || /Value:\s*\$24,000\.00/.test($('details[data-state-id="panel-account-summary"]').text()), true);
+  const cash = money('Cash Available');
+  const owned = money('Value of What You Own');
+  const gross = $('details[data-state-id="panel-account-summary"]').text();
+  assert.match(gross, new RegExp(owned.replace(/[$.]/g, '\\$&')));
+  const toNum = (s) => Number(s.replace(/[$,]/g, ''));
+  assert.equal(toNum(cash) + toNum(owned), 24000);
+  assert.equal(money("Today's Gain or Loss"), '$103.70');
+  assert.match($('details[data-state-id="panel-account-summary"]').text(), /Daily P&L\s*\$103\.70/);
+  assert.match($('details[data-state-id="panel-account-summary"]').text(), /Unrealized P&L\s*\$103\.70/);
+
+  const all = $('details[data-state-id="panel-all-accounts"]');
+  assert.equal(all.length, 1);
+  assert.doesNotMatch(all.text(), /No linked accounts loaded yet/i);
+  assert.match(all.text(), /ACCT SAMPLE|SAMPLE/);
+  assert.match(all.text(), /\$24,000\.00/);
+
+  const be = $('#break-even-exit');
+  assert.equal(be.length, 1);
+  assert.doesNotMatch(be.text(), /no account selected/i);
+  assert.match(be.text(), /ACCT SAMPLE|SAMPLE/);
+  assert.doesNotMatch(html, /8713|1590/);
+
+  const wl2 = $('details[data-state-id="panel-watchlist-ii"], details#panel-watchlist-ii, details:has(> summary h2)').filter((_, d) => $(d).find('h2').first().text().trim() === 'Watchlist II');
+  assert.ok(wl2.length, 'Watchlist II is present');
+  assert.equal(wl2.find('tbody tr').length, 5, 'Watchlist II has the same five sample names');
+  assert.ok(!/\bETH\b|\bBTC\b|\bMSTR\b|\bXRP\b|\bMPJPY\b/.test(html), 'no live-holding tickers');
+});
