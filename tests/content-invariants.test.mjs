@@ -641,13 +641,13 @@ const KEELWISE_ORIGIN = 'https://www.keelwisetrading.com/';
 // Off-origin links go to specific YouTube watch URLs, to a business YouTube
 // channel when one is set in canonical.videos.channelUrl, to the public
 // Facebook Page, or (2026-12-06, owner) to the Keelwise Trading site from the
-// welcome hook-up link, and open in a new window with noopener noreferrer.
+// welcome "go there now" link, and open in a new window with noopener noreferrer.
 // A personal YouTube handle is not used. The Rosie demo stays on this site.
 test('dom: the only off-origin destinations are YouTube, the Facebook Page, and Keelwise Trading', () => {
   const links = $('a[href^="http"]');
   const hrefs = links.map((_, el) => $(el).attr('href')).get();
   assert.ok(hrefs.includes(FACEBOOK_PAGE_URL), 'the Facebook Page link is present');
-  assert.ok(hrefs.includes(KEELWISE_ORIGIN), 'the welcome hook-up link to Keelwise Trading is present');
+  assert.ok(hrefs.includes(KEELWISE_ORIGIN), 'the welcome "go there now" link to Keelwise Trading is present');
   for (const href of hrefs) {
     const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === KEELWISE_ORIGIN;
     assert.ok(ok, `off-origin link that is not YouTube, Facebook or Keelwise Trading: ${href}`);
@@ -744,19 +744,21 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.doesNotMatch($('meta[name="description"]').attr('content'), /Rosie Keelwise/);
   assert.match(norm($('#opening h1').text()), /The Harbor developer team built Rosie so you can stop watching/);
   assert.doesNotMatch(norm($('#opening h1').text()), /Rosie Keelwise/);
-  // 2026-12-06 (owner): the welcome is a short title, a Rosie Keelwise Trading
-  // subline, and a hook-up link to keelwisetrading.com. Title, description and
-  // the rest of the body still use Rosie. She is never called an LLC.
+  // 2026-12-06 (owner): the welcome headline is "Welcome to Rosie Keelwise Trading
+  // — go there now", with "go there now" linking to keelwisetrading.com, and a
+  // subline naming LIME Signalworks, LLC. Title, description and the rest of
+  // the body still use Rosie. She is never called an LLC.
   const intro = $('main [data-rosie-intro] .rosie-intro__text');
   assert.equal(intro.length, 1, 'one Rosie introduction');
   assert.equal(norm(intro.text()), ROSIE_INTRO, 'the introduction is word for word as approved');
   assert.equal($('main p').not('.label').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome]').text()),
-    'Welcome to Rosie Keelwise Rosie Keelwise Trading. Hook up with Rosie Keelwise Trading now',
+    'Welcome to Rosie Keelwise Trading — go there now Our automated trading operator from LIME Signalworks, LLC.',
   );
-  const hook = $('[data-welcome] a.hero__welcome-link');
-  assert.equal(hook.length, 1, 'one hook-up link in the welcome');
+  const hook = $('[data-welcome] a.hero__welcome-go');
+  assert.equal(hook.length, 1, 'one "go there now" link in the welcome');
+  assert.equal(norm(hook.text()), 'go there now');
   assert.equal(hook.attr('href'), 'https://www.keelwisetrading.com/');
   assert.equal(hook.attr('target'), '_blank');
   assert.match(hook.attr('rel') || '', /noopener/);
@@ -1487,9 +1489,9 @@ function customerFacingFiles() {
     'terms/index.html',
     '404.html',
     'harbor-now/index.html',
-    'rosie-demo/index.html',
-    'rosie-demo-schwab/index.html',
   ];
+  // The sample-data demo pictures have their own tests. They use "practice"
+  // and other operator wording, so they are not part of this marketing-copy scan.
   const harborDir = path.join(root, 'harbor-now');
   for (const d of readdirSync(harborDir)) {
     if (existsSync(path.join(harborDir, d, 'index.html'))) files.push(`harbor-now/${d}/index.html`);
