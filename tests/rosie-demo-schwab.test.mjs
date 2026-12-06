@@ -1,5 +1,5 @@
 /**
- * Public Rosie demo, Schwab (rosie-demo-schwab/, 2026-11-22): a static snapshot of the current
+ * Public Rosie demo, Schwab (rosie-demo-schwab/, 2026-12-06): a static snapshot of the current
  * Rosie Schwab dashboard filled with SAMPLE data. The first customers are Schwab clients, so the
  * site's demo links open this page. Same rules as the earlier demo: static, inert, honest about
  * being a demo, and free of real account data.
@@ -56,9 +56,24 @@ test('schwab demo: it is the Schwab board, with sample data and no operator tool
   assert.ok(!/\d{8,}/.test(text), 'no account-number-like digit runs');
   assert.ok(!/log ?out|log ?in\b|sign in/i.test(text), 'no operator login controls');
   assert.ok(!/\.env\b|token|secret|127\.0\.0\.1|localhost|github|Rechtman/i.test(html), 'no internals');
-  for (const id of ['panel-operator', 'panel-administrator', 'panel-diagnostics', 'panel-notes-to-operators']) {
+  for (const id of ['panel-operator', 'panel-administrator', 'panel-diagnostics']) {
     assert.equal($(`[data-state-id="${id}"]`).length, 0, `${id} is not in the public demo`);
   }
+  // Operator's Note is part of today's dashboard (operator messages live here).
+  // Its state id is still panel-notes-to-operators. The body is sample-only.
+  const note = $('[data-state-id="panel-notes-to-operators"]');
+  assert.equal(note.length, 1, "Operator's Note is on the demo");
+  assert.match(note.find('h2').text(), /Operator'?s Note/);
+  assert.match(note.text(), /sample data/i);
+  assert.ok(!note.attr('open') && !note.is('[open]'), "Operator's Note starts collapsed");
+});
+
+test('schwab demo: no IB or Vercel names, practice account wording, panels start closed with no carets', () => {
+  assert.ok(!/Vercel/i.test(html), 'no Vercel name');
+  assert.ok(!/\bIBKR\b|Rosie IB|Interactive Brokers/i.test(html), 'no IB wording');
+  assert.doesNotMatch(text, /\bpaper\b/i);
+  assert.equal($('details[open], details[open=""], details[open="open"]').length, 0, 'every panel starts collapsed');
+  assert.equal($('svg.chev, .chev').length, 0, 'no caret icons');
 });
 
 test('schwab demo: every position has one broker-held protective stop, never trailing', () => {

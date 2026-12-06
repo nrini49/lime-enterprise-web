@@ -86,10 +86,12 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
 - `scripts/fetch-fonts.mjs` — one-off vendoring helper; regenerates `assets/fonts/` (never run by
   the site)
 - `index.html` — **generated artifact**, committed so the site works with no build step
-- `rosie-demo-schwab/` — the public Rosie demo linked from the site since 2026-11-22 (Schwab first):
-  a static, script-free snapshot of the Rosie Schwab dashboard (nrini49/schwab main d7e8633) with
-  invented **sample data**, built by the same method as `rosie-demo/`; checked by
-  `tests/rosie-demo-schwab.test.mjs`. An earlier unlinked demo stays in place at `rosie-demo/`.
+- `rosie-demo-schwab/` — the public Rosie demo linked from the site (Schwab first):
+  a static, script-free snapshot of the current Rosie dashboard (nrini49/schwab main cb08860,
+  2026-12-06) with invented **sample data**. Panels start collapsed and open on hover (tap on
+  phones), with no carets. Operator messages sit in Operator's Note, which includes a sample
+  The Current board. Checked by `tests/rosie-demo-schwab.test.mjs`. An earlier unlinked demo
+  stays in place at `rosie-demo/`.
 - `rosie-demo/` — an earlier public Rosie demo: a static, script-free snapshot of a Rosie
   Operator Workstation layout filled with **sample data** (invented numbers). Every
   control is disabled, there are no forms or network calls, and `tests/rosie-demo.test.mjs`
