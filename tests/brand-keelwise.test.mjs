@@ -8,7 +8,8 @@ import path from 'node:path';
 const OWNED = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
 const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
 const FLAGSHIP = 'Rosie Keelwise is the flagship product of LIME Signalworks, LLC.';
-const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP];
+const WELCOME_BACK = 'From <a class="hero__welcome-back" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">LIME Signalworks, LLC</a>.';
+const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP, WELCOME_BACK];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -50,6 +51,14 @@ test('keelwise build: subsidiary line is in the footer and on privacy and terms'
   for (const rel of ['privacy/index.html', 'terms/index.html']) {
     assert.ok(readFileSync(path.join(out, rel), 'utf8').includes(`<p>${OWNED}</p>`), `${rel} body`);
   }
+});
+
+test('keelwise build: the welcome subline keeps its LIME Signalworks back-link', () => {
+  const html = readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.ok(html.includes(WELCOME_BACK), 'welcome back-link is kept verbatim');
+  assert.match(html, /Welcome to <strong>Rosie Keelwise Trading<\/strong>/);
+  assert.doesNotMatch(html, /Hook up with Rosie Keelwise Trading now/);
+  assert.doesNotMatch(html, /go there now/);
 });
 
 test('keelwise build: flagship line keeps the exact LIME Signalworks wording', () => {

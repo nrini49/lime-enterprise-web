@@ -1,5 +1,5 @@
 {
-  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings in protect (including the flagship line, \"Rosie Keelwise is the flagship product of LIME Signalworks, LLC.\"), plus the subsidiary line, the copyright line, and the legal-entity spots on the privacy and terms pages, are kept as written. The old twin-site sentence ('You're in the right place\u2026 carry the same pages') is removed; the foot__twin slot then carries the subsidiary line.",
+  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings in protect (including the flagship line, \"Rosie Keelwise is the flagship product of LIME Signalworks, LLC.\"), plus the subsidiary line, the copyright line, and the legal-entity spots on the privacy and terms pages, are kept as written. The old twin-site sentence ('You're in the right place… carry the same pages') is removed; the foot__twin slot then carries the subsidiary line. The welcome subline \"From LIME Signalworks, LLC\" and its link back to https://www.limesignalworks.com/ are also kept as written.",
   "id": "keelwise",
   "name": "Keelwise Trading",
   "domain": "keelwisetrading.com",
@@ -14,7 +14,8 @@
   ],
   "protect": [
     "harborcrew@limesignalworks.com",
-    "Rosie Keelwise is the flagship product of LIME Signalworks, LLC."
+    "Rosie Keelwise is the flagship product of LIME Signalworks, LLC.",
+    "From <a class=\"hero__welcome-back\" href=\"https://www.limesignalworks.com/\" target=\"_blank\" rel=\"noopener noreferrer\">LIME Signalworks, LLC</a>."
   ],
   "rules": [
     [
@@ -58,7 +59,7 @@
       "keelwise-web"
     ],
     [
-      "LIME Signalworks LLC \u00b7 LIME Enterprise",
+      "LIME Signalworks LLC · LIME Enterprise",
       "Keelwise Trading"
     ],
     [
@@ -119,7 +120,7 @@
     ],
     [
       "LIME Sniper",
-      "KW Sniper\u2122"
+      "KW Sniper™"
     ],
     [
       "LIME Blog Publisher",
@@ -135,7 +136,7 @@
     ],
     [
       "<p class=\"label rule-after\" data-kw-alerts-eyebrow>Keelwise Trading</p>",
-      "<p class=\"label rule-after\" data-kw-alerts-eyebrow>Keelwise Trading\u2122</p>"
+      "<p class=\"label rule-after\" data-kw-alerts-eyebrow>Keelwise Trading™</p>"
     ]
   ],
   "legalInsertBefore": [
@@ -151,7 +152,7 @@
       "note": "Hero picture: re-shot from the branded Schwab demo page, because the original has the old company name in the picture."
     }
   ],
-  "copyrightLine": "\u00a9 2026 LIME Signalworks LLC.",
+  "copyrightLine": "© 2026 LIME Signalworks LLC.",
   "assetOverrides": [
     {
       "from": "brands/keelwise/assets/img/lighthouse-poster.png",
