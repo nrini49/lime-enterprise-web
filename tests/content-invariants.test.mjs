@@ -637,17 +637,20 @@ test('dom: every mention of real-time data is negated', () => {
 /* ---------- links off this surface ---------- */
 
 const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61596691006977';
+const KEELWISE_ORIGIN = 'https://www.keelwisetrading.com/';
 // Off-origin links go to specific YouTube watch URLs, to a business YouTube
-// channel when one is set in canonical.videos.channelUrl, or to the public
-// Facebook Page, and open in a new window with noopener noreferrer. A personal
-// YouTube handle is not used.
-test('dom: the only off-origin destinations are YouTube and the Facebook Page (the demo is on this site)', () => {
+// channel when one is set in canonical.videos.channelUrl, to the public
+// Facebook Page, or (2026-12-06, owner) to the Keelwise Trading site from the
+// welcome hook-up link, and open in a new window with noopener noreferrer.
+// A personal YouTube handle is not used. The Rosie demo stays on this site.
+test('dom: the only off-origin destinations are YouTube, the Facebook Page, and Keelwise Trading', () => {
   const links = $('a[href^="http"]');
   const hrefs = links.map((_, el) => $(el).attr('href')).get();
   assert.ok(hrefs.includes(FACEBOOK_PAGE_URL), 'the Facebook Page link is present');
+  assert.ok(hrefs.includes(KEELWISE_ORIGIN), 'the welcome hook-up link to Keelwise Trading is present');
   for (const href of hrefs) {
-    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL;
-    assert.ok(ok, `off-origin link that is not YouTube or Facebook: ${href}`);
+    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === KEELWISE_ORIGIN;
+    assert.ok(ok, `off-origin link that is not YouTube, Facebook or Keelwise Trading: ${href}`);
     assert.doesNotMatch(href, /noel|rini/i, `YouTube link must not be a personal handle: ${href}`);
   }
   // 2026-11-22 (owner direction, t1970u): plus one link per video card, each to a real
@@ -656,7 +659,7 @@ test('dom: the only off-origin destinations are YouTube and the Facebook Page (t
   const cards = $('a.video-card').map((_, el) => $(el).attr('href')).get();
   for (const href of cards) assert.ok(library.has(href), `video card for a listed video: ${href}`);
   const extras = hrefs.filter((h) => !library.has(h));
-  assert.ok(extras.length <= 4, `only the Facebook Page, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
+  assert.ok(extras.length <= 5, `only the Facebook Page, Keelwise Trading, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
   links.each((_, el) => {
     assert.equal($(el).attr('target'), '_blank', 'off-site links open in a new window');
     assert.equal($(el).attr('rel'), 'noopener noreferrer');
@@ -741,7 +744,8 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.doesNotMatch($('meta[name="description"]').attr('content'), /Rosie Keelwise/);
   assert.match(norm($('#opening h1').text()), /The Harbor developer team built Rosie so you can stop watching/);
   assert.doesNotMatch(norm($('#opening h1').text()), /Rosie Keelwise/);
-  // 2026-12-05 (owner): the welcome pill says Rosie Keelwise. Title, description and
+  // 2026-12-06 (owner): the welcome is a short title, a Rosie Keelwise Trading
+  // subline, and a hook-up link to keelwisetrading.com. Title, description and
   // the rest of the body still use Rosie. She is never called an LLC.
   const intro = $('main [data-rosie-intro] .rosie-intro__text');
   assert.equal(intro.length, 1, 'one Rosie introduction');
@@ -749,8 +753,13 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.equal($('main p').not('.label').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome]').text()),
-    'Welcome to Rosie Keelwise, our automated trading operator from LIME Signalworks, who never blinks.',
+    'Welcome to Rosie Keelwise Rosie Keelwise Trading. Hook up with Rosie Keelwise Trading now',
   );
+  const hook = $('[data-welcome] a.hero__welcome-link');
+  assert.equal(hook.length, 1, 'one hook-up link in the welcome');
+  assert.equal(hook.attr('href'), 'https://www.keelwisetrading.com/');
+  assert.equal(hook.attr('target'), '_blank');
+  assert.match(hook.attr('rel') || '', /noopener/);
   assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise,? LLC|Keelwise LLC/, 'Rosie is never called an LLC');
   const bodyWithoutWelcome = norm($('main').clone().find('[data-welcome]').remove().end().text());
   assert.doesNotMatch(bodyWithoutWelcome, /Rosie Keelwise/);

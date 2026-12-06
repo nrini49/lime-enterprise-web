@@ -3049,13 +3049,15 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
 /* Welcome line (2026-11-22): the first words a visitor reads, above Rosie's eyebrow. */
 .hero__welcome {
   position: relative;
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
   margin: 0 0 var(--space-5);
-  padding: 0.45rem 0.95rem;
+  padding: 0.7rem 1rem 0.85rem;
   border: 1px solid color-mix(in oklab, var(--color-accent) 55%, transparent);
   border-radius: 1.25rem;
   background: color-mix(in oklab, var(--color-accent) 10%, transparent);
-  font: 600 var(--text-sm)/1.4 var(--font-body);
   color: var(--color-text);
   max-width: 100%;
   box-sizing: border-box;
@@ -3065,9 +3067,26 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
 }
 @media (max-width: 30rem) {
   .hero__welcome {
-    line-height: 1.35;
-    padding: 0.45rem 0.8rem;
+    padding: 0.65rem 0.8rem 0.8rem;
   }
+}
+
+.hero__welcome-title {
+  margin: 0;
+  font: 600 var(--text-base)/1.3 var(--font-display);
+}
+
+.hero__welcome-sub {
+  margin: 0;
+  font: 600 var(--text-sm)/1.35 var(--font-body);
+  color: var(--color-accent);
+}
+
+.hero__welcome-link {
+  margin-top: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 1.15rem;
+  font-size: var(--text-sm);
 }
 
 .hero__welcome strong {
