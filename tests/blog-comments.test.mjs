@@ -22,7 +22,7 @@ const blog = JSON.parse(read('data/blog.json'));
 test('comments: every full post has a comments section with rules and the not-advice notice', () => {
   const $ = cheerio.load(read('blog/index.html'));
   // Daily posts on their own pages ("page": true, 2026-11-29) do not take comments.
-  const full = blog.posts.filter((p) => p.body && !p.page);
+  const full = blog.posts.filter((p) => p.body && (p.pinned || !p.page));
   assert.ok(full.length >= 1);
   for (const p of full) {
     const sec = $(`[data-blog-post="${p.id}"] [data-comments="${p.id}"]`);
@@ -95,7 +95,7 @@ test('comments: the script shows comments as text, never HTML, and only talks to
 
 test('comments: the posts list for the endpoint matches the blog', () => {
   const posts = JSON.parse(read('comments-api/posts.json')).posts;
-  assert.deepEqual(posts, blog.posts.filter((p) => p.body && !p.page).map((p) => p.id));
+  assert.deepEqual(posts, blog.posts.filter((p) => p.body && (p.pinned || !p.page)).map((p) => p.id));
 });
 
 test('comments: the endpoint folder refuses to serve its data', () => {

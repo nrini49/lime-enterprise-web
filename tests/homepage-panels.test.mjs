@@ -21,17 +21,24 @@ test('how-rosie-works: the rules list sits in a hover panel with a pause after e
   assert.ok(list.hasClass('list-groups-of-3'));
 });
 
-test('blog: each post card opens its full post in place, inside a hover panel', () => {
+test('blog: each post card shows the title as a link; the one sentence opens on hover', () => {
   const b = cheerio.load(readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8'));
-  const cards = b('[data-blog-entry]');
+  const cards = b('[data-blog-posts] > li');
   assert.ok(cards.length >= 1);
   cards.each((_, el) => {
     const c = b(el);
     const panel = c.find('> .hover-panel.blog-card-panel');
     assert.equal(panel.length, 1, 'card is a hover panel');
-    assert.ok(panel.find('> .hover-panel__heading h3').text().trim(), 'title visible');
-    assert.ok(panel.find('> .hover-panel__heading p').last().text().trim(), 'one sentence visible');
-    assert.ok(panel.find('> .hover-panel__body [data-blog-card-body]').text().trim().length > 80, 'full post is in the card');
+    const titleLink = panel.find('> .hover-panel__heading h3 a');
+    assert.ok(titleLink.text().trim(), 'title is a link');
+    assert.ok(titleLink.attr('href'), 'title links to the post');
+    assert.equal(panel.find('> .hover-panel__heading [data-blog-summary]').length, 0, 'the sentence is not in the heading');
+    const sentence = panel.find('> .hover-panel__body [data-blog-summary], > .hover-panel__body p').first().text().trim();
+    assert.ok(sentence.length > 0, 'one sentence is in the hover body');
+    assert.equal(panel.find('> .hover-panel__body [data-blog-card-body]').length, 0, 'the full post is not in the card');
+    const cardText = panel.text();
+    assert.ok(!/Read the post|Open this post on its own page/i.test(cardText), 'no Read the post prompt');
+    assert.equal(panel.find('[class*="caret"], [class*="chevron"], [class*="arrow"]').length, 0, 'no caret classes');
   });
 });
 
@@ -56,12 +63,15 @@ test('hover panels: our panels stay open until hover-panel.js runs (hover-panel-
   }
 });
 
-test('blog: opening a card stays on /blog/ and only one card opens at a time', () => {
+test('blog: the title links to the post, and only one card opens at a time', () => {
   const b = cheerio.load(readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8'));
-  b('[data-blog-entry] > .hover-panel > .hover-panel__heading').each((_, el) => {
-    assert.equal(b(el).find('a').length, 0, 'the card heading has no link to another page');
+  b('[data-blog-posts] > li > .hover-panel > .hover-panel__heading h3 a').each((_, el) => {
+    assert.ok(b(el).attr('href'), 'the title is a link to the post');
   });
   assert.equal(b('[data-blog-posts][data-hover-panel-single]').length, 1, 'blog list is a one-open-at-a-time group');
   const js = readFileSync(new URL('../assets/js/hover-panel.js', import.meta.url), 'utf8');
   assert.ok(js.includes('data-hover-panel-single'), 'the script closes the other cards in the group');
+  const css = readFileSync(new URL('../assets/css/hover-panel.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('blog-card-panel > .hover-panel__heading::before'), 'blog cards hide ::before carets');
+  assert.ok(css.includes('::-webkit-details-marker'), 'blog cards hide the details marker');
 });
