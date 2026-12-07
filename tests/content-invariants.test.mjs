@@ -762,7 +762,7 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   const intro = $('main [data-rosie-intro] .rosie-intro__text');
   assert.equal(intro.length, 1, 'one Rosie introduction');
   assert.equal(norm(intro.text()), ROSIE_INTRO, 'the introduction is word for word as approved');
-  assert.equal($('main p').not('.label').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
+  assert.equal($('main p').not('.label, [data-video-note]').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome]').text()),
     'Welcome to Rosie Keelwise Trading, our automated trading operator from LIME Signalworks, who never blinks.',
@@ -1188,8 +1188,9 @@ test('voice: Rosie\'s lines use "I", never a "we" or "our team"', () => {
   // Kept on purpose, word for word: the approved full-demo offer (canonical.demoAsk) is
   // the company's offer, not Rosie's line.
   for (const el of $('[data-voice="rosie"]').toArray()) {
+    // 2026-12-07: the in-house video line is Noal's own wording ("In-house we often refer to..."), not Rosie's line.
     // 2026-12-03: the contact button reads "Write to us" and is company wording, not Rosie's line.
-    const text = norm($(el).clone().find('[data-demo-ask], a.btn[href="#contact"]').remove().end().text());
+    const text = norm($(el).clone().find('[data-demo-ask], [data-video-note], a.btn[href="#contact"]').remove().end().text());
     assert.ok(!PLURAL_FIRST_PERSON.test(text), `plural first person in Rosie's voice: "${text.slice(0, 120)}"`);
   }
 });

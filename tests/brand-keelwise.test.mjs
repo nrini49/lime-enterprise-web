@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync, mkdtempSync, existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import * as cheerio from 'cheerio';
 
 const OWNED = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
 const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
@@ -198,4 +199,21 @@ test('keelwise build: Meet Harbor Now video stays on the Harbor Now page', () =>
   assert.doesNotMatch(html, /LIME Signalworks daily market report/);
   assert.ok(existsSync(path.join(out, 'harbor-now/meet-harbor-now.mp4')));
   assert.ok(existsSync(path.join(out, 'harbor-now/meet-harbor-now-poster.png')));
+});
+
+test('keelwise build: the home sentence reads plainly and no site page has Keelwise standing alone', () => {
+  const home = readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.ok(home.includes('<li>Keelwise Trading installs on your computer and sets your rules.</li>'));
+  assert.doesNotMatch(home, /Keelwise Trading installs Keelwise Trading/);
+  // Noal, 2026-12-07 (change 20): Keelwise never stands alone. Web addresses (keelwisetrading.com) are exempt;
+  // the Products page belongs to the Products owner and is checked separately.
+  const bad = [];
+  for (const f of textFiles.filter((x) => x.endsWith('.html') && !x.includes(path.sep + 'products' + path.sep))) {
+    const $ = cheerio.load(readFileSync(f, 'utf8'));
+    $('script,style').remove();
+    const text = $.root().text().replace(/\s+/g, ' ');
+    const attrs = ['og:description', 'description', 'og:title', 'twitter:title', 'twitter:description'].map((n) => $('meta[name="' + n + '"], meta[property="' + n + '"]').attr('content') || '').join(' ');
+    if (/Keelwise(?!\s+Trading|trading\.com)/i.test(text + ' ' + attrs)) bad.push(path.relative(out, f));
+  }
+  assert.deepEqual(bad, []);
 });

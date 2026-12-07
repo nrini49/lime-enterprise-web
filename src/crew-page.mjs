@@ -88,16 +88,30 @@ export function renderCrewPage() {
             <p class="label rule-after">LIME Signalworks · Crew</p>
             <h1 id="page-title">Meet the Crew</h1>
             <p>Meet the crew behind LIME Signalworks.</p>
-            <p>LIME Signalworks is Noal and a crew of AI assistants who work with him every day. Each one has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject.</p>
-            <p>Rosie is the lighthouse at the center. You’re at the helm, and the crew keeps her light burning.</p>
           </div>
 
           <figure class="crew__hero">
             <img src="/assets/img/crew/rosie-center-stage.jpg" alt="Rosie at the center, with the Harbor Crew rank patches around her lighthouse" width="1024" height="1024">
           </figure>
 
-          <div class="crew__grid" data-crew-grid>
-            ${CREW.map(renderCard).join('')}
+          <div class="hover-panel hc-crew-panel crew-panel" data-crew-panel id="the-crew-panel">
+            <div class="hover-panel__heading" data-crew-heading>
+              <h2 id="the-crew-title">The crew</h2>
+              <p>LIME Signalworks is Noal and a crew of AI assistants who work with him every day.</p>
+              <ul class="hc-names" data-crew-names aria-label="The crew">
+                ${CREW.map((m) => `<li>${esc(m.name)}</li>`).join('\n                ')}
+              </ul>
+              <p class="hc-crew-hint"><span class="hc-crew-hint__pointer">Rest your cursor here to see what each one does.</span><span class="hc-crew-hint__touch">Tap to see what each one does.</span></p>
+            </div>
+            <div class="hover-panel__body">
+              <div class="hover-panel__inner">
+                <p>Each one has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject.</p>
+                <p>Rosie is the lighthouse at the center. You’re at the helm, and the crew keeps her light burning.</p>
+                <div class="crew__grid" data-crew-grid>
+                  ${CREW.map(renderCard).join('')}
+                </div>
+              </div>
+            </div>
           </div>
 
           <p class="crew__close">Have a question? Write to <a href="mailto:harborcrew@limesignalworks.com">harborcrew@limesignalworks.com</a>. A real answer comes back fast, warmly, from the crew member who knows it best.</p>

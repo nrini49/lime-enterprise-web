@@ -20,6 +20,10 @@
   ],
   "rules": [
     [
+      "LIME Signalworks installs Keelwise Trading and sets your rules\\.",
+      "Keelwise Trading installs on your computer and sets your rules."
+    ],
+    [
       "You[\\u2019']re in the right place\\. keelwisetrading\\.com and limesignalworks\\.com carry the same pages(?:, and LIME Signalworks is the flagship behind them)?\\.",
       ""
     ],
@@ -113,11 +117,11 @@
     ],
     [
       "LIME indicator",
-      "Keelwise indicator"
+      "Keelwise Trading indicator"
     ],
     [
       "LIME gift",
-      "Keelwise gift"
+      "Keelwise Trading gift"
     ],
     [
       "LIME Sniper",

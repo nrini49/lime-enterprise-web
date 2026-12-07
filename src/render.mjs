@@ -341,7 +341,10 @@ const renderButtons = (ctas = []) =>
  * self-hosted thumbnail and YouTube's own title, linking to YouTube in a new window.
  * No embedded player, no autoplay, nothing fetched from YouTube until clicked.
  */
-const renderVideoCards = (videos, cls = '') =>
+const VIDEO_NOTE = 'In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.';
+
+/** note: the in-house line Noal asked for under every video (home and page heads; blogs are Gump's). */
+const renderVideoCards = (videos, cls = '', note = '') =>
   videos.length
     ? `<ul class="video-cards ${cls}" data-video-cards>${videos
         .map(
@@ -352,7 +355,8 @@ const renderVideoCards = (videos, cls = '') =>
               </a></li>`,
         )
         .join('')}
-            </ul>`
+            </ul>${note ? `
+            <p class="page-video__note" data-video-note>${esc(note)}</p>` : ''}`
     : '';
 
 /**
@@ -392,7 +396,7 @@ const renderPageHead = (pg, videos) => `
               ? `
           <div class="page-head__videos">
             <h2 class="page-head__videos-title" id="videos-title">Videos</h2>
-            ${renderVideoCards(videos)}
+            ${renderVideoCards(videos, '', VIDEO_NOTE)}
           </div>`
               : ''
           }
@@ -633,10 +637,10 @@ async function main() {
     .replaceAll('{{HERO_DISPLAY}}', heroDisplay(home.hero.display))
     .replaceAll('{{HERO_CTAS}}', renderButtons(home.hero.ctas))
     .replaceAll('{{HERO_CHIPS}}', home.hero.chips.map((c) => `<li>${CHECK}<span>${esc(c)}</span></li>`).join(''))
-    .replaceAll('{{HOME_VIDEOS}}', renderVideoCards(videosFor('home'), 'video-cards--hero'))
+    .replaceAll('{{HOME_VIDEOS}}', renderVideoCards(videosFor('home'), 'video-cards--hero', VIDEO_NOTE))
     // 2026-11-22 (owner t1998u): a video beside Rosie's rules and two beside the story.
-    .replaceAll('{{RULES_VIDEOS}}', renderVideoCards(videosFor('home-rules'), 'video-cards--hero video-cards--aside'))
-    .replaceAll('{{STORY_VIDEOS}}', renderVideoCards(videosFor('home-story'), 'video-cards--hero video-cards--aside'))
+    .replaceAll('{{RULES_VIDEOS}}', renderVideoCards(videosFor('home-rules'), 'video-cards--hero video-cards--aside', VIDEO_NOTE))
+    .replaceAll('{{STORY_VIDEOS}}', renderVideoCards(videosFor('home-story'), 'video-cards--hero video-cards--aside', VIDEO_NOTE))
     .replaceAll('{{YOUTUBE_CHANNEL_LINK}}', youtubeChannelLink(canonical.videos.channelUrl))
     .replaceAll('{{DEMO_DISCLOSURE}}', esc(canonical.demoDisclosure))
     .replaceAll('{{DEMO_ASK}}', esc(canonical.demoAsk))

@@ -68,18 +68,30 @@ export function renderHarborCrewPage() {
           </div>
 
           <div class="hc-crew" id="the-crew">
-            <h2>Meet the crew</h2>
-            <p>LIME Signalworks is Noal and a crew of AI assistants, each with one job.</p>
-            <p>Rosie is the lighthouse. You’re at the helm.</p>
-            <div class="hc-crew__grid" data-harbor-crew-grid>
-              ${CREW.map(
-                (m) => `
-              <article class="hc-card" data-crew-member="${esc(m.id)}">
-                <h3>${esc(m.name)}</h3>
-                <p class="hc-card__role">${esc(m.role)}</p>
-                <p>${esc(m.bio)}</p>
-              </article>`,
-              ).join('')}
+            <div class="hover-panel hc-crew-panel" data-harbor-crew-panel id="the-crew-panel">
+              <div class="hover-panel__heading" data-harbor-crew-heading>
+                <h2 id="the-crew-title">Meet the crew</h2>
+                <p>LIME Signalworks is Noal and a crew of AI assistants, each with one job.</p>
+                <ul class="hc-names" data-harbor-crew-names aria-label="The crew">
+                  ${CREW.map((m) => `<li>${esc(m.name)}</li>`).join('\n                  ')}
+                </ul>
+                <p class="hc-crew-hint"><span class="hc-crew-hint__pointer">Rest your cursor here to see what each one does.</span><span class="hc-crew-hint__touch">Tap to see what each one does.</span></p>
+              </div>
+              <div class="hover-panel__body">
+                <div class="hover-panel__inner">
+                  <p>Rosie is the lighthouse. You’re at the helm.</p>
+                  <div class="hc-crew__grid" data-harbor-crew-grid>
+                    ${CREW.map(
+                      (m) => `
+                    <article class="hc-card" data-crew-member="${esc(m.id)}">
+                      <h3>${esc(m.name)}</h3>
+                      <p class="hc-card__role">${esc(m.role)}</p>
+                      <p>${esc(m.bio)}</p>
+                    </article>`,
+                    ).join('')}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
