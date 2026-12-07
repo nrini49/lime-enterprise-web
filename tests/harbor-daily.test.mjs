@@ -403,7 +403,7 @@ test('midday: the operator email is the same four lines and is not a send step',
   const { raw } = makeMidday(syntheticSeries(11, { vol: 0.3 }));
   const email = middayEmailText(raw);
   assert.match(email, /^Subject: Harbor Now, 12:30 update/m);
-  assert.doesNotMatch(email, /from\s+rosie/i);
+  assert.match(email, /^From Rosie/m);
   assert.match(email, /Update, 12:30 PM ET/);
   for (const line of [raw.tide, raw.weather, raw.lights, raw.range]) assert.ok(email.includes(line));
   assert.doesNotMatch(email, /\b(send|sent|mail to)\b/i);

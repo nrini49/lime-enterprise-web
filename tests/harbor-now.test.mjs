@@ -345,7 +345,6 @@ test('harbor: every link and asset on the pages resolves to a built file', () =>
         assert.match(ref, /^https:\/\/www\.limesignalworks\.com\/harbor-now\//, `${rel}: harbor canonical is a www URL`);
         return;
       }
-      if (ref === 'https://www.keelwisetrading.com/') return;
       assert.ok(!/^(https?:)?\/\//.test(ref), `${rel}: off-origin reference ${ref}`);
       if (ref.startsWith('#')) {
         assert.ok(ids.has(ref.slice(1)), `${rel}: anchor ${ref} has no target`);
@@ -383,7 +382,7 @@ test('home: the footer links to the daily market report', () => {
   assert.equal(norm(link.text()), 'Harbor Now');
   assert.equal(link.closest('footer').length, 1);
   const contact = homepage('#contact');
-  assert.equal(norm(contact.find('.contact__title').first().text()), 'Contact the Harbor Team Today!');
+  assert.equal(norm(contact.find('.contact__title').first().text()), 'Contact us');
 });
 
 test('redirects: /harbor-now is served here, /daily-alerts still redirects, raw data is not served', () => {
@@ -572,7 +571,6 @@ test('voice: no "we", "our" or "us" renders on Harbor pages; Rosie says "I"', ()
   for (const rel of pages) {
     const c = load(rel);
     c('.hn-canon').remove(); // the canon reference is third-person rules text
-    c('.page-video__note').remove(); // owner note uses "we" on purpose
     const text = harborText(c);
     assert.ok(!pluralVoice(text), `${rel}: plural first person: ${text.match(/.{0,60}\b(we|our|us)\b.{0,40}/i)?.[0]}`);
   }
@@ -589,10 +587,13 @@ test('voice: no "we", "our" or "us" renders on Harbor pages; Rosie says "I"', ()
   assert.ok(Object.values(eg).includes("A cautious tape today; I'm keeping a close eye while it settles."));
 });
 
-test('voice: Harbor pages do not carry a speaker tag', () => {
+test('voice: every Harbor page says whose "I" it is, with a "From Rosie" tag', () => {
   for (const rel of pages) {
-    const tag = load(rel)('[data-voice-tag]');
-    assert.equal(tag.length, 0, `${rel}: no speaker tag`);
+    // 2026-11-22: the report body carries one tag; the market-report explainer that
+    // moved here from the homepage (index only) carries its own, outside .hn-section.
+    const tag = load(rel)('.hn-section [data-voice-tag]');
+    assert.equal(tag.length, 1, `${rel}: one voice tag`);
+    assert.equal(norm(tag.text()), 'From Rosie');
   }
   assert.ok(
     norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()) === 'Our read of the market three times a day: before the open, at midday, and after the close.',

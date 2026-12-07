@@ -523,7 +523,6 @@ function renderMeetHarborNowVideo() {
             >
               <p><a href="${MEET_HARBOR_NOW_VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download Meet Harbor Now</a> (1:23).</p>
             </video>
-            <figcaption class="page-video__note">In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.</figcaption>
           </figure>`;
 }
 
@@ -996,7 +995,8 @@ function renderSituationReport(ed) {
           ${foldPanel({
             className: 'hn-situation-fold panel',
             attrs: ' data-market-report',
-            summary: `<h2 id="market-report-title">${esc(SITUATION_HEADING)}</h2>
+            summary: `<p class="label voice-tag" data-voice-tag>From Rosie</p>
+              <h2 id="market-report-title">${esc(SITUATION_HEADING)}</h2>
               <p class="hn-fold__date" data-report-asof>Close of <time datetime="${ed.date}">${esc(longDate(ed.date))}</time></p>`,
             teaser: esc(SITUATION_TEASER),
             body: `${renderTable(ed)}
@@ -1042,7 +1042,6 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
         </a>
         <nav class="masthead__nav" aria-label="Site pages">${siteNav(pages, current ? 'harbor' : null)}</nav>
         <img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261202w" width="92" height="92" alt="Rosie: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" />
-        <a class="masthead__join" href="https://www.keelwisetrading.com/" target="_blank" rel="noopener noreferrer">Join Keelwise Trading Today!!</a>
       </div>
     </header>
     <main id="main">
@@ -1058,7 +1057,7 @@ ${after}
         <div>
           <p class="label">LIME Signalworks LLC</p>
           <p class="foot__note">
-            Rosie Keelwise Trading is the flagship product of LIME Signalworks, LLC. LIME Signalworks also offers the
+            Rosie Keelwise is the flagship product of LIME Signalworks, LLC. LIME Signalworks also offers the
             <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report, Harbor Now, is published on this
             site.
           </p>
@@ -1141,7 +1140,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   const sidecarOnly = [...new Set([...middayOnly, ...briefOnly])].sort();
   // Whether a daily-publisher edition exists (used only in the build log / return value).
   const resume = !editions.some((e) => e.schema);
-  // The NYSE calendar is part of the code (copied from the operator codebase), so it is read from this repo
+  // The NYSE calendar is part of the code (copied from Rosie), so it is read from this repo
   // even when a test builds editions from a temporary root.
   const cal = JSON.parse(await readFile(new URL('../data/market-calendar.json', import.meta.url), 'utf8'));
   const out = path.join(root, 'harbor-now');
@@ -1176,6 +1175,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
 
   const indexBody = `          <div class="section__head hn-head">
             <p class="label rule-after">Harbor Now · Daily market report</p>
+            <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h1 class="hn-h1">Harbor Now</h1>
             <p class="label hn-motto">${esc(HARBOR_MOTTO)}</p>
             <p>Our read of the market three times a day: before the open, at midday, and after the close.</p>
@@ -1254,6 +1254,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     ].filter(Boolean).join('\n            ');
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(ed.date))}</p>
+            <p class="label voice-tag" data-voice-tag>From Rosie</p>
           </div>
           ${notice()}
           ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}${renderInHarborPanel(ed.date, inHarborByDate)}
@@ -1285,6 +1286,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     const md = midByDate[date];
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
+            <p class="label voice-tag" data-voice-tag>From Rosie</p>
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}
@@ -1310,6 +1312,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   for (const date of briefOnly) {
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
+            <p class="label voice-tag" data-voice-tag>From Rosie</p>
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}${renderInHarborPanel(date, inHarborByDate)}
@@ -1337,6 +1340,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   for (const date of inHarborOnly) {
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
+            <p class="label voice-tag" data-voice-tag>From Rosie</p>
           </div>
           ${notice()}
           ${renderInHarborPanel(date, inHarborByDate)}

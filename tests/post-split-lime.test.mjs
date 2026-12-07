@@ -60,17 +60,12 @@ test('LIME pages do not say they carry the same pages as keelwisetrading.com', (
   }
 });
 
-test('Harbor Now video card on LIME keeps the LIME poster and the in-house note', () => {
+test('Harbor Now video card on LIME does not say Keelwise Trading', () => {
   const $ = cheerio.load(readFileSync(path.join(root, 'harbor-now/index.html'), 'utf8'));
   const card = $('[data-meet-harbor-now]');
   assert.equal(card.length, 1, 'one Meet Harbor Now card on Harbor Now');
-  assert.equal(
-    card.find('.page-video__note').text().replace(/\s+/g, ' ').trim(),
-    'In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.',
-  );
-  const withoutNote = card.clone();
-  withoutNote.find('.page-video__note').remove();
-  assert.doesNotMatch(withoutNote.text(), /Keelwise Trading/);
+  assert.doesNotMatch(card.text(), /Keelwise Trading/);
+  assert.doesNotMatch(card.toString(), /Keelwise Trading/);
 
   const posterRels = [
     'assets/img/video/meet-harbor-now-poster.png',
