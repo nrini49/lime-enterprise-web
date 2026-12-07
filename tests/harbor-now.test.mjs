@@ -382,7 +382,7 @@ test('home: the footer links to the daily market report', () => {
   assert.equal(norm(link.text()), 'Harbor Now');
   assert.equal(link.closest('footer').length, 1);
   const contact = homepage('#contact');
-  assert.equal(norm(contact.find('.contact__title').first().text()), 'Contact us');
+  assert.equal(norm(contact.find('.contact__title').first().text()), 'Contact the Harbor Team Today!');
 });
 
 test('redirects: /harbor-now is served here, /daily-alerts still redirects, raw data is not served', () => {
