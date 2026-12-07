@@ -81,6 +81,11 @@ test('products: copy rules', () => {
   assert.equal(refund.length, 1);
   assert.match(norm(refund.text()), /terms and the 7-day refund/);
   assert.match(text, /practice mode/);
+  assert.match(text, /To run all six of our indicators on one chart, use TradingView Plus or higher\. Essential shows up to 5, and a free account shows up to 2, without alerts\./);
+  assert.match(norm($('[data-plan="rosie-start"]').text()), /Checkout asks for your broker \(Schwab, tastytrade or OANDA\)\. A TradingView account is optional\./);
+  assert.match(norm($('[data-plan="rosie-start"]').text()), /Keelwise Trading server is all you need/);
+  assert.doesNotMatch(norm($('[data-plan="rosie-start"]').text()), /and your TradingView username/);
+  assert.match(text, /Stripe asks for your TradingView username/);
   assert.match(text, /Rosie starts with cash only\. Forex needs at least \$3,000 and futures at least \$5,000, because both use margin\. Below those levels, Rosie runs in cash-only mode\./);
   for (const name of ['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™', 'KW Rubber Band™']) assert.ok(text.includes(name), name);
 });

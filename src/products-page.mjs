@@ -157,7 +157,7 @@ export function renderProductsPage() {
               <li>We add it to the invite-only scripts, usually the same day, and send a welcome email.</li>
               <li>In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts.</li>
             </ul>
-            <p>Works best on TradingView Essential or higher. A free account can view up to 2 at a time without alerts.</p>
+            <p>To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.</p>
             <p>See every tool on the <a href="/indicators/">Indicators page</a>. See <a href="/terms/#indicators">terms and the 7-day refund</a>.</p>
           </div>
         </div>
@@ -181,7 +181,7 @@ export function renderProductsPage() {
               <ul>
                 <li>Then $183.33 a month, from day 30.</li>
                 <li>18 payments in all, $3,300 total.</li>
-                <li>Checkout asks for your broker (Schwab, tastytrade or OANDA) and your TradingView username.</li>
+                <li>Checkout asks for your broker (Schwab, tastytrade or OANDA). A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.</li>
               </ul>
               <p class="btn-row">${buy('rosie-start', 'Start Rosie · $1 first month')}</p>
             </article>
