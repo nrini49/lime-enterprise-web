@@ -16,7 +16,7 @@ export const PAGE_PATH = '/products/';
 export const PAGE_H1 = 'Pick your plan';
 export const PAGE_TITLE = 'Products — LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  'Choose Harbor Light, Harbor Heavy, or Rosie Keelwise. Pick monthly or yearly, then check out on Stripe.';
+  'Choose Harbor Light, Harbor Heavy, or Rosie Keelwise Trading. Pick monthly or yearly, then check out on Stripe.';
 export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
 
 const esc = (s) =>
@@ -166,7 +166,7 @@ export function renderProductsPage() {
         <div class="shell">
           <div class="section__head">
             <p class="label rule-after">Rosie</p>
-            <h2 id="rosie-title">Rosie Keelwise</h2>
+            <h2 id="rosie-title">Rosie Keelwise Trading</h2>
             <p>Rosie runs on your own Windows PC and follows her written rules. She keeps a protective stop at your broker on every buy she makes. You supervise, and you can stop her at any time.</p>
           </div>
           <div class="plan-grid">
