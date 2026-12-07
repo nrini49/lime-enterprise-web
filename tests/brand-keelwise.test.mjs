@@ -238,7 +238,7 @@ test('keelwise build: home "rules in plain words" card and "Rosie pricing" block
   assert.equal($('[data-pricing-panel] > .hover-panel__body [data-pricing-table]').length, 1, 'the price table is inside the panel body');
 });
 
-test('keelwise build: indicators FAQ and the four plan cards are hover panels, and each Stripe button is inside its panel', () => {
+test('keelwise build: indicators FAQ and the four plan cards are hover panels, and each Stripe button stays visible', () => {
   const $ = cheerio.load(readFileSync(path.join(out, 'indicators/index.html'), 'utf8'));
   const faq = $('.faq__item');
   assert.equal(faq.length, 1);
@@ -249,7 +249,9 @@ test('keelwise build: indicators FAQ and the four plan cards are hover panels, a
     const p = $(el);
     assert.ok(p.hasClass('hover-panel'));
     assert.ok(p.find('> .hover-panel__heading .price-hero__amount').text().trim().length > 0, 'price stays visible');
-    const btn = p.find('> .hover-panel__body a[data-checkout]');
+    assert.equal(p.find('.hover-panel__body a[data-checkout]').length, 0, 'the buy button is not hidden in the folding note');
+    const btn = p.find('> p.btn-row > a[data-checkout]');
+    assert.equal(btn.length, 1, 'the Stripe buy button is a direct child of the card, always visible');
     assert.equal(btn.length, 1);
     assert.ok(btn.attr('href').startsWith('https://buy.stripe.com/'));
   });

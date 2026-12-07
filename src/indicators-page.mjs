@@ -22,7 +22,8 @@ const checkoutAttrs = (url, key) => {
 
 function renderPlans(plans) {
   // 2026-12-07 (Noal, change 21): each plan card is a hover panel. The plan and its
-  // price stay visible; the note and the Stripe buy button open on hover, focus or tap.
+  // price, and the Stripe buy button, stay visible (as on LIME); only the note opens on
+  // hover, focus or tap.
   // No carets. Same shared hover-panel files as the blog and Harbor Now panels.
   return plans
     .map((plan) => {
@@ -41,9 +42,9 @@ function renderPlans(plans) {
               <div class="hover-panel__body">
                 <div class="hover-panel__inner">
               ${renderBlocks(plan.note, { pClass: 'panel__note' })}
-              <p class="btn-row"><a class="btn btn--primary" ${checkoutAttrs(url, plan.checkoutKey)} data-checkout="${esc(plan.id)}">${esc(plan.button)}</a></p>
                 </div>
               </div>
+              <p class="btn-row"><a class="btn btn--primary" ${checkoutAttrs(url, plan.checkoutKey)} data-checkout="${esc(plan.id)}">${esc(plan.button)}</a></p>
             </article>`;
     })
     .join('');
