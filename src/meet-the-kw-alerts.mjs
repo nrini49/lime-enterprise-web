@@ -11,7 +11,7 @@ export const PAGE_PATH = '/meet-the-kw-alerts/';
 export const PAGE_H1 = 'Meet the KW alerts';
 export const PAGE_TITLE = 'Meet the KW alerts — LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  'The chart should feel alive. These invite-only TradingView tools mark the moment on your chart, so you can see the water clearly.';
+  'The charts are always fresh and alive. These invite-only TradingView tools mark the moment on your chart, so you can see the water clearly.';
 export const VIDEO_SRC = '/assets/video/meet-the-kw-alerts.mp4';
 export const VIDEO_POSTER = '/assets/img/video/meet-the-kw-alerts-poster.png';
 export const VIDEO_DURATION = '1:33';
@@ -24,7 +24,7 @@ export function renderMeetTheKwAlerts() {
           <div class="section__head">
             <p class="label rule-after" data-kw-alerts-eyebrow>LIME Signalworks</p>
             <h1 id="page-title">${PAGE_H1}</h1>
-            <p>The chart should feel alive. These invite-only TradingView tools mark the moment on your chart.</p>
+            <p>The charts are always fresh and alive. These invite-only TradingView tools mark the moment on your chart.</p>
           </div>
 
           <figure class="page-video">

@@ -91,7 +91,7 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
     'KW Swing+™',
   ]);
   const text = visible(PAGE_FILE);
-  assert.match(text, /The chart should feel alive\. These invite-only TradingView tools mark the moment on your chart\./);
+  assert.match(text, /The charts are always fresh and alive\. These invite-only TradingView tools mark the moment on your chart\./);
   assert.match(text, /Harbor Heavy is all six scripts/);
   assert.match(text, /See Rosie and let her take the helm\./);
   assert.doesNotMatch(text, /carry the same pages|flagship behind them/i);
