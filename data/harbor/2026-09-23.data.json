@@ -27,8 +27,8 @@
       "read": "Down 1.84%; weakest of the tracked funds and below its 52-week high"
     },
     "sentiment": {
-      "label": "UNAVAILABLE",
-      "qualifier": "today's note focuses on price and trend; all four tracked funds declined and VIX rose"
+      "label": "PRICE AND TREND",
+      "qualifier": "all four tracked funds declined and VIX rose"
     },
     "volatility": "VIX 15.18, up 6.83% (+0.97 points); volatility rose",
     "tone": "Broad red tape, rising volatility"
