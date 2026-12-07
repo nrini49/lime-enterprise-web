@@ -1,5 +1,5 @@
 {
-  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings in protect (including the flagship line, \"Rosie Keelwise is the flagship product of LIME Signalworks, LLC.\"), plus the subsidiary line, the copyright line, and the legal-entity spots on the privacy and terms pages, are kept as written. The old twin-site sentence ('You're in the right place… carry the same pages') is removed; the foot__twin slot then carries the subsidiary line. The welcome subline \"From LIME Signalworks, LLC\" and its link back to https://www.limesignalworks.com/ are also kept as written.",
+  "_comment": "Brand config for keelwisetrading.com, built from the same source as limesignalworks.com by scripts/build-brand.mjs. Rules run in order on every text file of the built site. Strings in protect (including the flagship line, \"Rosie Keelwise Trading is the flagship product of LIME Signalworks, LLC.\"), plus the subsidiary line, the copyright line, and the legal-entity spots on the privacy and terms pages, are kept as written. The old twin-site sentence ('You're in the right place… carry the same pages') is removed; the foot__twin slot then carries the subsidiary line. The welcome subline \"From LIME Signalworks, LLC\" and its link back to https://www.limesignalworks.com/ are also kept as written.",
   "id": "keelwise",
   "name": "Keelwise Trading",
   "domain": "keelwisetrading.com",
@@ -14,7 +14,7 @@
   ],
   "protect": [
     "harborcrew@limesignalworks.com",
-    "Rosie Keelwise is the flagship product of LIME Signalworks, LLC.",
+    "Rosie Keelwise Trading is the flagship product of LIME Signalworks, LLC.",
     "Rosie Keelwise Trading is the flagship product of LIME Signalworks, LLC.",
     "Welcome to <strong>Rosie Keelwise Trading</strong>, our automated trading operator from LIME Signalworks, who never blinks."
   ],
