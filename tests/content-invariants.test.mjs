@@ -1158,8 +1158,8 @@ test('voice: every first-person line belongs to a labelled voice, Noal or Rosie'
   const unowned = [];
   for (const el of leafBlocks()) {
     const node = $(el);
-    // "StopWatcher I/II/III" are indicator part names, not a speaker.
-    const text = norm(node.clone().find('.sr-only').remove().end().text()).replace(/StopWatcher I{1,3}\b/g, '');
+    // "StopWatcher I/II/III" and "Watchlist I/II" are part and list names, not a speaker.
+    const text = norm(node.clone().find('.sr-only').remove().end().text()).replace(/StopWatcher I{1,3}\b/g, '').replace(/Watchlist I{1,2}\b/g, '');
     if (!FIRST_PERSON.test(text)) continue;
     const owner = node.closest('[data-voice]').attr('data-voice');
     if (owner !== 'noal' && owner !== 'rosie') unowned.push(text);
