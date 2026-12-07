@@ -361,7 +361,8 @@ const renderVideoCards = (videos, cls = '') =>
  */
 function renderBlogVideo(library, slot) {
   const cards = renderVideoCards((library || []).filter((v) => v.pages.includes(slot)), 'video-cards--blog');
-  return cards ? `<div class="blog-post__video" data-blog-video="${esc(slot)}">${cards}</div>` : '';
+  // 2026-12-07 (Noal): his exact in-house line sits under every video, blog posts included.
+  return cards ? `<div class="blog-post__video" data-blog-video="${esc(slot)}">${cards}<p class="page-video__note blog-post__video-note" data-video-note>In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.</p></div>` : '';
 }
 
 /** The page heading for every page but Home, whose opening already carries the h1. */
