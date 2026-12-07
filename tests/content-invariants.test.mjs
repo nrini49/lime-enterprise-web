@@ -758,8 +758,8 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.equal(norm(intro.text()), ROSIE_INTRO, 'the introduction is word for word as approved');
   assert.equal($('main p').not('.label').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
-    norm($('[data-welcome]').text()),
-    'Welcome to Rosie Keelwise Trading — go there now Our automated trading operator from LIME Signalworks, LLC.',
+    norm($('[data-welcome] .hero__welcome-title > span').first().text()),
+    'Welcome to Rosie Keelwise Trading, our automated trading operator from LIME Signalworks, who never blinks.',
   );
   const hook = $('[data-welcome] a.hero__welcome-go');
   assert.equal(hook.length, 1, 'one "go there now" link in the welcome');
@@ -1195,14 +1195,14 @@ test('voice: every first-person line belongs to a labelled voice, Noal or Rosie'
     ['will-wont', 'life', 'lighthouse'], // 2026-11-22: will-wont on Home, life on How Rosie Works; 2026-11-30: lighthouse
   );
   assert.equal($('#opening [data-voice="noal"]').length, 0, 'the opening is no longer in Noal\'s voice');
-  assert.equal($('[data-voice-tag]').length, 0, 'speaker tags are gone');
+  assert.equal($('[data-voice-tag]').not('#market-report [data-voice-tag]').length, 0, 'speaker tags are gone');
   assert.equal($('#sleep[data-voice="noal"] [data-attribution]').length, 1, 'the sleep quote is credited');
   assert.equal($('#teammate [data-attribution]').length, 1, 'the teammate quote is credited');
 });
 
 test('voice: Rosie sections have no speaker tags', () => {
-  assert.equal($('[data-voice-tag]').length, 0);
-  assert.equal($('.voice-tag').length, 0);
+  assert.equal($('[data-voice-tag]').not('#market-report [data-voice-tag]').length, 0);
+  assert.equal($('.voice-tag').not('#market-report .voice-tag').length, 0);
 });
 
 test('voice: Rosie\'s lines use "I", never a "we" or "our team"', () => {

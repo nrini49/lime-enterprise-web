@@ -3127,11 +3127,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
 
 .hero__welcome-title {
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.55rem;
-  font: 600 var(--text-base)/1.3 var(--font-display);
+  font: 600 var(--text-base)/1.35 var(--font-display);
 }
 
 .hero__welcome-sub {
