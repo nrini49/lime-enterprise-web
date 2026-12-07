@@ -97,3 +97,12 @@ html:not(.hover-panel-ready) .hover-panel.hover-panel--wait-js > .hover-panel__b
   display: none !important;
   content: none !important;
 }
+
+/* Hide any leftover UA disclosure marker. Panels never show an arrow. */
+.hover-panel summary::-webkit-details-marker,
+.hover-panel summary::marker,
+.hover-panel__heading::-webkit-details-marker,
+.hover-panel__heading::marker {
+  display: none;
+  content: none;
+}

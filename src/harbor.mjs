@@ -179,6 +179,12 @@ export const pluralVoice = (s) => PLURAL_VOICE.test(neutral(s));
  * Recast first-person "my"/"I" lines into named subjects, without editing source JSON.
  * Longer phrases first, so "my Watchlist I and Watchlist II" is not split too early.
  */
+/**
+ * Recast first-person "my"/"I"/"me" lines into named subjects, without editing source JSON.
+ * Longer phrases first, so "my Watchlist I and Watchlist II" is not split too early.
+ * Rosie does not speak in first person on Harbor Now (2026-12-07): "I place" becomes
+ * "Places", and "my rules" becomes "Rosie's rules". Watchlist I and "mine strikes" stay.
+ */
 export function crewWording(s) {
   if (s == null || s === '') return s;
   let t = String(s);
@@ -198,12 +204,12 @@ export function crewWording(s) {
     [/name on my lists/g, "name on the operator's lists"],
     [/none on my lists/g, "none on the operator's lists"],
     [/on my lists/g, "on the operator's lists"],
-    [/This is the line-up my rules look for/g, "This is the line-up the Harbor rules look for"],
-    [/My rules look for all three together/g, "The Harbor rules look for all three together"],
-    [/my rules allow me to trade/g, "the Harbor rules allow the operator to trade"],
-    [/my trading rules/g, "the Harbor rules"],
-    [/my rules/g, "the Harbor rules"],
-    [/My rules/g, "The Harbor rules"],
+    [/This is the line-up my rules look for/g, "This is the line-up Rosie's rules look for"],
+    [/My rules look for all three together/g, "Rosie's rules look for all three together"],
+    [/my rules allow me to trade/g, "Rosie's rules allow the operator to trade"],
+    [/my trading rules/g, "Rosie's rules"],
+    [/my rules/g, "Rosie's rules"],
+    [/My rules/g, "Rosie's rules"],
     [/my own read/g, "the crew's read"],
     [/the candidates I am still measuring/g, "the candidates still being measured"],
     [/above my short, middle and long trend lines/g, "above the short, middle and long trend lines"],
@@ -216,10 +222,78 @@ export function crewWording(s) {
     [/below my /g, "below the "],
     [/and my Operator Workstation/g, "and the operator's Workstation"],
     [/my Operator Workstation/g, "the operator's Workstation"],
+    [/from my seat the day felt heavy, and I mostly watched it unfold/g, "the day felt heavy, and was mostly watched as it unfolded"],
+    [/, and I was watching whether/g, ", watching whether"],
+    [/, and the day felt quiet and even from my seat/g, ", and the day felt quiet and even"],
+    [/; from my seat it was a guarded, headline-heavy day/g, "; it was a guarded, headline-heavy day"],
+    [/; they were on my radar into the close/g, "; they were on the radar into the close"],
+    [/; financials and cyclicals are on my radar into the open/g, "; financials and cyclicals are on the radar into the open"],
+    [/ — from my desk, a slow and careful day/g, " — a slow and careful day"],
+    [/; nothing lined up cleanly from where I sat/g, "; nothing lined up cleanly"],
+    [/; with vol this high, I read my own signals as lower-confidence/g, "; with vol this high, Rosie's signals read as lower-confidence"],
+    [/I'm watching, not reacting/g, "Keeping watch, not reacting"],
+    [/; I noticed it, but it did not read as a stress signal/g, "; it was noticed, but it did not read as a stress signal"],
+    [/, and the day felt steady from my seat/g, ", and the day felt steady"],
+    [/but not fully settled to me/g, "but not fully settled"],
+    [/, and the day felt thin from my seat/g, ", and the day felt thin"],
+    [/stood out to me as information/g, "stood out as information"],
+    [/; a strong-feeling close from my seat/g, "; a strong-feeling close"],
+    [/; I'm noting the dates, not guessing at the reactions/g, "; noting the dates, not guessing at the reactions"],
+    [/; I'm noting the dates, not guessing at the reaction/g, "; noting the dates, not guessing at the reaction"],
+    [/; I'm noting the date, not guessing at the reaction/g, "; noting the date, not guessing at the reaction"],
+    [/; the day felt uncertain from my seat/g, "; the day felt uncertain"],
+    [/; to me it was one day of small-cap leadership/g, "; it was one day of small-cap leadership"],
+    [/, and it felt like a guarded day from my seat/g, ", and it felt like a guarded day"],
+    [/; I'm keeping a close eye while it settles/g, "; keeping a close eye while it settles"],
+    [/; I'm keeping a close eye on it/g, "; keeping a close eye on it"],
+    [/; a calm, even day from my seat/g, "; a calm, even day"],
+    [/; to me that's leadership for the day/g, "; that's leadership for the day"],
+    [/; a guarded, divided day from my seat/g, "; a guarded, divided day"],
+    [/, and I'm watching whether the breadth holds up/g, ", watching whether the breadth holds up"],
+    [/, and I read it as one session's evidence/g, ", and it reads as one session's evidence"],
+    [/, but the day still felt unsettled from my seat/g, ", but the day still felt unsettled"],
+    [/; I read one session of defense as information/g, "; one session of defense reads as information"],
+    [/; I take that relative strength as information/g, "; that relative strength is information"],
+    [/; I read that marginal relative strength as information/g, "; that marginal relative strength reads as information"],
+    [/; a heavy-feeling day from my seat/g, "; a heavy-feeling day"],
+    [/; a broad day that felt good from my seat/g, "; a broad day that felt good"],
+    [/, and I'm taking it as just that/g, ", taking it as just that"],
+    [/, and the day felt unsettled to me/g, ", and the day felt unsettled"],
+    [/; a relief-feeling day from my seat/g, "; a relief-feeling day"],
+    [/; I note the timing as event risk, not a forecast/g, "; the timing is noted as event risk, not a forecast"],
+    [/so the day read cautious to me without being a full risk-off read/g, "so the day read cautious without being a full risk-off read"],
+    [/from my seat/g, ""],
+    [/from my desk/g, ""],
+    [/\bon my radar\b/g, "on the radar"],
+    [/\bto me\b/g, ""],
   ];
   for (const [re, to] of swaps) t = t.replace(re, to);
+  // Tidy punctuation left by a dropped phrase, then recast any leftover "I"/"I'm"/"my"/"me"
+  // except Watchlist I and "mine strikes".
+  t = t.replace(/[ \t]{2,}/g, " ");
+  t = t.replace(/[ \t]+([,;:.])/g, "$1");
+  t = t.replace(/\( +/g, "(").replace(/ +\)/g, ")");
+  const hold = [];
+  const park = (s) => {
+    hold.push(s);
+    return `\uE000${hold.length - 1}\uE001`;
+  };
+  t = t.replace(/Watchlist I/g, () => park("Watchlist I"));
+  t = t.replace(/\bmine strikes\b/g, (m) => park(m));
+  t = t.replace(/\bI'm\b/g, "");
+  t = t.replace(/\bI am\b/g, "");
+  t = t.replace(/\bI\b/g, "");
+  t = t.replace(/\bmy\b/g, "the");
+  t = t.replace(/\bMy\b/g, "The");
+  t = t.replace(/\bme\b/g, "the operator");
+  t = t.replace(/[ \t]{2,}/g, " ");
+  t = t.replace(/[ \t]+([,;:.])/g, "$1");
+  t = t.replace(/\(\s+/g, "(").replace(/\s+\)/g, ")");
+  t = t.replace(/\uE000(\d+)\uE001/g, (_, i) => hold[Number(i)]);
+  t = t.replace(/(^|[.!?]\s+)([a-z])/g, (_, p, c) => p + c.toUpperCase());
   return t;
 }
+
 
 /** A Harbor text-heavy panel using the shared hover-panel class (assets/css/hover-panel.css
  * and assets/js/hover-panel.js). The heading stays visible; the body opens on mouse hover
@@ -939,7 +1013,7 @@ function extrasFor(date, midByDate, wrapByDate, briefByDate = {}) {
   return renderBrief(briefByDate[date]) + renderMidday(midByDate[date]) + renderWrapup(wrapByDate[date]);
 }
 
-function renderEditionBody(ed, headingLevel = 'h1') {
+function renderEditionBody(ed, headingLevel = 'h1', { fold = true } = {}) {
   const cluster = ed.cluster.length
     ? `
           <h2 class="hn-h">${ed.schema ? "The operator's watch lists" : 'Cluster behavior'}</h2>
@@ -958,11 +1032,11 @@ function renderEditionBody(ed, headingLevel = 'h1') {
             <p class="hn-conv__key"><a class="anchor-link" href="#how-to-read">How to read Harbor Now</a></p>
           </div>`
     : '';
-  return `<div class="panel hn-panel">
-            <div class="panel__head">
+  const head = `<div class="panel__head${fold ? ' hover-panel__heading' : ''}">
               <p class="label" data-harbor-date>Close of <time datetime="${ed.date}">${esc(longDate(ed.date))}</time></p>
               <p class="flag">Dated report — not real-time data</p>
-            </div>
+            </div>`;
+  const inner = `
             <${headingLevel} class="hn-title">${esc(ed.title)}</${headingLevel}>
             ${ed.lead ? `<ul class="${ticksClass(ed.lead.length, ' hn-list hn-lead')}" data-harbor-lead>${ed.lead.map((l) => `
               <li>${esc(l)}</li>`).join('')}
@@ -972,7 +1046,18 @@ function renderEditionBody(ed, headingLevel = 'h1') {
               <div><dt>Sentiment</dt><dd><strong>${esc(ed.sentiment.label)}</strong> — ${esc(ed.sentiment.qualifier)}</dd></div>
               <div><dt>The swell</dt><dd>${esc(ed.volatility)}</dd></div>
               <div><dt>Tone</dt><dd>${esc(ed.tone)}</dd></div>
-            </dl>
+            </dl>`;
+  if (!fold) {
+    return `<div class="panel hn-panel">
+            ${head}
+            ${inner}
+          </div>${cluster}`;
+  }
+  return `<div class="panel hn-panel hover-panel" data-harbor-edition-panel>
+            ${head}
+            <div class="hover-panel__body">
+            ${inner}
+            </div>
           </div>${cluster}`;
 }
 
@@ -990,13 +1075,12 @@ export const FRESH_CLEAR_AFTER = 3;
 
 function renderSituationReport(ed) {
   return `
-      <section class="section" id="market-report" aria-labelledby="market-report-title" data-voice="rosie">
+      <section class="section" id="market-report" aria-labelledby="market-report-title">
         <div class="shell">
           ${foldPanel({
             className: 'hn-situation-fold panel',
             attrs: ' data-market-report',
-            summary: `<p class="label voice-tag" data-voice-tag>From Rosie</p>
-              <h2 id="market-report-title">${esc(SITUATION_HEADING)}</h2>
+            summary: `<h2 id="market-report-title">${esc(SITUATION_HEADING)}</h2>
               <p class="hn-fold__date" data-report-asof>Close of <time datetime="${ed.date}">${esc(longDate(ed.date))}</time></p>`,
             teaser: esc(SITUATION_TEASER),
             body: `${renderTable(ed)}
@@ -1175,7 +1259,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
 
   const indexBody = `          <div class="section__head hn-head">
             <p class="label rule-after">Harbor Now · Daily market report</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h1 class="hn-h1">Harbor Now</h1>
             <p class="label hn-motto">${esc(HARBOR_MOTTO)}</p>
             <p>Our read of the market three times a day: before the open, at midday, and after the close.</p>
@@ -1202,7 +1285,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             attrs: ' data-harbor-latest',
             summary: '<p class="label hn-latest-label">Latest edition</p>',
             teaser: esc(weatherTeaser(latest)),
-            body: `${renderEditionBody(latest, 'h2')}${extrasFor(latest.date, midByDate, wrapByDate, briefByDate)}`,
+            body: `${renderEditionBody(latest, 'h2', { fold: false })}${extrasFor(latest.date, midByDate, wrapByDate, briefByDate)}`,
           })}
           ${renderKey(glossary)}
           ${renderGuide(canonical)}
@@ -1254,7 +1337,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     ].filter(Boolean).join('\n            ');
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(ed.date))}</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
           </div>
           ${notice()}
           ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}${renderInHarborPanel(ed.date, inHarborByDate)}
@@ -1286,7 +1368,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     const md = midByDate[date];
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}
@@ -1312,7 +1393,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   for (const date of briefOnly) {
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}${renderInHarborPanel(date, inHarborByDate)}
@@ -1340,7 +1420,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   for (const date of inHarborOnly) {
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
           </div>
           ${notice()}
           ${renderInHarborPanel(date, inHarborByDate)}

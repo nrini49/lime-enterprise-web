@@ -76,7 +76,7 @@ function dryDir(date) {
 export function previewText(date, raw) {
   const ed = publicEdition(date, raw);
   const lines = [
-    `Harbor Now · From Rosie · Close of ${longDate(date)}`,
+    `Harbor Now · Close of ${longDate(date)}`,
     `(${HARBOR_NOTICE})`,
     '',
     ed.title,
