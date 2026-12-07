@@ -65,11 +65,14 @@ export function renderHarborFeature() {
   const rose = renderChart(FEATURE_CHARTS.rose);
   const yearly = renderChart(FEATURE_CHARTS.yearly);
   return `
-          <section class="panel hn-panel hn-feature" id="where-money-goes" data-harbor-feature>
-            <div class="panel__head">
-              <p class="label">Harbor Now feature</p>
+          <section class="panel hn-panel hn-feature hover-panel" id="where-money-goes" data-harbor-feature>
+            <div class="hover-panel__heading">
+              <div class="panel__head">
+                <p class="label">Harbor Now feature</p>
+              </div>
+              <h2 class="hn-title">${esc(FEATURE_TITLE)}</h2>
             </div>
-            <h2 class="hn-title">${esc(FEATURE_TITLE)}</h2>
+            <div class="hover-panel__body">
             <p>When the stock market has a hard day, a natural question follows: where did the money go? At LIME Signalworks we looked at every day since 2010 when the S&amp;P 500 fell 1% or more — 473 days in all — and counted what finished higher that same day.</p>
             ${rose}
             <h3 class="hn-h hn-feature__h">What usually rose</h3>
@@ -81,6 +84,7 @@ export function renderHarborFeature() {
             <p>The groups many people think of as steady — utilities, staples, and health care — rose only 1 or 2 days out of 10. On a down day they usually fell right along with the rest of the market. They are not same-day hideouts.</p>
             <p>And when the market jumped 1% or more, silver fell only about 4 days out of 10, about the same as on any ordinary day.</p>
             <p>That's the picture from history. Come check the daily Harbor editions — overnight, midday, and the close — and see how today compares. History, not advice.</p>
+            </div>
           </section>`;
 }
 

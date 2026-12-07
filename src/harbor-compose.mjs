@@ -515,8 +515,6 @@ export function middayEmailText(raw) {
   return [
     'Subject: Harbor Now, 12:30 update',
     '',
-    'From Rosie',
-    '',
     raw.heading || 'Update, 12:30 PM ET',
     '',
     raw.tide,
