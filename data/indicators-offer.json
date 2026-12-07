@@ -61,7 +61,7 @@
       "price": "$69",
       "period": "a month",
       "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Ask for your access \u00b7 $69 a month",
+      "button": "Get Harbor Light \u00b7 $69 a month",
       "checkoutKey": "monthly"
     },
     {
@@ -70,7 +70,7 @@
       "price": "$559",
       "period": "a year",
       "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month \u2014 you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Ask for your access \u00b7 $559 for a year",
+      "button": "Get Harbor Light \u00b7 $559 a year",
       "checkoutKey": "yearly"
     }
   ],
@@ -88,7 +88,7 @@
   "accessHeading": "How access works",
   "accessSteps": [
     "Choose monthly or yearly.",
-    "Send us a note with your TradingView username.",
+    "Check out on Stripe. It asks for your TradingView username.",
     "We add it to the invite-only scripts, usually the same day, and send a welcome email.",
     [
       "In TradingView:",
@@ -224,7 +224,7 @@
           "price": "$69",
           "period": "a month",
           "note": "Harbor Light, billed monthly.",
-          "button": "Ask for your access \u00b7 $69 a month",
+          "button": "Get Harbor Light \u00b7 $69 a month",
           "checkoutKey": "light-monthly"
         },
         {
@@ -235,7 +235,7 @@
           "note": [
             "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
-          "button": "Ask for your access \u00b7 $559 for a year",
+          "button": "Get Harbor Light \u00b7 $559 a year",
           "checkoutKey": "light-yearly"
         }
       ],
@@ -284,7 +284,7 @@
           "price": "$99",
           "period": "a month",
           "note": "Harbor Heavy, all six scripts.",
-          "button": "Ask for your access \u00b7 $99 a month",
+          "button": "Get Harbor Heavy \u00b7 $99 a month",
           "checkoutKey": "heavy-monthly"
         },
         {
@@ -295,7 +295,7 @@
           "note": [
             "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
-          "button": "Ask for your access \u00b7 $799 for a year",
+          "button": "Get Harbor Heavy \u00b7 $799 a year",
           "checkoutKey": "heavy-yearly"
         }
       ],

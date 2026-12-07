@@ -30,7 +30,7 @@ test('buy-rosie thank-you: built, noindex, and not in the main menu', () => {
   const labels = $('.masthead__nav a')
     .map((_, el) => norm($(el).text()))
     .get();
-  assert.deepEqual(labels, ['Home', 'How Rosie Works', 'Indicators', 'Harbor Now', 'Blog', 'Crew']);
+  assert.deepEqual(labels, ['Home', 'How Rosie Works', 'Indicators', 'Products', 'Harbor Now', 'Blog', 'Crew']);
   assert.equal($('.masthead__nav a[aria-current]').length, 0);
   assert.equal($('.masthead__nav a[href*="thank-you"]').length, 0);
   const home = cheerio.load(readFileSync(path.join(root, 'index.html'), 'utf8'));

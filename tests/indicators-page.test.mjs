@@ -137,10 +137,10 @@ test('indicators: checkout buttons use the configurable URLs, and there is no ch
   assert.equal(heavyYearly.length, 1);
   assert.equal(lightMonthly.attr('href'), checkoutHref(INDICATOR_CHECKOUT['light-monthly'], 'light-monthly'));
   assert.equal(lightYearly.attr('href'), checkoutHref(INDICATOR_CHECKOUT['light-yearly'], 'light-yearly'));
-  assert.equal(lightMonthly.attr('href'), '/?pack=light&plan=monthly#contact');
-  assert.equal(lightYearly.attr('href'), '/?pack=light&plan=yearly#contact');
-  assert.equal(heavyMonthly.attr('href'), '/?pack=heavy&plan=monthly#contact');
-  assert.equal(heavyYearly.attr('href'), '/?pack=heavy&plan=yearly#contact');
+  assert.equal(lightMonthly.attr('href'), 'https://buy.stripe.com/6oU3cw7Bl1mo7Ywaqp6Ri04');
+  assert.equal(lightYearly.attr('href'), 'https://buy.stripe.com/3cI00kcVFghi7YwgON6Ri05');
+  assert.equal(heavyMonthly.attr('href'), 'https://buy.stripe.com/aFa5kEg7R0ikceMdCB6Ri06');
+  assert.equal(heavyYearly.attr('href'), 'https://buy.stripe.com/fZu8wQ4p98OQ6Usbut6Ri07');
   assert.equal(INDICATOR_CONTACT_HREF, '/#contact');
   assert.equal(checkoutHref('', 'gift'), '/#contact');
   assert.equal(checkoutHref('', 'light-monthly'), '/?pack=light&plan=monthly#contact');
@@ -148,17 +148,17 @@ test('indicators: checkout buttons use the configurable URLs, and there is no ch
   assert.equal($('[data-checkout="gift"]').length, 0);
   assert.doesNotMatch(norm(lightMonthly.text() + ' ' + lightYearly.text()), /buy now/i);
   for (const btn of [lightMonthly, lightYearly, heavyMonthly, heavyYearly]) {
-    assert.equal(btn.attr('target') || null, null);
+    assert.equal(btn.attr('target'), '_blank');
   }
-  assert.equal(norm(lightMonthly.text()), 'Ask for your access · $69 a month');
-  assert.equal(norm(lightYearly.text()), 'Ask for your access · $559 for a year');
-  assert.equal(norm(heavyMonthly.text()), 'Ask for your access · $99 a month');
-  assert.equal(norm(heavyYearly.text()), 'Ask for your access · $799 for a year');
+  assert.equal(norm(lightMonthly.text()), 'Get Harbor Light · $69 a month');
+  assert.equal(norm(lightYearly.text()), 'Get Harbor Light · $559 a year');
+  assert.equal(norm(heavyMonthly.text()), 'Get Harbor Heavy · $99 a month');
+  assert.equal(norm(heavyYearly.text()), 'Get Harbor Heavy · $799 a year');
 });
 
 test('indicators: plan picker copy, terms link, and no on-site checkout form', () => {
-  assert.equal(norm($('[data-checkout="light-monthly"]').text()), 'Ask for your access · $69 a month');
-  assert.equal(norm($('[data-checkout="light-yearly"]').text()), 'Ask for your access · $559 for a year');
+  assert.equal(norm($('[data-checkout="light-monthly"]').text()), 'Get Harbor Light · $69 a month');
+  assert.equal(norm($('[data-checkout="light-yearly"]').text()), 'Get Harbor Light · $559 a year');
   const terms = $('#plans .plan-terms a[href="/terms/#indicators"]');
   assert.equal(terms.length, 1);
   assert.equal(norm(terms.text()), 'terms and the 7-day refund');
@@ -186,11 +186,11 @@ test('indicators: confirmation pages exist, and gift-thanks is not linked from t
   assert.ok(emails.includes(PLAN_LIMITS.replace('Works best', 'work best')) || /work best on TradingView Essential/i.test(emails));
 });
 
-test('indicators: checkout has three Payment Link constants', () => {
+test('indicators: checkout holds the live Stripe Payment Links', () => {
   const keys = Object.keys(INDICATOR_CHECKOUT).sort();
   assert.ok(keys.includes('light-monthly') && keys.includes('light-yearly') && keys.includes('heavy-monthly') && keys.includes('heavy-yearly') && keys.includes('gift'));
-  assert.equal(INDICATOR_CHECKOUT['light-monthly'], '');
-  assert.equal(INDICATOR_CHECKOUT['heavy-yearly'], '');
+  assert.equal(INDICATOR_CHECKOUT['light-monthly'], 'https://buy.stripe.com/6oU3cw7Bl1mo7Ywaqp6Ri04');
+  assert.equal(INDICATOR_CHECKOUT['heavy-yearly'], 'https://buy.stripe.com/fZu8wQ4p98OQ6Usbut6Ri07');
   assert.equal(INDICATOR_CHECKOUT.gift, '');
 });
 

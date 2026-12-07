@@ -20,19 +20,32 @@
  *
  * Flip showGift in data/indicators-offer.json only after the gift URL works.
  */
+/**
+ * Live Stripe Payment Links, from /workspace/business/stripe-runbook.md (2026-12-07).
+ * The old March link (fZu8wQ5td7KMceM7ed6Ri03) is turned off and must never appear here.
+ */
+export const STRIPE_LINKS = {
+  'light-monthly': 'https://buy.stripe.com/6oU3cw7Bl1mo7Ywaqp6Ri04',
+  'light-yearly': 'https://buy.stripe.com/3cI00kcVFghi7YwgON6Ri05',
+  'heavy-monthly': 'https://buy.stripe.com/aFa5kEg7R0ikceMdCB6Ri06',
+  'heavy-yearly': 'https://buy.stripe.com/fZu8wQ4p98OQ6Usbut6Ri07',
+  'rosie-start': 'https://buy.stripe.com/dRm5kE8Fp0ik92A7ed6Ri08',
+  'rosie-maintenance': 'https://buy.stripe.com/5kQbJ24p91mo0w41TT6Ri09',
+};
+
 export const INDICATOR_CHECKOUT = {
-  'light-monthly': '',
-  'light-yearly': '',
-  'heavy-monthly': '',
-  'heavy-yearly': '',
+  'light-monthly': STRIPE_LINKS['light-monthly'],
+  'light-yearly': STRIPE_LINKS['light-yearly'],
+  'heavy-monthly': STRIPE_LINKS['heavy-monthly'],
+  'heavy-yearly': STRIPE_LINKS['heavy-yearly'],
   gift: '',
   // Aliases for older checkout keys, mapped to Harbor Light / Harbor Heavy below.
-  monthly: '',
-  yearly: '',
-  'weather-monthly': '',
-  'weather-yearly': '',
-  'harbor-monthly': '',
-  'harbor-yearly': '',
+  monthly: STRIPE_LINKS['light-monthly'],
+  yearly: STRIPE_LINKS['light-yearly'],
+  'weather-monthly': STRIPE_LINKS['light-monthly'],
+  'weather-yearly': STRIPE_LINKS['light-yearly'],
+  'harbor-monthly': STRIPE_LINKS['heavy-monthly'],
+  'harbor-yearly': STRIPE_LINKS['heavy-yearly'],
 };
 
 export const INDICATOR_CONTACT_HREF = '/#contact';
