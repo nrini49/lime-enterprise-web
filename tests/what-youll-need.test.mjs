@@ -85,7 +85,6 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
   assert.deepEqual(
     items.map((i) => i.title),
     [
-      'TradingView (send us your username)',
       'Grok Bot',
       'Your Schwab account, or a new tastytrade account',
       'Remote Help (free, from Google)',
@@ -93,14 +92,15 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
     ],
   );
   assert.equal(
-    items[2].note,
+    items[1].note,
     'A tastytrade account also comes with a free practice mode, so you can try Rosie before using real money.',
   );
   items.forEach((i, idx) => {
-    if (idx !== 2) assert.equal(i.note, '');
+    if (idx !== 1) assert.equal(i.note, '');
   });
   const text = visible(PAGE_FILE);
-  assert.match(text, /Getting Rosie ready takes just five things\./);
+  assert.match(text, /Getting Rosie ready takes four things\./);
+  assert.match(text, /A TradingView account is optional\. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need\./);
   assert.match(text, /Leave your PC on\./);
   assert.match(text, /Questions\? Email harborcrew@limesignalworks\.com\./);
   assert.equal(norm($('[data-risk-note]').text()), 'Trading has risk. This is education, not advice.');
@@ -123,6 +123,6 @@ test('what-youll-need: Help and Try Rosie link to the page in the same window', 
     assert.ok(link.length >= 1, `${file} links to ${PAGE_PATH}`);
     assert.equal(norm(link.first().text()), PAGE_H1);
     assert.equal(link.first().attr('target') || null, null);
-    assert.match(visible(file), /Getting Rosie ready takes five things/);
+    assert.match(visible(file), /Getting Rosie ready takes four things/);
   }
 });

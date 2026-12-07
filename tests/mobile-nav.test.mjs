@@ -72,9 +72,9 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
         });
         assert.equal(closed.hidden, true, `nav hidden at ${width}`);
         assert.equal(closed.display, 'none');
-        assert.equal(closed.links, 6, 'the site pages');
+        assert.equal(closed.links, 2, 'the site pages');
         assert.equal(closed.theme, 'dark', 'Harbor Now opens dark, like Home (2026-11-22)');
-        assert.ok(closed.headerH < (width === 390 ? 100 : 160), `header ${closed.headerH}px at ${width}`);
+        assert.ok(closed.headerH < 170, `header ${closed.headerH}px at ${width}`);
         assert.ok(closed.h1Top >= closed.headerBottom - 1, 'the title is not under the header');
         assert.ok(closed.h1Top < 800, 'the title is on the first screen');
         assert.ok(closed.noticeTop < 800, 'the notice is on the first screen');
@@ -189,7 +189,7 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
         });
         assert.equal(nav.hidden, false);
         assert.notEqual(nav.display, 'none');
-        assert.equal(nav.links, 6);
+        assert.equal(nav.links, 2);
         assert.ok(nav.h > 20 && nav.h < 80, `desktop nav height ${nav.h}`);
         assert.ok(nav.w > 200, 'desktop nav stays in the header band');
         assert.ok((await overflow(page)) <= 1);
@@ -212,7 +212,7 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
         assert.equal(await page.locator('[data-nav-toggle]').count(), 0);
         const nav = page.locator('.masthead__nav');
         assert.ok(await nav.isVisible());
-        assert.equal(await nav.locator('a').count(), 6);
+        assert.equal(await nav.locator('a').count(), 2);
         await context.close();
       }
     });

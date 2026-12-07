@@ -11,7 +11,7 @@ export const PAGE_PATH = '/meet-the-kw-alerts/';
 export const PAGE_H1 = 'Meet the KW alerts';
 export const PAGE_TITLE = 'Meet the KW alerts — LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  'The chart should feel alive. These invite-only TradingView tools mark the moment on your chart, so you can see the water clearly.';
+  'The charts are always fresh and alive. These invite-only TradingView tools mark the moment on your chart, so you can see the water clearly.';
 export const VIDEO_SRC = '/assets/video/meet-the-kw-alerts.mp4';
 export const VIDEO_POSTER = '/assets/img/video/meet-the-kw-alerts-poster.png';
 export const VIDEO_DURATION = '1:33';
@@ -24,7 +24,7 @@ export function renderMeetTheKwAlerts() {
           <div class="section__head">
             <p class="label rule-after" data-kw-alerts-eyebrow>LIME Signalworks</p>
             <h1 id="page-title">${PAGE_H1}</h1>
-            <p>The chart should feel alive. These invite-only TradingView tools mark the moment on your chart.</p>
+            <p>The charts are always fresh and alive. These invite-only TradingView tools mark the moment on your chart.</p>
           </div>
 
           <figure class="page-video">
@@ -40,6 +40,7 @@ export function renderMeetTheKwAlerts() {
             >
               <p><a href="${VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download Meet the KW alerts</a> (1:33).</p>
             </video>
+            <figcaption class="page-video__note">In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.</figcaption>
           </figure>
 
           <div class="section__head alerts-copy" id="the-tools">
@@ -84,7 +85,7 @@ export function renderMeetTheKwAlerts() {
               <li>We add it to the invite-only scripts, usually the same day, and send a welcome email.</li>
               <li>In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts.</li>
             </ol>
-            <p>You’ll need a TradingView account (Essential or higher works best).</p>
+            <p>The indicators run inside TradingView, so you need a TradingView account to use them. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.</p>
           </div>
 
           <div class="section__head alerts-copy" id="close">

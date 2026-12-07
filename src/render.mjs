@@ -281,7 +281,6 @@ function renderPros(pros, sectionOrder) {
         <div class="shell">
           <div class="section__head">
             <p class="label rule-after">${esc(eyebrow)}</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <h2 id="pros-title">${esc(pros.heading)}</h2>
             ${renderBlocks(pros.body)}
           </div>
@@ -366,7 +365,7 @@ const renderPageHead = (pg, videos) => `
           <h1 class="page-head__title" id="page-title">${esc(pg.heading)}</h1>
           ${
             pg.ledeVoice
-              ? `<div class="page-head__voice" data-voice="${esc(pg.ledeVoice)}"><span class="label voice-tag" data-voice-tag>From Rosie</span>${renderBlocks(pg.lede, { pClass: 'page-head__lede' })}</div>`
+              ? `<div class="page-head__voice" data-voice="${esc(pg.ledeVoice)}">${renderBlocks(pg.lede, { pClass: 'page-head__lede' })}</div>`
               : renderBlocks(pg.lede, { pClass: 'page-head__lede' })
           }${pg.ctas ? `
           <div class="btn-row">${renderButtons(pg.ctas)}</div>` : ''}${
@@ -578,9 +577,8 @@ function renderNotFound(pages) {
         <div class="shell">
           <p class="label rule-after">LIME Signalworks</p>
           <div class="page-head__voice" data-voice="rosie">
-            <span class="label voice-tag" data-voice-tag>From Rosie</span>
             <h1 class="page-head__title" id="page-title">This page isn&apos;t here</h1>
-            <p class="page-head__lede">I don&apos;t have a page at this address. It may be an old link, or it may have been typed incorrectly. These pages are on this site:</p>
+            <p class="page-head__lede">No page at this address. It may be an old link, or it may have been typed incorrectly. These pages are on this site:</p>
           </div>
           <div class="btn-row">
             ${links}

@@ -14,7 +14,7 @@ export function renderRosieHelp() {
           <div class="section__head">
             <p class="label rule-after">LIME Signalworks</p>
             <h1 id="page-title">Help with Rosie</h1>
-            <p>Getting Rosie ready takes five things. <a href="/what-youll-need/">What you’ll need</a> has the short video and the list.</p>
+            <p>Getting Rosie ready takes four things. <a href="/what-youll-need/">What you’ll need</a> has the short video and the list.</p>
           </div>
 
           <div class="section__head" id="download">

@@ -182,7 +182,7 @@ test('legal: truthful product facts, no people, no profit promises, Schwab and t
   const both = `${privacy} ${terms}`;
 
   assert.match(privacy, /LIME Signalworks LLC/);
-  assert.match(privacy, /Rosie \(Keelwise\)/);
+  assert.match(privacy, /Rosie \(Keelwise Trading\)/);
   assert.match(privacy, /Windows PC/);
   assert.match(privacy, /broker keys/);
   assert.match(privacy, /sign-in tokens/);

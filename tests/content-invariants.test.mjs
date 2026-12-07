@@ -704,7 +704,7 @@ test('dom: the opening names Schwab, tastytrade and OANDA in Rosie\'s voice, the
   assert.doesNotMatch(text, /Interactive Brokers|\bIBKR\b|\bIB\b/);
   assert.ok(
     text.includes(
-      'I work with Schwab, tastytrade and OANDA, so orders go to your own account.',
+      'Works with Schwab, tastytrade and OANDA, so orders go to your own account.',
     ),
   );
   assert.match(norm($('#opening').text()), /You control when real-money orders begin/);
@@ -722,7 +722,12 @@ test('dom: the header carries the lighthouse logo left and Rosie\'s portrait rig
   assert.equal(lighthouse.length, 1);
   assert.equal(rosie.length, 1);
   assert.equal(kids[0], lighthouse[0], 'the lighthouse is first (left)');
-  assert.equal(kids[kids.length - 1], rosie[0], 'Rosie is last in the markup (right, before the toggle)');
+  const join = inner.children('a.masthead__join');
+  assert.equal(join.length, 1, 'the header has the Keelwise join link');
+  assert.equal(join.attr('href'), 'https://www.keelwisetrading.com/');
+  assert.equal(norm(join.text()), 'Join Keelwise Trading Today!!');
+  assert.equal(kids[kids.length - 1], join[0], 'the join link is last in the markup (right end, before the toggle)');
+  assert.equal(kids[kids.length - 2], rosie[0], 'Rosie sits just left of the join link');
   assert.equal(norm(inner.find('.brand__name').contents().first().text()), 'LIME Signalworks', 'brand text kept');
   assert.ok((lighthouse.attr('aria-label') || '').length > 20, 'the lighthouse has a text alternative');
   assert.equal(lighthouse.attr('autoplay'), undefined, 'no autoplay attribute (app.js starts it)');
@@ -734,7 +739,7 @@ test('dom: the header carries the lighthouse logo left and Rosie\'s portrait rig
 
 // 2026-12-03: thinned for easy reading. The one-line intro is followed by two short bullets
 // (canonical.rosieIntroList) and the name note.
-const ROSIE_INTRO = "Hi, I'm Rosie. I place rules-based trades automatically for you, in any account you choose.";
+const ROSIE_INTRO = "Places rules-based trades automatically for you, in any account you choose.";
 // The introduction ends at "in plain language." The one results note lives on Terms.
 
 test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', () => {
@@ -742,7 +747,7 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.doesNotMatch($('title').text(), /Rosie Keelwise/);
   assert.match($('meta[name="description"]').attr('content'), /^Rosie /);
   assert.doesNotMatch($('meta[name="description"]').attr('content'), /Rosie Keelwise/);
-  assert.match(norm($('#opening h1').text()), /The Harbor developer team built Rosie so you can stop watching/);
+  assert.match(norm($('#opening h1').text()), /The Harbor Team built Rosie so you can stop watching/);
   assert.doesNotMatch(norm($('#opening h1').text()), /Rosie Keelwise/);
   // 2026-12-06 (owner): the welcome headline is "Welcome to Rosie Keelwise Trading
   // — go there now", with "go there now" linking to keelwisetrading.com, and a
@@ -753,8 +758,8 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.equal(norm(intro.text()), ROSIE_INTRO, 'the introduction is word for word as approved');
   assert.equal($('main p').not('.label').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
-    norm($('[data-welcome]').text()),
-    'Welcome to Rosie Keelwise Trading — go there now Our automated trading operator from LIME Signalworks, LLC.',
+    norm($('[data-welcome] .hero__welcome-title > span').first().text()),
+    'Welcome to Rosie Keelwise Trading, our automated trading operator from LIME Signalworks, who never blinks.',
   );
   const hook = $('[data-welcome] a.hero__welcome-go');
   assert.equal(hook.length, 1, 'one "go there now" link in the welcome');
@@ -826,7 +831,8 @@ test('voice: no beta or in-development wording for the brokers, and a clean hero
     'the hero shows only what is live');
   // 2026-11-01: the "Rosie (Keelwise)" label left the demo; "Rosie Keelwise" is introduced
   // once, in the opening (see the naming test). The demo says "Rosie".
-  assert.ok(/\bRosie\b/.test(hero) && !/Keelwise/.test(hero), 'the demo headline area says "Rosie"');
+  assert.match(norm($('section#demo .section__head h2').text()), /\bRosie\b/);
+  assert.doesNotMatch(norm($('section#demo .section__head h2').text()), /Rosie Keelwise/);
   assert.ok(/schwab/i.test(hero), 'the hero names Schwab');
   assert.ok(/tastytrade/i.test(hero), 'the hero names tastytrade');
   assert.ok(!/interactive brokers/i.test(hero) && !/\bIBKR\b/.test(hero) && !/\bIB\b/.test(hero), 'the hero does not name Interactive Brokers');
@@ -886,7 +892,7 @@ test('dom: Rosie names Noal only in the opening, as a bare marked name', () => {
     assert.equal($(el).closest('[data-voice]').attr('data-voice'), 'rosie', 'Rosie is the one naming him');
   });
   const h1 = norm($('#opening h1').text());
-  assert.match(h1, /^The Harbor developer team built Rosie so you can stop watching, relax, and enjoy your family, friends and personal interests\.$/);
+  assert.match(h1, /^The Harbor Team built Rosie so you can stop watching, relax, and enjoy your family, friends and personal interests\.$/);
   const opening = norm($('#opening .opening__col').clone().find('[data-brokers]').remove().end().text());
   assert.ok(!/\b(I built|I'm at my|my daughter)\b/.test(opening), 'Noal no longer speaks for himself in the opening');
   assert.match(opening, /stop placed, risk small, the truth told/);
@@ -1184,30 +1190,19 @@ test('voice: every first-person line belongs to a labelled voice, Noal or Rosie'
     if (owner !== 'noal' && owner !== 'rosie') unowned.push(text);
   }
   assert.deepEqual(unowned, [], `first person with no labelled speaker: ${unowned.join(' | ')}`);
-  // Noal's blocks are exactly his will-and-won't letter and the sleep quote. Since
-  // 2026-11-01 the opening is Rosie's, telling his story, with a "From Rosie" tag.
   assert.deepEqual(
     $('[data-voice="noal"]').map((_, el) => $(el).closest('section').attr('id')).get(),
     ['will-wont', 'life', 'lighthouse'], // 2026-11-22: will-wont on Home, life on How Rosie Works; 2026-11-30: lighthouse
   );
   assert.equal($('#opening [data-voice="noal"]').length, 0, 'the opening is no longer in Noal\'s voice');
-  assert.equal($('#opening > .shell > .opening__col[data-voice="rosie"] > [data-voice-tag]').length, 1, 'the opening is labelled From Rosie');
+  assert.equal($('[data-voice-tag]').not('#market-report [data-voice-tag]').length, 0, 'speaker tags are gone');
   assert.equal($('#sleep[data-voice="noal"] [data-attribution]').length, 1, 'the sleep quote is credited');
   assert.equal($('#teammate [data-attribution]').length, 1, 'the teammate quote is credited');
 });
 
-test('voice: every section in Rosie\'s voice says so with a "From Rosie" tag', () => {
-  $('[data-voice="rosie"]').each((_, el) => {
-    const section = $(el).closest('section');
-    const tagged =
-      section.find('[data-voice-tag]').length > 0 || /^From me, Rosie:/.test(norm($(el).text()));
-    assert.ok(tagged, `Rosie speaks in #${section.attr('id')} without a "From Rosie" label`);
-  });
-  $('[data-voice-tag]').each((_, el) => {
-    assert.equal(norm($(el).text()), 'From Rosie');
-    assert.ok($(el).closest('section').find('[data-voice="rosie"]').length > 0 ||
-      $(el).closest('[data-voice="rosie"]').length > 0, 'a tag only where Rosie speaks');
-  });
+test('voice: Rosie sections have no speaker tags', () => {
+  assert.equal($('[data-voice-tag]').not('#market-report [data-voice-tag]').length, 0);
+  assert.equal($('.voice-tag').not('#market-report .voice-tag').length, 0);
 });
 
 test('voice: Rosie\'s lines use "I", never a "we" or "our team"', () => {
@@ -1265,13 +1260,13 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.match(text, /Trading In row/i);
   assert.match(text, /APPROVE/i);
   assert.match(text, /LIVE AUTO/);
-  assert.match(text, /STOP ALL turns me off and cancels pending buys/i);
+    assert.match(text, /STOP ALL turns Keelwise Trading off and cancels pending buys/i);
   assert.match(text, /leaves the protective stops/i);
   assert.doesNotMatch(text, /One button halts me\. One button closes every open position/i);
   assert.doesNotMatch(text, /27 October 2026|27 Oct 2026/);
   assert.match(text, /a personal account you care about/i);
   assert.doesNotMatch(text, /thousand to ten thousand dollars/);
-  assert.match(text, /installs me with you on your computer/i);
+  assert.match(text, /installs Keelwise Trading with you on your computer/i);
   assert.match(text, /Turn on your computer, and Rosie starts herself\. Nothing to open, every morning\./);
   assert.match(text, /real-money orders begin when you turn them on/i);
   assert.doesNotMatch(homeText, /paper-trading API|no self-serve download|practice mode|dry run/i);
@@ -1323,7 +1318,7 @@ test('wording: "rule-based" appears exactly once on the whole site, in Rosie\'s 
 // intro, linking to the full list on How Rosie Works. Every line was checked against the
 // code on the Schwab server (main d7e8633); guardrails only.
 const EVEN_SHARES =
-  "Every buy is an even number of shares, at least 2; if two don't fit, I skip the trade.";
+  "Every buy is an even number of shares, at least 2; if two don't fit, the trade is skipped.";
 const EVEN_SHARES_HOME =
   "Every buy is an even number of shares, at least 2.";
 const NO_ADD =
@@ -1350,7 +1345,7 @@ test('rules: Home shows the short rules plus even shares and the add-to-position
     EVEN_SHARES_HOME,
     NO_ADD,
     ADD_CHOICE,
-    "My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive.",
+    "The daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive.",
     REAL_MONEY_HOME,
   ], 'the two adding lines sit next to each other, then the daily stop and real-money lines');
   for (const l of lines) {
@@ -1398,7 +1393,7 @@ test('rules: Home shows the short rules plus even shares and the add-to-position
   assert.equal(who.find('.rules-who__col').length, 3, 'three groups: yours, set at install, built in');
   assert.match(norm(who.text()), /never more than 7\.5%/);
   for (const l of lines) {
-    if (/^Orders go only|^Real-money orders only begin|^No new buys|^My daily stop follows/.test(l)) {
+    if (/^Orders go only|^Real-money orders only begin|^No new buys|^The daily stop follows/.test(l)) {
       // 2026-12-03: the full list shows a series as a bullet list, so compare without commas, periods and "and".
       const flat = (x) => x.replace(/[,.]/g, '').replace(/\band\b/g, '').replace(/\s+/g, ' ');
       assert.ok(flat(fullText).includes(flat(l).trim()), `full list carries: "${l}"`);

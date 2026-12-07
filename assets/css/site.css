@@ -348,6 +348,24 @@ html {
   background: #ffffff;
 }
 
+.masthead__join {
+  margin-inline-start: auto;
+  justify-self: end;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
+  text-decoration: none;
+  max-width: 12.5rem;
+}
+
+.masthead__join:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
 @media (max-width: 61.99rem) {
   .masthead__nav {
     order: 3;
@@ -376,6 +394,14 @@ html {
     width: 56px;
     height: 56px;
   }
+  .masthead__join {
+    order: 4;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: none;
+    margin-inline-start: 0;
+    text-align: right;
+  }
 }
 
 /* Wide screens: like the workstation header, the two logos span the header's two rows,
@@ -383,7 +409,7 @@ html {
 @media (min-width: 62rem) {
   .masthead__inner {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     grid-template-rows: auto auto;
     column-gap: var(--space-5);
     row-gap: 0;
@@ -416,6 +442,12 @@ html {
   .masthead__rosie {
     grid-column: 4;
     grid-row: 1 / span 2;
+  }
+  .masthead__join {
+    grid-column: 5;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-inline-start: 0;
   }
 }
 
@@ -492,8 +524,16 @@ html {
     order: 5;
     margin-inline-start: 0;
   }
-  html[data-nav-ready] .masthead__nav {
+  html[data-nav-ready] .masthead__join {
     order: 6;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: none;
+    margin-inline-start: 0;
+    text-align: right;
+  }
+  html[data-nav-ready] .masthead__nav {
+    order: 7;
     flex: 1 0 100%;
     width: 100%;
     max-width: 100%;
@@ -1474,7 +1514,16 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   border-radius: 0.25rem;
 }
 .contact-form textarea { resize: vertical; min-height: 7rem; }
-.contact-form__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-form__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
 .contact-form__buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
 .contact-form__status { margin: 0; font-size: var(--text-sm); min-height: 1.2em; }
 .contact-form__status--error { color: var(--color-down); }
@@ -1577,6 +1626,13 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   height: auto;
   background: #0b1416;
   border-radius: var(--radius-md);
+}
+
+.page-video__note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-text-muted);
 }
 
 .need-list {
@@ -2298,9 +2354,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   color: var(--color-text);
 }
 
-/* 2026-10-28: Rosie speaks in the first person from the pros block on. Each section in
-   her voice carries a small "From Rosie" tag, mirroring "From Noal" on the opening, so
-   the reader always knows whose "I" it is. */
+/* Voice sections used to carry a small speaker tag. The tag is gone; the class remains for any leftover markup. */
 .voice-tag {
   color: var(--color-flag);
   margin-block: var(--space-1) 0;
@@ -2326,6 +2380,17 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   padding-block: clamp(var(--space-10), 5vw, var(--space-16)) var(--space-8);
   border-bottom: 1px solid var(--color-divider);
   background-color: var(--color-bg);
+}
+
+/* At 375px the theme sample sits just under the page-head buttons. A shorter
+   top pad keeps that point on the dark page background. */
+@media (max-width: 24.5rem) {
+  .page-head {
+    padding-block-start: 0;
+  }
+  .page-head .btn-row {
+    margin-top: var(--space-3);
+  }
 }
 
 .page-head__title {
@@ -3073,11 +3138,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
 
 .hero__welcome-title {
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.55rem;
-  font: 600 var(--text-base)/1.3 var(--font-display);
+  font: 600 var(--text-base)/1.35 var(--font-display);
 }
 
 .hero__welcome-sub {
