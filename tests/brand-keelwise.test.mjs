@@ -217,3 +217,42 @@ test('keelwise build: the home sentence reads plainly and no site page has Keelw
   }
   assert.deepEqual(bad, []);
 });
+
+test('keelwise build: the "He built" story line reads plainly (Jenny, 2026-12-07)', () => {
+  const home = readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.ok(home.includes('He built Keelwise Trading for himself, and now you can have it too.'));
+  assert.doesNotMatch(home, /he built Keelwise Trading so you can have Keelwise Trading too/);
+});
+
+test('keelwise build: home "rules in plain words" card and "Rosie pricing" block are hover panels, collapsed by default', () => {
+  const $ = cheerio.load(readFileSync(path.join(out, 'index.html'), 'utf8'));
+  for (const sel of ['[data-rules="home"]', '[data-pricing-panel]']) {
+    const panel = $(sel);
+    assert.equal(panel.length, 1, sel);
+    assert.ok(panel.hasClass('hover-panel'), sel + ' is a hover panel');
+    assert.equal(panel.find('> .hover-panel__heading').length, 1, sel + ' heading');
+    assert.ok(panel.find('> .hover-panel__body').text().trim().length > 0, sel + ' body');
+  }
+  assert.equal($('[data-rules="home"] > .hover-panel__heading #rules-card-title').text().trim(), "Rosie's rules, in plain words");
+  assert.equal($('[data-pricing-panel] > .hover-panel__heading .label').text().trim(), 'Rosie pricing');
+  assert.equal($('[data-pricing-panel] > .hover-panel__body [data-pricing-table]').length, 1, 'the price table is inside the panel body');
+});
+
+test('keelwise build: indicators FAQ and the four plan cards are hover panels, and each Stripe button stays visible', () => {
+  const $ = cheerio.load(readFileSync(path.join(out, 'indicators/index.html'), 'utf8'));
+  const faq = $('.faq__item');
+  assert.equal(faq.length, 1);
+  assert.ok(faq.hasClass('hover-panel'));
+  const plans = $('[data-plan-panel]');
+  assert.equal(plans.length, 4);
+  plans.each((_, el) => {
+    const p = $(el);
+    assert.ok(p.hasClass('hover-panel'));
+    assert.ok(p.find('> .hover-panel__heading .price-hero__amount').text().trim().length > 0, 'price stays visible');
+    assert.equal(p.find('.hover-panel__body a[data-checkout]').length, 0, 'the buy button is not hidden in the folding note');
+    const btn = p.find('> p.btn-row > a[data-checkout]');
+    assert.equal(btn.length, 1, 'the Stripe buy button is a direct child of the card, always visible');
+    assert.equal(btn.length, 1);
+    assert.ok(btn.attr('href').startsWith('https://buy.stripe.com/'));
+  });
+});

@@ -21,19 +21,29 @@ const checkoutAttrs = (url, key) => {
 };
 
 function renderPlans(plans) {
+  // 2026-12-07 (Noal, change 21): each plan card is a hover panel. The plan and its
+  // price, and the Stripe buy button, stay visible (as on LIME); only the note opens on
+  // hover, focus or tap.
+  // No carets. Same shared hover-panel files as the blog and Harbor Now panels.
   return plans
     .map((plan) => {
       const url = INDICATOR_CHECKOUT[plan.checkoutKey];
       return `
-            <article class="panel plan-card" data-plan="${esc(plan.id)}">
-              <div class="panel__head">
-                <p class="label">${esc(plan.label)}</p>
+            <article class="panel plan-card hover-panel hover-panel--wait-js" data-plan="${esc(plan.id)}" data-plan-panel>
+              <div class="hover-panel__heading plan-card__heading">
+                <div class="panel__head">
+                  <p class="label">${esc(plan.label)}</p>
+                </div>
+                <p class="price-hero">
+                  <span class="price-hero__amount">${esc(plan.price)}</span>
+                  <span class="price-hero__term">${esc(plan.period)}</span>
+                </p>
               </div>
-              <p class="price-hero">
-                <span class="price-hero__amount">${esc(plan.price)}</span>
-                <span class="price-hero__term">${esc(plan.period)}</span>
-              </p>
+              <div class="hover-panel__body">
+                <div class="hover-panel__inner">
               ${renderBlocks(plan.note, { pClass: 'panel__note' })}
+                </div>
+              </div>
               <p class="btn-row"><a class="btn btn--primary" ${checkoutAttrs(url, plan.checkoutKey)} data-checkout="${esc(plan.id)}">${esc(plan.button)}</a></p>
             </article>`;
     })
@@ -118,9 +128,15 @@ function renderFaq(offer) {
   return items
     .map(
       (item) => `
-            <div class="faq__item">
-              <h3 class="faq__q">${esc(item.q)}</h3>
-              ${renderBlocks(item.a, { pClass: 'faq__a' })}
+            <div class="faq__item hover-panel hover-panel--wait-js" data-faq-panel>
+              <div class="hover-panel__heading">
+                <h3 class="faq__q">${esc(item.q)}</h3>
+              </div>
+              <div class="hover-panel__body">
+                <div class="hover-panel__inner">
+                  ${renderBlocks(item.a, { pClass: 'faq__a' })}
+                </div>
+              </div>
             </div>`,
     )
     .join('');
