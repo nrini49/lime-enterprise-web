@@ -69,3 +69,31 @@ html.hover-panel-js .hover-panel.is-open > .hover-panel__body {
     transition: none;
   }
 }
+
+/* Panels marked "hover-panel--wait-js" (the Indicators questions) stay fully open
+ * until hover-panel.js itself has run and added "hover-panel-ready" to <html>.
+ * The early inline class alone never folds them, so a missing or slow script
+ * leaves the answers showing instead of hidden. If this CSS file is missing,
+ * nothing is folded at all. */
+html:not(.hover-panel-ready) .hover-panel.hover-panel--wait-js > .hover-panel__body {
+  display: block;
+  overflow: visible;
+}
+html:not(.hover-panel-ready) .hover-panel.hover-panel--wait-js > .hover-panel__body > * {
+  overflow: visible;
+}
+
+/* Blog index cards: never show a caret, arrow, chevron, +/−, or the default
+   <details> marker, including CSS ::before/::after and UA list markers. */
+.blog-card-panel > .hover-panel__heading::before,
+.blog-card-panel > .hover-panel__heading::after,
+.blog-card-panel summary::before,
+.blog-card-panel summary::after {
+  content: none !important;
+  display: none !important;
+}
+.blog-card-panel summary::-webkit-details-marker,
+.blog-card-panel summary::marker {
+  display: none !important;
+  content: none !important;
+}

@@ -186,24 +186,30 @@ test('site: no page names anyone outside the approved credits', () => {
 // 2026-11-22 (owner t1991u): the first, pinned post anchors the blog. Shown in full, by Noal,
 // ending with a "Share your experience" link to the contact section. Comments (2026-11-24) are
 // built by assets/js/comments.js, so the served markup still has no box (tests/blog-comments.test.mjs).
-test('blog: the pinned first post is shown in full, by Noal, with a link to share an experience', () => {
+test('blog: the pinned first post is a hover card, by Noal, with the title linking to the post', () => {
   const $ = load('blog/index.html');
   const first = $('[data-blog-posts] > li').first();
   assert.equal(first.attr('data-blog-post'), 'who-judges-rosies-rules');
   assert.equal(first.find('[data-pinned]').length, 1, 'marked as pinned');
-  assert.equal(norm(first.find('h3').text()), "Who judges whether Rosie's rules work?");
+  assert.equal(norm(first.find('h3').text()), "Who judges whether Keelwise Trading's rules work?");
+  assert.equal(first.find('h3 a').attr('href'), '/blog/who-judges-rosies-rules/');
   assert.equal(first.find('time').attr('datetime'), '2026-11-22');
   assert.equal(norm(first.find('time').text()), 'November 22, 2026');
   assert.equal(norm(first.find('[data-attribution]').text()), 'Noal');
   assert.equal(first.attr('data-voice'), 'noal');
+  const panel = first.find('> .hover-panel.blog-card-panel');
+  assert.equal(panel.length, 1, 'pinned post is a hover card');
+  assert.ok(panel.hasClass('hover-panel--wait-js'));
+  assert.equal(panel.find('> .hover-panel__heading').length, 1);
+  assert.equal(panel.find('> .hover-panel__body').length, 1);
   assert.equal(
-    norm(first.find('article > p').not('.label').not('.btn-row').text()),
-    "Rules you wrote on a calm day, kept on a loud one. Whether Rosie follows those rules can be checked in the record. Whether a rule is worth having shows up over many trades, in real markets, in your own records. That's where you come in. Tell us what you saw: a stop that saved you, a rule that felt too tight, a day you didn't have to watch. Your experience is the test.",
+    norm(panel.find('> .hover-panel__body [data-blog-summary]').text()),
+    "Whether Keelwise Trading follows its rules can be checked today. Whether the rules are worth having shows up in your own records. Your experience is the test.",
   );
-  const share = first.find('a[data-share-experience]');
-  assert.equal(norm(share.text()), 'Share your experience');
-  assert.equal(share.attr('href'), '#contact');
-  assert.equal(share.attr('target'), undefined);
+  assert.equal(first.find('[inert]').length, 0, 'inert is not in the static markup (no-JS must stay usable)');
+  assert.equal($('[data-comments="who-judges-rosies-rules"]').length, 1, 'comments stay on the blog index');
+  assert.ok(!/Read the post|Open this post on its own page/i.test(panel.text()), 'no Read the post prompt');
+  assert.equal(panel.find('[class*="caret"], [class*="chevron"], [class*="arrow"]').length, 0, 'no caret classes');
   assert.equal($('#contact').length, 1, 'the contact section is on the page');
   assert.equal($('form, input, textarea, select, button').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0, 'no comment box in the served markup');
 });

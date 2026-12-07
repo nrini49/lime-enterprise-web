@@ -44,9 +44,30 @@
     else body.setAttribute('inert', '');
   }
 
+  // Panels in a comment box, or nested inside another panel, are not part of
+  // a [data-hover-panel-single] group (blog cards). Closing them would collapse
+  // a post the reader is still using, or close a comment form they are typing in.
+  function isGroupPeer(panel) {
+    if (panel.closest('.comments')) return false;
+    return !panel.parentElement.closest('.hover-panel');
+  }
+
+  function closeOthersInGroup(panel) {
+    var group = panel.closest('[data-hover-panel-single]');
+    if (!group || !isGroupPeer(panel)) return;
+    group.querySelectorAll('.hover-panel.is-open').forEach(function (other) {
+      if (other !== panel && isGroupPeer(other) && !other.contains(panel) && !panel.contains(other)) {
+        setExpanded(other, false);
+      }
+    });
+  }
+
   function setExpanded(panel, open) {
     var heading = headingOf(panel);
-    if (open) panel.classList.add('is-open');
+    if (open) {
+      closeOthersInGroup(panel);
+      panel.classList.add('is-open');
+    }
     else panel.classList.remove('is-open');
     if (heading) heading.setAttribute('aria-expanded', open ? 'true' : 'false');
     syncInert(panel);
@@ -76,6 +97,7 @@
 
     if (fineHover()) {
       panel.addEventListener('mouseenter', function () {
+        closeOthersInGroup(panel);
         heading.setAttribute('aria-expanded', 'true');
         syncInert(panel);
       });
@@ -116,4 +138,7 @@
   document.querySelectorAll('.hover-panel').forEach(bind);
   openHash();
   window.addEventListener('hashchange', openHash);
+  // Panels marked hover-panel--wait-js fold only after this line runs, so a
+  // missing or slow script leaves them open (see hover-panel.css).
+  document.documentElement.classList.add('hover-panel-ready');
 })();
