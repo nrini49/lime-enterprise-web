@@ -740,7 +740,7 @@ test('dom: the header carries the lighthouse logo left and Rosie\'s portrait rig
 
 // 2026-12-03: thinned for easy reading. The one-line intro is followed by two short bullets
 // (canonical.rosieIntroList) and the name note.
-const ROSIE_INTRO = "Hi, I'm Rosie. I place rules-based trades automatically for you, in any account you choose.";
+const ROSIE_INTRO = "Places rules-based trades automatically for you, in any account you choose.";
 // The introduction ends at "in plain language." The one results note lives on Terms.
 
 test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', () => {
@@ -1172,23 +1172,14 @@ test('voice: every first-person line belongs to a labelled voice, Noal or Rosie'
     ['will-wont', 'life', 'lighthouse'], // 2026-11-22: will-wont on Home, life on How Rosie Works; 2026-11-30: lighthouse
   );
   assert.equal($('#opening [data-voice="noal"]').length, 0, 'the opening is no longer in Noal\'s voice');
-  assert.equal($('#opening > .shell > .opening__col[data-voice="rosie"] > [data-voice-tag]').length, 1, 'the opening is labelled From Rosie');
+  assert.equal($('[data-voice-tag]').length, 0, 'speaker tags are gone');
   assert.equal($('#sleep[data-voice="noal"] [data-attribution]').length, 1, 'the sleep quote is credited');
   assert.equal($('#teammate [data-attribution]').length, 1, 'the teammate quote is credited');
 });
 
-test('voice: every section in Rosie\'s voice says so with a "From Rosie" tag', () => {
-  $('[data-voice="rosie"]').each((_, el) => {
-    const section = $(el).closest('section');
-    const tagged =
-      section.find('[data-voice-tag]').length > 0 || /^From me, Rosie:/.test(norm($(el).text()));
-    assert.ok(tagged, `Rosie speaks in #${section.attr('id')} without a "From Rosie" label`);
-  });
-  $('[data-voice-tag]').each((_, el) => {
-    assert.equal(norm($(el).text()), 'From Rosie');
-    assert.ok($(el).closest('section').find('[data-voice="rosie"]').length > 0 ||
-      $(el).closest('[data-voice="rosie"]').length > 0, 'a tag only where Rosie speaks');
-  });
+test('voice: Rosie sections have no speaker tags', () => {
+  assert.equal($('[data-voice-tag]').length, 0);
+  assert.equal($('.voice-tag').length, 0);
 });
 
 test('voice: Rosie\'s lines use "I", never a "we" or "our team"', () => {

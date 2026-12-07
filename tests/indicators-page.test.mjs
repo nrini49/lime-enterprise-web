@@ -21,7 +21,7 @@ const visible = () => {
   return norm(clone('body').text());
 };
 const PLAN_LIMITS =
-  'Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.';
+  'To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.';
 
 test('indicators: the sales page is built and is in the shared menu', () => {
   assert.equal(offer.showGift, false, 'gift stays hidden until checkout works');
@@ -183,7 +183,7 @@ test('indicators: confirmation pages exist, and gift-thanks is not linked from t
   assert.match(emails, /Your LIME indicator access is being added today/);
   assert.match(emails, /Someone gave you a year of Harbor Light/);
   assert.match(emails, /Your LIME gift is still unclaimed/);
-  assert.ok(emails.includes(PLAN_LIMITS.replace('Works best', 'work best')) || /work best on TradingView Essential/i.test(emails));
+  assert.ok(emails.includes('use TradingView Plus or higher'));
 });
 
 test('indicators: checkout holds the live Stripe Payment Links', () => {

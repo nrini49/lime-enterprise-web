@@ -348,6 +348,24 @@ html {
   background: #ffffff;
 }
 
+.masthead__join {
+  margin-inline-start: auto;
+  justify-self: end;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
+  text-decoration: none;
+  max-width: 12.5rem;
+}
+
+.masthead__join:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
 @media (max-width: 61.99rem) {
   .masthead__nav {
     order: 3;
@@ -376,6 +394,14 @@ html {
     width: 56px;
     height: 56px;
   }
+  .masthead__join {
+    order: 4;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: none;
+    margin-inline-start: 0;
+    text-align: right;
+  }
 }
 
 /* Wide screens: like the workstation header, the two logos span the header's two rows,
@@ -383,7 +409,7 @@ html {
 @media (min-width: 62rem) {
   .masthead__inner {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     grid-template-rows: auto auto;
     column-gap: var(--space-5);
     row-gap: 0;
@@ -416,6 +442,12 @@ html {
   .masthead__rosie {
     grid-column: 4;
     grid-row: 1 / span 2;
+  }
+  .masthead__join {
+    grid-column: 5;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-inline-start: 0;
   }
 }
 
@@ -492,8 +524,16 @@ html {
     order: 5;
     margin-inline-start: 0;
   }
-  html[data-nav-ready] .masthead__nav {
+  html[data-nav-ready] .masthead__join {
     order: 6;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: none;
+    margin-inline-start: 0;
+    text-align: right;
+  }
+  html[data-nav-ready] .masthead__nav {
+    order: 7;
     flex: 1 0 100%;
     width: 100%;
     max-width: 100%;
@@ -1576,6 +1616,13 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   height: auto;
   background: #0b1416;
   border-radius: var(--radius-md);
+}
+
+.page-video__note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-text-muted);
 }
 
 .need-list {

@@ -31,7 +31,7 @@ function formOf(page) {
 test('contact form: homepage and /indicators/ share the same footer fields', () => {
   for (const page of ['index.html', 'indicators/index.html', 'privacy/index.html']) {
     const { $, form } = formOf(page);
-    assert.equal(norm($('#contact .contact__title').first().text()), 'Contact us');
+    assert.equal(norm($('#contact .contact__title').first().text()), 'Contact the Harbor Team Today!');
     assert.equal(form.attr('action'), '/contact-api/index.php');
     assert.equal((form.attr('method') || 'get').toLowerCase(), 'post');
     assert.equal(form.find('input[name="name"]').length, 1);

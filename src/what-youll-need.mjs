@@ -40,6 +40,7 @@ export function renderWhatYoullNeed() {
             >
               <p>Your browser does not play this video. <a href="${VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download What you’ll need</a> (1:09).</p>
             </video>
+            <figcaption class="page-video__note">In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.</figcaption>
           </figure>
 
           <div class="section__head" id="the-five-things">
