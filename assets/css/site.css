@@ -3643,6 +3643,21 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
 }
 
 
+/* ---------- Help questions as hover panels (2026-12-07) ----------
+ * Each question stays visible; its answer opens on hover, focus or tap
+ * (shared hover-panel class). Only the spacing lives here. */
+.faq-questions .faq-item > .hover-panel__heading {
+  padding-block: var(--space-2);
+}
+
+.faq-questions .faq-item > .hover-panel__heading h3 {
+  margin: 0;
+}
+
+.faq-questions .faq-item .hover-panel__inner {
+  padding-bottom: var(--space-2);
+}
+
 /* ---------- Easier reading (2026-12-03) ----------
  * Short, skimmable blocks: roomy line height, a comfortable line length, and
  * bulleted lists with clear spacing. Layout is unchanged. */

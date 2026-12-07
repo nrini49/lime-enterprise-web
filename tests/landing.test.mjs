@@ -108,3 +108,20 @@ test('package: export writes the landing page and does not ship download/, harbo
     await rm(out, { recursive: true, force: true });
   }
 });
+
+// Noal, 2026-12-07 8:25 AM: in the header, right justified, a link to the KW site saying "Join Keelwise Trading Today!!" (linked).
+test('landing page: the header carries the right-justified "Join Keelwise Trading Today!!" link, styled like the other LIME pages', () => {
+  const $ = load(landingHtml());
+  const header = $('header[data-landing-header]');
+  assert.equal(header.length, 1);
+  assert.ok($('body').children().toArray().findIndex((el) => el === header[0]) < $('body').children().toArray().findIndex((el) => el === $('main')[0]), 'the header comes before the page body');
+  const join = header.find('a[data-landing-join]');
+  assert.equal(join.length, 1);
+  assert.equal(join.text(), 'Join Keelwise Trading Today!!');
+  assert.equal(join.attr('href'), `${KW}/`);
+  assert.equal(join.attr('target'), '_blank');
+  assert.match(join.attr('rel') || '', /noopener/);
+  assert.ok(join.hasClass('masthead__join'), 'same class (and so the same look) as the header link on the other pages');
+  assert.match(landingHtml(), /\.landing__header \{ display: flex; justify-content: flex-end;/);
+});
+
