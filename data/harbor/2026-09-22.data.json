@@ -28,7 +28,7 @@
     },
     "sentiment": {
       "label": "NEUTRAL",
-      "qualifier": "Today's note focuses on price and trend. two tracked funds gained and two declined, with QQQ leading while VIX eased"
+      "qualifier": "today's note focuses on price and trend; two tracked funds gained and two declined, with QQQ leading while VIX eased"
     },
     "volatility": "VIX 14.21, down 4.44% (-0.66 points); volatility eased",
     "tone": "Split tape, calm volatility"
