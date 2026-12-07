@@ -474,48 +474,25 @@ function renderPostPage(p, library) {
 
 /** The blog list, or its coming-soon note while there are no posts. Never invented posts. */
 function renderBlog(posts, library) {
-  // 2026-11-22 (owner t1991u): a pinned post stays on top. A post with a body is shown in
-  // full here, credited to its author; it ends with a "Share your experience" link to the
-  // contact section, because comments are not built yet (no fake comment box).
+  // Blog index cards: title (a link to the post) stays visible; the one-sentence
+  // summary opens on mouse rollover, keyboard focus, or a tap on phones. No
+  // "Read the post" prompt, and no carets. Reuses the shared hover-panel style.
   const ordered = [...posts.filter((p) => p.pinned), ...posts.filter((p) => !p.pinned)];
   const linkAttrs = (url) => (/^\//.test(url) ? '' : SITE_NEW_WINDOW);
   const fmtDate = (iso) =>
     new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  const item = (p, i) =>
-    p.body && !p.page
-      ? `
-            <li class="blog-list__item blog-post${p.pinned ? ' blog-post--pinned' : ''}" id="${esc(p.id)}" data-blog-post="${esc(p.id)}"${p.author === 'Noal' ? ' data-voice="noal"' : ''}>
-              <article${i === 0 ? ' class="hover-panel"' : ''} aria-labelledby="${esc(p.id)}-title">
-                <div class="${i === 0 ? 'hover-panel__heading' : ''}">
-                <p class="label blog-post__meta">${p.pinned ? '<span class="blog-post__pin" data-pinned>Pinned</span> ' : ''}<time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time> · By <span data-attribution>${esc(p.author)}</span></p>
-                <h3 id="${esc(p.id)}-title" class="blog-post__title">${esc(p.title)}</h3>
-                </div>
-                ${i === 0 ? '<div class="hover-panel__body"><div>' : ''}
-                ${renderBlogVideo(library, 'blog-top')}
-                ${renderBody(p.body)}
-                ${renderBlogVideo(library, 'blog-bottom')}
-                <p class="btn-row blog-post__share"><a class="btn btn--ghost" href="#contact" data-share-experience>Share your experience</a></p>
-                ${i === 0 ? '</div></div>' : ''}
-              </article>
-                ${renderComments(p)}
-            </li>`
-      : `
-            <li class="blog-list__item"${p.page ? ` data-blog-entry="${esc(p.id)}"` : ''}>${p.page && p.body ? `
+  const item = (p) => `
+            <li class="blog-list__item${p.pinned ? ' blog-post blog-post--pinned' : ''}"${p.pinned || !p.page ? ` id="${esc(p.id)}"` : ''}${p.page ? ` data-blog-entry="${esc(p.id)}"` : ''}${p.body && (p.pinned || !p.page) ? ` data-blog-post="${esc(p.id)}"` : ''}${p.author === 'Noal' ? ' data-voice="noal"' : ''}>
               <div class="hover-panel hover-panel--wait-js blog-card-panel">
                 <div class="hover-panel__heading">
-                <p class="label"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.author ? ` · By <span data-attribution>${esc(p.author)}</span>` : ''}</p>
-                <h3>${esc(p.title)}</h3>
-                <p>${esc(p.summary)}</p>
+                <p class="label blog-post__meta">${p.pinned ? '<span class="blog-post__pin" data-pinned>Pinned</span> ' : ''}<time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.author ? ` · By <span data-attribution>${esc(p.author)}</span>` : ''}</p>
+                <h3${p.body && (p.pinned || !p.page) ? ` id="${esc(p.id)}-title"` : ''} class="blog-post__title"><a href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.title)}</a></h3>
                 </div>
-                <div class="hover-panel__body"><div data-blog-card-body>
-                ${renderBody(p.body)}
-                <p class="blog-list__more"><a href="${esc(p.url)}">Open this post on its own page</a></p>
+                <div class="hover-panel__body"><div>
+                <p class="blog-post__summary" data-blog-summary>${esc(p.summary)}</p>
                 </div></div>
-              </div>` : `
-              <p class="label"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.author ? ` · By <span data-attribution>${esc(p.author)}</span>` : ''}</p>
-              <h3><a href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.title)}</a></h3>
-              <p>${esc(p.summary)}</p>${p.page ? `
-              <p class="blog-list__more"><a href="${esc(p.url)}">Read the post</a></p>` : ''}`}
+              </div>
+              ${p.pinned && p.body ? renderComments(p) : ''}
             </li>`;
   const list = posts.length
     ? `<ul class="blog-list" data-blog-posts data-hover-panel-single>${ordered.map(item).join('')}
@@ -778,7 +755,7 @@ async function main() {
   }
   // Blog comments: the posts that take comments (read by comments-api/index.php), and the
   // unlisted, noindex moderator page.
-  const commentPosts = blog.posts.filter((p) => p.body && !p.page).map((p) => p.id);
+  const commentPosts = blog.posts.filter((p) => p.body && (p.pinned || !p.page)).map((p) => p.id);
   await mkdir(path.join(root, 'comments-api'), { recursive: true });
   await writeFile(
     path.join(root, 'comments-api', 'posts.json'),
