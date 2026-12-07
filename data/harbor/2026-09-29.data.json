@@ -27,8 +27,8 @@
       "read": "Weakest tracked fund; small caps lagged SPY"
     },
     "sentiment": {
-      "label": "UNAVAILABLE",
-      "qualifier": "today's note focuses on price and trend; QQQ rose while SPY, DIA, and IWM declined, and VIX eased slightly"
+      "label": "PRICE AND TREND",
+      "qualifier": "QQQ rose while SPY, DIA, and IWM declined, and VIX eased slightly"
     },
     "volatility": "VIX 16.04, down 0.19% (-0.03 points); volatility eased slightly",
     "tone": "Mixed close; QQQ led, small caps lagged, and breadth was narrow"
