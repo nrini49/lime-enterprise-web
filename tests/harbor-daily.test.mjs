@@ -434,7 +434,7 @@ test('midday: the operator email is the same four lines and is not a send step',
   const { raw } = makeMidday(syntheticSeries(11, { vol: 0.3 }));
   const email = middayEmailText(raw);
   assert.match(email, /^Subject: Harbor Now, 12:30 update/m);
-  assert.match(email, /^From Rosie/m);
+  assert.doesNotMatch(email, /From Rosie/);
   assert.match(email, /Update, 12:30 PM ET/);
   for (const line of [raw.tide, raw.weather, raw.lights, raw.range]) assert.ok(email.includes(line));
   assert.doesNotMatch(email, /\b(send|sent|mail to)\b/i);
@@ -492,7 +492,7 @@ test('render: the dated page and the index keep the 12:30 section and add the 4:
     assert.equal(midEl.length, 1, `${rel}: midday section`);
     assert.equal(wrapEl.length, 1, `${rel}: wrap-up section`);
     assert.equal(midEl.find('li').length, 4, `${rel}: four midday lines`);
-    assert.equal(wrapEl.children('p').length, 3, `${rel}: three wrap-up lines`);
+    assert.equal(wrapEl.find('> .hover-panel__body > p').length, 3, `${rel}: three wrap-up lines`);
     assert.match(midEl.find('.label').text(), /Update, 12:30 PM ET/);
     assert.match(wrapEl.find('.label').text(), /Wrap-up, 4:30 PM ET/);
     const text = midEl.text() + wrapEl.text();

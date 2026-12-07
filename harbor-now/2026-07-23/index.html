@@ -26,7 +26,9 @@
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/hover-panel.css" />
     <link rel="stylesheet" href="/harbor-now/harbor-graphics.css" />
+    <script>document.documentElement.classList.add('hover-panel-js');</script>
   </head>
   <body class="hn">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -51,20 +53,22 @@
         <div class="shell">
           <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · July 23, 2026</p>
-            <p class="label voice-tag" data-voice-tag>From Rosie</p>
             <p class="warm-note hn-stale" data-harbor-fresh data-latest="2026-12-01" role="status" hidden></p>
           </div>
-          <details class="hn-fold notice hn-notice" data-harbor-notice>
-            <summary><span class="label">Please read</span><p class="hn-fold__teaser">General market education from LIME Signalworks, shared for learning.</p></summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+          <div class="hover-panel hn-fold notice hn-notice" data-harbor-notice>
+            <div class="hover-panel__heading"><span class="label">Please read</span></div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            <p class="hn-fold__teaser">General market education from LIME Signalworks, shared for learning.</p>
             <p>General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.</p>
             </div></div>
-          </details>
-          <div class="panel hn-panel">
-            <div class="panel__head">
+          </div>
+          <div class="panel hn-panel hover-panel" data-harbor-edition-panel>
+            <div class="panel__head hover-panel__heading">
               <p class="label" data-harbor-date>Close of <time datetime="2026-07-23">Thursday, July 23, 2026</time></p>
               <p class="flag">Dated report — not real-time data</p>
             </div>
+            <div class="hover-panel__body">
+            
             <h1 class="hn-title">Broad risk-off close — big tech leads lower as the swell spikes into heavy earnings</h1>
             <p class="hn-tag">All four major ETFs closed red with big tech the weakest and volatility jumping sharply, on one of the busiest earnings sessions of the quarter — a heavy day to sit through.</p>
             <div class="table-wrap">
@@ -119,22 +123,24 @@
               </table>
             </div>
             <dl class="hn-wx">
-              <div><dt>Sentiment</dt><dd><strong>BEARISH</strong> — broad decline across all four major ETFs with volatility spiking</dd></div>
+              <div><dt>Sentiment</dt><dd><strong>BEARISH</strong> — Broad decline across all four major ETFs with volatility spiking</dd></div>
               <div><dt>The swell</dt><dd>the swell 18.70, up 12.38% on the day — fear premium jumped sharply</dd></div>
               <div><dt>Tone</dt><dd>Guarded — a steep down day with a volatility spike; the tape hadn't stabilized by the close</dd></div>
             </dl>
+            </div>
           </div>
           <h2 class="hn-h">Cluster behavior</h2>
           <ul class="ticks hn-list" data-harbor-cluster>
             <li>Leadership lane: small boats held up best; big tech was the clear laggard — broad-based weakness, not a single-sector story</li>
-            <li>Volatility regime: the swell jumped to 18.70 (+12.38%); with vol this high, I read my own signals as lower-confidence</li>
+            <li>Volatility regime: the swell jumped to 18.70 (+12.38%); with vol this high, Rosie's signals read as lower-confidence</li>
             <li>Breadth read: all four major ETFs closed red — a broad risk-off day</li>
             <li>Heavy earnings tape: Intel, T-Mobile, Union Pacific, Honeywell, Comcast, Lockheed Martin, Blackstone, and Southwest Airlines were among today's reporters</li>
             <li>Rotation note: no clear rotation into safety — value, growth, and small caps all fell together</li>
           </ul>
-          <details class="hn-fold hn-guide hn-key" id="how-to-read" data-harbor-key>
-            <summary><h2 class="hn-h">How to read Harbor Now</h2><p class="hn-fold__teaser">The tide, the lights, and the weather of the day.</p></summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+          <div class="hover-panel hn-fold hn-guide hn-key" id="how-to-read" data-harbor-key>
+            <div class="hover-panel__heading"><h2 class="hn-h">How to read Harbor Now</h2></div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            <p class="hn-fold__teaser">The tide, the lights, and the weather of the day.</p>
             <p>Harbor Now is a plain-language tour of how the Harbor rules read the day. A few sea and weather images make the picture easier than chart terms. Each one means exactly one thing, listed below, and each edition explains an image in brackets the first time it appears.</p>
             <h3 class="hn-key__h">The three lights the Harbor rules line up</h3>
             <ol class="hn-guide__list">
@@ -164,10 +170,11 @@
               <div><dt>An anchorage <span class="hn-key__term">Support</span></dt><dd>A price level below the market where earlier declines came to rest. It describes the past. The next decline may stop there, or it may not.</dd></div>
             </dl>
             </div></div>
-          </details>
-          <details class="hn-fold hn-canon">
-            <summary>Rosie Canon Rules<p class="hn-fold__teaser">Reference rules, unchanged day to day.</p></summary>
-            <div class="hn-fold__body"><div class="hn-fold__inner">
+          </div>
+          <div class="hover-panel hn-fold hn-canon">
+            <div class="hover-panel__heading">Rosie Canon Rules</div>
+            <div class="hover-panel__body"><div class="hn-fold__inner">
+            <p class="hn-fold__teaser">Reference rules, unchanged day to day.</p>
             <div class="hn-canon__inner">
               <h3>Operator Logic</h3>
               <ul class="ticks"><li>Rosie operates in this order: observe, classify, rank, propose, then execute only if allowed.</li><li>Rosie's core verdict states are Enter, Watch, and Avoid.</li><li>Rosie judges each symbol relative to the broad market's weather, not in isolation.</li><li>Symbols equal to or slightly stronger than the broad market lean favorable for entry; setups weaker than the broad market are lower quality.</li></ul>
@@ -182,7 +189,7 @@
               <h3>Canon vs. Tactics</h3>
               <ul class="ticks"><li>Harbor Now canon defines how Rosie reads the sea state and runs the account — the top-level doctrine that constrains what Rosie is allowed to do.</li><li>Tactics live underneath and may evolve, as long as they remain inside canon.</li><li>Changes to canon are rare, deliberate edits, not session-by-session adjustments.</li></ul></div>
             </div></div>
-          </details>
+          </div>
           <p class="anchor-row hn-pager">
             <a class="anchor-link" href="/harbor-now/2026-07-17/" rel="prev">&larr; July 17, 2026</a>
             <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
@@ -224,6 +231,6 @@
     </footer>
     <script src="/assets/js/app.js" defer></script>
     <script src="/harbor-now/fresh.js" defer></script>
-    <script src="/harbor-now/fold.js" defer></script>
+    <script src="/assets/js/hover-panel.js" defer></script>
   </body>
 </html>

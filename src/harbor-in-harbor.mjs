@@ -206,12 +206,14 @@ export function renderInHarborPanel(date, byDate, { openSlots = true } = {}) {
   if (!articles.length) return '';
   void openSlots;
   return `
-          <section class="panel hn-panel hn-in-harbor" id="today-in-the-harbor" data-harbor-in-harbor data-date="${esc(date)}">
-            <div class="panel__head">
+          <section class="panel hn-panel hn-in-harbor hover-panel" id="today-in-the-harbor" data-harbor-in-harbor data-date="${esc(date)}">
+            <div class="panel__head hover-panel__heading">
               <h2 class="hn-title">Today in the harbor</h2>
               <p class="flag"><time datetime="${esc(date)}">${esc(longDate(date))}</time></p>
             </div>
+            <div class="hover-panel__body">
             ${articles.join('')}
+            </div>
           </section>`;
 }
 

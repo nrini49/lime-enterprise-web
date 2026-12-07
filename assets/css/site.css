@@ -650,50 +650,24 @@ html {
 }
 
 .hn-guide > h2.hn-h,
-.hn-guide > summary > h2.hn-h {
+.hn-guide > .hover-panel__heading > h2.hn-h {
   margin-top: 0;
 }
 
-/* Folded Harbor panels: closed by default; click, tap, or keyboard toggles.
-   The summary (title + teaser) stays the same height, so content above does
-   not jump. The body eases open downward. Fine pointers also open on hover. */
-.hn-fold > summary {
-  cursor: pointer;
-  list-style: none;
+/* Harbor text-heavy folds use the shared hover-panel class (see
+   assets/css/hover-panel.css). No caret or arrow. The heading typography
+   is here; open/close behaviour lives in the shared file. */
+.hn-fold > .hover-panel__heading {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2);
   min-height: 2.75rem;
-  padding-right: 1.6rem;
   position: relative;
 }
 
-.hn-fold > summary::-webkit-details-marker {
-  display: none;
-}
-
-.hn-fold > summary::after {
-  content: '';
-  position: absolute;
-  right: 0.15rem;
-  top: 1.05rem;
-  width: 0.45em;
-  height: 0.45em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.2s ease;
-}
-
-.hn-fold[open] > summary::after,
-.hn-fold:hover > summary::after,
-.hn-fold:focus-within > summary::after {
-  transform: rotate(225deg);
-}
-
-.hn-fold > summary .hn-h,
-.hn-fold > summary .label {
+.hn-fold > .hover-panel__heading .hn-h,
+.hn-fold > .hover-panel__heading .label {
   margin: 0;
 }
 
@@ -723,39 +697,8 @@ html {
   margin-top: 0;
 }
 
-.hn-archive-fold > summary > .hn-h {
+.hn-archive-fold > .hover-panel__heading > .hn-h {
   margin-top: 0;
-}
-
-/* Override the UA "display: none" on a closed details body so the height can animate.
-   Closed = 0fr (no extra space). Open or hover = 1fr, easing downward only. */
-.hn-fold > .hn-fold__body {
-  display: grid !important;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s ease;
-}
-
-.hn-fold > .hn-fold__body > .hn-fold__inner {
-  overflow: hidden;
-  min-height: 0;
-}
-
-.hn-fold[open] > .hn-fold__body {
-  grid-template-rows: 1fr;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hn-fold:not([open]):hover > .hn-fold__body,
-  .hn-fold:not([open]):focus-within > .hn-fold__body {
-    grid-template-rows: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hn-fold > .hn-fold__body,
-  .hn-fold > summary::after {
-    transition: none;
-  }
 }
 
 .hn-guide__list {
