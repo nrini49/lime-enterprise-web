@@ -27,8 +27,8 @@
       "read": "Up 0.11%; weakest of the tracked funds and below its 52-week high"
     },
     "sentiment": {
-      "label": "UNAVAILABLE",
-      "qualifier": "today's note focuses on price and trend; all four tracked funds advanced and VIX fell"
+      "label": "PRICE AND TREND",
+      "qualifier": "all four tracked funds advanced and VIX fell"
     },
     "volatility": "VIX 14.87, down 5.11% (-0.80 points); volatility eased",
     "tone": "Broad green tape, leadership concentrated in DIA"

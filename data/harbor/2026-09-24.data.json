@@ -27,8 +27,8 @@
       "read": "Down 0.09%; slightly weaker than SPY and below its 52-week high"
     },
     "sentiment": {
-      "label": "UNAVAILABLE",
-      "qualifier": "today's note focuses on price and trend; all four tracked funds declined and VIX rose"
+      "label": "PRICE AND TREND",
+      "qualifier": "all four tracked funds declined and VIX rose"
     },
     "volatility": "VIX 15.67, up 3.23% (+0.49 points); volatility ticked higher",
     "tone": "Soft red tape, volatility rising"
