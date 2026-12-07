@@ -135,13 +135,15 @@ test('help: One computer per Schwab login sits near the setup questions, with th
   assert.match(norm($('[data-rosie-help] #install').text()), /set up Schwab or tastytrade/);
   assert.deepEqual(ids, ['download', 'install', 'pc-code', 'schwab-login', 'faq']);
   const faq = $('[data-rosie-help] #faq');
-  assert.equal(faq.find('h3').eq(2).text().trim(), 'Prefer tastytrade?');
+  // 2026-12-07: each question is a hover panel; the answer paragraphs sit in the panel body.
+  const tasty = faq.find('.faq-item').filter((_, el) => $(el).find('.hover-panel__heading h3').text().trim() === 'Prefer tastytrade?');
+  assert.equal(tasty.length, 1);
   assert.equal(
-    faq.find('h3').eq(2).next('p').text().trim(),
+    tasty.find('.hover-panel__body p').eq(0).text().trim(),
     'Opening a tastytrade account is simple, and tastytrade moves your account over for you. Rosie works with tastytrade too.',
   );
   assert.equal(
-    faq.find('h3').eq(2).next('p').next('p').text().trim(),
+    tasty.find('.hover-panel__body p').eq(1).text().trim(),
     "The move usually takes about a week, and trading pauses until it's done. It's best to close any open options first.",
   );
   const faqItems = faq.find('.faq-questions > .faq-item');
