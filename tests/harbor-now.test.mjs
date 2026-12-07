@@ -556,9 +556,10 @@ test('voice: a reviewed "descriptive" entry cannot let advice wording through, a
   assert.equal(await buildWith(() => {}), null, 'the unedited archive builds');
 });
 
-/* ---------- voice: Rosie's own first person (2026-10-28) ---------- */
+/* ---------- voice: no first person, no "From Rosie" (2026-12-07) ---------- */
 
-// Owner decision: "I" = Rosie throughout. The rewrites say "I", "my seat", "to me".
+// Owner decision: Rosie does not speak in first person on Harbor Now. Source rewrites
+// may still say "I"/"my"; crewWording recasts them for the public pages.
 // The shared notice is one gentle education line, the same on every Harbor page.
 test('voice: the Harbor notice is the shared education line', () => {
   assert.equal(
@@ -567,33 +568,40 @@ test('voice: the Harbor notice is the shared education line', () => {
   );
 });
 
-test('voice: no "we", "our" or "us" renders on Harbor pages; Rosie says "I"', () => {
+test('voice: no "we" or "us" renders on Harbor pages, and first-person source lines are recast', () => {
   for (const rel of pages) {
     const c = load(rel);
     c('.hn-canon').remove(); // the canon reference is third-person rules text
     const text = harborText(c);
     assert.ok(!pluralVoice(text), `${rel}: plural first person: ${text.match(/.{0,60}\b(we|our|us)\b.{0,40}/i)?.[0]}`);
   }
-  let firstPerson = 0;
   for (const d of dates) {
     for (const out of Object.values(voice(d).rewrites)) {
       assert.ok(!pluralVoice(out), `${d}: rewrite still says we/our/us: ${out}`);
       assert.ok(!/\bRosie\b/.test(out), `${d}: rewrite narrates Rosie in the third person: ${out}`);
-      if (/\b(I|I'm|my|me)\b/.test(out)) firstPerson++;
     }
   }
-  assert.ok(firstPerson >= 46, `expected at least 46 rewrites in Rosie's first person, found ${firstPerson}`);
-  const eg = voice('2026-08-20').rewrites;
-  assert.ok(Object.values(eg).includes("A cautious tape today; I'm keeping a close eye while it settles."));
+  const eg = "A cautious tape today; I'm keeping a close eye while it settles.";
+  assert.ok(Object.values(voice('2026-08-20').rewrites).includes(eg));
+  assert.equal(crewWording(eg), 'A cautious tape today; keeping a close eye while it settles.');
+  assert.equal(crewWording('This is the line-up my rules look for'), "This is the line-up Rosie's rules look for");
 });
 
-test('voice: every Harbor page says whose "I" it is, with a "From Rosie" tag', () => {
+const ROSIE_FIRST_PERSON = /\b(I|I'm|I’m|I'll|I’ll|I've|I’ve|I'd|I’d|me|my|myself)\b/;
+
+function publicHarborText(rel) {
+  const c = load(rel);
+  const text = harborText(c).replace(/Watchlist I\b/g, 'Watchlist_ONE').replace(/\bmine strikes\b/g, 'naval strikes');
+  return text;
+}
+
+test('voice: Harbor pages have no "From Rosie" label and no leftover I/me/my', () => {
   for (const rel of pages) {
-    // 2026-11-22: the report body carries one tag; the market-report explainer that
-    // moved here from the homepage (index only) carries its own, outside .hn-section.
-    const tag = load(rel)('.hn-section [data-voice-tag]');
-    assert.equal(tag.length, 1, `${rel}: one voice tag`);
-    assert.equal(norm(tag.text()), 'From Rosie');
+    const html = readFileSync(path.join(root, rel), 'utf8');
+    assert.doesNotMatch(html, /From Rosie/);
+    assert.equal(load(rel)('[data-voice-tag]').length, 0, `${rel}: no voice tag`);
+    const text = publicHarborText(rel);
+    assert.ok(!ROSIE_FIRST_PERSON.test(text), `${rel}: first person remains: ${text.match(/.{0,50}${ROSIE_FIRST_PERSON.source}.{0,40}/i)?.[0]}`);
   }
   assert.ok(
     norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()) === 'Our read of the market three times a day: before the open, at midday, and after the close.',
@@ -675,6 +683,24 @@ test('harbor: index text-heavy panels use hover-panel, show a heading, and the r
   }
   assert.equal($('link[href="/assets/css/hover-panel.css"]').length, 1);
   assert.equal($('script[src="/assets/js/hover-panel.js"]').length, 1);
+});
+
+test('harbor: dated edition bodies and other report panels open on rollover, with no details carets', () => {
+  for (const d of dates) {
+    const $ = load(`harbor-now/${d}/index.html`);
+    const edition = $('[data-harbor-edition-panel]');
+    assert.equal(edition.length, 1, `${d}: one edition panel`);
+    assert.ok(edition.hasClass('hover-panel') && edition.hasClass('hn-panel'), `${d}: edition is a hover-panel`);
+    assert.equal(edition.find('> .hover-panel__heading').length, 1, `${d}: edition heading`);
+    assert.equal(edition.find('> .hover-panel__body').length, 1, `${d}: edition body`);
+    assert.equal($('details, summary').length, 0, `${d}: no details/summary carets`);
+    $('[data-harbor-wrapup], [data-harbor-midday], [data-harbor-brief], [data-harbor-in-harbor], [data-harbor-key]').each((_, el) => {
+      assert.ok($(el).hasClass('hover-panel'), `${d}: ${$(el).attr('data-harbor-wrapup') !== undefined ? 'wrapup' : el.attribs && Object.keys(el.attribs)} is a hover-panel`);
+    });
+  }
+  const index = load('harbor-now/index.html');
+  assert.equal(index('details, summary').length, 0, 'index: no details/summary carets');
+  assert.equal(index('[data-harbor-edition-panel]').length, 0, 'index latest edition stays nested, not a second hover layer');
 });
 
 test('harbor: the situation report uses the latest edition, with no example or stale date', async () => {
