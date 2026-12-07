@@ -174,8 +174,8 @@ export function crewWording(s) {
     [/my watchlists/g, "the operator's watch lists"],
     [/my watch lists/g, "the operator's watch lists"],
     [/my Watchlist I and Watchlist II/g, "the operator's Watchlist I and Watchlist II"],
-    [/my Watchlist I/g, "the operator's Watchlist I"],
     [/my Watchlist II/g, "the operator's Watchlist II"],
+    [/my Watchlist I/g, "the operator's Watchlist I"],
     [/name on my lists/g, "name on the operator's lists"],
     [/none on my lists/g, "none on the operator's lists"],
     [/on my lists/g, "on the operator's lists"],
@@ -244,7 +244,8 @@ export function crewWording(s) {
   ];
   for (const [re, to] of swaps) t = t.replace(re, to);
   // Tidy punctuation left by a dropped phrase, then recast any leftover "I"/"I'm"/"my"/"me"
-  // except Watchlist I and "mine strikes".
+  // except Watchlist I, Watchlist II and "mine strikes". Park Watchlist II first so
+  // /Watchlist I/ cannot swallow the II and leave a first-person "I" to be stripped.
   t = t.replace(/[ \t]{2,}/g, " ");
   t = t.replace(/[ \t]+([,;:.])/g, "$1");
   t = t.replace(/\( +/g, "(").replace(/ +\)/g, ")");
@@ -253,6 +254,7 @@ export function crewWording(s) {
     hold.push(s);
     return `\uE000${hold.length - 1}\uE001`;
   };
+  t = t.replace(/Watchlist II/g, () => park("Watchlist II"));
   t = t.replace(/Watchlist I/g, () => park("Watchlist I"));
   t = t.replace(/\bmine strikes\b/g, (m) => park(m));
   t = t.replace(/\bI'm\b/g, "");
