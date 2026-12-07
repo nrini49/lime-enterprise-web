@@ -114,13 +114,16 @@ test('blog-daily: every daily post has its own page, an index entry, the risk no
     assert.equal($('[data-risk-note]').length, 1);
     assert.equal($('[data-comments]').length, 0, 'daily posts do not take comments');
     assert.equal($('a[data-all-posts][href="/blog/"]').length, 1);
-    assert.equal(index(`[data-blog-entry="${p.id}"] a[href="/blog/${p.id}/"]`).length, 2, 'index links the post');
+    assert.equal(index(`[data-blog-entry="${p.id}"] h3 a[href="/blog/${p.id}/"]`).length, 1, 'index title links to the post once');
     assert.deepEqual(copyProblems($('main').text()), [], `${file} keeps the copy rules`);
   }
   const ids = blog.posts.map((p) => p.id);
   assert.equal(new Set(ids).size, ids.length, 'post ids are unique');
   const comments = JSON.parse(readFileSync(path.join(root, 'comments-api/posts.json'), 'utf8')).posts;
-  for (const p of daily) assert.ok(!comments.includes(p.id));
+  for (const p of daily) {
+    if (p.pinned) assert.ok(comments.includes(p.id), `${p.id} keeps comments on the blog index`);
+    else assert.ok(!comments.includes(p.id));
+  }
 });
 
 test('blog-daily: non-pinned posts are stored newest first', () => {

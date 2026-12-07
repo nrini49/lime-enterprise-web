@@ -411,25 +411,41 @@ export const COMMENT_RULES =
   'Comment rules: be kind, stay on topic, no ads, and never post account numbers, keys or passwords. Comments are public, and the site owner may hide or remove any comment.';
 export const COMMENT_NOTICE =
   'General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.';
+export const COMMENT_FORM_LEDE =
+  'Write a kind, on-topic note about this post.';
+export const COMMENT_LIST_LEDE =
+  'Read the comments, and the simple rules that keep this space kind.';
 function renderComments(p) {
-  // 2026-12-01 (Noal): the comment list and the "Add a comment" form each sit in their own
-  // panel, closed by default, so the post itself is not pushed down the page.
+  // 2026-12-04 (Noal): the comment list and the "Add a comment" form each sit in
+  // their own hover panel. The heading (title plus one sentence) stays visible;
+  // the rest opens on mouse rollover, keyboard focus, or a tap on phones. No carets.
+  // Panels use hover-panel--wait-js so they stay open until hover-panel.js runs.
   // "Add a comment" comes first; the comments panel is titled "Comments & Rules".
   return `<section class="comments" aria-labelledby="${esc(p.id)}-comments-title" data-comments="${esc(p.id)}">
-                  <details class="comments__panel" data-comment-form-panel hidden>
-                    <summary class="comments__summary"><span class="comments__title">Add a comment</span></summary>
-                    <div class="comments__panel-body" data-comment-form-holder></div>
-                  </details>
-                  <details class="comments__panel" data-comments-panel>
-                    <summary class="comments__summary"><span id="${esc(p.id)}-comments-title" class="comments__title">Comments &amp; Rules</span> <span class="comments__count" data-comment-count></span></summary>
-                    <div class="comments__panel-body">
+                  <div class="comments__panel hover-panel hover-panel--wait-js" data-comment-form-panel hidden>
+                    <div class="hover-panel__heading">
+                      <span class="comments__title">Add a comment</span>
+                      <p class="comments__lede">${esc(COMMENT_FORM_LEDE)}</p>
+                    </div>
+                    <div class="hover-panel__body">
+                      <div class="comments__panel-body" data-comment-form-holder></div>
+                    </div>
+                  </div>
+                  <div class="comments__panel hover-panel hover-panel--wait-js" data-comments-panel>
+                    <div class="hover-panel__heading">
+                      <span id="${esc(p.id)}-comments-title" class="comments__title">Comments &amp; Rules</span> <span class="comments__count" data-comment-count></span>
+                      <p class="comments__lede">${esc(COMMENT_LIST_LEDE)}</p>
+                    </div>
+                    <div class="hover-panel__body">
+                      <div class="comments__panel-body">
                       <p class="comments__rules" data-comment-rules>${esc(COMMENT_RULES)}</p>
                       <p class="comments__notice" data-comment-notice>${esc(COMMENT_NOTICE)}</p>
                       <div class="comments__app" data-comments-app aria-live="polite">
                         <p class="comment-empty">Comments need JavaScript turned on in your browser.</p>
                       </div>
+                      </div>
                     </div>
-                  </details>
+                  </div>
                 </section>`;
 }
 
@@ -465,36 +481,28 @@ function renderPostPage(p, library) {
 
 /** The blog list, or its coming-soon note while there are no posts. Never invented posts. */
 function renderBlog(posts, library) {
-  // 2026-11-22 (owner t1991u): a pinned post stays on top. A post with a body is shown in
-  // full here, credited to its author; it ends with a "Share your experience" link to the
-  // contact section, because comments are not built yet (no fake comment box).
+  // Blog index cards: title (a link to the post) stays visible; the one-sentence
+  // summary opens on mouse rollover, keyboard focus, or a tap on phones. No
+  // "Read the post" prompt, and no carets. Reuses the shared hover-panel style.
   const ordered = [...posts.filter((p) => p.pinned), ...posts.filter((p) => !p.pinned)];
   const linkAttrs = (url) => (/^\//.test(url) ? '' : SITE_NEW_WINDOW);
   const fmtDate = (iso) =>
     new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  const item = (p) =>
-    p.body && !p.page
-      ? `
-            <li class="blog-list__item blog-post${p.pinned ? ' blog-post--pinned' : ''}" id="${esc(p.id)}" data-blog-post="${esc(p.id)}"${p.author === 'Noal' ? ' data-voice="noal"' : ''}>
-              <article aria-labelledby="${esc(p.id)}-title">
-                <p class="label blog-post__meta">${p.pinned ? '<span class="blog-post__pin" data-pinned>Pinned</span> ' : ''}<time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time> · By <span data-attribution>${esc(p.author)}</span></p>
-                <h3 id="${esc(p.id)}-title" class="blog-post__title">${esc(p.title)}</h3>
-                ${renderBlogVideo(library, 'blog-top')}
-                ${renderBody(p.body)}
-                ${renderBlogVideo(library, 'blog-bottom')}
-                <p class="btn-row blog-post__share"><a class="btn btn--ghost" href="#contact" data-share-experience>Share your experience</a></p>
-                ${renderComments(p)}
-              </article>
-            </li>`
-      : `
-            <li class="blog-list__item"${p.page ? ` data-blog-entry="${esc(p.id)}"` : ''}>
-              <p class="label"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.author ? ` · By <span data-attribution>${esc(p.author)}</span>` : ''}</p>
-              <h3><a href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.title)}</a></h3>
-              <p>${esc(p.summary)}</p>${p.page ? `
-              <p class="blog-list__more"><a href="${esc(p.url)}">Read the post</a></p>` : ''}
+  const item = (p) => `
+            <li class="blog-list__item${p.pinned ? ' blog-post blog-post--pinned' : ''}"${p.pinned || !p.page ? ` id="${esc(p.id)}"` : ''}${p.page ? ` data-blog-entry="${esc(p.id)}"` : ''}${p.body && (p.pinned || !p.page) ? ` data-blog-post="${esc(p.id)}"` : ''}${p.author === 'Noal' ? ' data-voice="noal"' : ''}>
+              <div class="hover-panel hover-panel--wait-js blog-card-panel">
+                <div class="hover-panel__heading">
+                <p class="label blog-post__meta">${p.pinned ? '<span class="blog-post__pin" data-pinned>Pinned</span> ' : ''}<time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.author ? ` · By <span data-attribution>${esc(p.author)}</span>` : ''}</p>
+                <h3${p.body && (p.pinned || !p.page) ? ` id="${esc(p.id)}-title"` : ''} class="blog-post__title"><a href="${esc(p.url)}"${linkAttrs(p.url)}>${esc(p.title)}</a></h3>
+                </div>
+                <div class="hover-panel__body"><div>
+                <p class="blog-post__summary" data-blog-summary>${esc(p.summary)}</p>
+                </div></div>
+              </div>
+              ${p.pinned && p.body ? renderComments(p) : ''}
             </li>`;
   const list = posts.length
-    ? `<ul class="blog-list" data-blog-posts>${ordered.map(item).join('')}
+    ? `<ul class="blog-list" data-blog-posts data-hover-panel-single>${ordered.map(item).join('')}
           </ul>`
     : `<div class="blog-empty" data-blog-empty>
             <p class="blog-empty__lead">No posts yet.</p>
@@ -754,7 +762,7 @@ async function main() {
   }
   // Blog comments: the posts that take comments (read by comments-api/index.php), and the
   // unlisted, noindex moderator page.
-  const commentPosts = blog.posts.filter((p) => p.body && !p.page).map((p) => p.id);
+  const commentPosts = blog.posts.filter((p) => p.body && (p.pinned || !p.page)).map((p) => p.id);
   await mkdir(path.join(root, 'comments-api'), { recursive: true });
   await writeFile(
     path.join(root, 'comments-api', 'posts.json'),
