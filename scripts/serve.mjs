@@ -32,7 +32,36 @@ createServer(async (req, res) => {
   }
   try {
     const body = await readFile(file);
-    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    const type = TYPES[path.extname(file)] || 'application/octet-stream';
+    const range = req.headers.range;
+    if (range && type.startsWith('video/')) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+      const total = body.length;
+      if (!match) {
+        res.writeHead(416, { 'content-range': `bytes */${total}` }).end();
+        return;
+      }
+      let start = match[1] === '' ? 0 : Number(match[1]);
+      let end = match[2] === '' ? total - 1 : Number(match[2]);
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= total) {
+        res.writeHead(416, { 'content-range': `bytes */${total}` }).end();
+        return;
+      }
+      end = Math.min(end, total - 1);
+      res.writeHead(206, {
+        'content-type': type,
+        'content-range': `bytes ${start}-${end}/${total}`,
+        'accept-ranges': 'bytes',
+        'content-length': end - start + 1,
+      });
+      res.end(body.subarray(start, end + 1));
+      return;
+    }
+    res.writeHead(200, {
+      'content-type': type,
+      'accept-ranges': 'bytes',
+      'content-length': body.length,
+    });
     res.end(body);
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain' }).end('not found');

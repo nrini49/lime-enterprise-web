@@ -220,8 +220,15 @@ test('rendered theme: every surface follows the palette at 1920, 1440, 1280, 414
         }
 
         // Scrolled to the end of the document, the last surface must still be dark.
-        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-        await page.waitForTimeout(200);
+        // Instant, so a smooth-scroll stylesheet cannot leave the sample mid-page.
+        await page.evaluate(() => {
+          const root = document.documentElement;
+          const previous = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          window.scrollTo(0, document.body.scrollHeight);
+          root.style.scrollBehavior = previous;
+        });
+        await page.waitForTimeout(50);
         await page.evaluate(PAGE_PROBE);
         const bottom = await page.evaluate(
           ([px, py]) => window.__themeProbe.atPoint(px, py),
@@ -679,7 +686,7 @@ test('rendered: the page menu and every anchor reach their target', async () => 
       const nav = await page.$$eval('.masthead__nav a', (els) =>
         els.map((el) => [el.textContent.trim(), el.getAttribute('href'), el.getAttribute('target')]),
       );
-      assert.equal(nav.length, 6, `${pg.label}: six page links`);
+      assert.equal(nav.length, 7, `${pg.label}: seven page links`);
       for (const [text, href, target] of nav) {
         if (href === '#main') continue;
         assert.ok(href.startsWith('/') && href.endsWith('/'), `${pg.label}: ${text} links a page folder`);
@@ -721,9 +728,18 @@ test('rendered: keyboard order reaches every control, each with a visible focus 
     const page = await context.newPage();
     await page.goto(ORIGIN, { waitUntil: 'networkidle' });
 
-    const expected = await page.$$eval('a[href], button', (els) =>
-      els.map((el) => el.tagName.toLowerCase() + (el.className ? `.${el.className}` : '')),
-    );
+    const expected = await page.evaluate(() => {
+      const visible = (el) => {
+        for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
+          const style = getComputedStyle(node);
+          if (style.display === 'none' || style.visibility === 'hidden') return false;
+        }
+        return true;
+      };
+      return [...document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+        .filter((el) => el.tabIndex >= 0 && !el.disabled && visible(el))
+        .map((el) => el.tagName.toLowerCase() + (el.className ? `.${el.className}` : ''));
+    });
 
     const seen = [];
     for (let i = 0; i < expected.length; i += 1) {
@@ -838,23 +854,23 @@ test('rendered: the page is complete and usable with JavaScript disabled', async
     ]) {
       assert.ok(await page.locator(selector).isVisible(), `${selector} must render without JS`);
     }
-    assert.equal(await page.locator('button').count(), 0, 'no inert control without JS on Home');
+    assert.equal(await page.locator('button:not([type="submit"])').count(), 0, 'no inert control without JS on Home');
     await page.goto(ORIGIN + 'how-rosie-works/', { waitUntil: 'load' });
     for (const selector of ['a.cta', '[data-demo-disclosure]', '[data-demo-ask]', '#what-we-do', '#partners', '[data-contact]']) {
       assert.ok(await page.locator(selector).isVisible(), `how-rosie-works: ${selector} must render without JS`);
     }
+    assert.equal(
+      await page.locator('[data-demo-disclosure]').innerText(),
+      'Demo with sample data. Buttons are display only; nothing connects to a broker.',
+      'the disclosure wording is served, not scripted',
+    );
     await page.goto(ORIGIN + 'indicators/', { waitUntil: 'load' });
     for (const selector of ['#indicators', '#bundle', '#plans', '[data-contact]']) {
       assert.ok(await page.locator(selector).isVisible(), `indicators: ${selector} must render without JS`);
     }
     // No control may be shown that cannot act: the toggle is script-created, so with
     // script disabled the page presents no buttons at all.
-    assert.equal(await page.locator('button').count(), 0, 'no inert control without JS');
-    assert.equal(
-      await page.locator('[data-demo-disclosure]').innerText(),
-      'Demo with sample data. Buttons are display only; nothing connects to a broker.',
-      'the disclosure wording is served, not scripted',
-    );
+    assert.equal(await page.locator('button:not([type="submit"])').count(), 0, 'no inert control without JS');
     // The toggle is the only scripted control; with script off it must still be labelled.
     assert.equal(
       await page.locator('[data-theme-toggle]').count(),

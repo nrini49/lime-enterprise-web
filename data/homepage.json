@@ -1,7 +1,7 @@
 {
   "revision": "site2-claim-audit-2026-11-13",
   "canonical": {
-    "rosieIntro": "Hi, I'm Rosie. I place rules-based trades automatically for you, in any account you choose.",
+    "rosieIntro": "Places rules-based trades automatically for you, in any account you choose.",
     "demoUrl": "/rosie-demo-schwab/",
     "demoCtaLabel": "Open the Rosie demo",
     "demoDisclosure": "Demo with sample data. Buttons are display only; nothing connects to a broker.",
@@ -53,8 +53,8 @@
     "_aboutResultsComment": "2026-11-29: one soft results note, and only there: the About results section on /terms/#about-results, linked from the footer. Repeated disclaimers, paper/practice status talk, and not-a-promise lines stay off customer-facing pages.",
     "_ruleBasedComment": "2026-12-05 (owner): Rosie's introduction uses 'rules-based' once, in 'I place rules-based trades automatically for you, in any account you choose.'",
     "rosieIntroList": [
-      "I place trades automatically, under the risk rules you set.",
-      "I attach one broker-held stop to every buy I make."
+      "Places trades automatically, under the risk rules you set.",
+      "Attaches one broker-held stop to every buy."
     ]
   },
   "pages": [
@@ -67,7 +67,7 @@
       "description": "Rosie is an automated trading operator from LIME Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.",
       "hero": {
         "display": [
-          "Rosie monitors your trades continuously, while you enjoy your life."
+          "Monitors your trades continuously, while you enjoy your life."
         ],
         "ctas": [
           {
@@ -76,7 +76,7 @@
             "kind": "primary"
           },
           {
-            "label": "See how I work",
+            "label": "See how Keelwise Trading works",
             "href": "/how-rosie-works/",
             "kind": "ghost"
           }
@@ -96,12 +96,12 @@
       "eyebrow": "LIME Signalworks · How Rosie Works",
       "heading": "How Rosie Works",
       "lede": [
-        "I watch, size, place and protect. You set the rules and stay in charge."
+        "Watches, sizes, places and protects. You set the rules and stay in charge."
       ],
       "ledeVoice": "rosie",
       "ctas": [
         {
-          "label": "See me in action",
+          "label": "See Keelwise Trading in action",
           "href": "#demo",
           "kind": "primary"
         },
@@ -114,7 +114,7 @@
       "hooks": [
         {
           "label": "Three steps",
-          "title": "You set the rules. I propose. You supervise.",
+          "title": "You set the rules. Rosie proposes. You supervise.",
           "href": "#how-it-works"
         },
         {
@@ -135,7 +135,7 @@
           "href": "#protection"
         },
         {
-          "label": "Try me first",
+          "label": "Try Keelwise Trading first",
           "title": "Your first month is $1",
           "href": "/#evaluation"
         }
@@ -147,10 +147,10 @@
       "path": "/indicators/",
       "file": "indicators/index.html",
       "title": "LIME Indicators — LIME Signalworks",
-      "description": "Harbor Light and Harbor Heavy for TradingView. Sold separately from Rosie.",
+      "description": "Harbor Light and Harbor Heavy for TradingView. Sold separately.",
       "eyebrow": "LIME Signalworks · Indicators",
-      "heading": "The chart should feel alive.",
-      "lede": "Harbor Light and Harbor Heavy are LIME Signalworks chart tools for TradingView. They are sold separately from Rosie.",
+      "heading": "The charts are always fresh and alive.",
+      "lede": "Harbor Light and Harbor Heavy are LIME Signalworks chart tools for TradingView. They are sold separately.",
       "ctas": [
         {
           "label": "Choose a plan",
@@ -205,7 +205,7 @@
     {
       "id": "opening",
       "page": "home",
-      "eyebrow": "From Rosie"
+      "eyebrow": "LIME Signalworks"
     },
     {
       "id": "will-wont",
@@ -285,7 +285,7 @@
   ],
   "pros": {
     "heading": "Trading the way the pros do.",
-    "body": "The best traders in the world share a few habits. I'm built on those same habits. And unlike a big firm, I work for one person: you.",
+    "body": "The best traders in the world share a few habits. Keelwise Trading is built on those same habits. And unlike a big firm, Keelwise Trading works for one person: you.",
     "habits": [
       {
         "label": "Written rules",

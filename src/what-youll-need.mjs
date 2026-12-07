@@ -11,7 +11,7 @@ export const PAGE_PATH = '/what-youll-need/';
 export const PAGE_H1 = 'What you’ll need';
 export const PAGE_TITLE = 'What you’ll need — LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  'Getting Rosie ready takes just five things: TradingView, Grok Bot, your Schwab or tastytrade account, Remote Help, and Tailscale.';
+  "Getting Rosie ready takes four things: Grok Bot, your Schwab or tastytrade account, Remote Help, and Tailscale. A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.";
 export const VIDEO_SRC = '/assets/video/what-youll-need.mp4';
 export const VIDEO_POSTER = '/assets/img/video/what-youll-need-poster.png';
 export const VIDEO_DURATION = '1:09';
@@ -24,7 +24,8 @@ export function renderWhatYoullNeed() {
           <div class="section__head">
             <p class="label rule-after">LIME Signalworks</p>
             <h1 id="page-title">${PAGE_H1}</h1>
-            <p>Getting Rosie ready takes just five things.</p>
+            <p>A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.</p>
+            <p>Getting Rosie ready takes four things.</p>
           </div>
 
           <figure class="page-video">
@@ -40,12 +41,12 @@ export function renderWhatYoullNeed() {
             >
               <p>Your browser does not play this video. <a href="${VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download What you’ll need</a> (1:09).</p>
             </video>
+            <figcaption class="page-video__note">In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.</figcaption>
           </figure>
 
           <div class="section__head" id="the-five-things">
-            <h2>The five things</h2>
+            <h2>The four things</h2>
             <ol class="need-list">
-              <li>TradingView (send us your username)</li>
               <li>Grok Bot</li>
               <li>
                 Your Schwab account, or a new tastytrade account
