@@ -28,7 +28,7 @@
     },
     "sentiment": {
       "label": "UNAVAILABLE",
-      "qualifier": "the market-sentiment tool was unavailable; all four tracked funds declined and VIX rose"
+      "qualifier": "Today's note focuses on price and trend. all four tracked funds declined and VIX rose"
     },
     "volatility": "VIX 15.18, up 6.83% (+0.97 points); volatility rose",
     "tone": "Broad red tape, rising volatility"

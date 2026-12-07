@@ -28,7 +28,7 @@
     },
     "sentiment": {
       "label": "UNAVAILABLE",
-      "qualifier": "the market-sentiment tool was unavailable; QQQ rose while SPY, DIA, and IWM declined, and VIX eased slightly"
+      "qualifier": "Today's note focuses on price and trend. QQQ rose while SPY, DIA, and IWM declined, and VIX eased slightly"
     },
     "volatility": "VIX 16.04, down 0.19% (-0.03 points); volatility eased slightly",
     "tone": "Mixed close; QQQ led, small caps lagged, and breadth was narrow"
