@@ -608,6 +608,26 @@ test('voice: Harbor pages have no "From Rosie" label and no leftover I/me/my', (
   );
 });
 
+test('voice: crewWording keeps Watchlist II intact when recasting first person', () => {
+  assert.equal(
+    crewWording("the crew's read of how many names on the operator's Watchlist I and Watchlist II sit above rising trend lines, not a survey or a forecast"),
+    "The crew's read of how many names on the operator's Watchlist I and Watchlist II sit above rising trend lines, not a survey or a forecast",
+  );
+  assert.equal(
+    crewWording('Watchlist II, the candidates I am still measuring: only a few sit above rising trend lines'),
+    'Watchlist II, the candidates still being measured: only a few sit above rising trend lines',
+  );
+  assert.equal(crewWording('my Watchlist II'), "The operator's Watchlist II");
+});
+
+test('voice: Harbor pages keep Watchlist II, and do not recast it to Watchlist I', () => {
+  for (const rel of pages) {
+    const html = readFileSync(path.join(root, rel), 'utf8');
+    assert.doesNotMatch(html, /Watchlist I and Watchlist I[^I]/, `${rel}: typo Watchlist I and Watchlist I`);
+    assert.doesNotMatch(html, /Watchlist I, the candidates/, `${rel}: Watchlist II line recast to Watchlist I`);
+  }
+});
+
 test('voice: Rosie claims no invented past, track record or promise on Harbor pages', () => {
   for (const rel of pages) {
     const text = harborText(load(rel)).toLowerCase();
