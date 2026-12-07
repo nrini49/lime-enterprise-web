@@ -309,6 +309,7 @@ test('data: the section order and the page each section sits on', () => {
       ['home', 'Home', '/'],
       ['how-rosie-works', 'How Rosie Works', '/how-rosie-works/'],
       ['indicators', 'Indicators', '/indicators/'],
+      ['products', 'Products', '/products/'],
       ['harbor', 'Harbor Now', '/harbor-now/'],
       ['blog', 'Blog', '/blog/'],
       ['crew', 'Crew', '/crew/'],
@@ -322,7 +323,7 @@ test('data: prices are the locked figures (2026-11-26)', () => {
     [
       ['First month', '$1'],
       ['Then, from day 30 (18 payments total, $3,300)', '$183.33 a month'],
-      ['Maintenance from month 19', '$330/year'],
+      ['Maintenance after your 18 monthly payments', '$330/year'],
     ],
   );
 });
@@ -389,6 +390,7 @@ test('dom: the masthead menu links the site pages, Home marked as the current pa
       ['Home', '#main', 'page'],
       ['How Rosie Works', '/how-rosie-works/', null],
       ['Indicators', '/indicators/', null],
+      ['Products', '/products/', null],
       ['Harbor Now', '/harbor-now/', null],
       ['Blog', '/blog/', null],
       ['Crew', '/crew/', null],
@@ -529,8 +531,8 @@ test('dom: prices carry no online purchase path or purchase control', () => {
 
   const status = norm($('[data-pricing-status]').text());
   assert.ok(
-    /nothing is sold or charged on this site/i.test(status),
-    'the absence of a purchase path is stated',
+    /start rosie on the products page/i.test(status) && !/nothing is sold or charged/i.test(status),
+    'the pricing note points to the Products page, where the Stripe buttons live',
   );
 
   const purchaseWords = /\b(buy|purchase|enroll|checkout|subscribe|pay now|add to cart)\b/i;

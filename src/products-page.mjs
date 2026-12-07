@@ -1,0 +1,236 @@
+/**
+ * Public Products page at /products/ (2026-12-07, Noal: the products and Stripe sales
+ * page belongs on keelwisetrading.com). Copy: /workspace/kw-sales-page/copy.md.
+ *
+ * Every button opens a live Stripe Payment Link from src/indicator-checkout.mjs
+ * (STRIPE_LINKS). Facts come only from the Stripe runbook and the site's existing copy.
+ * Panels start closed and open on rollover (hover-panel), with no caret.
+ * Rules: no "paper" (say practice), Rosie has no capability to move money, margin wording
+ * is the cash-only-to-start line, no third-party names.
+ */
+import { NEW_WINDOW } from './site.mjs';
+import { STRIPE_LINKS } from './indicator-checkout.mjs';
+
+export const PAGE_FILE = 'products/index.html';
+export const PAGE_PATH = '/products/';
+export const PAGE_H1 = 'Pick your plan';
+export const PAGE_TITLE = 'Products — LIME Signalworks';
+export const PAGE_DESCRIPTION =
+  'Choose Harbor Light, Harbor Heavy, or Rosie Keelwise. Pick monthly or yearly, then check out on Stripe.';
+export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
+
+const esc = (s) =>
+  String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+const buy = (key, label) =>
+  `<a class="btn btn--primary" href="${esc(STRIPE_LINKS[key])}"${NEW_WINDOW} data-checkout="${esc(key)}">${esc(label)}</a>`;
+
+function planCard({ key, label, price, period, lines, button }) {
+  return `
+              <article class="panel plan-card" data-plan="${esc(key)}">
+                <div class="panel__head">
+                  <p class="label">${esc(label)}</p>
+                </div>
+                <p class="price-hero">
+                  <span class="price-hero__amount">${esc(price)}</span>
+                  <span class="price-hero__term">${esc(period)}</span>
+                </p>
+                <p class="panel__note">${esc(lines)}</p>
+                <p class="btn-row">${buy(key, button)}</p>
+              </article>`;
+}
+
+function harborPack({ id, name, intro, panelHeading, items, plans }) {
+  return `
+          <article class="pack" id="${id}-pack" data-pack="${id}">
+            <div class="section__head">
+              <p class="label rule-after">${name}</p>
+              <h3>${name}</h3>
+              <p>${intro}</p>
+            </div>
+            <div class="plan-grid">${plans.map(planCard).join('')}
+            </div>
+            <div class="hover-panel" data-products-panel="${id}">
+              <div class="hover-panel__heading">
+                <h4>${panelHeading}</h4>
+              </div>
+              <div class="hover-panel__body">
+                <div>
+                  <ul>
+                    ${items.map((t) => `<li>${t}</li>`).join('\n                    ')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>`;
+}
+
+export function renderProductsPage() {
+  const light = harborPack({
+    id: 'light',
+    name: 'Harbor Light',
+    intro: 'Three chart tools for TradingView, with the Harbor Now daily market note.',
+    panelHeading: 'What’s in Harbor Light',
+    items: [
+      '<strong>KW Color Weather™:</strong> a regime panel for a stock or ETF chart, with a short table of the current weather reading.',
+      '<strong>KW Sniper™:</strong> checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a first target, by written rules.',
+      '<strong>KW Exhaustion™ + KW Rubber Band™:</strong> one script, two readings.',
+      'The Harbor Now daily market note.',
+    ],
+    plans: [
+      {
+        key: 'light-monthly',
+        label: 'Monthly',
+        price: '$69',
+        period: 'a month',
+        lines: 'Cancel any time. You keep access until the end of the period you have paid for.',
+        button: 'Get Harbor Light · $69 a month',
+      },
+      {
+        key: 'light-yearly',
+        label: 'Yearly',
+        price: '$559',
+        period: 'a year',
+        lines: '32% off. Pay for eight months, get twelve.',
+        button: 'Get Harbor Light · $559 a year',
+      },
+    ],
+  });
+  const heavy = harborPack({
+    id: 'heavy',
+    name: 'Harbor Heavy',
+    intro: 'All six chart tools for TradingView, with the Harbor Now daily market note.',
+    panelHeading: 'What’s in Harbor Heavy',
+    items: [
+      'Everything in Harbor Light.',
+      '<strong>KW Notify™:</strong> BUY, EXIT and TRIM alert conditions you attach in TradingView.',
+      '<strong>KW ScalpAlert+™:</strong> an overlay table of up to ten symbols, with a short-term bias for each.',
+      '<strong>KW Swing+™:</strong> an overlay that marks candidate swing setups, with a small table of the conditions behind them.',
+      'The Harbor Now daily market note.',
+    ],
+    plans: [
+      {
+        key: 'heavy-monthly',
+        label: 'Monthly',
+        price: '$99',
+        period: 'a month',
+        lines: 'Cancel any time. You keep access until the end of the period you have paid for.',
+        button: 'Get Harbor Heavy · $99 a month',
+      },
+      {
+        key: 'heavy-yearly',
+        label: 'Yearly',
+        price: '$799',
+        period: 'a year',
+        lines: '32% off. Pay for eight months, get twelve.',
+        button: 'Get Harbor Heavy · $799 a year',
+      },
+    ],
+  });
+
+  return `
+      <section class="section legal-page" aria-labelledby="page-title" data-products>
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">LIME Signalworks · Products</p>
+            <h1 id="page-title">${PAGE_H1}</h1>
+            <p>Welcome aboard. Choose what fits you, then press the button.</p>
+            <p>Checkout opens on Stripe’s own page.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="harbor" aria-labelledby="harbor-title" data-products-harbor>
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Chart tools</p>
+            <h2 id="harbor-title">Harbor Light and Harbor Heavy</h2>
+            <p>Chart tools for TradingView. Pick monthly or yearly.</p>
+          </div>${light}${heavy}
+          <div class="section__head" id="harbor-next">
+            <h3>After you check out</h3>
+            <ul>
+              <li>Stripe asks for your TradingView username.</li>
+              <li>We add it to the invite-only scripts, usually the same day, and send a welcome email.</li>
+              <li>In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts.</li>
+            </ul>
+            <p>To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.</p>
+            <p>See every tool on the <a href="/indicators/">Indicators page</a>. See <a href="/terms/#indicators">terms and the 7-day refund</a>.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="rosie" aria-labelledby="rosie-title" data-products-rosie>
+        <div class="shell">
+          <div class="section__head">
+            <p class="label rule-after">Rosie</p>
+            <h2 id="rosie-title">Rosie Keelwise</h2>
+            <p>Rosie runs on your own Windows PC and follows her written rules. She keeps a protective stop at your broker on every buy she makes. You supervise, and you can stop her at any time.</p>
+          </div>
+          <div class="plan-grid">
+            <article class="panel plan-card" data-plan="rosie-start">
+              <div class="panel__head">
+                <p class="label">Start Rosie</p>
+              </div>
+              <p class="price-hero">
+                <span class="price-hero__amount">$1</span>
+                <span class="price-hero__term">for your first month, in practice mode</span>
+              </p>
+              <ul>
+                <li>Then $183.33 a month, from day 30.</li>
+                <li>18 payments in all, $3,300 total.</li>
+                <li>Checkout asks for your broker (Schwab, tastytrade or OANDA). A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.</li>
+              </ul>
+              <p class="btn-row">${buy('rosie-start', 'Start Rosie · $1 first month')}</p>
+            </article>
+            <article class="panel plan-card" data-plan="rosie-maintenance">
+              <div class="panel__head">
+                <p class="label">Rosie maintenance</p>
+              </div>
+              <p class="price-hero">
+                <span class="price-hero__amount">$330</span>
+                <span class="price-hero__term">a year, after your 18 monthly payments</span>
+              </p>
+              <ul>
+                <li>For Rosie members who have finished their 18 payments.</li>
+                <li>Covers software updates and the daily market report.</li>
+              </ul>
+              <p class="btn-row">${buy('rosie-maintenance', 'Rosie maintenance · $330 a year')}</p>
+            </article>
+          </div>
+          <div class="hover-panel" data-products-panel="rosie">
+            <div class="hover-panel__heading">
+              <h4>What comes with Rosie</h4>
+            </div>
+            <div class="hover-panel__body">
+              <div>
+                <ul>
+                  <li>Harbor Heavy is included at no extra charge.</li>
+                  <li>Rosie on your computer, for a personal account you care about.</li>
+                  <li>The daily market report, and setup help by email.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="section__head" id="rosie-notes">
+            <p>Rosie starts with cash only. Forex needs at least $3,000 and futures at least $5,000, because both use margin. Below those levels, Rosie runs in cash-only mode.</p>
+            <p>Rosie has no capability to withdraw, transfer or send anybody's money.</p>
+            <p>Want to meet her first? <a href="/try-rosie/">Download Rosie</a> and see her in practice mode. Or see <a href="/how-rosie-works/">how Rosie works</a>.</p>
+            <p>See <a href="/terms/#refunds">terms and the 7-day refund</a>.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--cta" id="close" aria-labelledby="close-title">
+        <div class="shell">
+          <div class="section__head">
+            <h2 id="close-title">Questions?</h2>
+            <p>We are happy to help. Write ${HARBOR_CREW_EMAIL}.</p>
+          </div>
+          <p class="btn-row cta-final__row"><a class="btn btn--ghost" href="#contact">Write to us</a></p>
+          <p class="offer-risk" data-risk-note>Trading has risk. This is education, not advice.</p>
+        </div>
+      </section>
+`;
+}

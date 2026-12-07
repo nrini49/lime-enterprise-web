@@ -49,6 +49,7 @@ export async function collectSitemapEntries({ root, posts = [] }) {
     '/',
     '/how-rosie-works/',
     '/indicators/',
+    '/products/',
     '/try-rosie/',
     '/help/',
     '/crew/',

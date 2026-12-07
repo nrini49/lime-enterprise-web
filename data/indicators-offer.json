@@ -61,7 +61,7 @@
       "price": "$69",
       "period": "a month",
       "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Ask for your access \u00b7 $69 a month",
+      "button": "Get Harbor Light \u00b7 $69 a month",
       "checkoutKey": "monthly"
     },
     {
@@ -70,11 +70,11 @@
       "price": "$559",
       "period": "a year",
       "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month \u2014 you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
-      "button": "Ask for your access \u00b7 $559 for a year",
+      "button": "Get Harbor Light \u00b7 $559 a year",
       "checkoutKey": "yearly"
     }
   ],
-  "rosieIncluded": "If you later become a Rosie member, Harbor Light is included with Rosie, and you are not asked to keep paying the $69 on top of Rosie.",
+  "rosieIncluded": "If you later become a Rosie member, Harbor Heavy is included with Rosie, and you are not asked to keep paying for the chart tools on top of Rosie.",
   "gift": {
     "heading": "Gift a year",
     "body": [
@@ -88,7 +88,7 @@
   "accessHeading": "How access works",
   "accessSteps": [
     "Choose monthly or yearly.",
-    "Send us a note with your TradingView username.",
+    "Check out on Stripe. It asks for your TradingView username.",
     "We add it to the invite-only scripts, usually the same day, and send a welcome email.",
     [
       "In TradingView:",
@@ -99,7 +99,7 @@
   ],
   "accessStepsWithGift": [
     "Choose monthly or yearly, or give the year as a gift.",
-    "Send us a note and we'll set you up. For your own membership, include the TradingView username that should receive access. For a gift, include the recipient\u2019s name and email, and a short note if you like.",
+    "Check out on Stripe. For your own membership, it asks for your TradingView username. For a gift, include the recipient\u2019s name and email, and a short note if you like.",
     "We add a paid member\u2019s username to the invite-only scripts, usually the same day, and send a welcome email so you are not left wondering. For a gift, we email the recipient how to claim it, and we add their username the same day they reply.",
     "In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts."
   ],
@@ -112,7 +112,7 @@
   "rosieBody": [
     "If you start Rosie within 12 months:",
     "- we apply up to three months of what you have already paid for the indicators (at most $207) toward Rosie\u2019s $3,300",
-    "- Rosie includes Harbor Light",
+    "- Rosie includes Harbor Heavy",
     "Rosie: first month $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report."
   ],
   "close": [
@@ -224,7 +224,7 @@
           "price": "$69",
           "period": "a month",
           "note": "Harbor Light, billed monthly.",
-          "button": "Ask for your access \u00b7 $69 a month",
+          "button": "Get Harbor Light \u00b7 $69 a month",
           "checkoutKey": "light-monthly"
         },
         {
@@ -235,7 +235,7 @@
           "note": [
             "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
-          "button": "Ask for your access \u00b7 $559 for a year",
+          "button": "Get Harbor Light \u00b7 $559 a year",
           "checkoutKey": "light-yearly"
         }
       ],
@@ -284,7 +284,7 @@
           "price": "$99",
           "period": "a month",
           "note": "Harbor Heavy, all six scripts.",
-          "button": "Ask for your access \u00b7 $99 a month",
+          "button": "Get Harbor Heavy \u00b7 $99 a month",
           "checkoutKey": "heavy-monthly"
         },
         {
@@ -295,7 +295,7 @@
           "note": [
             "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
-          "button": "Ask for your access \u00b7 $799 for a year",
+          "button": "Get Harbor Heavy \u00b7 $799 a year",
           "checkoutKey": "heavy-yearly"
         }
       ],

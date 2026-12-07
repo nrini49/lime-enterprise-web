@@ -165,6 +165,14 @@
       ]
     },
     {
+      "id": "products",
+      "nav": "Products",
+      "path": "/products/",
+      "file": "products/index.html",
+      "title": "Products — LIME Signalworks",
+      "description": "Choose Harbor Light, Harbor Heavy, or Rosie Keelwise. Pick monthly or yearly, then check out on Stripe."
+    },
+    {
       "id": "harbor",
       "nav": "Harbor Now",
       "path": "/harbor-now/",
@@ -335,7 +343,7 @@
     "status": [
       "Cancel any time, no questions asked. If payments stop, Rosie pauses until they resume.",
       "Maintenance covers software updates and the daily market report.",
-      "Enrollment is by email at harborcrew@limesignalworks.com. Nothing is sold or charged on this site."
+      "Start Rosie on the Products page, or write harborcrew@limesignalworks.com."
     ],
     "rows": [
       {
@@ -347,7 +355,7 @@
         "price": "$183.33 a month"
       },
       {
-        "term": "Maintenance from month 19",
+        "term": "Maintenance after your 18 monthly payments",
         "price": "$330/year"
       }
     ],

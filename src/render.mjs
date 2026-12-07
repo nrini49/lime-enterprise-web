@@ -16,6 +16,7 @@
  *   crew/index.html           Meet the Crew (first names and public ranks only)
  *   what-youll-need/index.html What you'll need (setup video and the five items)
  *   harbor-crew/index.html    The Harbor Crew (patch story and shirts; linked from the footer)
+ *   products/index.html        Products (Harbor Light/Heavy and Rosie, Stripe checkout buttons)
  *   meet-the-kw-alerts/index.html Meet the KW alerts (indicator video and the six scripts)
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)
@@ -41,6 +42,7 @@ import { renderRosieHelp } from './help-page.mjs';
 import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION } from './opening-account-guide.mjs';
 import { renderForexAndYourMoney, FOREX_GUIDE_FILE, FOREX_GUIDE_PATH, FOREX_GUIDE_TITLE, FOREX_GUIDE_DESCRIPTION } from './forex-and-your-money.mjs';
 import { renderCrewPage } from './crew-page.mjs';
+import { renderProductsPage, PAGE_TITLE as PRODUCTS_TITLE, PAGE_DESCRIPTION as PRODUCTS_DESCRIPTION } from './products-page.mjs';
 import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
 import { renderMeetTheKwAlerts, PAGE_FILE as ALERTS_FILE, PAGE_PATH as ALERTS_PATH, PAGE_TITLE as ALERTS_TITLE, PAGE_DESCRIPTION as ALERTS_DESCRIPTION, VIDEO_SRC as ALERTS_VIDEO, VIDEO_POSTER as ALERTS_POSTER } from './meet-the-kw-alerts.mjs';
 import { renderHarborCrewPage, PAGE_FILE as CREW_FILE, PAGE_PATH as CREW_PATH, PAGE_TITLE as CREW_TITLE, PAGE_DESCRIPTION as CREW_DESCRIPTION, PATCH_IMG as CREW_IMG } from './harbor-crew-page.mjs';
@@ -681,7 +683,7 @@ async function main() {
     });
 
   const results = [];
-  for (const pg of pages.filter((p) => p.id !== 'harbor' && p.id !== 'crew')) {
+  for (const pg of pages.filter((p) => p.id !== 'harbor' && p.id !== 'crew' && p.id !== 'products')) {
     const ids = sectionOrder.filter((s) => s.page === pg.id).map((s) => s.id);
     // Section numbers follow the page they land on (data/homepage.json sectionOrder).
     let body = ids
@@ -987,6 +989,25 @@ async function main() {
         .replaceAll('{{BRAND_LINK}}', brandLink('crew'))
         .replaceAll('{{NAV}}', siteNav(pages, 'crew')),
       { path: '/crew/', title, description, contact: canonical.contact },
+    );
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    console.log(`built ${file}`);
+  }
+
+  {
+    const file = 'products/index.html';
+    const body = linkAcross(renderProductsPage(), 'products');
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(PRODUCTS_TITLE))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(PRODUCTS_DESCRIPTION))
+        .replaceAll('{{BRAND_LINK}}', brandLink('products'))
+        .replaceAll('{{NAV}}', siteNav(pages, 'products')),
+      { path: '/products/', title: PRODUCTS_TITLE, description: PRODUCTS_DESCRIPTION, contact: canonical.contact },
     );
     assertSingleH1(out, file);
     assertUniqueIds(out);

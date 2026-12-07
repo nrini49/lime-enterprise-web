@@ -19,7 +19,7 @@ const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'))
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 
 test('site: each menu page is built to its folder', () => {
-  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-rosie-works/index.html', 'indicators/index.html', 'harbor-now/index.html', 'blog/index.html', 'crew/index.html']);
+  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-rosie-works/index.html', 'indicators/index.html', 'products/index.html', 'harbor-now/index.html', 'blog/index.html', 'crew/index.html']);
   for (const p of pages) assert.ok(existsSync(path.join(root, p.file)), `${p.file} exists`);
 });
 
@@ -49,6 +49,10 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
     const rendered = $('main section[id]').map((_, el) => $(el).attr('id')).get();
     if (p.id === 'indicators') {
       assert.deepEqual(rendered, ['indicators', 'bundle', 'plans', 'access', 'rosie-upsell', 'close', 'faq'], `${p.file}: sales sections`);
+      continue;
+    }
+    if (p.id === 'products') {
+      assert.deepEqual(rendered, ['harbor', 'rosie', 'close'], `${p.file}: product sections`);
       continue;
     }
     if (p.id === 'harbor' && rendered[0] === 'news-to-sectors') {

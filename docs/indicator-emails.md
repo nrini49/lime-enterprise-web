@@ -12,7 +12,7 @@ The public confirmation pages are /indicators/thanks/ (monthly and yearly)
 and /indicators/gift-thanks/ (gift). On those pages, the heavier “not a
 promise of results” line from the checkout draft is left off, in keeping
 with the site’s one soft risk statement. Cancel, refund, and advice rules
-live at /terms/#indicators.
+live at /terms/#refunds.
 
 ## Welcome email (monthly or yearly)
 
@@ -32,9 +32,9 @@ These tools are built for stocks and ETFs. KW Sniper™ checks the daily trend a
 
 If you chose monthly, you can cancel any time and you’ll keep access until the end of the period you’ve already paid. If you chose yearly, your twelve months start the day we add your access.
 
-If you later become a Rosie member, Harbor Light is included with Rosie. Rosie trades by her own written rules, with a protective stop at your broker on every buy she makes.
+If you later become a Rosie member, Harbor Heavy is included with Rosie. Rosie trades by her own written rules, with a protective stop at your broker on every buy she makes.
 
-These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care. Cancel, refund, and related rules are at https://www.limesignalworks.com/terms/#indicators.
+These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care. Cancel, refund, and related rules are at https://www.limesignalworks.com/terms/#refunds.
 
 If something doesn’t look right, or you need us to use a different TradingView username, just reply to this email.
 

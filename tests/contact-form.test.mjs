@@ -69,20 +69,21 @@ test('contact form: topic options include Harbor Light and Harbor Heavy, and the
   assert.equal($('[data-contact-form] select[name="plan"]').length, 0);
 });
 
-test('contact form: Pay buttons pre-fill pack and plan, and stay in the same window', () => {
+test('contact form: Pay buttons open the live Stripe links in a new window; the prefill fallback still works for empty links', () => {
   const $ = load('indicators/index.html');
   const lightMonthly = $('[data-checkout="light-monthly"]');
   const lightYearly = $('[data-checkout="light-yearly"]');
-  assert.equal(lightMonthly.attr('href'), '/?pack=light&plan=monthly#contact');
-  assert.equal(lightYearly.attr('href'), '/?pack=light&plan=yearly#contact');
-  assert.equal($('[data-checkout="heavy-monthly"]').attr('href'), '/?pack=heavy&plan=monthly#contact');
-  assert.equal($('[data-checkout="heavy-yearly"]').attr('href'), '/?pack=heavy&plan=yearly#contact');
-  assert.equal(lightMonthly.attr('target') || null, null);
-  assert.equal(lightYearly.attr('target') || null, null);
+  assert.equal(lightMonthly.attr('href'), 'https://buy.stripe.com/6oU3cw7Bl1mo7Ywaqp6Ri04');
+  assert.equal(lightYearly.attr('href'), 'https://buy.stripe.com/3cI00kcVFghi7YwgON6Ri05');
+  assert.equal($('[data-checkout="heavy-monthly"]').attr('href'), 'https://buy.stripe.com/aFa5kEg7R0ikceMdCB6Ri06');
+  assert.equal($('[data-checkout="heavy-yearly"]').attr('href'), 'https://buy.stripe.com/fZu8wQ4p98OQ6Usbut6Ri07');
+  assert.equal(lightMonthly.attr('target'), '_blank');
+  assert.equal(lightYearly.attr('target'), '_blank');
   assert.deepEqual(CONTACT_PREFILL['light-monthly'], { pack: 'light', plan: 'monthly' });
   assert.deepEqual(CONTACT_PREFILL['heavy-yearly'], { pack: 'heavy', plan: 'yearly' });
   assert.equal(contactPrefillHref('light-monthly'), '/?pack=light&plan=monthly#contact');
-  assert.equal(checkoutHref(INDICATOR_CHECKOUT['light-monthly'], 'light-monthly'), '/?pack=light&plan=monthly#contact');
+  assert.equal(checkoutHref('', 'light-monthly'), '/?pack=light&plan=monthly#contact');
+  assert.equal(checkoutHref(INDICATOR_CHECKOUT['light-monthly'], 'light-monthly'), 'https://buy.stripe.com/6oU3cw7Bl1mo7Ywaqp6Ri04');
   assert.equal(checkoutHref('https://example.com/pay', 'light-monthly'), 'https://example.com/pay');
 });
 
