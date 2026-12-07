@@ -206,7 +206,13 @@
         bodyInput.value = '';
         submit.disabled = false;
         status(msg, 'Posted. You can edit or delete it from this browser.', 'ok');
-        if (listPanel) listPanel.open = true;
+        if (listPanel) {
+          listPanel.classList.add('is-open');
+          var heading = listPanel.querySelector(':scope > .hover-panel__heading');
+          if (heading) heading.setAttribute('aria-expanded', 'true');
+          var body = listPanel.querySelector(':scope > .hover-panel__body');
+          if (body) body.removeAttribute('inert');
+        }
         load();
       }, function (e) { submit.disabled = false; status(msg, e.message, 'error'); });
     });
