@@ -34,7 +34,7 @@ If you chose monthly, you can cancel any time and you’ll keep access until the
 
 If you later become a Rosie member, Harbor Heavy is included with Rosie. Rosie trades by her own written rules, with a protective stop at your broker on every buy she makes.
 
-These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care. Cancel, refund, and related rules are at https://www.limesignalworks.com/terms/#indicators.
+These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care. Cancel, refund, and related rules are at https://www.limesignalworks.com/terms/#refunds.
 
 If something doesn’t look right, or you need us to use a different TradingView username, just reply to this email.
 
