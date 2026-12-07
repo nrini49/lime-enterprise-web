@@ -267,7 +267,11 @@ export function crewWording(s) {
   t = t.replace(/[ \t]+([,;:.])/g, "$1");
   t = t.replace(/\(\s+/g, "(").replace(/\s+\)/g, ")");
   t = t.replace(/\uE000(\d+)\uE001/g, (_, i) => hold[Number(i)]);
-  t = t.replace(/(^|[.!?]\s+)([a-z])/g, (_, p, c) => p + c.toUpperCase());
+  // A sentiment qualifier that opens with "today's note" sits mid-sentence, after the
+  // "LABEL —" dash in the weather list, so its first letter stays lowercase (2026-12-07).
+  t = t.replace(/(^|[.!?]\s+)([a-z])/g, (_, p, c) =>
+    p === '' && /^today's note\b/.test(t) ? c : p + c.toUpperCase(),
+  );
   return t;
 }
 
