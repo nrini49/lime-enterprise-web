@@ -25,6 +25,8 @@ export const LANDING_COPY = {
   line: 'Rosie, Harbor Now, and all our guides are there.',
   button: 'Visit Keelwise Trading',
   buttonUrl: `${KEELWISE_ORIGIN}/`,
+  // Noal, 2026-12-07 8:25 AM: in the header, right justified, a link to the KW site "Join Keelwise Trading Today!!". Same words, address and look as the header link on the other LIME pages.
+  join: { label: 'Join Keelwise Trading Today!!', url: `${KEELWISE_ORIGIN}/` },
   links: [
     { label: 'Harbor Now', url: `${KEELWISE_ORIGIN}/harbor-now/` },
     { label: 'How Rosie Works', url: `${KEELWISE_ORIGIN}/how-rosie-works/` },
@@ -59,6 +61,8 @@ const STYLE = `
           radial-gradient(60rem 28rem at 50% 0%, color-mix(in oklab, var(--color-accent) 16%, transparent), transparent 70%),
           var(--color-bg);
       }
+      .landing__header { display: flex; justify-content: flex-end; padding: var(--space-4) var(--space-5); }
+      .landing__header .masthead__join { margin: 0; flex: 0 1 auto; width: auto; max-width: 12.5rem; text-align: right; }
       .landing__card { width: 100%; max-width: 40rem; display: grid; justify-items: center; gap: var(--space-5); }
       .landing__badge {
         width: 148px; height: 148px; aspect-ratio: 1 / 1; object-fit: cover;
@@ -188,6 +192,9 @@ ${HEAD_COMMON}
   </head>
   <body class="landing">
     <a class="skip-link" href="#main">Skip to content</a>
+    <header class="landing__header" data-landing-header>
+      <a class="masthead__join" href="${esc(c.join.url)}" target="_blank" rel="noopener noreferrer" data-landing-join>${esc(c.join.label)}</a>
+    </header>
     <main id="main">
       <div class="landing__card">
         ${badge}
