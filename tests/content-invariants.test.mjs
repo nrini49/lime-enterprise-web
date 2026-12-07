@@ -323,7 +323,7 @@ test('data: prices are the locked figures (2026-11-26)', () => {
     [
       ['First month', '$1'],
       ['Then, from day 30 (18 payments total, $3,300)', '$183.33 a month'],
-      ['Maintenance from month 19', '$330/year'],
+      ['Maintenance after your 18 monthly payments', '$330/year'],
     ],
   );
 });

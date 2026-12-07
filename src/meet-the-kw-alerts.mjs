@@ -80,7 +80,7 @@ export function renderMeetTheKwAlerts() {
           <div class="section__head alerts-copy" id="how-access-works">
             <h2>How access works</h2>
             <ol>
-              <li>Send us your TradingView username.</li>
+              <li>Check out on Stripe. It asks for your TradingView username.</li>
               <li>We add it to the invite-only scripts, usually the same day, and send a welcome email.</li>
               <li>In TradingView, open a chart, choose Indicators, and find the tools under Invite-only Scripts.</li>
             </ol>

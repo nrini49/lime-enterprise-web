@@ -222,9 +222,12 @@ test('legal: truthful product facts, no people, no profit promises, Schwab and t
   const indicatorBlock = norm(indicators.parent().text());
   assert.match(indicatorBlock, /cancel any time/i);
   assert.match(indicatorBlock, /access runs to the end of the period you have already paid/i);
-  assert.match(indicatorBlock, /refunded within 7 days/i);
-  assert.match(indicatorBlock, /refunded until it is claimed/i);
   assert.match(indicatorBlock, /not personalized investment advice/i);
+  const refunds = load('terms/index.html')('#refunds');
+  assert.equal(norm(refunds.text()), 'Refunds');
+  const refundBlock = norm(refunds.parent().text());
+  assert.match(refundBlock, /refunded within 7 days/i);
+  assert.match(refundBlock, /refunded until it is claimed/i);
 
   assert.match(terms, /confirm click/);
   assert.match(terms, /Auto mode is optional/);

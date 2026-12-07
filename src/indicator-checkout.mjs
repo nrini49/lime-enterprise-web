@@ -1,11 +1,10 @@
 /**
- * Checkout URLs for the indicator packs on /indicators/.
+ * Checkout URLs for the indicator packs on /indicators/ and /products/.
  *
- * The processor is Stripe Payment Links (no monthly fee). Jenny and Noal
- * are finishing the Stripe setup. Do not create the Stripe account from
- * this repository. Paste the live Payment Link URLs below when they
- * are ready. Empty values send the buyer to the site contact form, with
- * the pack and plan already selected, until those links are in place.
+ * The live Stripe Payment Links are in STRIPE_LINKS below, from the
+ * 2026-12-07 runbook. Empty values still send the buyer to the site
+ * contact form, with the pack and plan already selected. The gift URL
+ * stays empty until that link is ready.
  *
  * Each Payment Link allows only three custom fields. Configure them on
  * the Stripe link, not as a form on this site:

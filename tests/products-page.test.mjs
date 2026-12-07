@@ -48,6 +48,8 @@ test('products: monthly and yearly sit side by side for each Harbor plan', () =>
   assert.match(norm($('[data-plan="rosie-start"]').text()), /\$1/);
   assert.match(norm($('[data-plan="rosie-start"]').text()), /\$183\.33 a month/);
   assert.match(norm($('[data-plan="rosie-maintenance"]').text()), /\$330/);
+  assert.match(norm($('[data-plan="rosie-maintenance"]').text()), /after your 18 monthly payments/);
+  assert.doesNotMatch(norm($('[data-plan="rosie-maintenance"]').text()), /month 19/);
 });
 
 test('products: panels use the hover-panel pattern, with no caret and no click control', () => {
@@ -74,7 +76,11 @@ test('products: copy rules', () => {
   assert.doesNotMatch(text, /\bpaper\b/i);
   assert.doesNotMatch(text, /perplexity/i);
   assert.doesNotMatch(text, /\b(code|function)\b/i);
-  assert.match(text, /Rosie has no capability to withdraw, transfer or send money\./);
+  assert.match(text, /Rosie has no capability to withdraw, transfer or send anybody's money\./);
+  const refund = $('#rosie-notes a[href="/terms/#refunds"]');
+  assert.equal(refund.length, 1);
+  assert.match(norm(refund.text()), /terms and the 7-day refund/);
+  assert.match(text, /practice mode/);
   assert.match(text, /Rosie starts with cash only\. Forex needs at least \$3,000 and futures at least \$5,000, because both use margin\. Below those levels, Rosie runs in cash-only mode\./);
   for (const name of ['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™', 'KW Rubber Band™']) assert.ok(text.includes(name), name);
 });
