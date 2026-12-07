@@ -146,8 +146,12 @@
                  line each, right under her intro. Each line was checked against the code on both
                  servers (Schwab main d7e8633). Guardrails only, no signal logic.
                  The full list is the #rules section on How Rosie Works. -->
-            <div class="rules-card" data-voice="rosie" data-rules="home">
-              <h2 class="rules-card__title" id="rules-card-title">Rosie's rules, in plain words</h2>
+            <div class="rules-card hover-panel hover-panel--wait-js" data-voice="rosie" data-rules="home">
+              <div class="hover-panel__heading">
+                <h2 class="rules-card__title" id="rules-card-title">Rosie's rules, in plain words</h2>
+              </div>
+              <div class="hover-panel__body">
+              <div class="hover-panel__inner">
               <ul class="rules-list">
                 <li>Every buy is an even number of shares, at least 2.</li>
                 <li>Adding shares to an open position starts turned off.</li>
@@ -157,6 +161,8 @@
               </ul>
               <p class="rules-card__more"><a href="#rules">See all the rules, and which ones you can change</a></p>
               {{RULES_VIDEOS}}
+              </div>
+              </div>
             </div>
             <!-- 2026-11-22 (owner t1986u, "simple can be better"): Noal's story, cut to one paragraph.
                  Every fact was already on the page. -->
@@ -580,12 +586,18 @@
           </div>
 
           <div class="split">
-            <div class="panel">
-              <div class="panel__head">
-                <p class="label">{{PRICING_HEADING}}</p>
+            <div class="panel hover-panel hover-panel--wait-js" data-pricing-panel>
+              <div class="hover-panel__heading">
+                <div class="panel__head">
+                  <p class="label">{{PRICING_HEADING}}</p>
+                </div>
               </div>
+              <div class="hover-panel__body">
+              <div class="hover-panel__inner">
               {{PRICING_TABLE}}
               <div class="panel__note" data-pricing-status><ul>{{PRICING_STATUS}}</ul></div>
+              </div>
+              </div>
             </div>
 
             <div class="stack">
