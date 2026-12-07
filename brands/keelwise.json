@@ -16,12 +16,17 @@
     "harborcrew@limesignalworks.com",
     "Rosie Keelwise Trading is the flagship product of LIME Signalworks, LLC.",
     "Rosie Keelwise Trading is the flagship product of LIME Signalworks, LLC.",
-    "Welcome to <strong>Rosie Keelwise Trading</strong>, our automated trading operator from LIME Signalworks, who never blinks."
+    "Welcome to <strong>Rosie Keelwise Trading</strong>, our automated trading operator from LIME Signalworks, who never blinks.",
+    "LIME Signalworks installs Keelwise Trading with you on your computer."
   ],
   "rules": [
     [
       "He built Keelwise Trading for himself, and he built Keelwise Trading so you can have Keelwise Trading too\\.",
       "He built Keelwise Trading for himself, and now you can have it too."
+    ],
+    [
+      "LIME Signalworks’ free",
+      "Keelwise Trading’s free"
     ],
     [
       "LIME Signalworks installs Keelwise Trading and sets your rules\\.",

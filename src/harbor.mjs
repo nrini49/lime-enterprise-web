@@ -423,7 +423,7 @@ export const HARBOR_GUIDE = {
   habits: [
     ['The date comes first.',
       'Every edition is stamped with the close it describes. Last Tuesday\'s report is history, not ' +
-      'news. If the newest edition is a few days old, the page says so at the top.'],
+      'news. Start with the newest edition at the top of the page.'],
     ['Mood before numbers.',
       'The headline gives the shape of the day in a breath: broad green, broad red, mixed, calm or ' +
       'jumpy. Take in the weather before any single figure.'],
