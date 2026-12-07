@@ -12,7 +12,7 @@ The public confirmation pages are /indicators/thanks/ (monthly and yearly)
 and /indicators/gift-thanks/ (gift). On those pages, the heavier “not a
 promise of results” line from the checkout draft is left off, in keeping
 with the site’s one soft risk statement. Cancel, refund, and advice rules
-live at /terms/#indicators.
+live at /terms/#refunds.
 
 ## Welcome email (monthly or yearly)
 
