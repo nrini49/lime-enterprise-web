@@ -345,6 +345,12 @@ test('harbor: every link and asset on the pages resolves to a built file', () =>
         assert.match(ref, /^https:\/\/www\.limesignalworks\.com\/harbor-now\//, `${rel}: harbor canonical is a www URL`);
         return;
       }
+      // 2026-12-07 (Noal): the masthead carries his right-justified "Join Keelwise Trading Today!!" link.
+      if ($(el).hasClass('masthead__join')) {
+        assert.equal(ref, 'https://www.keelwisetrading.com/', `${rel}: join link target`);
+        assert.equal($(el).text(), 'Join Keelwise Trading Today!!');
+        return;
+      }
       assert.ok(!/^(https?:)?\/\//.test(ref), `${rel}: off-origin reference ${ref}`);
       if (ref.startsWith('#')) {
         assert.ok(ids.has(ref.slice(1)), `${rel}: anchor ${ref} has no target`);
