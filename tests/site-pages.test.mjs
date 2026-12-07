@@ -80,11 +80,11 @@ test('site: How Rosie Works jump list has five hooks, numbered in order, and no 
   assert.deepEqual(
     hooks,
     [
-      { n: '01 · Three steps', title: 'You set the rules. I propose. You supervise.', href: '#how-it-works' },
+      { n: '01 · Three steps', title: 'You set the rules. Rosie proposes. You supervise.', href: '#how-it-works' },
       { n: '02 · Protection', title: 'A protective stop on every buy', href: '#protection' },
       { n: '03 · Risk limits', title: 'Risk per trade follows the season', href: '#limits' },
       { n: '04 · Always yours', title: 'STOP ALL and FLATTEN ALL', href: '#protection' },
-      { n: '05 · Try me first', title: 'Your first month is $1', href: '/#evaluation' },
+      { n: '05 · Try Keelwise Trading first', title: 'Your first month is $1', href: '/#evaluation' },
     ],
   );
   assert.equal($how('[data-hooks] a[href*="indicators"]').length, 0);
@@ -97,10 +97,10 @@ test("site: Rosie's Rules body is wrapped in a hover-panel, with the heading and
   assert.equal(panel.length, 1, '#rules contains one hover-panel');
   assert.equal(panel.find('> .hover-panel__heading').length, 1);
   assert.equal(panel.find('> .hover-panel__body').length, 1);
-  assert.equal(norm(section.find('#rules-title').text()), 'All my rules, in plain words');
+  assert.equal(norm(section.find('#rules-title').text()), "All of Rosie's rules, in plain words");
   assert.match(
     norm(panel.find('> .hover-panel__heading').text()),
-    /The guardrails I follow on every order, with Schwab and tastytrade/,
+    /The guardrails on every order, with Schwab and tastytrade/,
   );
   assert.equal(panel.find('.hover-panel__heading #rules-title').length, 1);
   assert.equal(panel.find('.hover-panel__body #rules-title').length, 0, 'heading stays outside the collapsed body');

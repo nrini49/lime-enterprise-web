@@ -40,6 +40,7 @@ export function renderMeetTheKwAlerts() {
             >
               <p><a href="${VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download Meet the KW alerts</a> (1:33).</p>
             </video>
+            <figcaption class="page-video__note">In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.</figcaption>
           </figure>
 
           <div class="section__head alerts-copy" id="the-tools">

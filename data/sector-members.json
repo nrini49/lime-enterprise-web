@@ -1,5 +1,5 @@
 {
-  "_source": "Copied from nrini49/interactive lime_sniper_sector_members.json (main, read 2026-11-25; byte-identical on nrini49/schwab): the static member lists Rosie's Lime Sniper sector funnel ranks inside the leading sector. Re-copy when Rosie's file changes. SMH (semiconductors) is not in Rosie's file; its list here is the semiconductor names from Rosie's XLK list plus the large SMH holdings LRCX, KLAC, ADI, MRVL and INTC.",
+  "_source": "Copied from nrini49/interactive lime_sniper_sector_members.json (main, read 2026-11-25; byte-identical on nrini49/schwab): the static member lists Rosie's Lime Sniper sector funnel ranks inside the leading sector. Re-copy when Rosie's file changes. SMH (semiconductors) is not in Rosie's file; its list here is the semiconductor names from the XLK list plus the large SMH holdings LRCX, KLAC, ADI, MRVL and INTC.",
   "as_of": "2026-11",
   "sectors": {
     "XLK": {

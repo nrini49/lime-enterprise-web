@@ -1,7 +1,7 @@
 # Harbor Now: one edition per NYSE trading day, written from fixed Rosie templates.
 #
 # What it does (scripts/harbor-daily.mjs, src/harbor-compose.mjs):
-#   1. skips weekends and NYSE holidays (data/market-calendar.json, copied from Rosie)
+#   1. skips weekends and NYSE holidays (data/market-calendar.json, copied from the operator codebase)
 #   2. fetches the day's closes for Rosie's watchlists + SPY/QQQ/DIA/IWM + VIX
 #   3. writes data/harbor/<date>.data.json in Rosie's voice (words only by default)
 #   4. builds the site and runs the Harbor tests: the voice gates fail the run on any

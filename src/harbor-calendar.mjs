@@ -2,7 +2,7 @@
  * NYSE trading-day arithmetic for Harbor Now, used by the daily publisher
  * (scripts/harbor-daily.mjs, run in GitHub Actions).
  *
- * The calendar data is data/market-calendar.json, copied from Rosie's own
+ * The calendar data is data/market-calendar.json, copied from the operator
  * market_calendar.py. Every function below is self-contained (no imports, no
  * outer variables).
  */
@@ -61,7 +61,7 @@ export function tradingDaysLate(latestIso, expectedIso, cal) {
 export function calendarWarning(iso, cal) {
   var year = Number(iso.slice(0, 4));
   return cal.calendar_years.indexOf(year) === -1
-    ? 'market calendar has no data for ' + year + '; weekdays assumed. Extend data/market-calendar.json from Rosie\'s market_calendar.py.'
+    ? 'market calendar has no data for ' + year + '; weekdays assumed. Extend data/market-calendar.json from market_calendar.py.'
     : '';
 }
 

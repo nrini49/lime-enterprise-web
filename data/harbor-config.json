@@ -115,5 +115,5 @@
     "SMH"
   ],
   "_sector_funds": "The eleven SPDR sector ETFs (Rosie's Lime Sniper SECTOR_ETFS) plus SMH for semiconductors. The hot sector is ranked the way Rosie's sector funnel ranks it: strength against SPY over recent sessions plus today's. Member lists: data/sector-members.json.",
-  "_convergence": "Three legs, from Rosie's own rules on daily closes: (1) the three index funds rising, (2) the hot sector rising with them, (3) the strongest rising names inside the hot sector, Watchlist I names first, then Rosie's sector member list. 'Rising' is the daily form of Lime Sniper's all-three-rising filter: close above its trend average and that average pointing up. Trend colours use Rosie's regime averages. The page describes these in plain words and never prints the periods or weights."
+  "_convergence": "Three legs, from the operator's own rules on daily closes: (1) the three index funds rising, (2) the hot sector rising with them, (3) the strongest rising names inside the hot sector, Watchlist I names first, then Rosie's sector member list. 'Rising' is the daily form of Lime Sniper's all-three-rising filter: close above its trend average and that average pointing up. Trend colours use Rosie's regime averages. The page describes these in plain words and never prints the periods or weights."
 }

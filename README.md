@@ -123,7 +123,7 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
 - **Harbor motto and feature (2026-12-02).** The index title is followed by the motto “The sea never lies.” in the existing eyebrow (`.label`) style. The Harbor Now feature “Where money goes when the market falls” sits under today's in-harbor panel, in the same panel style as a News-to-Sectors brief, with Gump's public copy word for word (LIME Signalworks). The lead chart `down-day-what-rose.png` was regenerated from Chocolate's study without inverse or volatility funds; `down-day-pattern-by-year.png` is unchanged. Both live in `assets/img/harbor/` and are copied to `harbor-now/graphics/`.
 - **Daily editions (2026-11-25).** `.github/workflows/harbor-daily.yml` runs weekdays at 5:30 PM
   New York time (two crons for EST/EDT), skips NYSE holidays (`data/market-calendar.json`, copied
-  from Rosie's `market_calendar.py`), and runs `scripts/harbor-daily.mjs`: closes from
+  from the operator `market_calendar.py`), and runs `scripts/harbor-daily.mjs`: closes from
   `scripts/harbor-data.mjs` (Tiingo when `TIINGO_API_TOKEN` is set, else Yahoo Finance chart data;
   VIX from Yahoo), sentences from the fixed Rosie templates in `src/harbor-compose.mjs`, symbols
   from `data/harbor-config.json` (Rosie's Watchlist I named, Watchlist II as a group only, the
@@ -145,7 +145,7 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
   `node scripts/harbor-daily.mjs --midday --dry-run [--date=YYYY-MM-DD]`.
 - **Three-way convergence.** Each daily edition leads with whether my three lights line up: (1) the
   tide, the four index funds above rising trend lines; (2) the hot sector, the strongest of the 11
-  SPDR sector funds plus SMH against SPY (`data/sector-members.json`, copied from Rosie's
+  SPDR sector funds plus SMH against SPY (`data/sector-members.json`, copied from the operator
   `lime_sniper_sector_members.json`), rising with the tide or against it (a crosscurrent); (3) the
   strongest rising names inside it, Watchlist I first, then the sector's top holdings. This is the
   daily-close, public-data form of Lime Sniper's "all three rising" filter and sector funnel;

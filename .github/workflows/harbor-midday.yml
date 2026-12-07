@@ -1,7 +1,7 @@
 # Harbor Now midday update: a 12:30 PM ET reading on trading days.
 #
 # What it does (scripts/harbor-daily.mjs --midday, src/harbor-compose.mjs):
-#   1. skips weekends and NYSE holidays (data/market-calendar.json, copied from Rosie)
+#   1. skips weekends and NYSE holidays (data/market-calendar.json, copied from the operator codebase)
 #   2. fetches in-session bars (open, high, low, last) for Rosie's watchlists + the four
 #      index funds + VIX, from Yahoo Finance chart data
 #   3. writes data/harbor/<date>.midday.json (four short lines, words only) and the
