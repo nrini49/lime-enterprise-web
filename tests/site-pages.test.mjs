@@ -55,8 +55,17 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
       assert.deepEqual(rendered, ['harbor', 'rosie', 'close'], `${p.file}: product sections`);
       continue;
     }
-    if (p.id === 'harbor' && rendered[0] === 'news-to-sectors') {
-      assert.deepEqual(rendered, ['news-to-sectors', 'today-in-the-harbor', 'where-money-goes', ...expected], `${p.file}: sections`);
+    if (p.id === 'harbor') {
+      // Harbor Now always carries today-in-the-harbor, where-money-goes and
+      // market-report (the last of those is in sectionOrder). A News-to-Sectors
+      // brief may still lead the index when it is newer than the latest close.
+      const harborExpected = [
+        ...(rendered[0] === 'news-to-sectors' ? ['news-to-sectors'] : []),
+        'today-in-the-harbor',
+        'where-money-goes',
+        ...expected,
+      ];
+      assert.deepEqual(rendered, harborExpected, `${p.file}: sections`);
       continue;
     }
     assert.deepEqual(rendered, expected, `${p.file}: sections`);

@@ -1,0 +1,22 @@
+{
+  "schema": "rosie-wrapup-v1",
+  "data_level": "words",
+  "heading": "Wrap-up, 4:30 PM ET",
+  "tide": "The tide (index trend) was mixed at the close: IWM finished above rising trend lines, SPY and QQQ did not",
+  "weather_lights": "The weather (calm or stormy, per the swell) turned stormy, and none of the three lights were on, with Materials the leading sector",
+  "range": "Full-day range: SPY near the bottom, QQQ near the bottom, IWM near the bottom",
+  "_sources": {
+    "generator": "scripts/harbor-daily.mjs (wrap-up, src/harbor-compose.mjs)",
+    "data": "Yahoo Finance public chart data (end-of-day closes)",
+    "hot_sector": "XLB",
+    "hot_sector_name": "Materials",
+    "legs": {
+      "tide": "no",
+      "hot_sector": "no",
+      "names": "no"
+    },
+    "legs_yes": 0,
+    "tide": "mixed",
+    "compared_to_midday": false
+  }
+}
