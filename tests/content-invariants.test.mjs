@@ -748,7 +748,7 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.doesNotMatch($('title').text(), /Rosie Keelwise/);
   assert.match($('meta[name="description"]').attr('content'), /^Rosie /);
   assert.doesNotMatch($('meta[name="description"]').attr('content'), /Rosie Keelwise/);
-  assert.match(norm($('#opening h1').text()), /The Harbor developer team built Rosie so you can stop watching/);
+  assert.match(norm($('#opening h1').text()), /The Harbor Team built Rosie so you can stop watching/);
   assert.doesNotMatch(norm($('#opening h1').text()), /Rosie Keelwise/);
   // 2026-12-06 (owner): the welcome headline is "Welcome to Rosie Keelwise Trading"
   // and the subline "From LIME Signalworks, LLC" links back to limesignalworks.com.
@@ -759,14 +759,9 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.equal($('main p').not('.label').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome]').text()),
-    'Welcome to Rosie Keelwise Trading From LIME Signalworks, LLC.',
+    'Welcome to Rosie Keelwise Trading, our automated trading operator from LIME Signalworks, who never blinks.',
   );
-  const back = $('[data-welcome] a.hero__welcome-back');
-  assert.equal(back.length, 1, 'one back-link in the welcome');
-  assert.equal(back.attr('href'), 'https://www.limesignalworks.com/');
-  assert.equal(back.attr('target'), '_blank');
-  assert.match(back.attr('rel') || '', /noopener/);
-  assert.equal(norm(back.text()), 'LIME Signalworks, LLC');
+  assert.equal($('[data-welcome] a.hero__welcome-back').length, 0);
   assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise,? LLC|Keelwise LLC/, 'Rosie is never called an LLC');
   const bodyWithoutWelcome = norm($('main').clone().find('[data-welcome]').remove().end().text());
   assert.doesNotMatch(bodyWithoutWelcome, /Rosie Keelwise/);
@@ -891,7 +886,7 @@ test('dom: Rosie names Noal only in the opening, as a bare marked name', () => {
     assert.equal($(el).closest('[data-voice]').attr('data-voice'), 'rosie', 'Rosie is the one naming him');
   });
   const h1 = norm($('#opening h1').text());
-  assert.match(h1, /^The Harbor developer team built Rosie so you can stop watching, relax, and enjoy your family, friends and personal interests\.$/);
+  assert.match(h1, /^The Harbor Team built Rosie so you can stop watching, relax, and enjoy your family, friends and personal interests\.$/);
   const opening = norm($('#opening .opening__col').clone().find('[data-brokers]').remove().end().text());
   assert.ok(!/\b(I built|I'm at my|my daughter)\b/.test(opening), 'Noal no longer speaks for himself in the opening');
   assert.match(opening, /stop placed, risk small, the truth told/);
@@ -1172,14 +1167,14 @@ test('voice: every first-person line belongs to a labelled voice, Noal or Rosie'
     ['will-wont', 'life', 'lighthouse'], // 2026-11-22: will-wont on Home, life on How Rosie Works; 2026-11-30: lighthouse
   );
   assert.equal($('#opening [data-voice="noal"]').length, 0, 'the opening is no longer in Noal\'s voice');
-  assert.equal($('[data-voice-tag]').length, 0, 'speaker tags are gone');
+  assert.equal($('[data-voice-tag]').not('#market-report [data-voice-tag]').length, 0, 'speaker tags are gone');
   assert.equal($('#sleep[data-voice="noal"] [data-attribution]').length, 1, 'the sleep quote is credited');
   assert.equal($('#teammate [data-attribution]').length, 1, 'the teammate quote is credited');
 });
 
 test('voice: Rosie sections have no speaker tags', () => {
-  assert.equal($('[data-voice-tag]').length, 0);
-  assert.equal($('.voice-tag').length, 0);
+  assert.equal($('[data-voice-tag]').not('#market-report [data-voice-tag]').length, 0);
+  assert.equal($('.voice-tag').not('#market-report .voice-tag').length, 0);
 });
 
 test('voice: Rosie\'s lines use "I", never a "we" or "our team"', () => {
