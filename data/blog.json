@@ -15,6 +15,27 @@
       "page": true
     },
     {
+      "id": "reading-the-water-rosie-market-focus",
+      "date": "2026-12-07",
+      "title": "Reading the water: how Keelwise Trading decides which market to focus on",
+      "author": "Noal",
+      "summary": "Keelwise Trading picks today's lane each morning and shows why.",
+      "url": "/blog/reading-the-water-rosie-market-focus/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Each morning Keelwise Trading picks today's market and shows why, in a line you can read on the dashboard. In [The Steady Hand](https://youtu.be/G7WIsoKyC1E), I talk about reading the water before I look at any single name. That is an old habit of mine. You look at the water first, and only then do you decide where to go.",
+        "Keelwise Trading is the tool I built to carry habits like that. It carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every buy. You're always at the helm.",
+        "Markets do not all move together. There are days when one place leads, and days when the honest answer is to stand aside. Keelwise Trading makes that morning pick so you can see what it is watching, and why.",
+        {
+          "h2": "Today's market, in plain words"
+        },
+        "Each morning Keelwise Trading reads the market and names its lane, or says to stand aside. The pick, and the reason for it, show on the dashboard in a line you can read without a translator. Every pick follows the same written rules you can read and check.",
+        "Whether a rule is worth having shows up over many trades, in real markets, in your own records. That part is yours.",
+        "If you want the fuller picture of how it works, start at [How Keelwise Trading Works](https://www.limesignalworks.com/how-rosie-works/). You can [meet Keelwise Trading on your computer](https://www.limesignalworks.com/try-rosie/). $1 for the first month (then $183.33 × 18, or $3,300 paid in full). Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact). If you would rather begin with the chart tools, the [LIME TradingView indicators](https://www.limesignalworks.com/indicators/) are a separate pack."
+      ]
+    },
+    {
       "id": "why-noal-built-rosie",
       "date": "2026-12-06",
       "title": "Why Noal built Keelwise Trading: to get his life back, and for his family",
