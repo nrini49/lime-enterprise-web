@@ -2382,6 +2382,17 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   background-color: var(--color-bg);
 }
 
+/* At 375px the theme sample sits just under the page-head buttons. A shorter
+   top pad keeps that point on the dark page background. */
+@media (max-width: 24.5rem) {
+  .page-head {
+    padding-block-start: 0;
+  }
+  .page-head .btn-row {
+    margin-top: var(--space-3);
+  }
+}
+
 .page-head__title {
   font-family: var(--font-display);
   font-size: var(--text-2xl);

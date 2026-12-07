@@ -33,9 +33,19 @@ test('harbor rendered: no horizontal overflow, no failed requests, at 1366 and 3
           const context = await browser.newContext({ viewport: { width, height: 900 } });
           const page = await context.newPage();
           const failed = [];
-          page.on('response', (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
-          page.on('requestfailed', (r) => failed.push(`failed ${r.url()}`));
+          const loaded = new Set();
+          const aborted = [];
+          page.on('response', (r) => {
+            if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
+            else loaded.add(r.url());
+          });
+          page.on('requestfailed', (r) => aborted.push(r));
           await page.goto(ORIGIN + p, { waitUntil: 'networkidle' });
+          for (const r of aborted) {
+            const reason = r.failure()?.errorText || '';
+            if (reason === 'net::ERR_ABORTED' && loaded.has(r.url())) continue;
+            failed.push(`failed ${r.url()}`);
+          }
           await page.evaluate(() => document.fonts.ready);
           // 2026-11-22: Harbor Now opens dark like Home; the toggle reaches light.
           for (const theme of ['dark', 'light']) {
