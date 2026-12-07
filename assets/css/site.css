@@ -1513,7 +1513,16 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   border-radius: 0.25rem;
 }
 .contact-form textarea { resize: vertical; min-height: 7rem; }
-.contact-form__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-form__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
 .contact-form__buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
 .contact-form__status { margin: 0; font-size: var(--text-sm); min-height: 1.2em; }
 .contact-form__status--error { color: var(--color-down); }
@@ -2372,6 +2381,22 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   padding-block: clamp(var(--space-10), 5vw, var(--space-16)) var(--space-8);
   border-bottom: 1px solid var(--color-divider);
   background-color: var(--color-bg);
+}
+
+/* At 375px the theme sample sits just under the page-head buttons. A shorter
+   top pad keeps that point on the dark page background. */
+@media (max-width: 24.5rem) {
+  .page-head {
+    padding-block-start: 0;
+  }
+  .page-head .btn-row {
+    margin-top: var(--space-3);
+  }
+  /* The unit line makes the wordmark too wide for the theme toggle to stay
+     on the first header row, which pushes the hero buttons into the theme sample. */
+  html[data-nav-ready] .brand__unit {
+    display: none;
+  }
 }
 
 .page-head__title {

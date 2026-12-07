@@ -653,9 +653,10 @@ test('dom: the only off-origin destinations are YouTube, the Facebook Page, and 
   const links = $('a[href^="http"]');
   const hrefs = links.map((_, el) => $(el).attr('href')).get();
   assert.ok(hrefs.includes(FACEBOOK_PAGE_URL), 'the Facebook Page link is present');
-  assert.ok(hrefs.includes(LIME_ORIGIN), 'the welcome back-link to LIME Signalworks is present');
+  const KEELWISE_PRODUCTS = 'https://www.keelwisetrading.com/products/';
+  assert.ok(hrefs.includes(KEELWISE_PRODUCTS), 'the header join link to Keelwise Trading products is present');
   for (const href of hrefs) {
-    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === LIME_ORIGIN;
+    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === LIME_ORIGIN || href === KEELWISE_PRODUCTS;
     assert.ok(ok, `off-origin link that is not YouTube, Facebook or LIME Signalworks: ${href}`);
     assert.doesNotMatch(href, /noel|rini/i, `YouTube link must not be a personal handle: ${href}`);
   }
@@ -710,7 +711,7 @@ test('dom: the opening names Schwab, tastytrade and OANDA in Rosie\'s voice, the
   assert.doesNotMatch(text, /Interactive Brokers|\bIBKR\b|\bIB\b/);
   assert.ok(
     text.includes(
-      'I work with Schwab, tastytrade and OANDA, so orders go to your own account.',
+      'Works with Schwab, tastytrade and OANDA, so orders go to your own account.',
     ),
   );
   assert.match(norm($('#opening').text()), /You control when real-money orders begin/);
@@ -728,7 +729,12 @@ test('dom: the header carries the lighthouse logo left and Rosie\'s portrait rig
   assert.equal(lighthouse.length, 1);
   assert.equal(rosie.length, 1);
   assert.equal(kids[0], lighthouse[0], 'the lighthouse is first (left)');
-  assert.equal(kids[kids.length - 1], rosie[0], 'Rosie is last in the markup (right, before the toggle)');
+  const join = inner.children('a.masthead__join');
+  assert.equal(join.length, 1, 'the header has the Keelwise join link');
+  assert.equal(join.attr('href'), 'https://www.keelwisetrading.com/products/');
+  assert.equal(norm(join.text()), 'Join Keelwise Trading Today!!');
+  assert.equal(kids[kids.length - 1], join[0], 'the join link is last in the markup (right end, before the toggle)');
+  assert.equal(kids[kids.length - 2], rosie[0], 'Rosie sits just left of the join link');
   assert.equal(norm(inner.find('.brand__name').contents().first().text()), 'LIME Signalworks', 'brand text kept');
   assert.ok((lighthouse.attr('aria-label') || '').length > 20, 'the lighthouse has a text alternative');
   assert.equal(lighthouse.attr('autoplay'), undefined, 'no autoplay attribute (app.js starts it)');
@@ -826,7 +832,8 @@ test('voice: no beta or in-development wording for the brokers, and a clean hero
     'the hero shows only what is live');
   // 2026-11-01: the "Rosie (Keelwise)" label left the demo; "Rosie Keelwise" is introduced
   // once, in the opening (see the naming test). The demo says "Rosie".
-  assert.ok(/\bRosie\b/.test(hero) && !/Keelwise/.test(hero), 'the demo headline area says "Rosie"');
+  assert.match(norm($('section#demo .section__head h2').text()), /\bRosie\b/);
+  assert.doesNotMatch(norm($('section#demo .section__head h2').text()), /Rosie Keelwise/);
   assert.ok(/schwab/i.test(hero), 'the hero names Schwab');
   assert.ok(/tastytrade/i.test(hero), 'the hero names tastytrade');
   assert.ok(!/interactive brokers/i.test(hero) && !/\bIBKR\b/.test(hero) && !/\bIB\b/.test(hero), 'the hero does not name Interactive Brokers');
@@ -1232,13 +1239,13 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.match(text, /Trading In row/i);
   assert.match(text, /APPROVE/i);
   assert.match(text, /LIVE AUTO/);
-  assert.match(text, /STOP ALL turns me off and cancels pending buys/i);
+  assert.match(text, /STOP ALL turns Keelwise Trading off and cancels pending buys/i);
   assert.match(text, /leaves the protective stops/i);
   assert.doesNotMatch(text, /One button halts me\. One button closes every open position/i);
   assert.doesNotMatch(text, /27 October 2026|27 Oct 2026/);
   assert.match(text, /a personal account you care about/i);
   assert.doesNotMatch(text, /thousand to ten thousand dollars/);
-  assert.match(text, /installs me with you on your computer/i);
+  assert.match(text, /installs Keelwise Trading with you on your computer/i);
   assert.match(text, /real-money orders begin when you turn them on/i);
   assert.doesNotMatch(homeText, /paper-trading API|no self-serve download|practice mode|dry run/i);
 });
@@ -1289,7 +1296,7 @@ test('wording: "rule-based" appears exactly once on the whole site, in Rosie\'s 
 // intro, linking to the full list on How Rosie Works. Every line was checked against the
 // code on the Schwab server (main d7e8633); guardrails only.
 const EVEN_SHARES =
-  "Every buy is an even number of shares, at least 2; if two don't fit, I skip the trade.";
+  "Every buy is an even number of shares, at least 2; if two don't fit, the trade is skipped.";
 const EVEN_SHARES_HOME =
   "Every buy is an even number of shares, at least 2.";
 const NO_ADD =
@@ -1316,7 +1323,7 @@ test('rules: Home shows the short rules plus even shares and the add-to-position
     EVEN_SHARES_HOME,
     NO_ADD,
     ADD_CHOICE,
-    "My daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive.",
+    "The daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive.",
     REAL_MONEY_HOME,
   ], 'the two adding lines sit next to each other, then the daily stop and real-money lines');
   for (const l of lines) {
