@@ -53,14 +53,14 @@
   "sourceNote": [
     "- You never see the script source."
   ],
-  "planLimits": "Works best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+  "planLimits": "To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
   "plans": [
     {
       "id": "monthly",
       "label": "Monthly",
       "price": "$69",
       "period": "a month",
-      "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+      "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
       "button": "Get Harbor Light \u00b7 $69 a month",
       "checkoutKey": "monthly"
     },
@@ -69,7 +69,7 @@
       "label": "Yearly",
       "price": "$559",
       "period": "a year",
-      "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month \u2014 you pay for eight months and get twelve. Your year starts the day we add your access. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+      "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month \u2014 you pay for eight months and get twelve. Your year starts the day we add your access. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
       "button": "Get Harbor Light \u00b7 $559 a year",
       "checkoutKey": "yearly"
     }
@@ -78,7 +78,7 @@
   "gift": {
     "heading": "Gift a year",
     "body": [
-      "Give a year of Harbor Light. Send us a note with your recipient's name and email, and a gift note if you like. They don't need a TradingView username yet. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
+      "Give a year of Harbor Light. Send us a note with your recipient's name and email, and a gift note if you like. They don't need a TradingView username yet. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
       "This gift is Harbor Light for one year, at the same $559 yearly price. It does not include Rosie."
     ],
     "button": "Give a year for $559",
@@ -131,7 +131,7 @@
   ],
   "giftFaq": {
     "q": "Can I give it as a gift?",
-    "a": "Yes. You can buy the $559 year as a gift, at that same price, and include a short note. Send us a note with the recipient\u2019s name and email. They don\u2019t need a TradingView username yet. We\u2019ll email them how to claim it, and their 12 months start the day they claim. Gifts can be claimed for six months from purchase. The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts."
+    "a": "Yes. You can buy the $559 year as a gift, at that same price, and include a short note. Send us a note with the recipient\u2019s name and email. They don\u2019t need a TradingView username yet. We\u2019ll email them how to claim it, and their 12 months start the day they claim. Gifts can be claimed for six months from purchase. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts."
   },
   "termsLine": "See terms and the 7-day refund.",
   "termsHref": "/terms/#indicators",
@@ -145,7 +145,7 @@
         "Next:",
         "- We add your TradingView username by hand the same day, then email you.",
         "- In TradingView, open a chart, choose Indicators, and look under Invite-only Scripts.",
-        "The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+        "To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
         "- Monthly: cancel any time and keep access until the end of the period you\u2019ve paid for.",
         "- Yearly: your twelve months start the day we add your access.",
         "Questions? Reply to your welcome email or write us."
@@ -160,7 +160,7 @@
         "- Their 12 months start the day they claim. Gifts can be claimed for six months from purchase.",
         "- Unclaimed after six months? We\u2019ll email you once to offer a new recipient.",
         "This gift is Harbor Light for one year. It does not include Rosie.",
-        "The indicators work best on TradingView Essential or higher; a free account can view up to 2 at a time without alerts.",
+        "To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
         "A receipt is on its way to your email."
       ]
     }
