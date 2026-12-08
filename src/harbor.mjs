@@ -1359,7 +1359,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
           ${renderKey(glossary)}
           ${foldPanel({
             className: 'hn-canon',
-            summary: 'The Keelwise Trading server Canon Rules',
+            summary: 'Keelwise Trading server Canon Rules',
             teaser: 'Reference rules, unchanged day to day.',
             body: `<div class="hn-canon__inner">${renderCanon()}</div>`,
           })}
