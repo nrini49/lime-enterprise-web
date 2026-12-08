@@ -2,7 +2,7 @@
  * Public Rosie download at /try-keelwise-trading/ and help at /help/.
  * Not in the main menu. Both carry the installer and a prominent setup-help
  * callout (own Schwab or tastytrade connection; contact link
- * "Help me set up Rosie"). Practice mode is the approved wording.
+ * "Help me set up the Keelwise Trading server"). Practice mode is the approved wording.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ import { ROSIE_INSTALLER_HREF, SETUP_HELP_HREF, SETUP_HELP_SUBJECT } from '../sr
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const installerUrl =
-  'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
+  'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/KeelwiseTrading-Server-Setup-sc-2c72a3d-d2d9f10-protected.zip';
 const pages = [
   { file: 'try-keelwise-trading/index.html', heading: 'Try the Keelwise Trading server on your computer', marker: '[data-try-rosie]' },
   { file: 'help/index.html', heading: 'Help with the Keelwise Trading server', marker: '[data-rosie-help]' },
@@ -50,7 +50,7 @@ test('try-keelwise-trading and help: built, indexable, and not in the main menu'
 
 test('try-keelwise-trading and help: installer sits with a prominent setup-help callout', () => {
   assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
-  assert.equal(SETUP_HELP_SUBJECT, 'Help me set up Rosie');
+  assert.equal(SETUP_HELP_SUBJECT, 'Help me set up the Keelwise Trading server');
   assert.equal(SETUP_HELP_HREF, '/#contact');
   for (const p of pages) {
     const $ = load(p.file);
