@@ -16,8 +16,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const installerUrl =
   'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
 const pages = [
-  { file: 'try-keelwise-trading/index.html', heading: 'Try Rosie on your computer', marker: '[data-try-rosie]' },
-  { file: 'help/index.html', heading: 'Help with Rosie', marker: '[data-rosie-help]' },
+  { file: 'try-keelwise-trading/index.html', heading: 'Try the Keelwise Trading server on your computer', marker: '[data-try-rosie]' },
+  { file: 'help/index.html', heading: 'Help with the Keelwise Trading server', marker: '[data-rosie-help]' },
 ];
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'));
@@ -39,7 +39,7 @@ test('try-keelwise-trading and help: built, indexable, and not in the main menu'
     const labels = $('.masthead__nav a')
       .map((_, el) => norm($(el).text()))
       .get();
-    assert.deepEqual(labels, ['Home', 'How Rosie Works', 'Indicators', 'Products', 'Harbor Now', 'Blog', 'Crew']);
+    assert.deepEqual(labels, ['Home', 'How the Keelwise Trading server works', 'Indicators', 'Products', 'Harbor Now', 'Blog', 'Crew']);
     assert.equal($('.masthead__nav a[aria-current]').length, 0);
     assert.equal($('.masthead__nav a[href*="try-keelwise-trading"]').length, 0);
     assert.equal($('.masthead__nav a[href*="/help"]').length, 0);
@@ -57,7 +57,7 @@ test('try-keelwise-trading and help: installer sits with a prominent setup-help 
     const download = $(`${p.marker} [data-installer="download"]`);
     assert.equal(download.length, 1, `${p.file} has one installer button`);
     assert.equal(download.attr('href'), installerUrl);
-    assert.equal(norm(download.text()), 'Download the Rosie installer');
+    assert.equal(norm(download.text()), 'Download the Keelwise Trading server installer');
     assert.equal(download.attr('target'), '_blank');
     assert.match(String(download.attr('rel') || ''), /noopener/);
 
@@ -113,7 +113,7 @@ test('footer: Help and Download Rosie sit beside the legal links, on every menu 
       links,
       [
         ['Help', '/help/', null],
-        ['Download Rosie', '/try-keelwise-trading/', null],
+        ['Download the Keelwise Trading server', '/try-keelwise-trading/', null],
         ['Crew', '/crew/', null],
         ['Harbor Crew', '/harbor-crew/', null],
       ],
@@ -130,7 +130,7 @@ test('help: One computer per Schwab login sits near the setup questions, with th
   const items = section.find('ul li').toArray().map((el) => norm($(el).text()));
   assert.deepEqual(items, [
     'One Schwab login per person, on one computer. The same login on a second computer replaces the first, which shows “Sign in needed.”',
-    'Several accounts under one login run together on that computer, all in TRADING IN. Rosie can trade two at once.',
+    'Several accounts under one login run together on that computer, all in TRADING IN. The Keelwise Trading server can trade two at once.',
     'Someone else? Their own login, ideally on their own computer.',
   ]);
   const ids = $('[data-rosie-help] .section__head[id]').toArray().map((el) => $(el).attr('id'));
@@ -142,7 +142,7 @@ test('help: One computer per Schwab login sits near the setup questions, with th
   assert.equal(tasty.length, 1);
   assert.equal(
     tasty.find('.hover-panel__body p').eq(0).text().trim(),
-    'Opening a tastytrade account is simple, and tastytrade moves your account over for you. Rosie works with tastytrade too.',
+    'Opening a tastytrade account is simple, and tastytrade moves your account over for you. The Keelwise Trading server works with tastytrade too.',
   );
   assert.equal(
     tasty.find('.hover-panel__body p').eq(1).text().trim(),
@@ -152,7 +152,7 @@ test('help: One computer per Schwab login sits near the setup questions, with th
   assert.equal(faqItems.length, 5);
   assert.deepEqual(
     faqItems.toArray().map((el) => $(el).find('h3').first().text().trim()),
-    ['New to Schwab or tastytrade?', 'Prefer tastytrade?', 'Curious about currencies?', 'How do I buy Rosie?', 'LIME indicators?'],
+    ['New to Schwab or tastytrade?', 'Prefer tastytrade?', 'Curious about currencies?', 'How do I buy the Keelwise Trading server?', 'LIME indicators?'],
   );
   if (5 >= 5) {
     assert.equal(faqItems.eq(2).find('h3').text().trim(), 'Curious about currencies?');

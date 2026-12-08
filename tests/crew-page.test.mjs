@@ -55,8 +55,8 @@ test('crew: the approved intros, with the two agreed edits', () => {
   assert.match(text, /Meet the crew behind LIME Signalworks/);
   assert.match(text, /LIME Signalworks is Noal and a crew of AI assistants who work with him every day/);
   assert.doesNotMatch(text, /he trained/);
-  assert.match(text, /Rosie is the lighthouse at the center/);
-  assert.match(text, /You’re at the helm, and the crew keeps her light burning/);
+  assert.match(text, /The Keelwise Trading server is the lighthouse at the center/);
+  assert.match(text, /You’re at the helm, and the crew keeps its light burning/);
   assert.match(text, /Write to harborcrew@limesignalworks\.com/);
   assert.match(text, /A real answer comes back fast, warmly, from the crew member who knows it best/);
   assert.equal($('a[href="mailto:harborcrew@limesignalworks.com"]').length, 1);

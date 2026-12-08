@@ -451,6 +451,20 @@ html {
   }
 }
 
+/* 2026-12-07: the Keelwise menu label "How the Keelwise Trading server works" is wider
+   than the old one, and at 1280px it pushed "Crew" onto a second row. Between 78rem
+   (1248px) and 90rem (1440px), the gap between the links tightens from 12px to 8px,
+   which keeps all seven links on one row from about 1270px up (1280px included). The
+   font size is unchanged. Under 62rem the phone menu button takes over. */
+@media (min-width: 78rem) and (max-width: 89.99rem) {
+  .masthead__nav {
+    column-gap: 0.5rem;
+  }
+  .masthead__nav a {
+    white-space: nowrap;
+  }
+}
+
 @media (min-width: 90rem) {
   .masthead__nav {
     column-gap: var(--space-5);

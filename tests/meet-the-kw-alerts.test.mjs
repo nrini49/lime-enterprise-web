@@ -92,7 +92,7 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
   const text = visible(PAGE_FILE);
   assert.match(text, /The charts are always fresh and alive\. These invite-only TradingView tools mark the moment on your chart\./);
   assert.match(text, /Harbor Heavy is all six scripts/);
-  assert.match(text, /See Rosie and let her take the helm\./);
+  assert.match(text, /See the Keelwise Trading server and let it take the helm\./);
   assert.match(text, /You.re in the right place\. keelwisetrading\.com and limesignalworks\.com carry the same pages/);
   assert.equal(norm($('[data-risk-note]').text()), 'Trading has risk. This is education, not advice.');
   assert.equal($('[data-meet-the-kw-alerts] a[href^="mailto:"]').length, 0, 'no mailto until the mailbox is confirmed');
@@ -103,7 +103,7 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
   assert.equal($('[data-meet-the-kw-alerts] a[href="/indicators/"]').length, 1);
   const rosie = $('[data-meet-the-kw-alerts] a[href="/try-keelwise-trading/"]');
   assert.equal(rosie.length, 1);
-  assert.equal(norm(rosie.text()), 'See Rosie');
+  assert.equal(norm(rosie.text()), 'See the Keelwise Trading server');
   assert.equal(rosie.attr('target') || null, null);
   assert.doesNotMatch(text, /KW Stretch™|KW Trend Tracking™/);
   assert.doesNotMatch(text, /\bpaper\b|\bbeta\b|free trial|win rate|Chrome Remote Desktop|\bIBKR\b|\bIB\b|Interactive Brokers|Vercel|Redis|Upstash/i);
