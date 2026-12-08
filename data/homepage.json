@@ -88,13 +88,13 @@
     },
     {
       "id": "how-rosie-works",
-      "nav": "How the Keelwise Trading server works",
+      "nav": "How Keelwise Trading Works",
       "path": "/how-keelwise-trading-works/",
       "file": "how-keelwise-trading-works/index.html",
-      "title": "How the Keelwise Trading server works — LIME Signalworks",
-      "description": "How the Keelwise Trading server works: the three steps, a protective stop at your broker on every buy it makes, the risk limits it keeps, the markets it handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™.",
-      "eyebrow": "LIME Signalworks · How the Keelwise Trading server works",
-      "heading": "How the Keelwise Trading server works",
+      "title": "How Keelwise Trading Works — LIME Signalworks",
+      "description": "How Keelwise Trading Works: the three steps, a protective stop at your broker on every buy it makes, the risk limits it keeps, the markets it handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™.",
+      "eyebrow": "LIME Signalworks · How Keelwise Trading Works",
+      "heading": "How Keelwise Trading Works",
       "lede": [
         "Watches, sizes, places and protects. You set the rules and stay in charge."
       ],
