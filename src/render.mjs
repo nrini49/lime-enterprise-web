@@ -1006,7 +1006,7 @@ async function main() {
         description: NEED_DESCRIPTION,
         thumbnailUrl: `${SITE_ORIGIN}${NEED_POSTER}`,
         contentUrl: `${SITE_ORIGIN}${NEED_VIDEO}`,
-        duration: 'PT1M9S',
+        duration: 'PT1M11S',
       },
     ];
     const out = withSeo(
@@ -1067,7 +1067,7 @@ async function main() {
         description: ALERTS_DESCRIPTION,
         thumbnailUrl: `${SITE_ORIGIN}${ALERTS_POSTER}`,
         contentUrl: `${SITE_ORIGIN}${ALERTS_VIDEO}`,
-        duration: 'PT1M33S',
+        duration: 'PT1M32S',
       },
     ];
     const out = withSeo(
