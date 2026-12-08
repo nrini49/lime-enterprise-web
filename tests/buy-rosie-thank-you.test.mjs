@@ -1,5 +1,5 @@
 /**
- * Rosie thank-you page at /buy-rosie/thank-you/.
+ * Rosie thank-you page at /buy-keelwise-trading/thank-you/.
  * Not in the menu. noindex until (and after) it is used as a payment redirect.
  * Installer href is the hosted customer zip Bubba posted.
  */
@@ -12,7 +12,7 @@ import * as cheerio from 'cheerio';
 import { ROSIE_INSTALLER_HREF } from '../src/buy-rosie-thank-you.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const file = path.join(root, 'buy-rosie/thank-you/index.html');
+const file = path.join(root, 'buy-keelwise-trading/thank-you/index.html');
 const html = readFileSync(file, 'utf8');
 const $ = cheerio.load(html);
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
@@ -34,9 +34,9 @@ test('buy-rosie thank-you: built, noindex, and not in the main menu', () => {
   assert.equal($('.masthead__nav a[aria-current]').length, 0);
   assert.equal($('.masthead__nav a[href*="thank-you"]').length, 0);
   const home = cheerio.load(readFileSync(path.join(root, 'index.html'), 'utf8'));
-  const how = cheerio.load(readFileSync(path.join(root, 'how-rosie-works/index.html'), 'utf8'));
-  assert.equal(home('a[href*="/buy-rosie/thank-you"]').length, 0);
-  assert.equal(how('a[href*="/buy-rosie/thank-you"]').length, 0);
+  const how = cheerio.load(readFileSync(path.join(root, 'how-keelwise-trading-works/index.html'), 'utf8'));
+  assert.equal(home('a[href*="/buy-keelwise-trading/thank-you"]').length, 0);
+  assert.equal(how('a[href*="/buy-keelwise-trading/thank-you"]').length, 0);
 });
 
 test('buy-rosie thank-you: first month is $1, practice mode, no free trial wording', () => {

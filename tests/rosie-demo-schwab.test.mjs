@@ -1,5 +1,5 @@
 /**
- * Public Rosie demo, Schwab (rosie-demo-schwab/, 2026-12-06): a static snapshot of the current
+ * Public Rosie demo, Schwab (keelwise-trading-demo-schwab/, 2026-12-06): a static snapshot of the current
  * Rosie Schwab dashboard filled with SAMPLE data. The first customers are Schwab clients, so the
  * site's demo links open this page. Same rules as the earlier demo: static, inert, honest about
  * being a demo, and free of real account data.
@@ -12,7 +12,7 @@ import path from 'node:path';
 import * as cheerio from 'cheerio';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const demoDir = path.join(root, 'rosie-demo-schwab');
+const demoDir = path.join(root, 'keelwise-trading-demo-schwab');
 const html = readFileSync(path.join(demoDir, 'index.html'), 'utf8');
 const $ = cheerio.load(html);
 const text = $('body').text().replace(/\s+/g, ' ');

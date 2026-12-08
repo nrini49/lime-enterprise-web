@@ -2,7 +2,7 @@
   "revision": "site2-claim-audit-2026-11-13",
   "canonical": {
     "rosieIntro": "Places rules-based trades automatically for you, in any account you choose.",
-    "demoUrl": "/rosie-demo-schwab/",
+    "demoUrl": "/keelwise-trading-demo-schwab/",
     "demoCtaLabel": "Open the Rosie demo",
     "demoDisclosure": "Demo with sample data. Buttons are display only; nothing connects to a broker.",
     "demoAsk": "If you'd like the full demo, write harborcrew@limesignalworks.com.",
@@ -72,12 +72,12 @@
         "ctas": [
           {
             "label": "Your first month for $1",
-            "href": "/try-rosie/",
+            "href": "/try-keelwise-trading/",
             "kind": "primary"
           },
           {
             "label": "See how Keelwise Trading works",
-            "href": "/how-rosie-works/",
+            "href": "/how-keelwise-trading-works/",
             "kind": "ghost"
           }
         ],
@@ -89,8 +89,8 @@
     {
       "id": "how-rosie-works",
       "nav": "How Rosie Works",
-      "path": "/how-rosie-works/",
-      "file": "how-rosie-works/index.html",
+      "path": "/how-keelwise-trading-works/",
+      "file": "how-keelwise-trading-works/index.html",
       "title": "How Rosie Works — LIME Signalworks",
       "description": "How Rosie works: the three steps, a protective stop at your broker on every buy she makes, the risk limits she keeps, the markets she handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™.",
       "eyebrow": "LIME Signalworks · How Rosie Works",
@@ -107,7 +107,7 @@
         },
         {
           "label": "Your first month for $1",
-          "href": "/try-rosie/",
+          "href": "/try-keelwise-trading/",
           "kind": "ghost"
         }
       ],

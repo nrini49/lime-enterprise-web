@@ -1,0 +1,7 @@
+# Old address /buy-rosie/ permanently redirects (301) to the evaluation section on the home page.
+# Only the folder itself is redirected; thank-you/ has its own redirect file.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ "/#evaluation" [R=301,NE,L]
+  RewriteRule ^index[.]html$ "/#evaluation" [R=301,NE,L]
+</IfModule>

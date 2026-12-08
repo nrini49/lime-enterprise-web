@@ -1,5 +1,5 @@
 /**
- * Public Rosie download at /try-rosie/ and help at /help/.
+ * Public Rosie download at /try-keelwise-trading/ and help at /help/.
  * Not in the main menu. Both carry the installer and a prominent setup-help
  * callout (own Schwab or tastytrade connection; contact link
  * "Help me set up Rosie"). Practice mode is the approved wording.
@@ -16,7 +16,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const installerUrl =
   'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
 const pages = [
-  { file: 'try-rosie/index.html', heading: 'Try Rosie on your computer', marker: '[data-try-rosie]' },
+  { file: 'try-keelwise-trading/index.html', heading: 'Try Rosie on your computer', marker: '[data-try-rosie]' },
   { file: 'help/index.html', heading: 'Help with Rosie', marker: '[data-rosie-help]' },
 ];
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
@@ -28,7 +28,7 @@ const visible = (file) => {
   return norm(clone('body').text());
 };
 
-test('try-rosie and help: built, indexable, and not in the main menu', () => {
+test('try-keelwise-trading and help: built, indexable, and not in the main menu', () => {
   for (const p of pages) {
     assert.ok(existsSync(path.join(root, p.file)), `${p.file} exists`);
     const $ = load(p.file);
@@ -41,14 +41,14 @@ test('try-rosie and help: built, indexable, and not in the main menu', () => {
       .get();
     assert.deepEqual(labels, ['Home', 'How Rosie Works', 'Indicators', 'Products', 'Harbor Now', 'Blog', 'Crew']);
     assert.equal($('.masthead__nav a[aria-current]').length, 0);
-    assert.equal($('.masthead__nav a[href*="try-rosie"]').length, 0);
+    assert.equal($('.masthead__nav a[href*="try-keelwise-trading"]').length, 0);
     assert.equal($('.masthead__nav a[href*="/help"]').length, 0);
     assert.equal($('form, input, textarea, select').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0);
     assert.equal($('[data-contact-form]').length, 1);
   }
 });
 
-test('try-rosie and help: installer sits with a prominent setup-help callout', () => {
+test('try-keelwise-trading and help: installer sits with a prominent setup-help callout', () => {
   assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
   assert.equal(SETUP_HELP_SUBJECT, 'Help me set up Rosie');
   assert.equal(SETUP_HELP_HREF, '/#contact');
@@ -81,7 +81,7 @@ test('try-rosie and help: installer sits with a prominent setup-help callout', (
   }
 });
 
-test('try-rosie and help: practice mode, $1 first month, no free-trial or paper wording', () => {
+test('try-keelwise-trading and help: practice mode, $1 first month, no free-trial or paper wording', () => {
   for (const p of pages) {
     const text = visible(p.file);
     assert.match(text, /practice mode/);
@@ -94,12 +94,12 @@ test('try-rosie and help: practice mode, $1 first month, no free-trial or paper 
   const helpText = visible('help/index.html');
   assert.match(helpText, /START HERE/);
   assert.match(helpText, /This PC/);
-  const tryHtml = load('try-rosie/index.html');
-  assert.equal(tryHtml('a[href="/help/"]').length >= 1, true, 'try-rosie links to help');
+  const tryHtml = load('try-keelwise-trading/index.html');
+  assert.equal(tryHtml('a[href="/help/"]').length >= 1, true, 'try-keelwise-trading links to help');
 });
 
 test('footer: Help and Download Rosie sit beside the legal links, on every menu page', () => {
-  for (const file of ['index.html', 'how-rosie-works/index.html', 'try-rosie/index.html', 'help/index.html', 'crew/index.html']) {
+  for (const file of ['index.html', 'how-keelwise-trading-works/index.html', 'try-keelwise-trading/index.html', 'help/index.html', 'crew/index.html']) {
     const $ = load(file);
     const nav = $('footer .foot__support');
     assert.equal(nav.length, 1, `${file} has one support footer nav`);
@@ -113,7 +113,7 @@ test('footer: Help and Download Rosie sit beside the legal links, on every menu 
       links,
       [
         ['Help', '/help/', null],
-        ['Download Rosie', '/try-rosie/', null],
+        ['Download Rosie', '/try-keelwise-trading/', null],
         ['Crew', '/crew/', null],
         ['Harbor Crew', '/harbor-crew/', null],
       ],
