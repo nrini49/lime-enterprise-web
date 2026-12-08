@@ -1157,7 +1157,7 @@ ${after}
         <div>
           <p class="label">LIME Signalworks LLC</p>
           <p class="foot__note">
-            Rosie Keelwise Trading is the flagship product of LIME Signalworks, LLC. LIME Signalworks also offers the
+            The Keelwise Trading server is the flagship product of LIME Signalworks, LLC. LIME Signalworks also offers the
             <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report, Harbor Now, is published on this
             site.
           </p>
