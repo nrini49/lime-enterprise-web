@@ -759,7 +759,7 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.equal($('main p').not('.label, [data-video-note]').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome] .hero__welcome-title > span').first().text()),
-    'Welcome to the Keelwise Trading server, our automated trading operator from LIME Signalworks, who never blinks.',
+    'Welcome to the Keelwise Trading server, our automated trading operator from LIME Signalworks, that never blinks.',
   );
   const hook = $('[data-welcome] a.hero__welcome-go');
   assert.equal(hook.length, 1, 'one "go there now" link in the welcome');

@@ -121,7 +121,7 @@ test('every page: none of the old person-like or in-house phrasings is back', ()
 
 test('site pages: the welcome and footer wording, the new sleep quote and the SERVER chapter line are in place', () => {
   const home = readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.ok(home.includes('Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, who never blinks.'), 'welcome banner');
+  assert.ok(home.includes('Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, that never blinks.'), 'welcome banner');
   assert.ok(home.includes('The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.'), 'footer flagship line');
   const how = path.join(root, 'how-keelwise-trading-works/index.html');
   assert.ok(
@@ -134,3 +134,40 @@ test('site pages: the welcome and footer wording, the new sleep quote and the SE
   const videos = readFileSync(path.join(root, 'blog/two-new-videos-what-rosie-is/index.html'), 'utf8');
   assert.ok(videos.includes('2:48, the header and the three gates: POWER, SERVER, and ROUTE'), 'blog chapter line');
 });
+
+// 2026-12-08 stage 2 (Noal): "personal pronouns and everything need to be removed". The server must not
+// speak as "I", "me" or "my" anywhere a visitor can see. Noal's own signed quotes and his blog posts are
+// in his voice, so only blocks marked as the server's voice (data-voice="rosie") are checked for first
+// person, plus a list of the old first-person and person-like phrasings on every page.
+const SERVER_FIRST_PERSON = /\b(I|I'm|I’m|I'll|I’ll|I've|I’ve|I'd|I’d|me|my|mine|myself)\b/;
+const OLD_FIRST_PERSON_PHRASES = [
+  /judge me for yourself/i,
+  /operator who never blinks/i,
+  /\bhelper who\b/i,
+  /\b(server|operator) who\b/i,
+  /\b(my|our) (rules|signals|lights|watchlist)\b.*\bI\b/i,
+];
+
+test('the server never speaks in the first person (blocks in the server voice, and the old first-person phrases)', () => {
+  const hits = [];
+  for (const file of htmlFiles(root)) {
+    const rel = path.relative(root, file);
+    const $ = cheerio.load(readFileSync(file, 'utf8'));
+    $('script, style, noscript').remove();
+    $('[data-voice="rosie"]').each((_, el) => {
+      if ($(el).parents('[data-voice="rosie"]').length) return;
+      const leaves = $(el)
+        .find('p, li, h1, h2, h3, h4, dd, dt, summary, blockquote, figcaption, td')
+        .filter((_, x) => $(x).find('p, li, h3, h4').length === 0);
+      const texts = leaves.map((_, x) => squash($(x).clone().find('.sr-only').remove().end().text())).get().filter(Boolean);
+      for (let t of texts.length ? texts : [squash($(el).text())]) {
+        // "Watchlist I" and "StopWatcher I/II/III" are list names, not a speaker.
+        t = t.replace(/StopWatcher I{1,3}\b/g, '').replace(/Watchlist I{1,2}\b/g, '');
+        if (SERVER_FIRST_PERSON.test(t)) hits.push(rel + ' (server voice): ' + t.slice(0, 160));
+      }
+    });
+  }
+  for (const re of OLD_FIRST_PERSON_PHRASES) for (const h of scan(re)) hits.push(re + ' ' + h);
+  assert.deepEqual(hits, [], 'the server speaks in the first person:\n' + hits.join('\n'));
+});
+
