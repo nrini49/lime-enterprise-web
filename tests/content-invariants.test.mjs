@@ -24,7 +24,7 @@ const { canonical, sectionOrder, marketReport, pricing, startCards } = data;
 const readPage = (file) => readFileSync(path.join(root, file), 'utf8');
 const $ = cheerio.load(readPage('index.html'));
 {
-  const how = cheerio.load(readPage('how-rosie-works/index.html'));
+  const how = cheerio.load(readPage('how-keelwise-trading-works/index.html'));
   how('main > section').each((_, el) => {
     $('main').append(how.html(el));
   });
@@ -40,11 +40,11 @@ const $ = cheerio.load(readPage('index.html'));
 const html = $.html();
 
 // 2026-10-28: the hosted Perplexity demo is retired from the home page at the owner's
-// direction. The only demo link is the static sample-data demo at /rosie-demo/ (PR #15),
+// direction. The only demo link is the static sample-data demo at /keelwise-trading-demo/ (PR #15),
 // and the full demo is offered on request through the contact block.
 // 2026-11-22 (owner, t1975u): Schwab first. The demo link opens the Schwab sample-data demo;
-// the earlier demo at /rosie-demo/ stays in place but is no longer linked.
-const DEMO_URL = '/rosie-demo-schwab/';
+// the earlier demo at /keelwise-trading-demo/ stays in place but is no longer linked.
+const DEMO_URL = '/keelwise-trading-demo-schwab/';
 const RETIRED_DEMO_URL = 'https://limesignalworks.pplx.app/';
 const LEADERSHIP_URL = 'https://signals.limesignalworks.com';
 const LIBRARY_URL = 'https://leadership.limesignalworks.com';
@@ -307,7 +307,7 @@ test('data: the section order and the page each section sits on', () => {
     data.pages.map((p) => [p.id, p.nav, p.path]),
     [
       ['home', 'Home', '/'],
-      ['how-rosie-works', 'How Rosie Works', '/how-rosie-works/'],
+      ['how-rosie-works', 'How Rosie Works', '/how-keelwise-trading-works/'],
       ['indicators', 'Indicators', '/indicators/'],
       ['harbor', 'Harbor Now', '/harbor-now/'],
       ['blog', 'Blog', '/blog/'],
@@ -427,7 +427,7 @@ test('dom: exactly one demo call to action, with the approved label and target',
   // 2026-11-01: every link that leaves the page opens in a new window, the demo included.
   assert.equal(link.attr('target'), '_blank', 'the demo opens in a new window');
   assert.equal(link.attr('rel'), 'noopener noreferrer');
-  $('a[href*="rosie-demo"]').each((_, el) => {
+  $('a[href*="keelwise-trading-demo"]').each((_, el) => {
     assert.equal($(el).attr('href'), DEMO_URL, 'every demo link points at the Schwab demo');
   });
 });
@@ -1243,7 +1243,7 @@ test('market report: no claim that Rosie reads the posture before every buy', ()
 test('dom: risk choices, approve flow, and STOP ALL match the current servers', () => {
   // 2026-12-03: the long limits live once, on How Rosie Works; Home keeps the short versions.
   const homeText = visibleText();
-  const text = `${homeText} ${norm(cheerio.load(readPage('how-rosie-works/index.html'))('main').text())}`;
+  const text = `${homeText} ${norm(cheerio.load(readPage('how-keelwise-trading-works/index.html'))('main').text())}`;
   assert.match(text, /Conservative/i);
   assert.match(text, /Normal/i);
   assert.match(text, /Aggressive/i);
@@ -1301,7 +1301,7 @@ test('wording: the lighthouse copy is confident, with no tickers, scoreboard or 
 // 2026-11-22 (owner, t1983u): "use the phrase rule-based once, and that's it. Less is more."
 // Counted across every built page of the site (markup and metadata), in any spelling.
 test('wording: "rule-based" appears exactly once on the whole site, in Rosie\'s introduction', () => {
-  const files = ['index.html', 'how-rosie-works/index.html', 'blog/index.html', 'privacy/index.html', 'terms/index.html', '404.html', 'rosie-demo/index.html', 'rosie-demo-schwab/index.html', 'try-rosie/index.html', 'help/index.html', 'guides/opening-your-account/index.html', 'what-youll-need/index.html', 'meet-the-kw-alerts/index.html', 'harbor-crew/index.html', 'buy-rosie/thank-you/index.html'];
+  const files = ['index.html', 'how-keelwise-trading-works/index.html', 'blog/index.html', 'privacy/index.html', 'terms/index.html', '404.html', 'keelwise-trading-demo/index.html', 'keelwise-trading-demo-schwab/index.html', 'try-keelwise-trading/index.html', 'help/index.html', 'guides/opening-your-account/index.html', 'what-youll-need/index.html', 'meet-the-kw-alerts/index.html', 'harbor-crew/index.html', 'buy-keelwise-trading/thank-you/index.html'];
   const harborDir = path.join(root, 'harbor-now');
   files.push('harbor-now/index.html');
   for (const d of readdirSync(harborDir)) {
@@ -1353,12 +1353,12 @@ test('rules: Home shows the short rules plus even shares and the add-to-position
     if (l === EVEN_SHARES || l === EVEN_SHARES_HOME || l === NO_ADD || l === ADD_CHOICE || l === REAL_MONEY_HOME) continue;
     assert.ok(l.split(/\s+/).length <= 20, `one short line each: "${l}"`);
   }
-  const more = card.find('a[href="/how-rosie-works/#rules"]');
+  const more = card.find('a[href="/how-keelwise-trading-works/#rules"]');
   assert.equal(more.length, 1, 'a "See all the rules" link to How Rosie Works');
   // 2026-11-23 (owner t2029u): the link also says the full list shows which rules you can change.
   assert.equal(norm(more.text()), 'See all the rules, and which ones you can change');
   assert.equal(more.attr('target'), undefined, 'a link between the site\'s own pages opens in the same window');
-  const how = cheerio.load(readPage('how-rosie-works/index.html'));
+  const how = cheerio.load(readPage('how-keelwise-trading-works/index.html'));
   const full = how('section#rules [data-rules="full"] > li');
   assert.equal(full.length, 16, `16 rules on How Rosie Works, got ${full.length}`);
   const howText = norm(how('main').text());
@@ -1414,7 +1414,7 @@ test('rules: one short story paragraph in the opening', () => {
 // library, including the two spiritual pieces, is off every page.
 test('videos: Home shows The Steady Hand then At the Helm; How Rosie Works shows At the Helm', () => {
   const home = cheerio.load(readPage('index.html'));
-  const how = cheerio.load(readPage('how-rosie-works/index.html'));
+  const how = cheerio.load(readPage('how-keelwise-trading-works/index.html'));
   const hero = home('.hero-copy a.video-card').map((_, el) => home(el).attr('data-video')).get();
   assert.deepEqual(hero, ['G7WIsoKyC1E', 'pBUAwrPCVLQ']);
   assert.deepEqual(home('[data-rules="home"] a.video-card').length, 0, 'no leftover card beside the rules');
@@ -1433,7 +1433,7 @@ test('videos: Home shows The Steady Hand then At the Helm; How Rosie Works shows
   });
   // The two spiritual pieces, and the other retired IDs, appear on no built page.
   const retired = ['5utNNpUwppA', 'Ml9IbfF0j5E', 'TNlWIQySd8U', '4O7ONwgFTP4', 'iuUHE499z1I', 'vv_kziBPwOI'];
-  const html = readPage('index.html') + readPage('how-rosie-works/index.html');
+  const html = readPage('index.html') + readPage('how-keelwise-trading-works/index.html');
   for (const id of retired) assert.ok(!html.includes(id), `retired id ${id} is gone from Home and How Rosie Works`);
 });
 
@@ -1468,12 +1468,12 @@ const CANON_BANNED = [
 function customerFacingFiles() {
   const files = [
     'index.html',
-    'how-rosie-works/index.html',
+    'how-keelwise-trading-works/index.html',
     'indicators/index.html',
     'indicators/thanks/index.html',
     'indicators/gift-thanks/index.html',
-    'buy-rosie/thank-you/index.html',
-    'try-rosie/index.html',
+    'buy-keelwise-trading/thank-you/index.html',
+    'try-keelwise-trading/index.html',
     'help/index.html',
     'guides/opening-your-account/index.html',
     'what-youll-need/index.html',
@@ -1536,8 +1536,8 @@ test('wording: customer-facing pages keep the canon and one About results note',
       // Rosie download, help, and thank-you pages must say "practice mode";
       // every other customer-facing page still keeps that word off the page.
       const practicePages = new Set([
-        'buy-rosie/thank-you/index.html',
-        'try-rosie/index.html',
+        'buy-keelwise-trading/thank-you/index.html',
+        'try-keelwise-trading/index.html',
         'help/index.html',
         'what-youll-need/index.html',
       ]);

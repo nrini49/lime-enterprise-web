@@ -100,7 +100,7 @@ test('package: export writes the landing page and does not ship download/, harbo
     for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', '.htaccess', 'google51a6ef7a736f12ff.html', 'assets/css/site.css', 'contact-api/index.php', 'comments-api/index.php']) {
       await access(path.join(out, f));
     }
-    for (const gone of ['download', 'downloads', 'harbor-now', 'keelwise', 'blog', 'how-rosie-works', 'privacy', 'terms', 'indicators']) {
+    for (const gone of ['download', 'downloads', 'harbor-now', 'keelwise', 'blog', 'how-keelwise-trading-works', 'privacy', 'terms', 'indicators']) {
       await assert.rejects(access(path.join(out, gone)), gone);
     }
     assert.equal(await readFile(path.join(out, 'index.html'), 'utf8'), landingHtml());

@@ -41,7 +41,7 @@ test('Rosie copy says Harbor Heavy and never that Rosie includes Harbor Light', 
 
   const indicators = readFileSync(path.join(root, 'indicators/index.html'), 'utf8');
   const help = readFileSync(path.join(root, 'help/index.html'), 'utf8');
-  const thanks = readFileSync(path.join(root, 'buy-rosie/thank-you/index.html'), 'utf8');
+  const thanks = readFileSync(path.join(root, 'buy-keelwise-trading/thank-you/index.html'), 'utf8');
   const offer = readFileSync(path.join(root, 'data/indicators-offer.json'), 'utf8');
   assert.match(indicators, /Rosie includes Harbor Heavy/);
   assert.match(indicators, /Rosie then includes Harbor Heavy/);

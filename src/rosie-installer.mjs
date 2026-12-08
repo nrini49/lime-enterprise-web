@@ -2,7 +2,7 @@ import { NEW_WINDOW } from './site.mjs';
 
 /**
  * Shared Rosie installer URL and the setup-help callout used next to the
- * download button on /try-rosie/, /help/, and /buy-rosie/thank-you/.
+ * download button on /try-keelwise-trading/, /help/, and /buy-keelwise-trading/thank-you/.
  * The zip is hosted on the site under /downloads/rosie/ (uploaded separately
  * to cPanel; the public_html package must not include or overwrite that folder).
  */

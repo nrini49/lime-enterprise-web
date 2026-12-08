@@ -420,7 +420,7 @@ function renderKey(g, k = HARBOR_KEY) {
               <li><strong>${esc(t)}</strong> ${esc(b)}</li>`).join('');
   const termHtml = (e) =>
     e.id === 'harbor'
-      ? `<a href="/how-rosie-works/#evidence">${esc(e.term)}</a>`
+      ? `<a href="/how-keelwise-trading-works/#evidence">${esc(e.term)}</a>`
       : esc(e.term);
   const entries = g.entries.map((e) => {
     const graphic = e.id === 'weather' ? renderGraphic('weather') : '';

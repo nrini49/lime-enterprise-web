@@ -20,7 +20,7 @@ const words = (s) => norm(s).split(' ').filter(Boolean);
 
 const menuFiles = [
   'index.html',
-  'how-rosie-works/index.html',
+  'how-keelwise-trading-works/index.html',
   'indicators/index.html',
   'harbor-now/index.html',
   'blog/index.html',
@@ -99,7 +99,7 @@ test('legal: footer links appear on every built page, including Harbor editions 
 function builtSitePages() {
   const files = [
     'index.html',
-    'how-rosie-works/index.html',
+    'how-keelwise-trading-works/index.html',
     'indicators/index.html',
     'indicators/thanks/index.html',
     'indicators/gift-thanks/index.html',
@@ -108,12 +108,12 @@ function builtSitePages() {
     '404.html',
     'privacy/index.html',
     'terms/index.html',
-    'try-rosie/index.html',
+    'try-keelwise-trading/index.html',
     'help/index.html',
     'guides/opening-your-account/index.html',
     'what-youll-need/index.html',
     'meet-the-kw-alerts/index.html',
-    'buy-rosie/thank-you/index.html',
+    'buy-keelwise-trading/thank-you/index.html',
   ];
   for (const dir of ['harbor-now', 'blog']) {
     for (const d of readdirSync(path.join(root, dir))) {
@@ -143,7 +143,7 @@ test('legal: the footer has the Facebook Page link on every built page except Ha
     ...menuFiles.filter((f) => !f.startsWith('harbor-now/')),
     'privacy/index.html',
     'terms/index.html',
-    'try-rosie/index.html',
+    'try-keelwise-trading/index.html',
     'help/index.html',
     'guides/opening-your-account/index.html',
     'what-youll-need/index.html',

@@ -53,9 +53,9 @@ writeFileSync(path.join(docroot, 'harbor-now/2026-12-03/index.html'), 'OLD HARBO
 mkdirSync(path.join(docroot, '.well-known/acme-challenge'), { recursive: true });
 writeFileSync(path.join(docroot, '.well-known/acme-challenge/token'), 'token-ok');
 // Pretend post-move state: Keelwise lives in public_html/keelwise/ (LIME must redirect this away).
-mkdirSync(path.join(docroot, 'keelwise/how-rosie-works'), { recursive: true });
+mkdirSync(path.join(docroot, 'keelwise/how-keelwise-trading-works'), { recursive: true });
 writeFileSync(path.join(docroot, 'keelwise/index.html'), 'KEELWISE HOME IN SUBFOLDER');
-writeFileSync(path.join(docroot, 'keelwise/how-rosie-works/index.html'), 'KEELWISE HOW ROSIE WORKS');
+writeFileSync(path.join(docroot, 'keelwise/how-keelwise-trading-works/index.html'), 'KEELWISE HOW ROSIE WORKS');
 
 spawnSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=localhost',
   '-keyout', path.join(tmp, 'k.pem'), '-out', path.join(tmp, 'c.pem')], { stdio: 'ignore' });
@@ -109,14 +109,14 @@ const WWW = 'www.limesignalworks.com';
 const cases = [
   ['/', 200, { body: 'Visit Keelwise Trading' }],
   ['/index.html', 200, { body: 'Visit Keelwise Trading' }],
-  ['/how-rosie-works/', 301, { loc: `${KW}/how-rosie-works/` }],
-  ['/how-rosie-works', 301, { loc: `${KW}/how-rosie-works/` }],
-  ['/how-rosie-works/index.html', 301, { loc: `${KW}/how-rosie-works/index.html` }],
+  ['/how-keelwise-trading-works/', 301, { loc: `${KW}/how-keelwise-trading-works/` }],
+  ['/how-keelwise-trading-works', 301, { loc: `${KW}/how-keelwise-trading-works/` }],
+  ['/how-keelwise-trading-works/index.html', 301, { loc: `${KW}/how-keelwise-trading-works/index.html` }],
   ['/indicators/', 301, { loc: `${KW}/indicators/` }],
   ['/indicators/thanks/', 301, { loc: `${KW}/indicators/thanks/` }],
-  ['/try-rosie/', 301, { loc: `${KW}/try-rosie/` }],
+  ['/try-keelwise-trading/', 301, { loc: `${KW}/try-keelwise-trading/` }],
   ['/buy-rosie/', 301, { loc: `${KW}/#evaluation` }],
-  ['/buy-rosie/thank-you/', 301, { loc: `${KW}/buy-rosie/thank-you/` }],
+  ['/buy-keelwise-trading/thank-you/', 301, { loc: `${KW}/buy-keelwise-trading/thank-you/` }],
   ['/help/', 301, { loc: `${KW}/help/` }],
   ['/what-youll-need/', 301, { loc: `${KW}/what-youll-need/` }],
   ['/meet-the-kw-alerts/', 301, { loc: `${KW}/meet-the-kw-alerts/` }],
@@ -130,8 +130,8 @@ const cases = [
   ['/blog/', 301, { loc: `${KW}/blog/` }],
   ['/blog/why-our-lighthouse-turns/', 301, { loc: `${KW}/blog/why-our-lighthouse-turns/` }],
   ['/blog/rosie-risk-modes/', 301, { loc: `${KW}/blog/` }],
-  ['/rosie-demo/', 301, { loc: `${KW}/rosie-demo/` }],
-  ['/rosie-demo-schwab/', 301, { loc: `${KW}/rosie-demo-schwab/` }],
+  ['/keelwise-trading-demo/', 301, { loc: `${KW}/keelwise-trading-demo/` }],
+  ['/keelwise-trading-demo-schwab/', 301, { loc: `${KW}/keelwise-trading-demo-schwab/` }],
   ['/privacy/', 301, { loc: `${KW}/privacy/` }],
   ['/terms/', 301, { loc: `${KW}/terms/` }],
   ['/privacy-policy', 301, { loc: `${KW}/privacy/` }],
@@ -139,7 +139,7 @@ const cases = [
   ['/get-rosie', 301, { loc: `${KW}/#evaluation` }],
   ['/keelwise', 301, { loc: `${KW}/` }],
   ['/keelwise/', 301, { loc: `${KW}/` }],
-  ['/keelwise/how-rosie-works/', 301, { loc: `${KW}/how-rosie-works/` }],
+  ['/keelwise/how-keelwise-trading-works/', 301, { loc: `${KW}/how-keelwise-trading-works/` }],
   ['/keelwise/harbor-now/', 301, { loc: `${KW}/harbor-now/` }],
   ['/m/anything/else', 301, { loc: `${KW}/` }],
   ['/data/harbor/x.json', 302, { loc: `${KW}/harbor-now/` }],
@@ -188,7 +188,7 @@ console.log(`${bizOk ? 'ok  ' : 'FAIL'} ${biz.status} business.limesignalworks.c
 // Same docroot, Keelwise hosts: the guard must not redirect (no loops). Leftover pages are served.
 const kwHosts = ['www.keelwisetrading.com', 'keelwisetrading.com'];
 const kwCases = [
-  ['/how-rosie-works/', 200, 'OLD LIME PAGE'],
+  ['/how-keelwise-trading-works/', 200, 'OLD LIME PAGE'],
   ['/harbor-now/2026-12-03/', 200, 'OLD HARBOR EDITION'],
   ['/help/', 404, null],
   ['/buy-rosie/', 404, null],
@@ -196,7 +196,7 @@ const kwCases = [
   ['/about-lime', 404, null],
   ['/blog/', 404, null],
   ['/keelwise/', 200, 'KEELWISE HOME IN SUBFOLDER'],
-  ['/keelwise/how-rosie-works/', 200, 'KEELWISE HOW ROSIE WORKS'],
+  ['/keelwise/how-keelwise-trading-works/', 200, 'KEELWISE HOW ROSIE WORKS'],
   ['/download/Rosie-Update.exe', 200, 'MZ-pretend-exe'],
   ['/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip', 200, 'PK-pretend-zip'],
 ];

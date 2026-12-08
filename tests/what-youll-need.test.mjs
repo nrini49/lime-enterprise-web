@@ -117,7 +117,7 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
 });
 
 test('what-youll-need: Help and Try Rosie link to the page in the same window', () => {
-  for (const file of ['help/index.html', 'try-rosie/index.html']) {
+  for (const file of ['help/index.html', 'try-keelwise-trading/index.html']) {
     const $ = load(file);
     const link = $(`a[href="${PAGE_PATH}"]`);
     assert.ok(link.length >= 1, `${file} links to ${PAGE_PATH}`);
