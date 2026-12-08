@@ -1,7 +1,7 @@
 import { renderInstallerButton, renderSetupHelp } from './rosie-installer.mjs';
 
 /**
- * Public download page at /try-rosie/.
+ * Public download page at /try-keelwise-trading/.
  * Rosie starts in practice mode. Setup needs the visitor's own Schwab or
  * tastytrade connection; we help you set it up. No "free month",
  * "free trial", "paper", "beta", or "coming soon".

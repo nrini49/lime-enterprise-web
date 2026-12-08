@@ -36,7 +36,7 @@ Gut feel changes with the **news**. A rule does not.
 - the same stop every time
 - a size you chose *before* the open
 
-Read [How Rosie Works](/how-rosie-works/) or the [SEC's investor page](https://www.investor.gov/).
+Read [How Rosie Works](/how-keelwise-trading-works/) or the [SEC's investor page](https://www.investor.gov/).
 
 > Plan the trade, then trade the plan.
 `;

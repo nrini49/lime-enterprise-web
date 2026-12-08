@@ -12,7 +12,7 @@
     },
     {
       "source": "/how-lime-works",
-      "destination": "/how-rosie-works/",
+      "destination": "/how-keelwise-trading-works/",
       "permanent": true
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "source": "/unique-high-performance",
-      "destination": "/how-rosie-works/",
+      "destination": "/how-keelwise-trading-works/",
       "permanent": true
     },
     {
@@ -52,12 +52,12 @@
     },
     {
       "source": "/not-a-black-box",
-      "destination": "/how-rosie-works/",
+      "destination": "/how-keelwise-trading-works/",
       "permanent": true
     },
     {
       "source": "/technical-indicator-specs",
-      "destination": "/how-rosie-works/",
+      "destination": "/how-keelwise-trading-works/",
       "permanent": true
     },
     {
@@ -67,17 +67,17 @@
     },
     {
       "source": "/alignment",
-      "destination": "/how-rosie-works/",
+      "destination": "/how-keelwise-trading-works/",
       "permanent": true
     },
     {
       "source": "/coherence",
-      "destination": "/how-rosie-works/",
+      "destination": "/how-keelwise-trading-works/",
       "permanent": true
     },
     {
       "source": "/business-structure-1",
-      "destination": "/how-rosie-works/",
+      "destination": "/how-keelwise-trading-works/",
       "permanent": true
     },
     {
@@ -124,6 +124,60 @@
       "source": "/data/harbor/:path*",
       "destination": "/harbor-now/",
       "permanent": false
+    },
+    {
+      "source": "/try-rosie/:path*",
+      "destination": "/try-keelwise-trading/:path*",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/how-rosie-works/:path*",
+      "destination": "/how-keelwise-trading-works/:path*",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/rosie-demo-schwab/:path*",
+      "destination": "/keelwise-trading-demo-schwab/:path*",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/rosie-demo/:path*",
+      "destination": "/keelwise-trading-demo/:path*",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/buy-rosie/thank-you/:path*",
+      "destination": "/buy-keelwise-trading/thank-you/:path*",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/buy-keelwise-trading",
+      "destination": "/#evaluation",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/buy-keelwise-trading/",
+      "destination": "/#evaluation",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/get-keelwise-trading",
+      "destination": "/#evaluation",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/get-keelwise-trading/",
+      "destination": "/#evaluation",
+      "permanent": true,
+      "statusCode": 301
     },
     {
       "source": "/get-rosie",

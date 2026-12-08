@@ -27,12 +27,12 @@ function htmlFiles(dir) {
 
 // 2026-11-22 (owner default): links between the site's own pages (Home, How Rosie Works,
 // Harbor Now and its dated editions, Indicators, Blog and its daily post pages, plus the footer Privacy and Terms pages) stay in the same window too.
-const EXEMPT = /^(#|mailto:|tel:|\/(how-rosie-works\/|indicators\/|harbor-now\/(\d{4}-\d\d-\d\d\/)?|blog\/([a-z0-9]+(?:-[a-z0-9]+)*\/)?|privacy\/|terms\/|try-rosie\/|help\/|what-youll-need\/|meet-the-kw-alerts\/|harbor-crew\/|guides\/opening-your-account\/)?(\?[^#]*)?(#[\w-]*)?$)/i;
+const EXEMPT = /^(#|mailto:|tel:|\/(how-keelwise-trading-works\/|indicators\/|harbor-now\/(\d{4}-\d\d-\d\d\/)?|blog\/([a-z0-9]+(?:-[a-z0-9]+)*\/)?|privacy\/|terms\/|try-keelwise-trading\/|help\/|what-youll-need\/|meet-the-kw-alerts\/|harbor-crew\/|guides\/opening-your-account\/)?(\?[^#]*)?(#[\w-]*)?$)/i;
 const files = htmlFiles(root);
 
 test('links: the scan covers the home page, Harbor Now and the demo', () => {
   const rel = files.map((f) => path.relative(root, f));
-  for (const page of ['index.html', 'harbor-now/index.html', 'rosie-demo/index.html', 'rosie-demo-schwab/index.html']) {
+  for (const page of ['index.html', 'harbor-now/index.html', 'keelwise-trading-demo/index.html', 'keelwise-trading-demo-schwab/index.html']) {
     assert.ok(rel.includes(page), `${page} is scanned`);
   }
   assert.ok(rel.filter((r) => r.startsWith('harbor-now/')).length > 1, 'Harbor Now editions are scanned');

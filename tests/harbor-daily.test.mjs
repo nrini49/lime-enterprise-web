@@ -241,7 +241,7 @@ test('render: a words edition shows no price columns; a pct edition shows only t
     assert.equal($('#how-to-read[data-harbor-key]').length, 1);
     assert.equal($('[data-harbor-glossary] dt').length, glossary.entries.length);
     for (const e of glossary.entries) assert.ok($('[data-harbor-glossary]').text().includes(e.meaning), `key shows ${e.id}`);
-    const rules = $('[data-harbor-glossary] a[href="/how-rosie-works/#evidence"]');
+    const rules = $('[data-harbor-glossary] a[href="/how-keelwise-trading-works/#evidence"]');
     assert.equal(rules.length, 1);
     assert.equal(rules.text().replace(/\s+/g, ' ').trim(), 'Trading plan and risk rules');
     assert.equal(rules.attr('target'), undefined, 'a link to this site stays in the same window');
