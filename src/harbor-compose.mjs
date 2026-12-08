@@ -222,8 +222,8 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
   const nWord = ['none', 'one', 'two', 'all three'][legsYes];
   used.add('line_up'); // the line-up image is defined right here, in the first bullet
   const verdict = legsYes === 3
-    ? `Line-up: all three of Rosie's lights today (lining up: ${gl.line_up.inline})`
-    : `Line-up: ${nWord} of Rosie's three lights today (lining up: ${gl.line_up.inline})`;
+    ? `Line-up: all three of the Keelwise Trading server's lights today (lining up: ${gl.line_up.inline})`
+    : `Line-up: ${nWord} of the Keelwise Trading server's three lights today (lining up: ${gl.line_up.inline})`;
   // Functions, so only the chosen bullet spends the first-use definitions.
   const tideBullet = {
     rising: () => `${img('tide', 'Tide')}: rising, all four index funds above rising ${img('trend_line', 'trend lines')}`,
@@ -474,7 +474,7 @@ export function composeMidday({ date, series, session, config, sectors, glossary
   const weatherLine = `${cap(img('weather'))} ${skyWord(vp)} from the open`;
 
   const verdict =
-    legsYes === 3 ? "all three of Rosie's lights so far" : `${['none', 'one', 'two', 'all three'][legsYes]} of Rosie's three lights so far`;
+    legsYes === 3 ? "all three of the Keelwise Trading server's lights so far" : `${['none', 'one', 'two', 'all three'][legsYes]} of the Keelwise Trading server's three lights so far`;
   let sectorBit;
   if (divergence) {
     sectorBit = `${img('hot_sector')} ${hotName}, rising while the tide goes out, ${img('crosscurrent')}`;

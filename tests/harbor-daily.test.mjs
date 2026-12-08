@@ -81,7 +81,7 @@ test('daily: the edition leads with whether the three lights line up, and the le
   // Everything climbing steadily: tide rising, hot sector rising, names rising -> all three.
   const up = make(syntheticSeries(11, { vol: 0.3, drift: (s) => (s === '^VIX' ? -0.5 : 0.4 + (s.length % 3) * 0.15) }));
   assert.equal(up.lead.length, 4, 'four opening bullets');
-  assert.match(up.lead[0], /^Line-up: all three of Rosie\'s lights today \(lining up: Rosie\'s signals agree\)$/);
+  assert.match(up.lead[0], /^Line-up: all three of the Keelwise Trading server\'s lights today \(lining up: the Keelwise Trading server\'s signals agree\)$/);
   assert.match(up.lead[1], /^Tide \(index trend\): rising, /);
   assert.match(up.lead[2], /^Hot sector \(strongest vs the broad market\): .+, rising with the tide$/);
   assert.match(up.lead[3], /^Top names inside: .+, rising and stronger than SPY$/);
@@ -93,7 +93,7 @@ test('daily: the edition leads with whether the three lights line up, and the le
   assert.equal(cross._sources.hot_sector, 'XLU');
   assert.match(cross.title, /^No line-up: Utilities rising while the indexes are not$/);
   assert.match(cross.lead[2], /^Hot sector \(strongest vs the broad market\): Utilities, rising while the tide goes out, a crosscurrent \(a sector moving against the tide\)$/);
-  assert.match(cross.lead[0], /^Line-up: none of Rosie's three lights today/);
+  assert.match(cross.lead[0], /^Line-up: none of the Keelwise Trading server's three lights today/);
   assert.match(cross.lead[1], /^Tide \(index trend\): going out, /);
 });
 
@@ -174,7 +174,7 @@ test('daily: only Rosie\'s lists and sector funds; no news, no XRP; Watchlist II
 
 test('daily: Rosie speaks in the first person, describes, and promises nothing', () => {
   const ed = publicEdition(DATE, fixture('words'));
-  assert.match(ed.lead[0], /\bRosie's three lights\b/);
+  assert.match(ed.lead[0], /\bthe Keelwise Trading server's three lights\b/);
   const said = editionText(ed).replace('not a survey or a forecast', '');
   assert.doesNotMatch(said, /\b(will|guarantee|expect|forecast(s|ed)?|predict|profit|win(s|ning)?|benefit|promising)\b/i);
 });
@@ -346,7 +346,7 @@ test('daily: the title, the verdict bullet and the three lights always agree', (
     const raw = make(syntheticSeries(seed, { vol: seed % 3 ? 1.8 : 0.4 }));
     const legs = Object.values(raw._sources.legs);
     const n = legs.filter((l) => l === 'yes').length;
-    assert.ok(raw.lead[0].includes(`${words[n]} of Rosie's three lights`) || (n === 3 && raw.lead[0].includes("all three of Rosie's lights")), `seed ${seed}: verdict ${raw.lead[0]} vs ${legs}`);
+    assert.ok(raw.lead[0].includes(`${words[n]} of the Keelwise Trading server's three lights`) || (n === 3 && raw.lead[0].includes("all three of the Keelwise Trading server's lights")), `seed ${seed}: verdict ${raw.lead[0]} vs ${legs}`);
     const lead = { 3: /^All three/, 2: /^Two of three/, 1: /^One of three/, 0: /^No line-up/ }[n];
     assert.match(raw.title, lead, `seed ${seed}: title "${raw.title}" vs legs ${legs}`);
     if (raw._sources.legs.names === 'yes') assert.doesNotMatch(raw.title, /no name in it/, `seed ${seed}`);

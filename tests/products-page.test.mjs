@@ -76,7 +76,7 @@ test('products: copy rules', () => {
   assert.doesNotMatch(text, /\bpaper\b/i);
   assert.doesNotMatch(text, /perplexity/i);
   assert.doesNotMatch(text, /\b(code|function)\b/i);
-  assert.match(text, /Rosie has no capability to withdraw, transfer or send anybody's money\./);
+  assert.match(text, /The Keelwise Trading server has no capability to withdraw, transfer or send anybody's money\./);
   const refund = $('#rosie-notes a[href="/terms/#refunds"]');
   assert.equal(refund.length, 1);
   assert.match(norm(refund.text()), /terms and the 7-day refund/);
@@ -86,7 +86,7 @@ test('products: copy rules', () => {
   assert.match(norm($('[data-plan="rosie-start"]').text()), /Keelwise Trading server is all you need/);
   assert.doesNotMatch(norm($('[data-plan="rosie-start"]').text()), /and your TradingView username/);
   assert.match(text, /Stripe asks for your TradingView username/);
-  assert.match(text, /Rosie starts with cash only\. Forex needs at least \$3,000 and futures at least \$5,000, because both use margin\. Below those levels, Rosie runs in cash-only mode\./);
+  assert.match(text, /The Keelwise Trading server starts with cash only\. Forex needs at least \$3,000 and futures at least \$5,000, because both use margin\. Below those levels, the Keelwise Trading server runs in cash-only mode\./);
   for (const name of ['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™', 'KW Rubber Band™']) assert.ok(text.includes(name), name);
 });
 
