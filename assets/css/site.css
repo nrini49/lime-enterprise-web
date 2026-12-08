@@ -3868,3 +3868,13 @@ main .btn {
 [data-products-panel] .hover-panel__heading h4 { margin: 0; font-size: var(--text-lg); }
 [data-products-panel] .hover-panel__body ul { margin: var(--space-3) 0 0; padding-left: var(--space-6); }
 [data-products-panel] .hover-panel__body li + li { margin-top: var(--space-1); }
+
+/* Indicator chart pictures inside an indicator panel: hidden until the panel opens on hover. */
+.indicator-chart {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  height: auto;
+  margin-top: var(--space-3, 0.75rem);
+  border-radius: 8px;
+}

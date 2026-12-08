@@ -273,7 +273,13 @@
             "An overlay that marks candidate swing setups, with a small status table of the conditions behind them."
           ],
           "href": "https://www.tradingview.com/script/8Zql7JOk-KW-Swing/",
-          "linkLabel": "View KW Swing+\u2122 on TradingView"
+          "linkLabel": "View KW Swing+\u2122 on TradingView",
+          "chart": {
+            "src": "/assets/img/indicators/swing-plus.webp",
+            "alt": "Swing Plus indicator on a BTCUSD chart",
+            "width": 1200,
+            "height": 768
+          }
         }
       ],
       "showHarborBenefit": true,
