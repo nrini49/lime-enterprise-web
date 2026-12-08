@@ -29,7 +29,7 @@ export const LANDING_COPY = {
   join: { label: 'Join Keelwise Trading Today!!', url: `${KEELWISE_ORIGIN}/` },
   links: [
     { label: 'Harbor Now', url: `${KEELWISE_ORIGIN}/harbor-now/` },
-    { label: 'How the Keelwise Trading server works', url: `${KEELWISE_ORIGIN}/how-keelwise-trading-works/` },
+    { label: 'How Keelwise Trading Works', url: `${KEELWISE_ORIGIN}/how-keelwise-trading-works/` },
   ],
   risk: 'Trading carries risk, including the loss of money.',
   legal: [

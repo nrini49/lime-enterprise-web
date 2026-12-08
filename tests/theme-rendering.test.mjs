@@ -59,7 +59,7 @@ const DARK_PAGES = [
   },
   {
     path: 'how-keelwise-trading-works/',
-    label: 'How the Keelwise Trading server works',
+    label: 'How Keelwise Trading Works',
     surfaces: [
       ...COMMON_SURFACES,
       ['.page-head', 'page heading'],

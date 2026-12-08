@@ -307,7 +307,7 @@ test('data: the section order and the page each section sits on', () => {
     data.pages.map((p) => [p.id, p.nav, p.path]),
     [
       ['home', 'Home', '/'],
-      ['how-rosie-works', 'How the Keelwise Trading server works', '/how-keelwise-trading-works/'],
+      ['how-rosie-works', 'How Keelwise Trading Works', '/how-keelwise-trading-works/'],
       ['indicators', 'Indicators', '/indicators/'],
       ['harbor', 'Harbor Now', '/harbor-now/'],
       ['blog', 'Blog', '/blog/'],
