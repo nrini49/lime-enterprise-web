@@ -133,7 +133,12 @@ test('legal: every built site page carries the twin-site footer line as plain te
     assert.equal(norm(line.text()), TWIN_SITE_LINE, `${file} twin-site wording`);
     assert.equal(line.find('a').length, 0, `${file} does not link the twin-site domains`);
     assert.equal($('footer a[href*="keelwisetrading.com"]').length, 0, `${file} has no keelwisetrading.com link`);
-    assert.equal($('footer a[href*="limesignalworks.com"]').length, 0, `${file} has no limesignalworks.com link`);
+    // 2026-12-08 (Noal, 2:34 PM): the KW footer flagship line links "LIME Signalworks, LLC" to https://limesignalworks.com.
+    const limeLinks = $('footer a[href*="limesignalworks.com"]');
+    assert.equal(limeLinks.length, 1, `${file} has only the flagship footer link to limesignalworks.com`);
+    assert.equal(limeLinks.attr('href'), 'https://limesignalworks.com', `${file} flagship link target`);
+    assert.equal(limeLinks.text(), 'LIME Signalworks, LLC', `${file} flagship link text`);
+    assert.equal(limeLinks.closest('.foot__note').length, 1, `${file} flagship link sits in the footer note`);
   }
 });
 

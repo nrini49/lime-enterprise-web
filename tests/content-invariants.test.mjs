@@ -654,9 +654,11 @@ test('dom: the only off-origin destinations are YouTube, the Facebook Page, and 
   const hrefs = links.map((_, el) => $(el).attr('href')).get();
   assert.ok(hrefs.includes(FACEBOOK_PAGE_URL), 'the Facebook Page link is present');
   const KEELWISE_PRODUCTS = 'https://www.keelwisetrading.com/products/';
+  const LIME_FLAGSHIP_LINK = 'https://limesignalworks.com';
   assert.ok(hrefs.includes(KEELWISE_PRODUCTS), 'the header join link to Keelwise Trading products is present');
   for (const href of hrefs) {
-    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === LIME_ORIGIN || href === KEELWISE_PRODUCTS;
+    // 2026-12-08 (Noal, 2:34 PM): the KW footer flagship link back to https://limesignalworks.com.
+    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === LIME_ORIGIN || href === KEELWISE_PRODUCTS || href === LIME_FLAGSHIP_LINK;
     assert.ok(ok, `off-origin link that is not YouTube, Facebook or LIME Signalworks: ${href}`);
     assert.doesNotMatch(href, /noel|rini/i, `YouTube link must not be a personal handle: ${href}`);
   }

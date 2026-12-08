@@ -9,9 +9,11 @@ import * as cheerio from 'cheerio';
 const OWNED = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
 const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
 const FLAGSHIP_TRADING = 'The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.';
+// 2026-12-08 (Noal, 2:34 PM): in the KW footer flagship line, "LIME Signalworks, LLC" links to https://limesignalworks.com.
+const FLAGSHIP_LINKED = 'The Keelwise Trading server is the flagship product of <a href="https://limesignalworks.com" target="_blank" rel="noopener noreferrer">LIME Signalworks, LLC</a>.';
 const WELCOME_BACK = 'Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, which never blinks.';
 const HOW_INSTALLS = 'LIME Signalworks installs Keelwise Trading with you on your computer.';
-const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP_TRADING, WELCOME_BACK, HOW_INSTALLS];
+const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, HOW_INSTALLS];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -71,7 +73,7 @@ test('keelwise build: flagship line keeps the exact LIME Signalworks wording', (
     const note = html.match(/<p class="foot__note">([\s\S]*?)<\/p>/);
     assert.ok(note, `${rel} has a footer note`);
     const text = note[1].replace(/\s+/g, ' ').trim();
-    assert.ok(text.startsWith(FLAGSHIP_TRADING), `${rel} must start with the exact flagship sentence; got: ${text}`);
+    assert.ok(text.startsWith(FLAGSHIP_LINKED), `${rel} must start with the exact flagship sentence, with LIME Signalworks, LLC linked; got: ${text}`);
     assert.match(text, /Keelwise Trading also offers the <a href="\/indicators\/">Keelwise Trading indicators<\/a> for TradingView/);
     assert.match(text, /The daily market report, <a class="anchor-link" href="\/harbor-now\/" data-harbor-link>Harbor Now<\/a>, is published on this site/);
     assert.doesNotMatch(html, /flagship product of Keelwise Trading/, `${rel} must not rewrite the flagship owner`);
@@ -80,7 +82,7 @@ test('keelwise build: flagship line keeps the exact LIME Signalworks wording', (
   const note = harbor.match(/<p class="foot__note">([\s\S]*?)<\/p>/);
   assert.ok(note, 'harbor-now has a footer note');
   const text = note[1].replace(/\s+/g, ' ').trim();
-  assert.ok(text.startsWith(FLAGSHIP_TRADING), `harbor-now must start with the exact flagship sentence; got: ${text}`);
+  assert.ok(text.startsWith(FLAGSHIP_LINKED), `harbor-now must start with the exact flagship sentence, with LIME Signalworks, LLC linked; got: ${text}`);
   assert.match(text, /Keelwise Trading also offers the <a href="\/indicators\/">Keelwise Trading indicators<\/a> for TradingView/);
   assert.match(text, /The daily market report, Harbor Now, is published on this site/);
   assert.ok(harbor.includes(`<p class="foot__twin">${OWNED}</p>`), 'subsidiary line stays');
