@@ -349,6 +349,11 @@ test('harbor: every link and asset on the pages resolves to a built file', () =>
         assert.equal($(el).text(), 'Join Keelwise Trading Today!!');
         return;
       }
+      // 2026-12-08 (Noal, 2:34 PM): the KW footer flagship link back to https://limesignalworks.com.
+      if (ref === 'https://limesignalworks.com' && $(el).closest('footer .foot__note').length === 1) {
+        assert.equal($(el).text(), 'LIME Signalworks, LLC', `${rel}: flagship footer link text`);
+        return;
+      }
       assert.ok(!/^(https?:)?\/\//.test(ref), `${rel}: off-origin reference ${ref}`);
       if (ref.startsWith('#')) {
         assert.ok(ids.has(ref.slice(1)), `${rel}: anchor ${ref} has no target`);

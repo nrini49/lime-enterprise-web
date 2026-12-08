@@ -175,7 +175,7 @@ function renderPricingTable(pricing) {
 }
 
 const renderList = (items) =>
-  items.map((item) => `\n                <li>${esc(item)}</li>`).join('');
+  items.map((item) => `\n                <li>${esc(item).replaceAll('\n', '<br>')}</li>`).join('');
 
 function renderCards(cards) {
   return cards
