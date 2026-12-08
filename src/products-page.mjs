@@ -187,17 +187,17 @@ export function renderProductsPage() {
             </article>
             <article class="panel plan-card" data-plan="rosie-maintenance">
               <div class="panel__head">
-                <p class="label">The Keelwise Trading server maintenance</p>
+                <p class="label">Keelwise Trading server maintenance</p>
               </div>
               <p class="price-hero">
                 <span class="price-hero__amount">$330</span>
                 <span class="price-hero__term">a year, after your 18 monthly payments</span>
               </p>
               <ul>
-                <li>For the Keelwise Trading server members who have finished their 18 payments.</li>
+                <li>For members of the Keelwise Trading server who have finished their 18 payments.</li>
                 <li>Covers software updates and the daily market report.</li>
               </ul>
-              <p class="btn-row">${buy('rosie-maintenance', 'The Keelwise Trading server maintenance · $330 a year')}</p>
+              <p class="btn-row">${buy('rosie-maintenance', 'Keelwise Trading server maintenance · $330 a year')}</p>
             </article>
           </div>
           <div class="hover-panel" data-products-panel="rosie">
