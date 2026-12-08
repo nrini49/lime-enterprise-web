@@ -14,7 +14,7 @@ export const PAGE_DESCRIPTION =
   'The charts are always fresh and alive. These invite-only TradingView tools mark the moment on your chart, so you can see the water clearly.';
 export const VIDEO_SRC = '/assets/video/meet-the-kw-alerts.mp4';
 export const VIDEO_POSTER = '/assets/img/video/meet-the-kw-alerts-poster.png';
-export const VIDEO_DURATION = '1:33';
+export const VIDEO_DURATION = '1:32';
 export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
 
 export function renderMeetTheKwAlerts() {
@@ -38,7 +38,7 @@ export function renderMeetTheKwAlerts() {
               playsinline
               preload="metadata"
             >
-              <p><a href="${VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download Meet the KW alerts</a> (1:33).</p>
+              <p><a href="${VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download Meet the KW alerts</a> (1:32).</p>
             </video>
           </figure>
 

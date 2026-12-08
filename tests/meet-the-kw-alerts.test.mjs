@@ -73,7 +73,7 @@ test('meet-the-kw-alerts: self-hosted video has a poster, controls, and no autop
   assert.equal(obj.description, PAGE_DESCRIPTION);
   assert.equal(obj.contentUrl, `https://www.limesignalworks.com${VIDEO_SRC}`);
   assert.equal(obj.thumbnailUrl, `https://www.limesignalworks.com${VIDEO_POSTER}`);
-  assert.equal(obj.duration, 'PT1M33S');
+  assert.equal(obj.duration, 'PT1M32S');
   assert.equal($('meta[property="og:image"]').attr('content'), `https://www.limesignalworks.com${VIDEO_POSTER}`);
 });
 
