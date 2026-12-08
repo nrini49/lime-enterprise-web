@@ -56,7 +56,7 @@ test('keelwise-trading-demo-schwab: no Keelwise standing alone (the web address 
   $('script,style').remove();
   const text = norm($.root().text()).replace(/KeelwiseTrading\.com/gi, '');
   assert.doesNotMatch(text, /Keelwise(?! Trading)/);
-  assert.equal(norm($('.brand h1').text()), 'Rosie Keelwise Trading');
+  assert.equal(norm($('.brand h1').text()), 'The Keelwise Trading server');
   assert.equal(norm($('.notes-to-operators-note').text()), 'Keelwise Trading: everything connected, everything on purpose, all of it for the operator.');
 });
 

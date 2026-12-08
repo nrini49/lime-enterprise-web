@@ -27,8 +27,8 @@ const textFiles = [...walk(out)].filter((f) => /\.(html|xml|txt|json|js|php|css)
 
 test('keelwise build: every remaining LIME Signalworks mention is the subsidiary line or a kept legal sentence', () => {
   const legalOk = [
-    'LIME Signalworks LLC makes Rosie, trading software that runs on your own Windows PC, and this website, keelwisetrading.com.',
-    'These terms cover this website and Rosie, trading software from LIME Signalworks LLC that runs on your own Windows PC.',
+    'LIME Signalworks LLC makes the Keelwise Trading server, trading software that runs on your own Windows PC, and this website, keelwisetrading.com.',
+    'These terms cover this website and the Keelwise Trading server, trading software from LIME Signalworks LLC that runs on your own Windows PC.',
   ];
   for (const f of textFiles) {
     let t = readFileSync(f, 'utf8').split(OWNED).join('');
@@ -234,8 +234,8 @@ test('keelwise build: home "rules in plain words" card and "Rosie pricing" block
     assert.equal(panel.find('> .hover-panel__heading').length, 1, sel + ' heading');
     assert.ok(panel.find('> .hover-panel__body').text().trim().length > 0, sel + ' body');
   }
-  assert.equal($('[data-rules="home"] > .hover-panel__heading #rules-card-title').text().trim(), "Rosie's rules, in plain words");
-  assert.equal($('[data-pricing-panel] > .hover-panel__heading .label').text().trim(), 'Rosie pricing');
+  assert.equal($('[data-rules="home"] > .hover-panel__heading #rules-card-title').text().trim(), 'The rules of the Keelwise Trading server, in plain words');
+  assert.equal($('[data-pricing-panel] > .hover-panel__heading .label').text().trim(), 'Pricing for the Keelwise Trading server');
   assert.equal($('[data-pricing-panel] > .hover-panel__body [data-pricing-table]').length, 1, 'the price table is inside the panel body');
 });
 

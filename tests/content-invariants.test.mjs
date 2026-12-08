@@ -48,7 +48,7 @@ const DEMO_URL = '/keelwise-trading-demo-schwab/';
 const RETIRED_DEMO_URL = 'https://limesignalworks.pplx.app/';
 const LEADERSHIP_URL = 'https://signals.limesignalworks.com';
 const LIBRARY_URL = 'https://leadership.limesignalworks.com';
-const DEMO_LABEL = 'Open the Rosie demo';
+const DEMO_LABEL = 'Open the Keelwise Trading server demo';
 const DEMO_DISCLOSURE =
   'Demo with sample data. Buttons are display only; nothing connects to a broker.';
 const DEMO_ASK =
@@ -58,9 +58,9 @@ const CONTACT_TEL_HREF = 'tel:+13802000288';
 const CONTACT_PHONE_DISPLAY = '+1 380-200-0288';
 const CONTACT_ADDRESS = '2722 Erie Ave, Suite 219, Cincinnati, OH 45208';
 const HOME_DESCRIPTION =
-  'Rosie is an automated trading operator from LIME Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.';
+  'The Keelwise Trading server is an automated trading operator from LIME Signalworks. It watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy it makes, while you supervise. Your first month is $1.';
 const ABOUT_RESULTS =
-  'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy.';
+  'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. It is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy.';
 
 /**
  * Terms that must never appear in rendered output or metadata. The first block is the
@@ -307,7 +307,7 @@ test('data: the section order and the page each section sits on', () => {
     data.pages.map((p) => [p.id, p.nav, p.path]),
     [
       ['home', 'Home', '/'],
-      ['how-rosie-works', 'How Rosie Works', '/how-keelwise-trading-works/'],
+      ['how-rosie-works', 'How the Keelwise Trading server works', '/how-keelwise-trading-works/'],
       ['indicators', 'Indicators', '/indicators/'],
       ['products', 'Products', '/products/'],
       ['harbor', 'Harbor Now', '/harbor-now/'],
@@ -388,7 +388,7 @@ test('dom: the masthead menu links the site pages, Home marked as the current pa
     navLinks.map((_, el) => [norm($(el).text()), $(el).attr('href'), $(el).attr('aria-current') || null]).get(),
     [
       ['Home', '#main', 'page'],
-      ['How Rosie Works', '/how-keelwise-trading-works/', null],
+      ['How the Keelwise Trading server works', '/how-keelwise-trading-works/', null],
       ['Indicators', '/indicators/', null],
       ['Products', '/products/', null],
       ['Harbor Now', '/harbor-now/', null],
@@ -531,7 +531,7 @@ test('dom: prices carry no online purchase path or purchase control', () => {
 
   const status = norm($('[data-pricing-status]').text());
   assert.ok(
-    /start rosie on the products page/i.test(status) && !/nothing is sold or charged/i.test(status),
+    /start the keelwise trading server on the products page/i.test(status) && !/nothing is sold or charged/i.test(status),
     'the pricing note points to the Products page, where the Stripe buttons live',
   );
 
@@ -750,11 +750,11 @@ const ROSIE_INTRO = "Places rules-based trades automatically for you, in any acc
 // The introduction ends at "in plain language." The one results note lives on Terms.
 
 test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', () => {
-  assert.match($('title').text(), /\bRosie\b/);
+  assert.match($('title').text(), /\bThe Keelwise Trading server\b/);
   assert.doesNotMatch($('title').text(), /Rosie Keelwise/);
-  assert.match($('meta[name="description"]').attr('content'), /^Rosie /);
+  assert.match($('meta[name="description"]').attr('content'), /^The Keelwise Trading server /);
   assert.doesNotMatch($('meta[name="description"]').attr('content'), /Rosie Keelwise/);
-  assert.match(norm($('#opening h1').text()), /The Harbor Team built Rosie so you can stop watching/);
+  assert.match(norm($('#opening h1').text()), /The Harbor Team built the Keelwise Trading server so you can stop watching/);
   assert.doesNotMatch(norm($('#opening h1').text()), /Rosie Keelwise/);
   // 2026-12-06 (owner): the welcome headline is "Welcome to Rosie Keelwise Trading"
   // and the subline "From LIME Signalworks, LLC" links back to limesignalworks.com.
@@ -808,9 +808,9 @@ test('dom: the lighthouse section carries the markets read, with no module roadm
   assert.equal($('section#lighthouse .roadmap').length, 0);
   const intro = norm($('section#lighthouse').text());
   assert.match(intro, /sweeps every market to read where the strength is/);
-  assert.match(intro, /she turns her focus there/);
+  assert.match(intro, /it turns its focus there/);
   for (const m of ['stocks and ETFs', 'crypto', 'gold', 'oil', 'bonds', 'currencies']) assert.ok(intro.includes(m), m);
-  assert.match(intro, /The read lives right on Rosie.s dashboard/);
+  assert.match(intro, /The read lives right on the dashboard of the Keelwise Trading server/);
   assert.doesNotMatch(intro, /standard offering/i);
   assert.doesNotMatch(intro, /Module 2|Module 3/);
   assert.doesNotMatch(intro, /\$660|\$990/);
@@ -832,7 +832,7 @@ test('voice: no beta or in-development wording for the brokers, and a clean hero
     'the hero shows only what is live');
   // 2026-11-01: the "Rosie (Keelwise)" label left the demo; "Rosie Keelwise" is introduced
   // once, in the opening (see the naming test). The demo says "Rosie".
-  assert.match(norm($('section#demo .section__head h2').text()), /\bRosie\b/);
+  assert.match(norm($('section#demo .section__head h2').text()), /\bThe Keelwise Trading server\b/);
   assert.doesNotMatch(norm($('section#demo .section__head h2').text()), /Rosie Keelwise/);
   assert.ok(/schwab/i.test(hero), 'the hero names Schwab');
   assert.ok(/tastytrade/i.test(hero), 'the hero names tastytrade');
@@ -893,7 +893,7 @@ test('dom: Rosie names Noal only in the opening, as a bare marked name', () => {
     assert.equal($(el).closest('[data-voice]').attr('data-voice'), 'rosie', 'Rosie is the one naming him');
   });
   const h1 = norm($('#opening h1').text());
-  assert.match(h1, /^The Harbor Team built Rosie so you can stop watching, relax, and enjoy your family, friends and personal interests\.$/);
+  assert.match(h1, /^The Harbor Team built the Keelwise Trading server so you can stop watching, relax, and enjoy your family, friends and personal interests\.$/);
   const opening = norm($('#opening .opening__col').clone().find('[data-brokers]').remove().end().text());
   assert.ok(!/\b(I built|I'm at my|my daughter)\b/.test(opening), 'Noal no longer speaks for himself in the opening');
   assert.match(opening, /stop placed, risk small, the truth told/);
@@ -926,7 +926,7 @@ test('dom: the limits of the offer are stated, not softened', () => {
   const text = visibleText();
   assert.doesNotMatch(text, /not a promise|no promise|risk of loss/i, 'results stay on the Terms About results note');
   assert.ok(/decisions/i.test(text) && /yours/i.test(text), 'decision ownership is stated');
-  assert.match(text, /Her only job is to help me with my funds, and I like her more and more/);
+  assert.match(text, /Its only job is to help me with my funds, and I like it more and more/);
   assert.doesNotMatch(text, /trade my funds effectively/i);
 });
 
@@ -1257,13 +1257,13 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
 // watch" read belongs on the dated blog post, not on these evergreen pages.
 test('wording: the lighthouse copy is confident, with no tickers, scoreboard or limit language', () => {
   const homeLine = norm($('.lighthouse-line').text());
-  assert.match(homeLine, /The turning lighthouse in our logo is Rosie/);
+  assert.match(homeLine, /The turning lighthouse in our logo is the Keelwise Trading server/);
   assert.match(homeLine, /How the lighthouse turns/);
   const text = norm($('section#lighthouse').text());
-  assert.match(text, /The turning lighthouse in our logo is Rosie/);
-  assert.match(text, /to read where the strength is right now, and she turns her focus there/);
-  assert.match(text, /The read lives right on Rosie['\u2019]s dashboard, so you always see where she['\u2019]s looking/);
-  assert.match(text, /When nothing leads, she waits/);
+  assert.match(text, /The turning lighthouse in our logo is the Keelwise Trading server/);
+  assert.match(text, /to read where the strength is right now, and it turns its focus there/);
+  assert.match(text, /The read lives right on the dashboard of the Keelwise Trading server, so you always see where it['\u2019]s looking/);
+  assert.match(text, /When nothing leads, it waits/);
   assert.doesNotMatch(text, /\b(SPY|QQQ|IBIT|UUP|GLD|USO|TLT)\b/);
   const hay = text + ' ' + homeLine;
   assert.doesNotMatch(hay, /scoreboard/i);
@@ -1523,5 +1523,5 @@ test('wording: customer-facing pages keep the canon and one About results note',
   assert.equal(copies, 1, 'the About results statement appears only on Terms');
   const home = cheerio.load(readPage('index.html'));
   assert.equal(home('meta[name="description"]').attr('content'), HOME_DESCRIPTION);
-  assert.match(norm(home('main').text()), /Her only job is to help me with my funds, and I like her more and more/);
+  assert.match(norm(home('main').text()), /Its only job is to help me with my funds, and I like it more and more/);
 });

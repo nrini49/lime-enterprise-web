@@ -57,7 +57,7 @@ test('guide: public wording is kept, with no internal sources and no weekly-sign
   assert.match(text, /Your password stays with you/);
   assert.match(text, /plain individual cash brokerage account/);
   assert.match(text, /or an IRA if you'd like to use retirement money/);
-  assert.match(text, /We'll show you the weekly sign-in when Rosie is set up on your computer/);
+  assert.match(text, /We'll show you the weekly sign-in when the Keelwise Trading server is set up on your computer/);
   assert.doesNotMatch(text, /Sources checked/);
   assert.doesNotMatch(body, /weekly-sign-in/);
   assert.equal($('a[href*="weekly-sign-in"]').length, 0);

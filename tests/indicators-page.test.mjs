@@ -72,7 +72,7 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   assert.match(text, /32% off/);
   assert.match(text, /\$3,300/);
   assert.match(text, /\$207/);
-  assert.match(text, /She trades by her own written rules\. Every buy she makes comes with a protective stop at your broker/);
+  assert.match(text, /It trades by its own written rules\. Every buy it makes comes with a protective stop at your broker/);
 });
 
 test('indicators: What you get says the indicators do not trade, and invites Rosie', () => {
@@ -82,17 +82,17 @@ test('indicators: What you get says the indicators do not trade, and invites Ros
   assert.equal(invite.length, 1);
   assert.equal(
     norm(invite.text()),
-    "See Rosie and let her take the helm.",
+    "See the Keelwise Trading server and let it take the helm.",
   );
   const link = invite.find('a[href="/try-keelwise-trading/"]');
   assert.equal(link.length, 1);
-  assert.equal(norm(link.text()), 'See Rosie');
+  assert.equal(norm(link.text()), 'See the Keelwise Trading server');
   assert.equal(link.attr('target') || null, null);
   const faq = $('.faq__item').filter((_, el) => norm($(el).find('.faq__q').text()) === 'Do these tools place trades?');
   assert.equal(faq.length, 1);
   assert.equal(
     norm(faq.find('.faq__a').text()),
-    "No. The indicators mark and alert on your TradingView chart. Rosie is a separate product, and you don't need her for the chart tools.",
+    "No. The indicators mark and alert on your TradingView chart. The Keelwise Trading server is a separate product, and you don't need it for the chart tools.",
   );
   assert.doesNotMatch(visible(), /they do not place trades/i);
 });
@@ -248,11 +248,11 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
   assert.doesNotMatch(text.replace(/they don['\u2019]t predict or decide for you/g, ''), /prophet|predict|forecast|guarantee/i);
   const pointer = $('[data-rosie-pointer]');
   assert.equal(pointer.length, 1);
-  assert.match(norm(pointer.text()), /If you'd rather have Rosie follow her rules for you, on your computer, see Rosie/);
-  assert.match(norm(pointer.text()), /She trades by her own written rules\. Every buy she makes comes with a protective stop at your broker/);
+  assert.match(norm(pointer.text()), /If you'd rather have the Keelwise Trading server follow its rules for you, on your computer, see it/);
+  assert.match(norm(pointer.text()), /It trades by its own written rules\. Every buy it makes comes with a protective stop at your broker/);
   const rosieLink = pointer.find('a[href="/how-keelwise-trading-works/"]');
   assert.equal(rosieLink.length, 1);
-  assert.equal(norm(rosieLink.text()), 'Rosie');
+  assert.equal(norm(rosieLink.text()), 'the Keelwise Trading server');
   assert.equal(rosieLink.attr('target') || null, null);
 });
 
