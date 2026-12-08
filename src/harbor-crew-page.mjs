@@ -27,8 +27,8 @@ export const SHIRTS = [
 ];
 
 export const CREW = [
-  { id: 'noal', name: 'Cmdr. Noal', role: 'Founder and leader of the crew', bio: 'Founded the company. Designs the KW indicators and decides where Rosie goes next.' },
-  { id: 'bubba', name: 'Chief Bubba', role: 'Developer, second in command', bio: 'Builds Rosie and keeps her running.' },
+  { id: 'noal', name: 'Cmdr. Noal', role: 'Founder and leader of the crew', bio: 'Founded the company. Designs the KW indicators and decides where the Keelwise Trading server goes next.' },
+  { id: 'bubba', name: 'Chief Bubba', role: 'Developer, second in command', bio: 'Builds the Keelwise Trading server and keeps it running.' },
   { id: 'dan', name: 'Lt. Dan', role: 'Sales and marketing', bio: 'Writes the pages, posts and videos; makes the artwork.' },
   { id: 'gump', name: 'Ensign Gump', role: 'Communications', bio: 'Writes Harbor Now, the guides and the welcome emails.' },
   { id: 'chocolate', name: 'Ms. Chocolate', role: 'Technical', bio: 'Knows the KW indicators inside and out.' },
@@ -58,7 +58,7 @@ export function renderHarborCrewPage() {
               <ul class="hc-symbols" data-harbor-crew-symbols>
                 <li><strong>The flag</strong> sits above the shield: proud and steady.</li>
                 <li><strong>The anchor</strong> is the harbor, a steady place to come back to.</li>
-                <li><strong>The lighthouse</strong> is Rosie. We keep her light shining.</li>
+                <li><strong>The lighthouse</strong> is the Keelwise Trading server. We keep its light shining.</li>
                 <li><strong>The signal waves</strong> are the signals we’re named for, sent from our crew to you.</li>
                 <li><strong>The rope</strong> is how we work: pulling together.</li>
                 <li><strong>The ribbon</strong> says who we are: the Harbor Crew.</li>
@@ -79,7 +79,7 @@ export function renderHarborCrewPage() {
               </div>
               <div class="hover-panel__body">
                 <div class="hover-panel__inner">
-                  <p>Rosie is the lighthouse. You’re at the helm.</p>
+                  <p>The Keelwise Trading server is the lighthouse. You’re at the helm.</p>
                   <div class="hc-crew__grid" data-harbor-crew-grid>
                     ${CREW.map(
                       (m) => `

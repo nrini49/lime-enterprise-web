@@ -8,9 +8,9 @@
   "lede": "Harbor Light and Harbor Heavy are LIME Signalworks chart tools for TradingView. They are sold separately.",
   "opening": "Choose Harbor Light or Harbor Heavy.",
   "openingInvite": {
-    "text": "See Rosie and let her take the helm.",
+    "text": "See the Keelwise Trading server and let it take the helm.",
     "href": "/try-keelwise-trading/",
-    "linkText": "See Rosie"
+    "linkText": "See the Keelwise Trading server"
   },
   "ctas": [
     {
@@ -74,12 +74,12 @@
       "checkoutKey": "yearly"
     }
   ],
-  "rosieIncluded": "If you later become a Rosie member, Harbor Heavy is included with Rosie, and you are not asked to keep paying for the indicators on top of Rosie.",
+  "rosieIncluded": "If you later become a member with the Keelwise Trading server, Harbor Heavy is included with it, and you are not asked to keep paying for the indicators on top of it.",
   "gift": {
     "heading": "Gift a year",
     "body": [
       "Give a year of Harbor Light. Send us a note with your recipient's name and email, and a gift note if you like. They don't need a TradingView username yet. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
-      "This gift is Harbor Light for one year, at the same $559 yearly price. It does not include Rosie."
+      "This gift is Harbor Light for one year, at the same $559 yearly price. It does not include the Keelwise Trading server."
     ],
     "button": "Give a year for $559",
     "price": "$559"
@@ -108,12 +108,12 @@
     "- To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
     "- Write harborcrew@limesignalworks.com, or use the contact form."
   ],
-  "rosieHeading": "When you are ready for Rosie",
+  "rosieHeading": "When you are ready for the Keelwise Trading server",
   "rosieBody": [
-    "If you start Rosie within 12 months:",
-    "- we apply up to three months of what you have already paid for the indicators (at most $207) toward Rosie\u2019s $3,300",
-    "- Rosie includes Harbor Heavy",
-    "Rosie: first month $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report."
+    "If you start the Keelwise Trading server within 12 months:",
+    "- we apply up to three months of what you have already paid for the indicators (at most $207) toward the $3,300 for the Keelwise Trading server",
+    "- The Keelwise Trading server includes Harbor Heavy",
+    "The Keelwise Trading server: first month $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report."
   ],
   "close": [
     "- Questions? Write harborcrew@limesignalworks.com."
@@ -130,8 +130,8 @@
       "a": "All six scripts: everything in Harbor Light, plus KW Notify\u2122, KW ScalpAlert+\u2122, and KW Swing+\u2122, at $99 a month or $799 a year. Harbor Heavy includes the Harbor Now daily market note, a daily read on the market."
     },
     {
-      "q": "Do I need Rosie?",
-      "a": "No. This membership is for traders who want the chart tools only. If you'd rather have Rosie follow her rules for you, on your computer, Rosie is a separate product. She trades by her own written rules, with a protective stop at your broker on every buy she makes."
+      "q": "Do I need the Keelwise Trading server?",
+      "a": "No. This membership is for traders who want the chart tools only. If you'd rather have the Keelwise Trading server follow its rules for you, on your computer, it is a separate product. It trades by its own written rules, with a protective stop at your broker on every buy it makes."
     },
     {
       "q": "Do I need a paid TradingView plan?",
@@ -146,14 +146,14 @@
       "a": "Yes. Cancel the monthly plan any time. You keep access until the end of the period you have already paid. The yearly plan covers one year from the day access is granted."
     },
     {
-      "q": "What if I want Rosie later?",
-      "a": "Rosie is a separate product. She trades by her own written rules, with a protective stop at your broker on every buy she makes. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start Rosie within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. Rosie then includes Harbor Heavy."
+      "q": "What if I want the Keelwise Trading server later?",
+      "a": "The Keelwise Trading server is a separate product. It trades by its own written rules, with a protective stop at your broker on every buy it makes. Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report. If you start the Keelwise Trading server within 12 months of your first indicator payment, we will apply up to three months of what you have already paid for the indicators (at most $207) toward that $3,300. The Keelwise Trading server then includes Harbor Heavy."
     },
     {
       "q": "Do these tools place trades?",
       "a": [
         "- No. The indicators mark and alert on your TradingView chart.",
-        "- Rosie is a separate product, and you don't need her for the chart tools."
+        "- The Keelwise Trading server is a separate product, and you don't need it for the chart tools."
       ]
     }
   ],
@@ -187,7 +187,7 @@
         "- They don\u2019t need a TradingView username yet.",
         "- Their 12 months start the day they claim. Gifts can be claimed for six months from purchase.",
         "- Unclaimed after six months? We\u2019ll email you once to offer a new recipient.",
-        "This gift is Harbor Light for one year. It does not include Rosie.",
+        "This gift is Harbor Light for one year. It does not include the Keelwise Trading server.",
         "To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
         "A receipt is on its way to your email."
       ]
@@ -199,13 +199,13 @@
     "linkText": "Harbor Now daily market note"
   },
   "rosiePointer": {
-    "text": "If you'd rather have Rosie follow her rules for you, on your computer, see Rosie.",
+    "text": "If you'd rather have the Keelwise Trading server follow its rules for you, on your computer, see it.",
     "more": [
-      "- She trades by her own written rules.",
-      "- Every buy she makes comes with a protective stop at your broker."
+      "- It trades by its own written rules.",
+      "- Every buy it makes comes with a protective stop at your broker."
     ],
     "href": "/how-keelwise-trading-works/",
-    "linkText": "Rosie"
+    "linkText": "the Keelwise Trading server"
   },
   "packs": [
     {

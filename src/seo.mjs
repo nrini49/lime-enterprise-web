@@ -80,7 +80,7 @@ export function videoObjectJsonLd(video, description) {
 export function rosieApplicationJsonLd({ url, description, offers } = {}) {
   const app = {
     '@type': 'SoftwareApplication',
-    name: 'Rosie',
+    name: 'The Keelwise Trading server',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Windows',
     url: url || `${SITE_ORIGIN}/`,

@@ -24,7 +24,7 @@ export const SETUP_HELP_HREF = '/#contact';
 /** The download button, always opening the hosted zip in a new window. */
 export function renderInstallerButton() {
   return `<p class="btn-row">
-              <a class="btn btn--primary" href="${esc(ROSIE_INSTALLER_HREF)}"${NEW_WINDOW} data-installer="download">Download the Rosie installer</a>
+              <a class="btn btn--primary" href="${esc(ROSIE_INSTALLER_HREF)}"${NEW_WINDOW} data-installer="download">Download the Keelwise Trading server installer</a>
             </p>`;
 }
 
@@ -41,7 +41,7 @@ export function renderSetupHelp() {
                 <li>Write harborcrew@limesignalworks.com.</li>
               </ul>
               <p class="btn-row">
-                <a class="btn btn--ghost" href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>Write us to set up Rosie</a>
+                <a class="btn btn--ghost" href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>Write us to set up the Keelwise Trading server</a>
               </p>
             </div>`;
 }

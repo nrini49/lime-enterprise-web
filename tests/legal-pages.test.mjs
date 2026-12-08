@@ -182,7 +182,7 @@ test('legal: truthful product facts, no people, no profit promises, Schwab and t
   const both = `${privacy} ${terms}`;
 
   assert.match(privacy, /LIME Signalworks LLC/);
-  assert.match(privacy, /Rosie \(Keelwise Trading\)/);
+  assert.match(privacy, /the Keelwise Trading server/);
   assert.match(privacy, /Windows PC/);
   assert.match(privacy, /broker keys/);
   assert.match(privacy, /sign-in tokens/);
@@ -210,7 +210,7 @@ test('legal: truthful product facts, no people, no profit promises, Schwab and t
   assert.equal(norm(about.text()), 'About results');
   assert.equal(
     norm(about.next('p').text()),
-    'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy.',
+    'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. The Keelwise Trading server is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy.',
   );
   const indicators = load('terms/index.html')('#indicators');
   assert.equal(norm(indicators.text()), 'Indicators');

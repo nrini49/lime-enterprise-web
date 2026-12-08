@@ -13,8 +13,8 @@ export function renderRosieHelp() {
         <div class="shell">
           <div class="section__head">
             <p class="label rule-after">LIME Signalworks</p>
-            <h1 id="page-title">Help with Rosie</h1>
-            <p>Getting Rosie ready takes four things. <a href="/what-youll-need/">What you’ll need</a> has the short video and the list.</p>
+            <h1 id="page-title">Help with the Keelwise Trading server</h1>
+            <p>Getting the Keelwise Trading server ready takes four things. <a href="/what-youll-need/">What you’ll need</a> has the short video and the list.</p>
           </div>
 
           <div class="section__head" id="download">
@@ -25,19 +25,19 @@ export function renderRosieHelp() {
           </div>
 
           <div class="section__head" id="install">
-            <h2>Set Rosie up on this PC</h2>
+            <h2>Set up the Keelwise Trading server on this PC</h2>
             <ol>
               <li>In Downloads, double-click the zip. Click <strong>Extract all</strong>, then <strong>Extract</strong>.</li>
               <li>In the new folder, double-click <strong>START HERE</strong>.</li>
               <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. If it asks “Do you want to run this file?”, click <strong>Run</strong>.</li>
               <li>Click <strong>Continue</strong>. Setup takes about 45 minutes, with long quiet stretches. Keep the window open.</li>
-              <li>Answer the setup questions and set up Schwab or tastytrade. Rosie opens in practice mode.</li>
+              <li>Answer the setup questions and set up Schwab or tastytrade. It opens in practice mode.</li>
             </ol>
             <p>No “Run anyway” button? Stop there, leave your security settings alone, and <a href="/#contact">write to us</a>.</p>
           </div>
 
           <div class="section__head" id="pc-code">
-            <h2>If you have bought Rosie</h2>
+            <h2>If you have bought the Keelwise Trading server</h2>
             <p>The dashboard shows a box labeled <strong>This PC</strong> with a short code. Send it to us with your name, the email you ordered with, and what you bought.</p>
             <p class="btn-row">
               <a class="btn btn--ghost" href="/#contact" data-pc-code-mail>Send us your PC code</a>
@@ -53,7 +53,7 @@ export function renderRosieHelp() {
             <h2>One computer per Schwab login</h2>
             <ul>
               <li>One Schwab login per person, on one computer. The same login on a second computer replaces the first, which shows “Sign in needed.”</li>
-              <li>Several accounts under one login run together on that computer, all in TRADING IN. Rosie can trade two at once.</li>
+              <li>Several accounts under one login run together on that computer, all in TRADING IN. The Keelwise Trading server can trade two at once.</li>
               <li>Someone else? Their own login, ideally on their own computer.</li>
             </ul>
           </div>
@@ -67,7 +67,7 @@ export function renderRosieHelp() {
                 </div>
                 <div class="hover-panel__body">
                   <div class="hover-panel__inner">
-                    <p>Turn on your computer, and Rosie starts herself. Nothing to open, every morning.</p>
+                    <p>Turn on your computer, and the Keelwise Trading server starts itself. Nothing to open, every morning.</p>
                   </div>
                 </div>
               </div>
@@ -87,14 +87,14 @@ export function renderRosieHelp() {
                 </div>
                 <div class="hover-panel__body">
                   <div class="hover-panel__inner">
-                    <p>Opening a tastytrade account is simple, and tastytrade moves your account over for you. Rosie works with tastytrade too.</p>
+                    <p>Opening a tastytrade account is simple, and tastytrade moves your account over for you. The Keelwise Trading server works with tastytrade too.</p>
                     <p>The move usually takes about a week, and trading pauses until it's done. It's best to close any open options first.</p>
                   </div>
                 </div>
               </div>
               <div class="faq-item hover-panel hover-panel--wait-js" data-faq-panel>
                 <div class="hover-panel__heading">
-                  <h3>How do I buy Rosie?</h3>
+                  <h3>How do I buy the Keelwise Trading server?</h3>
                 </div>
                 <div class="hover-panel__body">
                   <div class="hover-panel__inner">
@@ -111,7 +111,7 @@ export function renderRosieHelp() {
                 </div>
                 <div class="hover-panel__body">
                   <div class="hover-panel__inner">
-                  <p>Harbor Heavy comes with Rosie. Send us your TradingView username, or see the <a href="/indicators/">indicators page</a>.</p>
+                  <p>Harbor Heavy comes with the Keelwise Trading server. Send us your TradingView username, or see the <a href="/indicators/">indicators page</a>.</p>
                   </div>
                 </div>
               </div>

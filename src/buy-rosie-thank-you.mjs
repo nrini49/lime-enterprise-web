@@ -22,40 +22,40 @@ export function renderRosieThankYou() {
       <section class="section legal-page" aria-labelledby="page-title" data-rosie-thank-you>
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Rosie</p>
-            <h1 id="page-title">You’re in. Here is how to install Rosie.</h1>
+            <p class="label rule-after">The Keelwise Trading server</p>
+            <h1 id="page-title">You’re in. Here is how to install the Keelwise Trading server.</h1>
             <p>Thank you.</p>
             <ul>
               <li><strong>Monthly plan:</strong> your first month is $1, in practice mode. Your card is on file, and $183.33 is charged from day 30.</li>
               <li><strong>Paid in full:</strong> your payment is in.</li>
             </ul>
-            <p>Rosie is a Windows app. Real-money orders begin when you turn them on.</p>
+            <p>The Keelwise Trading server is a Windows app. Real-money orders begin when you turn them on.</p>
           </div>
 
           <div class="section__head" id="download">
             <h2>Get the installer</h2>
             <p>One zip, about 48 MB.</p>
             <p class="btn-row">
-              <a class="btn btn--primary" href="${esc(ROSIE_INSTALLER_HREF)}"${NEW_WINDOW} data-installer="download">Download the Rosie installer</a>
+              <a class="btn btn--primary" href="${esc(ROSIE_INSTALLER_HREF)}"${NEW_WINDOW} data-installer="download">Download the Keelwise Trading server installer</a>
             </p>
             ${renderSetupHelp()}
           </div>
 
           <div class="section__head" id="install">
-            <h2>Set Rosie up on this PC</h2>
+            <h2>Set up the Keelwise Trading server on this PC</h2>
             <ol>
               <li>In Downloads, double-click the zip. Click <strong>Extract all</strong>, then <strong>Extract</strong>.</li>
               <li>In the new folder, double-click <strong>START HERE</strong>.</li>
               <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. If it asks “Do you want to run this file?”, click <strong>Run</strong>.</li>
               <li>Click <strong>Continue</strong>. Setup takes about 45 minutes, with long quiet stretches. Keep the window open.</li>
-              <li>Answer the setup questions and set up Schwab or tastytrade. Rosie opens in practice mode.</li>
+              <li>Answer the setup questions and set up Schwab or tastytrade. It opens in practice mode.</li>
             </ol>
             <p>No “Run anyway”? Stop, leave your security settings alone, and <a href="/#contact">write to us</a>.</p>
           </div>
 
           <div class="section__head" id="pc-code">
             <h2>Send us the code from this PC</h2>
-            <p>In Rosie, click <strong>Copy</strong> by the box labeled <strong>This PC</strong>. Write to us with the code, your name, the email you ordered with, and what you bought.</p>
+            <p>In the Keelwise Trading server, click <strong>Copy</strong> by the box labeled <strong>This PC</strong>. Write to us with the code, your name, the email you ordered with, and what you bought.</p>
             <p class="btn-row">
               <a class="btn btn--primary" href="${esc(PC_CODE_HREF)}" data-pc-code-mail>Send us your PC code</a>
             </p>
@@ -66,14 +66,14 @@ export function renderRosieThankYou() {
             <ul>
               <li><strong>Monthly plan:</strong> after your first $183.33 payment, we will email a signed license the same day.</li>
               <li>If you paid in full, we will email that license the same day we have your PC code.</li>
-              <li>In Rosie, paste the license line or choose the file, then press <strong>Install license</strong>.</li>
+              <li>In the Keelwise Trading server, paste the license line or choose the file, then press <strong>Install license</strong>.</li>
               <li>Harbor Heavy is included. Send your TradingView username with the PC code.</li>
             </ul>
             <p class="plan-terms">Cancel, refund, and related rules are in the <a href="/terms/">terms</a>.</p>
           </div>
 
           <p class="btn-row">
-            <a class="btn btn--ghost" href="/buy-rosie/"${NEW_WINDOW}>Back to Buy Rosie</a>
+            <a class="btn btn--ghost" href="/buy-rosie/"${NEW_WINDOW}>Back to Buy the Keelwise Trading server</a>
             <a class="btn btn--ghost" href="#contact">Write to LIME Signalworks</a>
           </p>
         </div>

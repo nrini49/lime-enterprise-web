@@ -923,8 +923,8 @@ async function main() {
   {
     const file = 'buy-keelwise-trading/thank-you/index.html';
     const body = linkAcross(renderRosieThankYou(), 'buy-rosie-thank-you');
-    const thanksTitle = 'You’re in — next steps for Rosie — LIME Signalworks';
-    const thanksDescription = 'Thank you. Download the Rosie installer and send your PC code so we can prepare your license.';
+    const thanksTitle = 'You’re in — next steps for the Keelwise Trading server — LIME Signalworks';
+    const thanksDescription = 'Thank you. Download the Keelwise Trading server installer and send your PC code so we can prepare your license.';
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
         .replaceAll('{{PAGE_TITLE}}', esc(thanksTitle))
@@ -948,15 +948,15 @@ async function main() {
   const rosieSupportPages = [
     {
       file: 'try-keelwise-trading/index.html',
-      title: 'Try Rosie on your computer — LIME Signalworks',
-      description: 'Download Rosie and run her in practice mode on your Windows PC. Setup needs your own Schwab or tastytrade connection; we will help you set it up.',
+      title: 'Try the Keelwise Trading server on your computer — LIME Signalworks',
+      description: 'Download the Keelwise Trading server and run it in practice mode on your Windows PC. Setup needs your own Schwab or tastytrade connection; we will help you set it up.',
       body: renderTryRosie(),
       marker: 'try-rosie',
     },
     {
       file: 'help/index.html',
-      title: 'Help with Rosie — LIME Signalworks',
-      description: 'Install Rosie, send your PC code, and get help setting up your Schwab or tastytrade connection.',
+      title: 'Help with the Keelwise Trading server — LIME Signalworks',
+      description: 'Install the Keelwise Trading server, send your PC code, and get help setting up your Schwab or tastytrade connection.',
       body: renderRosieHelp(),
       marker: 'rosie-help',
     },

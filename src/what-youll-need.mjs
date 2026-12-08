@@ -11,7 +11,7 @@ export const PAGE_PATH = '/what-youll-need/';
 export const PAGE_H1 = 'What you’ll need';
 export const PAGE_TITLE = 'What you’ll need — LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  "Getting Rosie ready takes four things: Grok Bot, your Schwab or tastytrade account, Remote Help, and Tailscale. A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.";
+  "Getting the Keelwise Trading server ready takes four things: Grok Bot, your Schwab or tastytrade account, Remote Help, and Tailscale. A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.";
 export const VIDEO_SRC = '/assets/video/what-youll-need.mp4';
 export const VIDEO_POSTER = '/assets/img/video/what-youll-need-poster.png';
 export const VIDEO_DURATION = '1:09';
@@ -25,7 +25,7 @@ export function renderWhatYoullNeed() {
             <p class="label rule-after">LIME Signalworks</p>
             <h1 id="page-title">${PAGE_H1}</h1>
             <p>A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.</p>
-            <p>Getting Rosie ready takes four things.</p>
+            <p>Getting the Keelwise Trading server ready takes four things.</p>
           </div>
 
           <figure class="page-video">
@@ -50,7 +50,7 @@ export function renderWhatYoullNeed() {
               <li>Grok Bot</li>
               <li>
                 Your Schwab account, or a new tastytrade account
-                <p class="need-list__note">A tastytrade account also comes with a free practice mode, so you can try Rosie before using real money.</p>
+                <p class="need-list__note">A tastytrade account also comes with a free practice mode, so you can try the Keelwise Trading server before using real money.</p>
               </li>
               <li>Remote Help (free, from Google)</li>
               <li>Tailscale (free, for your phone)</li>
