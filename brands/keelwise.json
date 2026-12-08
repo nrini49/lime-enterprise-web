@@ -15,8 +15,7 @@
   "protect": [
     "harborcrew@limesignalworks.com",
     "The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.",
-    "The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.",
-    "Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, who never blinks.",
+    "Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, which never blinks.",
     "LIME Signalworks installs Keelwise Trading with you on your computer."
   ],
   "rules": [
@@ -43,10 +42,6 @@
     [
       "<!--[\\s\\S]*?-->",
       ""
-    ],
-    [
-      "Rosie \\(Keelwise\\)",
-      "Rosie"
     ],
     [
       "limesignalworks\\\\\\.com",
@@ -156,15 +151,6 @@
   "legalInsertBefore": [
     "<p>LIME Signalworks LLC makes the Keelwise Trading server",
     "<p>These terms cover this website"
-  ],
-  "images": [
-    {
-      "file": "assets/img/rosie-schwab-dashboard-preview.png",
-      "page": "keelwise-trading-demo-schwab/index.html",
-      "width": 1200,
-      "height": 750,
-      "note": "Hero picture: re-shot from the branded Schwab demo page, because the original has the old company name in the picture."
-    }
   ],
   "copyrightLine": "© 2026 LIME Signalworks LLC.",
   "assetOverrides": [

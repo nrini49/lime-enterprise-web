@@ -319,11 +319,11 @@ a:hover {
   border-color: var(--color-primary);
 }
 
-/* Header logos (2026-11-01): the Rosie Operator Workstation header pair. The lighthouse
-   mark sits at the far left, Rosie's portrait at the right, as two equal squares: 92px on
+/* Header logos (2026-11-01): Operator Workstation header pair. The lighthouse
+   mark sits at the far left, the server's portrait at the right, as two equal squares: 92px on
    wide screens (the workstation's own minimum), 56px on tablets and 48px on phones, the
-   same steps the workstation uses. The lighthouse is cropped to its square (cover); Rosie
-   is never cropped (contain, on white), so her colour bars stay whole. */
+   same steps the workstation uses. The lighthouse is cropped to its square (cover); the server
+   is never cropped (contain, on white), so its colour bars stay whole. */
 html {
   scroll-padding-top: 8rem;
 }
@@ -381,7 +381,7 @@ html {
   .theme-toggle {
     margin-inline-start: auto;
   }
-  /* Rosie leads the right-hand group on narrower screens; the toggle sits beside her. */
+  /* The server leads the right-hand group on narrower screens; the toggle sits beside it. */
   .masthead__rosie {
     margin-inline-start: auto;
     width: 56px;
@@ -667,7 +667,7 @@ html {
   margin-bottom: 0;
 }
 
-/* ---------- Rosie's introduction, top of the page body (2026-11-01) ---------- */
+/* ---------- The server's introduction, top of the page body (2026-11-01) ---------- */
 .rosie-intro {
   margin-bottom: var(--space-8);
   padding: var(--space-4) var(--space-5);
@@ -686,7 +686,7 @@ html {
   margin-bottom: 0;
 }
 
-/* 2026-11-23: what her last name means, under the approved introduction. */
+/* 2026-11-23: what the Keelwise Trading name means, under the approved introduction. */
 .rosie-intro .rosie-intro__name {
   margin-top: var(--space-3);
   color: var(--color-text-muted);
@@ -1687,7 +1687,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   margin-top: var(--space-2);
 }
 
-/* Prominent setup-help callout, placed directly under the Rosie download button. */
+/* Prominent setup-help callout, placed directly under the server download button. */
 .setup-help {
   margin-top: var(--space-5);
   padding: var(--space-5);
@@ -1719,7 +1719,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
 
 /* ============================================================
    Assembled home (content/assembled-home): personal opening, life with
-   Rosie, will and won't, evidence tiles, indicator gallery, demo.
+   The server, will and won't, evidence tiles, indicator gallery, demo.
    Ported from the /preview/evidence/ study (PR #13) onto the site palette,
    so every surface follows the light/dark toggle.
    ============================================================ */
@@ -1843,7 +1843,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   .ww p.ww__sign { font-size: 1.3rem; }
 }
 
-/* ---------- Your life with Rosie ---------- */
+/* ---------- Your life with the server ---------- */
 
 .life {
   padding-block: clamp(2.75rem, 2rem + 3vw, 4.5rem);
@@ -1970,7 +1970,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   margin-inline: auto;
 }
 
-/* ---------- What Rosie will and won't do ---------- */
+/* ---------- What the server will and won't do ---------- */
 
 .ww {
   position: relative;
@@ -2367,8 +2367,8 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   color: var(--color-text);
 }
 
-/* 2026-10-28: Rosie speaks in the first person from the pros block on. Each section in
-   her voice carries a small "From Rosie" tag, mirroring "From Noal" on the opening, so
+/* 2026-10-28: the server speaks in the first person from the pros block on. Each section in
+   its voice carries a small "From the server" tag, mirroring "From Noal" on the opening, so
    the reader always knows whose "I" it is. */
 .voice-tag {
   color: var(--color-flag);
@@ -2380,7 +2380,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
 
 /* ============================================================
    Four-page site (2026-11-22): the shared page menu, the page heading on
-   How Rosie Works and Blog, the blog page and the Harbor Now blog strip.
+   How Keelwise Trading Works and Blog, the blog page and the Harbor Now blog strip.
    ============================================================ */
 
 .masthead__nav a[aria-current='page'] {
@@ -2938,7 +2938,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   margin-top: var(--space-8);
 }
 
-/* ---------- Page heads (How Rosie Works, Harbor Now, Blog) ---------- */
+/* ---------- Page heads (How Keelwise Trading Works, Harbor Now, Blog) ---------- */
 
 .page-head {
   background-image:
@@ -3193,7 +3193,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   margin-top: 0;
 }
 
-/* ---------- Rosie's rules (2026-11-22, owner t1985u) ---------- */
+/* ---------- The server's rules (2026-11-22, owner t1985u) ---------- */
 .rules-card {
   border-inline-start: 4px solid var(--color-accent) !important;
 }

@@ -3,26 +3,25 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import * as cheerio from 'cheerio';
 
-// Noal, 2026-12-07 (videos): "In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity."
+// Noal, 2026-12-08 (videos): the word Rosie is not on the website anywhere, so the 2026-12-07 in-house line under the videos is deleted.
 // Noal, 2026-12-07 (panels): collapsed by default, open on cursor hover (tap on phones), no carets.
 // Noal, 2026-12-07 (change 20): "if you see the words Keelwise standing alone, ensure you add the word Trading to it".
-const VIDEO_NOTE = 'In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.';
 const load = (rel) => cheerio.load(readFileSync(new URL('../' + rel, import.meta.url), 'utf8'));
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
-test('videos: the in-house Rosie line sits right under the videos on Home and How Rosie Works', () => {
-  for (const rel of ['index.html', 'how-keelwise-trading-works/index.html']) {
-    const $ = load(rel);
-    const notes = $('[data-video-note]');
-    assert.equal(notes.length, 1, rel + ' has the line once');
-    assert.equal(norm(notes.text()), VIDEO_NOTE, rel + ' wording is Noal\'s, word for word');
-    assert.ok(notes.prev().is('ul.video-cards'), rel + ': the line follows the video cards directly');
+test('videos: no in-house line under the videos on Home, How Keelwise Trading Works, the blog index, the blog posts and the video pages', () => {
+  const pages = ['index.html', 'how-keelwise-trading-works/index.html', 'blog/index.html', 'what-youll-need/index.html', 'meet-the-kw-alerts/index.html'];
+  for (const d of readdirSync(new URL('../blog/', import.meta.url))) {
+    if (statSync(new URL('../blog/' + d, import.meta.url)).isDirectory()) pages.push('blog/' + d + '/index.html');
   }
-});
-
-test('videos: the line is not added to the blog posts (the blogs are handled separately)', () => {
-  const $ = load('blog/index.html');
-  assert.equal($('[data-video-note]').length, 0);
+  for (const rel of pages) {
+    const $ = load(rel);
+    assert.equal($('[data-video-note], .page-video__note').length, 0, rel + ' has no note under the videos');
+    assert.doesNotMatch(norm($.root().text()), /in-house we often refer|for brevity/i, rel);
+  }
+  // The videos themselves are still there.
+  assert.ok(load('index.html')('ul.video-cards').length >= 1, 'Home still shows its video cards');
+  assert.ok(load('how-keelwise-trading-works/index.html')('ul.video-cards').length >= 1, 'How Keelwise Trading Works still shows its video cards');
 });
 
 test('help: the five questions are hover panels, collapsed by default, with no carets', () => {

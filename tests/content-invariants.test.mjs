@@ -307,7 +307,7 @@ test('data: the section order and the page each section sits on', () => {
     data.pages.map((p) => [p.id, p.nav, p.path]),
     [
       ['home', 'Home', '/'],
-      ['how-rosie-works', 'How the Keelwise Trading server works', '/how-keelwise-trading-works/'],
+      ['how-rosie-works', 'How Keelwise Trading Works', '/how-keelwise-trading-works/'],
       ['indicators', 'Indicators', '/indicators/'],
       ['products', 'Products', '/products/'],
       ['harbor', 'Harbor Now', '/harbor-now/'],
@@ -388,7 +388,7 @@ test('dom: the masthead menu links the site pages, Home marked as the current pa
     navLinks.map((_, el) => [norm($(el).text()), $(el).attr('href'), $(el).attr('aria-current') || null]).get(),
     [
       ['Home', '#main', 'page'],
-      ['How the Keelwise Trading server works', '/how-keelwise-trading-works/', null],
+      ['How Keelwise Trading Works', '/how-keelwise-trading-works/', null],
       ['Indicators', '/indicators/', null],
       ['Products', '/products/', null],
       ['Harbor Now', '/harbor-now/', null],
@@ -765,7 +765,7 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.equal($('main p').not('.label, [data-video-note]').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome]').text()),
-    'Welcome to the Keelwise Trading server, our automated trading operator from LIME Signalworks, who never blinks.',
+    'Welcome to the Keelwise Trading server, our automated trading operator from LIME Signalworks, which never blinks.',
   );
   assert.equal($('[data-welcome] a.hero__welcome-back').length, 0);
   assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise,? LLC|Keelwise LLC/, 'Rosie is never called an LLC');
@@ -1188,7 +1188,6 @@ test('voice: Rosie\'s lines use "I", never a "we" or "our team"', () => {
   // Kept on purpose, word for word: the approved full-demo offer (canonical.demoAsk) is
   // the company's offer, not Rosie's line.
   for (const el of $('[data-voice="rosie"]').toArray()) {
-    // 2026-12-07: the in-house video line is Noal's own wording ("In-house we often refer to..."), not Rosie's line.
     // 2026-12-03: the contact button reads "Write to us" and is company wording, not Rosie's line.
     const text = norm($(el).clone().find('[data-demo-ask], [data-video-note], a.btn[href="#contact"]').remove().end().text());
     assert.ok(!PLURAL_FIRST_PERSON.test(text), `plural first person in Rosie's voice: "${text.slice(0, 120)}"`);

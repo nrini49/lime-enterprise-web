@@ -217,7 +217,7 @@ export function renderProductsPage() {
           <div class="section__head" id="rosie-notes">
             <p>The Keelwise Trading server starts with cash only. Forex needs at least $3,000 and futures at least $5,000, because both use margin. Below those levels, the Keelwise Trading server runs in cash-only mode.</p>
             <p>The Keelwise Trading server has no capability to withdraw, transfer or send anybody's money.</p>
-            <p>Want to see it first? <a href="/try-keelwise-trading/">Download the Keelwise Trading server</a> and see it in practice mode. Or see <a href="/how-keelwise-trading-works/">how the Keelwise Trading server works</a>.</p>
+            <p>Want to see it first? <a href="/try-keelwise-trading/">Download the Keelwise Trading server</a> and see it in practice mode. Or see <a href="/how-keelwise-trading-works/">how Keelwise Trading works</a>.</p>
             <p>See <a href="/terms/#refunds">terms and the 7-day refund</a>.</p>
           </div>
         </div>
