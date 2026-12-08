@@ -19,7 +19,7 @@
         {
           "heading": "What stays on your computer",
           "paragraphs": [
-            "The Keelwise Trading server runs on your computer. Your broker keys, Schwab or tastytrade sign-in tokens, and account data stay on that PC. We do not receive them. We do not sell them.",
+            "It runs on your computer. Your broker keys, Schwab or tastytrade sign-in tokens, and account data stay on that PC. We do not receive them. We do not sell them.",
             "Never send your key or secret to anyone, including us."
           ]
         },
@@ -68,15 +68,15 @@
           ]
         },
         {
-          "heading": "What the Keelwise Trading server is",
+          "heading": "What it is",
           "paragraphs": [
-            "The Keelwise Trading server is an educational tool. It is not personalized investment advice. You are responsible for your trades and your results."
+            "It is an educational tool. It is not personalized investment advice. You are responsible for your trades and your results."
           ]
         },
         {
           "heading": "How orders work",
           "paragraphs": [
-            "By default, the Keelwise Trading server waits for your confirm click before placing an order. Auto mode is optional. Only you can turn it on, and you control it.",
+            "By default, it waits for your confirm click before placing an order. Auto mode is optional. Only you can turn it on, and you control it.",
             "Your broker keys and sign-in tokens stay on your computer. Never send your key or secret to anyone, including us."
           ]
         },
@@ -90,7 +90,7 @@
           "id": "about-results",
           "heading": "About results",
           "paragraphs": [
-            "Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. The Keelwise Trading server is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy."
+            "Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. It is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy."
           ]
         },
         {
