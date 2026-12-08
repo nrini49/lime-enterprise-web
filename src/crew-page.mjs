@@ -11,7 +11,7 @@ const CREW = [
     rank: 'Commander',
     patch: '/assets/img/crew/cdr-noal.jpg',
     alt: 'Rank patch for Cmdr. Noal',
-    bio: 'Noal founded the company and leads the crew. He designs the KW indicators and decides where Rosie goes next.',
+    bio: 'Noal founded the company and leads the crew. He designs the KW indicators and decides where the Keelwise Trading server goes next.',
   },
   {
     id: 'bubba',
@@ -19,7 +19,7 @@ const CREW = [
     rank: 'Major, second in command',
     patch: '/assets/img/crew/maj-bubba.jpg',
     alt: 'Rank patch for Chief Bubba',
-    bio: 'Bubba builds Rosie and keeps her running smoothly. When there’s a new feature or a fix, Bubba is the one who makes it happen.',
+    bio: 'Bubba builds the Keelwise Trading server and keeps it running smoothly. When there’s a new feature or a fix, Bubba is the one who makes it happen.',
   },
   {
     id: 'dan',
@@ -91,7 +91,7 @@ export function renderCrewPage() {
           </div>
 
           <figure class="crew__hero">
-            <img src="/assets/img/crew/rosie-center-stage.jpg" alt="Rosie at the center, with the Harbor Crew rank patches around her lighthouse" width="1024" height="1024">
+            <img src="/assets/img/crew/rosie-center-stage.jpg" alt="The Keelwise Trading server at the center, with the Harbor Crew rank patches around its lighthouse" width="1024" height="1024">
           </figure>
 
           <div class="hover-panel hc-crew-panel crew-panel" data-crew-panel id="the-crew-panel">
@@ -106,7 +106,7 @@ export function renderCrewPage() {
             <div class="hover-panel__body">
               <div class="hover-panel__inner">
                 <p>Each one has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject.</p>
-                <p>Rosie is the lighthouse at the center. You’re at the helm, and the crew keeps her light burning.</p>
+                <p>The Keelwise Trading server is the lighthouse at the center. You’re at the helm, and the crew keeps its light burning.</p>
                 <div class="crew__grid" data-crew-grid>
                   ${CREW.map(renderCard).join('')}
                 </div>

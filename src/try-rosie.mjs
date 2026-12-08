@@ -11,19 +11,19 @@ export function renderTryRosie() {
       <section class="section legal-page" aria-labelledby="page-title" data-try-rosie>
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Rosie</p>
-            <h1 id="page-title">Try Rosie on your computer</h1>
-            <p>Meet Rosie on your Windows PC.</p>
+            <p class="label rule-after">The Keelwise Trading server</p>
+            <h1 id="page-title">Try the Keelwise Trading server on your computer</h1>
+            <p>Meet the Keelwise Trading server on your Windows PC.</p>
             <ul>
-              <li>Same Rosie</li>
+              <li>The same Keelwise Trading server</li>
               <li>Same rules</li>
               <li>Same dashboard</li>
             </ul>
             <ul>
-              <li>She starts in practice mode.</li>
+              <li>It starts in practice mode.</li>
               <li>Real-money orders begin when you turn them on.</li>
             </ul>
-            <p>Getting Rosie ready takes four things. <a href="/what-youll-need/">What you’ll need</a> has:</p>
+            <p>Getting the Keelwise Trading server ready takes four things. <a href="/what-youll-need/">What you’ll need</a> has:</p>
             <ul>
               <li>the short video</li>
               <li>the list</li>
@@ -57,7 +57,7 @@ export function renderTryRosie() {
             </ul>
             <p class="btn-row">
               <a class="btn btn--ghost" href="#contact">Your first month for $1</a>
-              <a class="btn btn--ghost" href="/help/">Help with Rosie</a>
+              <a class="btn btn--ghost" href="/help/">Help with the Keelwise Trading server</a>
             </p>
           </div>
         </div>

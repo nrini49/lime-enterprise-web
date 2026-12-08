@@ -284,7 +284,7 @@ ${renderLinkedLine(offer.harborBenefit, 'pack-benefit', 'data-harbor-benefit')}
       <section class="section" id="rosie-upsell" aria-labelledby="rosie-upsell-title">
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Rosie</p>
+            <p class="label rule-after">The Keelwise Trading server</p>
             <h2 id="rosie-upsell-title">${esc(offer.rosieHeading)}</h2>
 ${renderLinkedLine(offer.rosiePointer, '', 'data-rosie-pointer')}
             ${renderBlocks(offer.rosieBody)}
