@@ -14,7 +14,7 @@ export const PAGE_DESCRIPTION =
   "Getting the Keelwise Trading server ready takes four things: Grok Bot, your Schwab or tastytrade account, Remote Help, and Tailscale. A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.";
 export const VIDEO_SRC = '/assets/video/what-youll-need.mp4';
 export const VIDEO_POSTER = '/assets/img/video/what-youll-need-poster.png';
-export const VIDEO_DURATION = '1:09';
+export const VIDEO_DURATION = '1:11';
 export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
 
 export function renderWhatYoullNeed() {
@@ -39,7 +39,7 @@ export function renderWhatYoullNeed() {
               playsinline
               preload="metadata"
             >
-              <p>Your browser does not play this video. <a href="${VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download What you’ll need</a> (1:09).</p>
+              <p>Your browser does not play this video. <a href="${VIDEO_SRC}" target="_blank" rel="noopener noreferrer">Download What you’ll need</a> (1:11).</p>
             </video>
           </figure>
 
