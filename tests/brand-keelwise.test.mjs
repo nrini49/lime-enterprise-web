@@ -9,7 +9,7 @@ import * as cheerio from 'cheerio';
 const OWNED = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
 const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
 const FLAGSHIP_TRADING = 'The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.';
-const WELCOME_BACK = 'Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, that never blinks.';
+const WELCOME_BACK = 'Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, which never blinks.';
 const HOW_INSTALLS = 'LIME Signalworks installs Keelwise Trading with you on your computer.';
 const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP_TRADING, WELCOME_BACK, HOW_INSTALLS];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
