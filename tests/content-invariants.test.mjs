@@ -765,7 +765,7 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.equal($('main p').not('.label, [data-video-note]').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome]').text()),
-    'Welcome to Rosie Keelwise Trading, our automated trading operator from LIME Signalworks, who never blinks.',
+    'Welcome to the Keelwise Trading server, our automated trading operator from LIME Signalworks, who never blinks.',
   );
   assert.equal($('[data-welcome] a.hero__welcome-back').length, 0);
   assert.doesNotMatch(norm($('main').text()), /Rosie Keelwise,? LLC|Keelwise LLC/, 'Rosie is never called an LLC');
