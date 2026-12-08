@@ -70,7 +70,7 @@ test('what-youll-need: self-hosted video has a poster, controls, and no autoplay
   assert.equal(obj.name, PAGE_H1);
   assert.equal(obj.contentUrl, `https://www.limesignalworks.com${VIDEO_SRC}`);
   assert.equal(obj.thumbnailUrl, `https://www.limesignalworks.com${VIDEO_POSTER}`);
-  assert.equal(obj.duration, 'PT1M9S');
+  assert.equal(obj.duration, 'PT1M11S');
   assert.equal($('meta[property="og:image"]').attr('content'), `https://www.limesignalworks.com${VIDEO_POSTER}`);
 });
 
