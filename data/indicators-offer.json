@@ -220,7 +220,13 @@
             "- It sits in its own pane, with a short table of the current weather reading."
           ],
           "href": "https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/",
-          "linkLabel": "View KW Color Weather\u2122 on TradingView"
+          "linkLabel": "View KW Color Weather\u2122 on TradingView",
+          "chart": {
+            "src": "/assets/img/indicators/color-weather.webp",
+            "alt": "Color Weather indicator on a BTCUSD chart",
+            "width": 1200,
+            "height": 768
+          }
         },
         {
           "name": "KW Sniper\u2122",
@@ -301,7 +307,13 @@
             "An overlay that marks candidate swing setups, with a small status table of the conditions behind them."
           ],
           "href": "https://www.tradingview.com/script/8Zql7JOk-KW-Swing/",
-          "linkLabel": "View KW Swing+\u2122 on TradingView"
+          "linkLabel": "View KW Swing+\u2122 on TradingView",
+          "chart": {
+            "src": "/assets/img/indicators/swing-plus.webp",
+            "alt": "Swing Plus indicator on a BTCUSD chart",
+            "width": 1200,
+            "height": 768
+          }
         }
       ],
       "showHarborBenefit": true,
