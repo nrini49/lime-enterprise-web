@@ -152,15 +152,6 @@
     "<p>LIME Signalworks LLC makes the Keelwise Trading server",
     "<p>These terms cover this website"
   ],
-  "images": [
-    {
-      "file": "assets/img/rosie-schwab-dashboard-preview.png",
-      "page": "keelwise-trading-demo-schwab/index.html",
-      "width": 1200,
-      "height": 750,
-      "note": "Hero picture: re-shot from the branded Schwab demo page, because the original has the old company name in the picture."
-    }
-  ],
   "copyrightLine": "© 2026 LIME Signalworks LLC.",
   "assetOverrides": [
     {
