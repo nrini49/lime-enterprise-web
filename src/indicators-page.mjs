@@ -56,12 +56,24 @@ function renderPackTools(tools = []) {
             ${tools
               .map(
                 (tool) => `
-            <li class="artwork">
+            ${tool.chart ? `<li class="artwork hover-panel hover-panel--wait-js" data-indicator-panel>
+              <div class="hover-panel__heading">
               <h3>${esc(tool.name)}</h3>
               ${renderBlocks(tool.text)}
               ${tool.useLine ? renderBlocks(tool.useLine) : ''}
               ${tool.href ? `<p><a href="${esc(tool.href)}"${NEW_WINDOW}>${esc(tool.linkLabel || 'View on TradingView')}</a></p>` : ''}
-            </li>`,
+              </div>
+              <div class="hover-panel__body">
+                <div class="hover-panel__inner">
+              <img class="indicator-chart" src="${esc(tool.chart.src)}" alt="${esc(tool.chart.alt)}" width="${tool.chart.width}" height="${tool.chart.height}" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </li>` : `<li class="artwork">
+              <h3>${esc(tool.name)}</h3>
+              ${renderBlocks(tool.text)}
+              ${tool.useLine ? renderBlocks(tool.useLine) : ''}
+              ${tool.href ? `<p><a href="${esc(tool.href)}"${NEW_WINDOW}>${esc(tool.linkLabel || 'View on TradingView')}</a></p>` : ''}
+            </li>`}`,
               )
               .join('')}
           </ul>`;
