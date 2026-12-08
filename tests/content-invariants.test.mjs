@@ -1188,7 +1188,6 @@ test('voice: Rosie\'s lines use "I", never a "we" or "our team"', () => {
   // Kept on purpose, word for word: the approved full-demo offer (canonical.demoAsk) is
   // the company's offer, not Rosie's line.
   for (const el of $('[data-voice="rosie"]').toArray()) {
-    // 2026-12-07: the in-house video line is Noal's own wording ("In-house we often refer to..."), not Rosie's line.
     // 2026-12-03: the contact button reads "Write to us" and is company wording, not Rosie's line.
     const text = norm($(el).clone().find('[data-demo-ask], [data-video-note], a.btn[href="#contact"]').remove().end().text());
     assert.ok(!PLURAL_FIRST_PERSON.test(text), `plural first person in Rosie's voice: "${text.slice(0, 120)}"`);

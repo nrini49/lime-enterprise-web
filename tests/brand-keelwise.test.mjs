@@ -8,11 +8,10 @@ import * as cheerio from 'cheerio';
 
 const OWNED = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
 const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
-const FLAGSHIP = 'Rosie Keelwise is the flagship product of LIME Signalworks, LLC.';
 const FLAGSHIP_TRADING = 'The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.';
 const WELCOME_BACK = 'Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, who never blinks.';
 const HOW_INSTALLS = 'LIME Signalworks installs Keelwise Trading with you on your computer.';
-const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP, FLAGSHIP_TRADING, WELCOME_BACK, HOW_INSTALLS];
+const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP_TRADING, WELCOME_BACK, HOW_INSTALLS];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -256,4 +255,41 @@ test('keelwise build: indicators FAQ and the four plan cards are hover panels, a
     assert.equal(btn.length, 1);
     assert.ok(btn.attr('href').startsWith('https://buy.stripe.com/'));
   });
+});
+
+// 2026-12-08 (Noal): the word Rosie, and she/her for the server, are not on the website anywhere. This checks the
+// BUILT Keelwise site (the one visitors get): title, words-carrying attributes, JSON-LD and page text, every page.
+test('keelwise build: no visible "Rosie" and no she/her/hers/herself for the server, anywhere, zero exceptions', () => {
+  // Waiting on Bubba's open PR #196, which renames the ROSIE switch label on the two demo dashboards to SERVER.
+  // Those lines (and only those) are tolerated until then; the PR deletes this list.
+  const DEMO_LABELS = [/ROSIE: (ON|OFF)/g, /POWER, ROSIE and (ROUTE|the route)/g, /POWER \/ ROSIE \/ ROUTE/g, /Power → Rosie → Arm/g, /POWER on, ROSIE on/g, /^ROSIE$/g];
+  const squash = (x) => x.replace(/\s+/g, ' ').trim();
+  const rosie = [];
+  const pron = [];
+  for (const f of walk(out)) {
+    if (!f.endsWith('.html')) continue;
+    const rel = path.relative(out, f).split(path.sep).join('/');
+    const $ = cheerio.load(readFileSync(f, 'utf8'));
+    const strings = [squash($('title').first().text())];
+    for (const attr of ['alt', 'title', 'content', 'aria-label', 'placeholder']) {
+      $('[' + attr + ']').each((_, el) => { const v = squash($(el).attr(attr) || ''); if (v && !/^https?:\/\//i.test(v)) strings.push(v); });
+    }
+    $('script[type="application/ld+json"]').each((_, el) => {
+      for (const m of ($(el).html() || '').matchAll(/"((?:[^"\\]|\\.)*)"/g)) { const v = squash(m[1]); if (v && !/^https?:\/\//i.test(v)) strings.push(v); }
+    });
+    $('script, style, noscript').remove();
+    for (const chunk of ($.root().html() || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '\n').split('\n')) { const v = squash(chunk); if (v) strings.push(v); }
+    for (let v of strings) {
+      v = cheerio.load('<p>' + v + '</p>').text();
+      if (/rosie/i.test(v)) {
+        if (/^keelwise-trading-demo/.test(rel)) for (const re of DEMO_LABELS) v = v.replace(re, ' ');
+        if (/rosie/i.test(v)) rosie.push(rel + ': ' + v.slice(0, 160));
+      }
+      // "Ms. Chocolate" is a real teammate on the crew page, and "Hims & Hers" is a company name: neither is the server.
+      const w = v.replace(/Hims & Hers/g, ' ').replace('She checks the charts through the day and answers the technical questions.', ' ');
+      if (/\b(she|her|hers|herself)\b/i.test(w)) pron.push(rel + ': ' + v.slice(0, 160));
+    }
+  }
+  assert.deepEqual(rosie, [], 'visible Rosie in the built Keelwise site:\n' + rosie.join('\n'));
+  assert.deepEqual(pron, [], 'she/her in the built Keelwise site:\n' + pron.join('\n'));
 });

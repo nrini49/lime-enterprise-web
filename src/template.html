@@ -49,8 +49,8 @@
     <!-- E1 — header and primary call to action -->
     <header class="masthead">
       <div class="shell masthead__inner">
-        <!-- Header logos (2026-11-01), the same two as the Rosie Operator Workstation header:
-             the lighthouse mark on the left and Rosie's portrait on the right, equal squares
+        <!-- Header logos (2026-11-01), the same two as the Operator Workstation header:
+             the lighthouse mark on the left and the server's portrait on the right, equal squares
              (92px wide screens, 56px tablets, 48px phones, as on the workstation). The
              lighthouse is the workstation's own looping video; it shows its first frame as a
              still poster and only plays when app.js starts it (never under reduced motion). -->
@@ -102,8 +102,8 @@
           <circle class="ring__core" cx="180" cy="180" r="8" />
         </svg>
         <div class="shell">
-          <!-- Opening (2026-11-01, owner direction): Rosie tells Noal's story, so the praise
-               comes from her and he does not speak for himself. His name is marked with
+          <!-- Opening (2026-11-01, owner direction): the server tells Noal's story, so the praise
+               comes from the server and he does not speak for himself. His name is marked with
                data-owner-name, like the data-attribution credits, so the tests can pin where
                it may appear. -->
           <!-- Welcome (2026-12-07, owner): one sentence. No separate From-LIME
@@ -130,22 +130,22 @@
               </a>
             </div>
             <div class="opening__story">
-            <!-- Rosie's introduction (2026-11-01, owner direction): the first paragraph of the
-                 page body, from the Operator Guide. Her public name is Rosie; Keelwise is the website name.
-                 Word for word from canonical.rosieIntro in data/homepage.json. -->
+            <!-- The server's introduction (2026-11-01, owner direction): the first paragraph of the
+                 page body, from the Operator Guide. Keelwise Trading is the website name.
+                 Word for word from the opening line in data/homepage.json. -->
             <div class="rosie-intro" data-voice="rosie" data-rosie-intro>
               <p class="rosie-intro__text">{{ROSIE_INTRO}}</p>
               <ul class="rosie-intro__list">{{ROSIE_INTRO_LIST}}</ul>
               <!-- 2026-11-23 (owner t2029u, reviewer feedback: "the names don't register"): one line in
-                   Rosie's voice on what her last name means and what she does, right after her approved
+                   the server's voice on what the Keelwise Trading name means and what the server does, right after its approved
                    introduction (which stays the first paragraph of the page). "Keelwise" is not repeated,
                    so the once-in-the-body naming rule still holds. -->
               <p class="rosie-intro__name" data-name-note>Keelwise Trading comes from a ship&rsquo;s keel, the part that keeps a boat steady. Keeping your trading steady is the job.</p>
             </div>
-            <!-- Rosie's rules, short form (2026-11-22, owner t1985u): the biggest guardrails, one
-                 line each, right under her intro. Each line was checked against the code on both
+            <!-- The server's rules, short form (2026-11-22, owner t1985u): the biggest guardrails, one
+                 line each, right under its intro. Each line was checked against the code on both
                  servers (Schwab main d7e8633). Guardrails only, no signal logic.
-                 The full list is the #rules section on How Rosie Works. -->
+                 The full list is the #rules section on How Keelwise Trading Works. -->
             <div class="rules-card hover-panel hover-panel--wait-js" data-voice="rosie" data-rules="home">
               <div class="hover-panel__heading">
                 <h2 class="rules-card__title" id="rules-card-title">The rules of the Keelwise Trading server, in plain words</h2>
@@ -176,7 +176,7 @@
             {{STORY_VIDEOS}}
             {{TOUR_LINK_OPENING}}
             </div>
-            <!-- Brokers (2026-12-05, owner): Schwab, tastytrade and OANDA, in Rosie's voice. -->
+            <!-- Brokers (2026-12-05, owner): Schwab, tastytrade and OANDA, in the server's voice. -->
             <div class="brokers-note" data-voice="rosie" data-brokers>
               <ul class="brokers-note__list">
                 <li class="brokers-note__line">Works with <strong>Schwab</strong>, <strong>tastytrade</strong> and <strong>OANDA</strong>, so orders go to your own account.</li>
@@ -187,12 +187,12 @@
         </div>
       </section>
 
-      <!-- Your life with Rosie — six vignettes and the sleep pull-quote (PR #13) -->
+      <!-- Your life with the server — six vignettes and the sleep pull-quote (PR #13) -->
       <section class="life" id="life" aria-labelledby="life-title">
         <div class="shell">
           <div class="life__head" data-voice="rosie">
             <p class="label">Your life with the Keelwise Trading server</p>
-            <!-- 2026-11-23 (owner t2029u, reviewer feedback): plain words, Rosie monitors the trade. -->
+            <!-- 2026-11-23 (owner t2029u, reviewer feedback): plain words, the server monitors the trade. -->
             <h2 id="life-title">Monitors your trades. You enjoy your day.</h2>
           </div>
           <ul class="vgrid" data-voice="rosie">
@@ -204,14 +204,14 @@
             <li class="vcard"><svg class="vcard__art" viewBox="0 0 84 84" aria-hidden="true" fill="none"><circle cx="42" cy="42" r="14" /><circle class="vcard__art-outer" cx="42" cy="42" r="28" /><circle class="vcard__art-core" cx="42" cy="42" r="4" /></svg><h3>A well-run house.</h3></li>
           </ul>
           <figure class="sleep" id="sleep" data-voice="noal">
-            <blockquote>I sleep like a baby now, and not only because I found the right device. I know Rosie is on watch, with my stops already in place. I know what's protecting me while I rest.</blockquote>
+            <blockquote>I sleep like a baby now, and not only because I found the right device. I know the Keelwise Trading server is on watch, with my stops already in place. I know what's protecting me while I rest.</blockquote>
             <figcaption data-attribution>Noal</figcaption>
           </figure>
           <div class="life__close" data-voice="rosie"><p>The Keelwise Trading server does the watching. You do the living.</p></div>
         </div>
       </section>
 
-      <!-- What I love about Rosie — single column, warm first person (PR #13) -->
+      <!-- What I love about the server — single column, warm first person (PR #13) -->
       <section class="ww" id="will-wont" aria-labelledby="will-wont-title">
         <div class="shell">
           <div class="ww__col" data-voice="noal">
@@ -320,7 +320,7 @@
         </div>
       </section>
 
-      <!-- Rosie's rules, full list (2026-11-22, owner t1984u/t1985u). Each line checked against
+      <!-- The server's rules, full list (2026-11-22, owner t1984u/t1985u). Each line checked against
            the code on the Schwab server (main d7e8633); file:line citations
            are in PR #30. Guardrails only: no signal logic, no indicator settings. -->
       <section class="section" id="rules" aria-labelledby="rules-title" data-voice="rosie">
@@ -395,7 +395,7 @@
         </div>
       </section>
 
-      <!-- E2 — what Rosie does for you -->
+      <!-- E2 — what the server does for you -->
       <section class="section" id="what-we-do" aria-labelledby="what-we-do-title" data-voice="rosie">
         <div class="shell">
           <div class="section__head">
@@ -412,7 +412,7 @@
         </div>
       </section>
 
-      <!-- E3 — how Rosie works -->
+      <!-- E3 — how the server works -->
       <section class="section" id="how-it-works" aria-labelledby="how-it-works-title" data-voice="rosie">
         <div class="shell">
           <div class="section__head">
@@ -453,7 +453,7 @@
         </div>
       </section>
 
-      <!-- E4 — what Rosie protects -->
+      <!-- E4 — what the server protects -->
       <section class="section" id="protection" aria-labelledby="protection-title" data-voice="rosie">
         <div class="shell">
           <div class="section__head">

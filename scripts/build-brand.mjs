@@ -60,7 +60,6 @@ for await (const file of walk(out)) {
   let t = await readFile(file, 'utf8');
   const before = t;
   keep.length = 0;
-  t = t.replace(/Rosie \(Keelwise\)/g, 'Rosie');
   if (brand.copyrightLine) t = t.split(brand.copyrightLine).join(hold(brand.copyrightLine));
   for (const s of brand.protect || []) t = t.split(s).join(hold(s));
   const legal = brand.legalPages.includes(rel);

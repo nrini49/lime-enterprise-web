@@ -341,10 +341,8 @@ const renderButtons = (ctas = []) =>
  * self-hosted thumbnail and YouTube's own title, linking to YouTube in a new window.
  * No embedded player, no autoplay, nothing fetched from YouTube until clicked.
  */
-const VIDEO_NOTE = 'In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.';
-
-/** note: the in-house line Noal asked for under every video (home and page heads; blogs are Gump's). */
-const renderVideoCards = (videos, cls = '', note = '') =>
+// 2026-12-08 (Noal): the word Rosie is not on the website anywhere, so the in-house line under the videos is gone.
+const renderVideoCards = (videos, cls = '') =>
   videos.length
     ? `<ul class="video-cards ${cls}" data-video-cards>${videos
         .map(
@@ -355,8 +353,7 @@ const renderVideoCards = (videos, cls = '', note = '') =>
               </a></li>`,
         )
         .join('')}
-            </ul>${note ? `
-            <p class="page-video__note" data-video-note>${esc(note)}</p>` : ''}`
+            </ul>`
     : '';
 
 /**
@@ -365,8 +362,7 @@ const renderVideoCards = (videos, cls = '', note = '') =>
  */
 function renderBlogVideo(library, slot) {
   const cards = renderVideoCards((library || []).filter((v) => v.pages.includes(slot)), 'video-cards--blog');
-  // 2026-12-07 (Noal): his exact in-house line sits under every video, blog posts included.
-  return cards ? `<div class="blog-post__video" data-blog-video="${esc(slot)}">${cards}<p class="page-video__note blog-post__video-note" data-video-note>In-house we often refer to the Harbor Keelwise Trading server as Rosie for brevity.</p></div>` : '';
+  return cards ? `<div class="blog-post__video" data-blog-video="${esc(slot)}">${cards}</div>` : '';
 }
 
 /** The page heading for every page but Home, whose opening already carries the h1. */
@@ -396,7 +392,7 @@ const renderPageHead = (pg, videos) => `
               ? `
           <div class="page-head__videos">
             <h2 class="page-head__videos-title" id="videos-title">Videos</h2>
-            ${renderVideoCards(videos, '', VIDEO_NOTE)}
+            ${renderVideoCards(videos, '')}
           </div>`
               : ''
           }
@@ -637,10 +633,10 @@ async function main() {
     .replaceAll('{{HERO_DISPLAY}}', heroDisplay(home.hero.display))
     .replaceAll('{{HERO_CTAS}}', renderButtons(home.hero.ctas))
     .replaceAll('{{HERO_CHIPS}}', home.hero.chips.map((c) => `<li>${CHECK}<span>${esc(c)}</span></li>`).join(''))
-    .replaceAll('{{HOME_VIDEOS}}', renderVideoCards(videosFor('home'), 'video-cards--hero', VIDEO_NOTE))
+    .replaceAll('{{HOME_VIDEOS}}', renderVideoCards(videosFor('home'), 'video-cards--hero'))
     // 2026-11-22 (owner t1998u): a video beside Rosie's rules and two beside the story.
-    .replaceAll('{{RULES_VIDEOS}}', renderVideoCards(videosFor('home-rules'), 'video-cards--hero video-cards--aside', VIDEO_NOTE))
-    .replaceAll('{{STORY_VIDEOS}}', renderVideoCards(videosFor('home-story'), 'video-cards--hero video-cards--aside', VIDEO_NOTE))
+    .replaceAll('{{RULES_VIDEOS}}', renderVideoCards(videosFor('home-rules'), 'video-cards--hero video-cards--aside'))
+    .replaceAll('{{STORY_VIDEOS}}', renderVideoCards(videosFor('home-story'), 'video-cards--hero video-cards--aside'))
     .replaceAll('{{YOUTUBE_CHANNEL_LINK}}', youtubeChannelLink(canonical.videos.channelUrl))
     .replaceAll('{{DEMO_DISCLOSURE}}', esc(canonical.demoDisclosure))
     .replaceAll('{{DEMO_ASK}}', esc(canonical.demoAsk))
