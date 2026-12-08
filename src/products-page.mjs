@@ -16,7 +16,7 @@ export const PAGE_PATH = '/products/';
 export const PAGE_H1 = 'Pick your plan';
 export const PAGE_TITLE = 'Products — LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  'Choose Harbor Light, Harbor Heavy, or Rosie Keelwise Trading. Pick monthly or yearly, then check out on Stripe.';
+  'Choose Harbor Light, Harbor Heavy, or the Keelwise Trading server. Pick monthly or yearly, then check out on Stripe.';
 export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
 
 const esc = (s) =>
@@ -165,14 +165,14 @@ export function renderProductsPage() {
       <section class="section" id="rosie" aria-labelledby="rosie-title" data-products-rosie>
         <div class="shell">
           <div class="section__head">
-            <p class="label rule-after">Rosie</p>
-            <h2 id="rosie-title">Rosie Keelwise Trading</h2>
-            <p>Rosie runs on your own Windows PC and follows her written rules. She keeps a protective stop at your broker on every buy she makes. You supervise, and you can stop her at any time.</p>
+            <p class="label rule-after">The Keelwise Trading server</p>
+            <h2 id="rosie-title">The Keelwise Trading server</h2>
+            <p>The Keelwise Trading server runs on your own Windows PC and follows its written rules. It keeps a protective stop at your broker on every buy it makes. You supervise, and you can stop it at any time.</p>
           </div>
           <div class="plan-grid">
             <article class="panel plan-card" data-plan="rosie-start">
               <div class="panel__head">
-                <p class="label">Start Rosie</p>
+                <p class="label">Start the Keelwise Trading server</p>
               </div>
               <p class="price-hero">
                 <span class="price-hero__amount">$1</span>
@@ -183,41 +183,41 @@ export function renderProductsPage() {
                 <li>18 payments in all, $3,300 total.</li>
                 <li>Checkout asks for your broker (Schwab, tastytrade or OANDA). A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.</li>
               </ul>
-              <p class="btn-row">${buy('rosie-start', 'Start Rosie · $1 first month')}</p>
+              <p class="btn-row">${buy('rosie-start', 'Start the Keelwise Trading server · $1 first month')}</p>
             </article>
             <article class="panel plan-card" data-plan="rosie-maintenance">
               <div class="panel__head">
-                <p class="label">Rosie maintenance</p>
+                <p class="label">The Keelwise Trading server maintenance</p>
               </div>
               <p class="price-hero">
                 <span class="price-hero__amount">$330</span>
                 <span class="price-hero__term">a year, after your 18 monthly payments</span>
               </p>
               <ul>
-                <li>For Rosie members who have finished their 18 payments.</li>
+                <li>For the Keelwise Trading server members who have finished their 18 payments.</li>
                 <li>Covers software updates and the daily market report.</li>
               </ul>
-              <p class="btn-row">${buy('rosie-maintenance', 'Rosie maintenance · $330 a year')}</p>
+              <p class="btn-row">${buy('rosie-maintenance', 'The Keelwise Trading server maintenance · $330 a year')}</p>
             </article>
           </div>
           <div class="hover-panel" data-products-panel="rosie">
             <div class="hover-panel__heading">
-              <h4>What comes with Rosie</h4>
+              <h4>What comes with the Keelwise Trading server</h4>
             </div>
             <div class="hover-panel__body">
               <div>
                 <ul>
                   <li>Harbor Heavy is included at no extra charge.</li>
-                  <li>Rosie on your computer, for a personal account you care about.</li>
+                  <li>The Keelwise Trading server on your computer, for a personal account you care about.</li>
                   <li>The daily market report, and setup help by email.</li>
                 </ul>
               </div>
             </div>
           </div>
           <div class="section__head" id="rosie-notes">
-            <p>Rosie starts with cash only. Forex needs at least $3,000 and futures at least $5,000, because both use margin. Below those levels, Rosie runs in cash-only mode.</p>
-            <p>Rosie has no capability to withdraw, transfer or send anybody's money.</p>
-            <p>Want to meet her first? <a href="/try-rosie/">Download Rosie</a> and see her in practice mode. Or see <a href="/how-rosie-works/">how Rosie works</a>.</p>
+            <p>The Keelwise Trading server starts with cash only. Forex needs at least $3,000 and futures at least $5,000, because both use margin. Below those levels, the Keelwise Trading server runs in cash-only mode.</p>
+            <p>The Keelwise Trading server has no capability to withdraw, transfer or send anybody's money.</p>
+            <p>Want to see it first? <a href="/try-rosie/">Download the Keelwise Trading server</a> and see it in practice mode. Or see <a href="/how-rosie-works/">how the Keelwise Trading server works</a>.</p>
             <p>See <a href="/terms/#refunds">terms and the 7-day refund</a>.</p>
           </div>
         </div>

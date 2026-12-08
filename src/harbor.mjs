@@ -171,11 +171,11 @@ export function crewWording(s) {
   if (s == null || s === '') return s;
   let t = String(s);
   const swaps = [
-    [/Where my signals line up/g, "Where Rosie's signals line up"],
-    [/all three of my lights/gi, "all three of Rosie's lights"],
-    [/of my three lights/gi, "of Rosie's three lights"],
-    [/of my lights/gi, "of Rosie's lights"],
-    [/my three signals/gi, "Rosie's signals"],
+    [/Where my signals line up/g, "Where the Keelwise Trading server's signals line up"],
+    [/all three of my lights/gi, "all three of the Keelwise Trading server's lights"],
+    [/of my three lights/gi, "of the Keelwise Trading server's three lights"],
+    [/of my lights/gi, "of the Keelwise Trading server's lights"],
+    [/my three signals/gi, "the Keelwise Trading server's signals"],
     [/My watchlists/g, "The operator's watch lists"],
     [/My watch lists/g, "The operator's watch lists"],
     [/my watchlists/g, "the operator's watch lists"],
@@ -186,12 +186,12 @@ export function crewWording(s) {
     [/name on my lists/g, "name on the operator's lists"],
     [/none on my lists/g, "none on the operator's lists"],
     [/on my lists/g, "on the operator's lists"],
-    [/This is the line-up my rules look for/g, "This is the line-up Rosie's rules look for"],
-    [/My rules look for all three together/g, "Rosie's rules look for all three together"],
-    [/my rules allow me to trade/g, "Rosie's rules allow the operator to trade"],
-    [/my trading rules/g, "Rosie's rules"],
-    [/my rules/g, "Rosie's rules"],
-    [/My rules/g, "Rosie's rules"],
+    [/This is the line-up my rules look for/g, "This is the line-up the Keelwise Trading server's rules look for"],
+    [/My rules look for all three together/g, "The Keelwise Trading server's rules look for all three together"],
+    [/my rules allow me to trade/g, "the Keelwise Trading server's rules allow the operator to trade"],
+    [/my trading rules/g, "the Keelwise Trading server's rules"],
+    [/my rules/g, "the Keelwise Trading server's rules"],
+    [/My rules/g, "The Keelwise Trading server's rules"],
     [/my own read/g, "the crew's read"],
     [/the candidates I am still measuring/g, "the candidates still being measured"],
     [/above my short, middle and long trend lines/g, "above the short, middle and long trend lines"],
@@ -212,7 +212,7 @@ export function crewWording(s) {
     [/; financials and cyclicals are on my radar into the open/g, "; financials and cyclicals are on the radar into the open"],
     [/ — from my desk, a slow and careful day/g, " — a slow and careful day"],
     [/; nothing lined up cleanly from where I sat/g, "; nothing lined up cleanly"],
-    [/; with vol this high, I read my own signals as lower-confidence/g, "; with vol this high, Rosie's signals read as lower-confidence"],
+    [/; with vol this high, I read my own signals as lower-confidence/g, "; with vol this high, the Keelwise Trading server's signals read as lower-confidence"],
     [/I'm watching, not reacting/g, "Keeping watch, not reacting"],
     [/; I noticed it, but it did not read as a stress signal/g, "; it was noticed, but it did not read as a stress signal"],
     [/, and the day felt steady from my seat/g, ", and the day felt steady"],
@@ -810,16 +810,16 @@ export const daysBetween = (a, b) => Math.round((asUtc(b) - asUtc(a)) / 86400000
 
 const CANON = [
   ['Operator Logic', [
-    'Rosie operates in this order: observe, classify, rank, propose, then execute only if allowed.',
-    "Rosie's core verdict states are Enter, Watch, and Avoid.",
-    'Rosie judges each symbol relative to the broad market\'s weather, not in isolation.',
+    'The Keelwise Trading server operates in this order: observe, classify, rank, propose, then execute only if allowed.',
+    "The Keelwise Trading server's core verdict states are Enter, Watch, and Avoid.",
+    'The Keelwise Trading server judges each symbol relative to the broad market\'s weather, not in isolation.',
     'Symbols equal to or slightly stronger than the broad market lean favorable for entry; setups weaker than the broad market are lower quality.',
   ]],
   ['Entry Rules', [
     'Blue progression is light blue to medium blue to dark blue. Weakness progression is yellow to orange to red-orange to red.',
-    'Rosie uses the 1-hour chart range tool workflow with recurring 1% or 2% structure bands where relevant.',
+    'The Keelwise Trading server uses the 1-hour chart range tool workflow with recurring 1% or 2% structure bands where relevant.',
     'About 0.5% is treated as the conservative seed-entry strike zone near support.',
-    'Rosie prefers entries near a recent low with the K line crossing above its signal line, rather than entries at extended prices.',
+    'The Keelwise Trading server prefers entries near a recent low with the K line crossing above its signal line, rather than entries at extended prices.',
     'If price leaves the entry band, the verdict downgrades from Enter to Watch or Avoid.',
   ]],
   ['Operator Chart Tools', [
@@ -828,24 +828,24 @@ const CANON = [
     'These tools define the safe strike zone and pullback structure, not a blind trigger.',
   ]],
   ['Risk Rules', [
-    'Rosie remains approval-based first.',
+    'The Keelwise Trading server remains approval-based first.',
     'Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%.',
     'The daily stop follows the season: Conservative 2.5%, Normal 3.5%, Aggressive 5%.',
     'Total open risk follows the season: Conservative 4.5%, Normal 7.5%, Aggressive 10.5%.',
-    'A market safety switch moves Rosie to Conservative when the broad market is below its 200-day average or the swell is above 25.',
+    'A market safety switch moves the Keelwise Trading server to Conservative when the broad market is below its 200-day average or the swell is above 25.',
     'The operator can always choose the mode.',
     'No trade is sent unless the route is intentionally armed by the operator.',
-    'After each entry, Rosie creates or requires protective stop logic immediately, not as an afterthought.',
+    'After each entry, the Keelwise Trading server creates or requires protective stop logic immediately, not as an afterthought.',
     'Stop placement respects structure and the last qualified support area, not an arbitrary fixed percent.',
-    'Rosie helps prevent revenge behavior by locking out low-quality re-entries after failed setups until conditions improve.',
-    'Near all-time highs, Rosie respects stops sooner; the distance back to support is shorter there.',
+    'The Keelwise Trading server helps prevent revenge behavior by locking out low-quality re-entries after failed setups until conditions improve.',
+    'Near all-time highs, the Keelwise Trading server respects stops sooner; the distance back to support is shorter there.',
   ]],
   ['Performance Rules', [
-    'Rosie maintains a journal and performance review trail so rules can be tuned over time.',
-    'Canon and tactics are kept distinct — doctrine governs what Rosie is allowed to do, tactics govern how Rosie interprets setups inside those bounds.',
+    'The Keelwise Trading server maintains a journal and performance review trail so rules can be tuned over time.',
+    'Canon and tactics are kept distinct — doctrine governs what the Keelwise Trading server is allowed to do, tactics govern how the Keelwise Trading server interprets setups inside those bounds.',
   ]],
   ['Canon vs. Tactics', [
-    'Harbor Now canon defines how Rosie reads the sea state and runs the account — the top-level doctrine that constrains what Rosie is allowed to do.',
+    'Harbor Now canon defines how the Keelwise Trading server reads the sea state and runs the account — the top-level doctrine that constrains what the Keelwise Trading server is allowed to do.',
     'Tactics live underneath and may evolve, as long as they remain inside canon.',
     'Changes to canon are rare, deliberate edits, not session-by-session adjustments.',
   ]],
@@ -857,22 +857,22 @@ const CANON = [
  * lines that read as directives were rewritten above (CANON_REWRITTEN lists the originals).
  */
 export const CANON_DESCRIPTIVE = [
-  "Rosie's core verdict states are Enter, Watch, and Avoid.",
-  'After each entry, Rosie creates or requires protective stop logic immediately, not as an afterthought.',
+  "The Keelwise Trading server's core verdict states are Enter, Watch, and Avoid.",
+  'After each entry, the Keelwise Trading server creates or requires protective stop logic immediately, not as an afterthought.',
   'If price leaves the entry band, the verdict downgrades from Enter to Watch or Avoid.',
-  'Rosie maintains a journal and performance review trail so rules can be tuned over time.',
+  'The Keelwise Trading server maintains a journal and performance review trail so rules can be tuned over time.',
 ];
 export const CANON_REWRITTEN = {
   'Rosie prefers entries near a recent low with K line crossing above its signal line, rather than chasing extended price.':
-    'Rosie prefers entries near a recent low with the K line crossing above its signal line, rather than entries at extended prices.',
+    'The Keelwise Trading server prefers entries near a recent low with the K line crossing above its signal line, rather than entries at extended prices.',
   'After each buy, Rosie creates or requires protective stop logic immediately, not as an afterthought.':
-    'After each entry, Rosie creates or requires protective stop logic immediately, not as an afterthought.',
+    'After each entry, the Keelwise Trading server creates or requires protective stop logic immediately, not as an afterthought.',
   'Near-ATH tape means stops must be respected faster — extended distance to support is lower here.':
-    'Near all-time highs, Rosie respects stops sooner; the distance back to support is shorter there.',
+    'Near all-time highs, the Keelwise Trading server respects stops sooner; the distance back to support is shorter there.',
   'Canon and tactics stay distinct — doctrine governs what Rosie is allowed to do, tactics govern how Rosie interprets setups inside those bounds.':
-    'Canon and tactics are kept distinct — doctrine governs what Rosie is allowed to do, tactics govern how Rosie interprets setups inside those bounds.',
+    'Canon and tactics are kept distinct — doctrine governs what the Keelwise Trading server is allowed to do, tactics govern how the Keelwise Trading server interprets setups inside those bounds.',
   'Harbor Now canon defines sea-state reading and account posture — the top-level doctrine that constrains what Rosie is allowed to do.':
-    'Harbor Now canon defines how Rosie reads the sea state and runs the account — the top-level doctrine that constrains what Rosie is allowed to do.',
+    'Harbor Now canon defines how the Keelwise Trading server reads the sea state and runs the account — the top-level doctrine that constrains what the Keelwise Trading server is allowed to do.',
 };
 export const canonLines = () => CANON.flatMap(([h, items]) => [h, ...items]);
 
@@ -1014,7 +1014,7 @@ function renderEditionBody(ed, headingLevel = 'h1', { fold = true } = {}) {
   const conv = ed.convergence
     ? `
           <div class="hn-conv" data-harbor-convergence>
-            <p class="label">Where Rosie's signals line up</p>
+            <p class="label">Where the Keelwise Trading server's signals line up</p>
             <p>${esc(ed.convergence.summary)}</p>
             <ul class="${ticksClass(ed.convergence.items.length, ' hn-list')}">${ed.convergence.items.map((c) => `
               <li>${esc(c)}</li>`).join('')}
@@ -1179,7 +1179,7 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
           <span class="brand__name">LIME Signalworks<span class="brand__unit">LIME Enterprise</span></span>
         </a>
         <nav class="masthead__nav" aria-label="Site pages">${siteNav(pages, current ? 'harbor' : null)}</nav>
-        <img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261202w" width="92" height="92" alt="Rosie: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" />
+        <img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261202w" width="92" height="92" alt="The Keelwise Trading server: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" />
         <a class="masthead__join" href="https://www.keelwisetrading.com/products/" target="_blank" rel="noopener noreferrer">Join Keelwise Trading Today!!</a>
       </div>
     </header>
@@ -1405,7 +1405,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
           ${renderKey(glossary)}
           ${foldPanel({
             className: 'hn-canon',
-            summary: 'Rosie Canon Rules',
+            summary: 'The Keelwise Trading server Canon Rules',
             teaser: 'Reference rules, unchanged day to day.',
             body: `<div class="hn-canon__inner">${renderCanon()}</div>`,
           })}

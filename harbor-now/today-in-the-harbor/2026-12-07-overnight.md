@@ -6,6 +6,6 @@
 
 **On the calendar:** Toll Brothers reports after the 4:00 PM ET close. The Fed begins its two-day meeting tomorrow, with its decision at 2:00 PM ET Wednesday and Chair Kevin Warsh speaking at 2:30 PM ET; markets widely expect a rate increase. November's consumer price report arrives Thursday at 8:30 AM ET.
 
-**What Rosie did:** She held everything through the weekend, made no buys or sells, and is up and watching for the 9:30 AM ET open.
+**What the Keelwise Trading server did:** It held everything through the weekend, made no buys or sells, and is up and watching for the 9:30 AM ET open.
 
 **What we're watching at the open:** Whether the chip makers can catch their breath, how Tesla trades after the news, and how calmly the market handles a fear reading near 23 ahead of the Fed.

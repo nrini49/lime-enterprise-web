@@ -82,7 +82,7 @@ export function previewText(date, raw) {
     ed.title,
     ...(ed.lead ? ed.lead.map((l) => `- ${l}`) : [ed.tag]),
     '',
-    ...(ed.convergence ? ["Where Rosie's signals line up", ed.convergence.summary, ...ed.convergence.items.map((i) => `- ${i}`), ''] : []),
+    ...(ed.convergence ? ["Where the Keelwise Trading server's signals line up", ed.convergence.summary, ...ed.convergence.items.map((i) => `- ${i}`), ''] : []),
     ...ed.rows.map((r) => `${r.symbol} (${r.name})${r.change ? ` ${r.change}` : ''}: ${r.read}`),
     '',
     `Sentiment: ${ed.sentiment.label} — ${ed.sentiment.qualifier}`,
