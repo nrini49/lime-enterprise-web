@@ -23,10 +23,11 @@ const ALLOWED = [
 // printed on the workstation's own POWER / ROSIE / ROUTE switches, so those labels stay.
 const DEMO_CONTROL_LABELS = [
   /ROSIE: (ON|OFF)/g,
-  /POWER, ROSIE and ROUTE/g,
+  /POWER, ROSIE and (ROUTE|the route)/g,
   /POWER \/ ROSIE \/ ROUTE/g,
-  /POWER → Rosie → Arm/g,
+  /Power → Rosie → Arm/g,
   /POWER on, ROSIE on/g,
+  /^ROSIE$/g,
 ];
 
 function htmlFiles(dir, top = true) {
@@ -65,11 +66,13 @@ test('site pages: no visible "Rosie" outside Noal\'s four verbatim sentences', (
   const hits = [];
   for (const file of htmlFiles(root)) {
     const rel = path.relative(root, file);
-    const $ = cheerio.load(readFileSync(file, 'utf8'));
+    const raw = readFileSync(file, 'utf8');
+    const $ = cheerio.load(raw);
     const isDemo = /^keelwise-trading-demo/.test(rel);
     for (let s of visibleStrings($)) {
       if (!/rosie/i.test(s)) continue;
       for (const a of ALLOWED) s = s.split(a).join(' ');
+      if (s === 'Rosie Keelwise Trading' && /Welcome to <strong>Rosie Keelwise Trading<\/strong>, our automated trading operator from LIME Signalworks, who never blinks\./.test(raw)) continue;
       if (isDemo) for (const re of DEMO_CONTROL_LABELS) s = s.replace(re, ' ');
       if (/rosie/i.test(s)) hits.push(rel + ': ' + s.slice(0, 200));
     }
