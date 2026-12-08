@@ -6,6 +6,6 @@
 
 **On the calendar:** The November jobs report lands at 8:30 AM ET, with experts looking for roughly 85 to 90 thousand new jobs and unemployment near 4.1%. The Fed meets next week, December 8 and 9.
 
-**What Rosie did:** She kept her holdings through the night, made no buys or sells, and is ready for when trading opens at 9:30 AM ET.
+**What the Keelwise Trading server did:** It kept its holdings through the night, made no buys or sells, and is ready for when trading opens at 9:30 AM ET.
 
 **What we're watching at the open:** How stocks greet the hiring news, whether the chip makers can steady themselves, and how the water handles a choppy start as the market's fear reading climbs to 20.

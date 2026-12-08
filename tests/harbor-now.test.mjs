@@ -590,7 +590,7 @@ test('voice: no "we" or "us" renders on Harbor pages, and first-person source li
   const eg = "A cautious tape today; I'm keeping a close eye while it settles.";
   assert.ok(Object.values(voice('2026-08-20').rewrites).includes(eg));
   assert.equal(crewWording(eg), 'A cautious tape today; keeping a close eye while it settles.');
-  assert.equal(crewWording('This is the line-up my rules look for'), "This is the line-up Rosie's rules look for");
+  assert.equal(crewWording('This is the line-up my rules look for'), "This is the line-up the Keelwise Trading server's rules look for");
 });
 
 const ROSIE_FIRST_PERSON = /\b(I|I'm|I’m|I'll|I’ll|I've|I’ve|I'd|I’d|me|my|myself)\b/;
@@ -870,7 +870,7 @@ test('harbor: Today in the harbor sits under today\'s brief, with only filled sl
   assert.equal(norm(slot.find('.hn-in-harbor__name').text()), 'Today in the harbor');
   assert.equal(norm(slot.find('.hn-in-harbor__time').text()), '4:30 PM ET');
   assert.match(norm(slot.text()), /A quiet, careful market/);
-  assert.match(norm(slot.text()), /She stayed patient all day/);
+  assert.match(norm(slot.text()), /It stayed patient all day/);
   assert.doesNotMatch(norm(slot.text()), /SAMPLE|Gump writes|\$\d|\bSPY\b/);
   assert.equal(panel.find('[data-harbor-slot="overnight"]').length, 0);
   assert.equal(panel.find('[data-harbor-slot="midday"]').length, 0);
