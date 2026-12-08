@@ -19,17 +19,17 @@ export const SUBSIDIARY_LINE = 'Keelwise Trading is a subsidiary of LIME Signalw
 /** Exact words on the page, kept in one place so tests can pin them. */
 export const LANDING_COPY = {
   title: 'LIME Signalworks: everything we make is at Keelwise Trading',
-  description: 'Everything LIME Signalworks makes now lives at Keelwise Trading. Visit Keelwise Trading to meet Rosie.',
+  description: 'Everything LIME Signalworks makes now lives at Keelwise Trading. Visit Keelwise Trading to meet the Keelwise Trading server.',
   welcome: 'Welcome',
   headline: 'Everything we make now lives at Keelwise Trading.',
-  line: 'Rosie, Harbor Now, and all our guides are there.',
+  line: 'The Keelwise Trading server, Harbor Now, and all our guides are there.',
   button: 'Visit Keelwise Trading',
   buttonUrl: `${KEELWISE_ORIGIN}/`,
   // Noal, 2026-12-07 8:25 AM: in the header, right justified, a link to the KW site "Join Keelwise Trading Today!!". Same words, address and look as the header link on the other LIME pages.
   join: { label: 'Join Keelwise Trading Today!!', url: `${KEELWISE_ORIGIN}/` },
   links: [
     { label: 'Harbor Now', url: `${KEELWISE_ORIGIN}/harbor-now/` },
-    { label: 'How Rosie Works', url: `${KEELWISE_ORIGIN}/how-keelwise-trading-works/` },
+    { label: 'How the Keelwise Trading server works', url: `${KEELWISE_ORIGIN}/how-keelwise-trading-works/` },
   ],
   risk: 'Trading carries risk, including the loss of money.',
   legal: [

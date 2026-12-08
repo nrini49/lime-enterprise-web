@@ -15,7 +15,7 @@ export const GUIDE_H1 = 'Opening your Schwab or tastytrade account';
 export const GUIDE_DESCRIPTION =
   'Welcome. This guide walks you through opening your own account at Schwab or tastytrade, in your own name.';
 export const WEEKLY_SIGNIN_PLAIN =
-  "We'll show you the weekly sign-in when Rosie is set up on your computer.";
+  "We'll show you the weekly sign-in when the Keelwise Trading server is set up on your computer.";
 
 const esc = (s) =>
   String(s)

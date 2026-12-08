@@ -64,7 +64,7 @@ test('contact form: topic options include Harbor Light and Harbor Heavy, and the
   assert.ok(!packLabels.includes('Sniper Pack'));
   assert.ok(!packLabels.includes('Weather Pack'));
   assert.ok(!packLabels.includes('The Harbor Set'));
-  assert.ok(packLabels.includes('Rosie'));
+  assert.ok(packLabels.includes('The Keelwise Trading server'));
   assert.ok(packLabels.includes('A question'));
   assert.equal($('[data-contact-form] select[name="plan"]').length, 0);
 });

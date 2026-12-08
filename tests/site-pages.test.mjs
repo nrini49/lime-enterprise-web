@@ -80,7 +80,7 @@ test('site: How Rosie Works jump list has five hooks, numbered in order, and no 
   assert.deepEqual(
     hooks,
     [
-      { n: '01 · Three steps', title: 'You set the rules. Rosie proposes. You supervise.', href: '#how-it-works' },
+      { n: '01 · Three steps', title: 'You set the rules. The Keelwise Trading server proposes. You supervise.', href: '#how-it-works' },
       { n: '02 · Protection', title: 'A protective stop on every buy', href: '#protection' },
       { n: '03 · Risk limits', title: 'Risk per trade follows the season', href: '#limits' },
       { n: '04 · Always yours', title: 'STOP ALL and FLATTEN ALL', href: '#protection' },
@@ -97,7 +97,7 @@ test("site: Rosie's Rules body is wrapped in a hover-panel, with the heading and
   assert.equal(panel.length, 1, '#rules contains one hover-panel');
   assert.equal(panel.find('> .hover-panel__heading').length, 1);
   assert.equal(panel.find('> .hover-panel__body').length, 1);
-  assert.equal(norm(section.find('#rules-title').text()), "All of Rosie's rules, in plain words");
+  assert.equal(norm(section.find('#rules-title').text()), "All of the rules of the Keelwise Trading server, in plain words");
   assert.match(
     norm(panel.find('> .hover-panel__heading').text()),
     /The guardrails on every order, with Schwab and tastytrade/,

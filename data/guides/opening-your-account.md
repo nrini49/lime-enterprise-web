@@ -1,6 +1,6 @@
 # Opening your Schwab or tastytrade account
 
-Open your own account, in your own name. You keep the keys. Once it's open and funded, you can connect Rosie.
+Open your own account, in your own name. You keep the keys. Once it's open and funded, you can connect the Keelwise Trading server.
 
 ---
 
@@ -28,7 +28,7 @@ At sign-up, **make sure options buying is turned on:**
 
 Leave margin (borrowing) and futures off. Those wait until the account holds about $5,000.
 
-No fee or minimum deposit to open. Add money before Rosie can work with the account.
+No fee or minimum deposit to open. Add money before the Keelwise Trading server can work with the account.
 
 ---
 
@@ -75,12 +75,12 @@ You can also read about account types first at [https://tastytrade.com/accounts/
 
 ---
 
-## Next step: connect Rosie
+## Next step: connect the Keelwise Trading server
 
-Once your account is open and funded, you'll connect Rosie when she's set up on your computer.
+Once your account is open and funded, you'll connect the Keelwise Trading server when it's set up on your computer.
 
-- **Schwab:** you sign in on Schwab's own page and allow Rosie. Schwab asks you to sign her back in about once a week: two minutes, no restart. See [Your 2-minute weekly sign-in](weekly-sign-in.md).
-- **tastytrade:** connect **one time**. Rosie renews it on her own, so there's no weekly sign-in.
+- **Schwab:** you sign in on Schwab's own page and allow the Keelwise Trading server. Schwab asks you to sign it back in about once a week: two minutes, no restart. See [Your 2-minute weekly sign-in](weekly-sign-in.md).
+- **tastytrade:** connect **one time**. The Keelwise Trading server renews it on its own, so there's no weekly sign-in.
 
 ---
 

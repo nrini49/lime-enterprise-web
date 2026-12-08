@@ -93,14 +93,14 @@ test('seo: blog posts are articles with BlogPosting and both VideoObjects', () =
 
 test('seo: Rosie and indicator pages carry SoftwareApplication; Home includes the on-page $1 offer', () => {
   const home = JSON.parse(load('index.html')('script[type="application/ld+json"]').text());
-  const rosie = home['@graph'].find((n) => n['@type'] === 'SoftwareApplication' && n.name === 'Rosie');
+  const rosie = home['@graph'].find((n) => n['@type'] === 'SoftwareApplication' && n.name === 'The Keelwise Trading server');
   assert.equal(rosie.operatingSystem, 'Windows');
   assert.equal(rosie.offers.price, '1.00');
   assert.match(rosie.offers.description, /\$183\.33/);
 
   const how = JSON.parse(load('how-keelwise-trading-works/index.html')('script[type="application/ld+json"]').text());
   const howApp = how['@graph'].find((n) => n['@type'] === 'SoftwareApplication');
-  assert.equal(howApp.name, 'Rosie');
+  assert.equal(howApp.name, 'The Keelwise Trading server');
   assert.equal(howApp.offers, undefined);
 
   const ind = JSON.parse(load('indicators/index.html')('script[type="application/ld+json"]').text());
