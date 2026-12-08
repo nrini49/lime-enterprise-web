@@ -17,9 +17,9 @@ const blog = JSON.parse(read('data/blog.json'));
 
 const INDEXABLE = [
   ['index.html', '/'],
-  ['how-rosie-works/index.html', '/how-rosie-works/'],
+  ['how-keelwise-trading-works/index.html', '/how-keelwise-trading-works/'],
   ['indicators/index.html', '/indicators/'],
-  ['try-rosie/index.html', '/try-rosie/'],
+  ['try-keelwise-trading/index.html', '/try-keelwise-trading/'],
   ['help/index.html', '/help/'],
   ['guides/opening-your-account/index.html', '/guides/opening-your-account/'],
   ['what-youll-need/index.html', '/what-youll-need/'],
@@ -32,7 +32,7 @@ const INDEXABLE = [
 ];
 
 const NOINDEX = [
-  ['buy-rosie/thank-you/index.html', '/buy-rosie/thank-you/'],
+  ['buy-keelwise-trading/thank-you/index.html', '/buy-keelwise-trading/thank-you/'],
   ['indicators/thanks/index.html', '/indicators/thanks/'],
   ['indicators/gift-thanks/index.html', '/indicators/gift-thanks/'],
   ['blog/moderate/index.html', '/blog/moderate/'],
@@ -98,7 +98,7 @@ test('seo: Rosie and indicator pages carry SoftwareApplication; Home includes th
   assert.equal(rosie.offers.price, '1.00');
   assert.match(rosie.offers.description, /\$183\.33/);
 
-  const how = JSON.parse(load('how-rosie-works/index.html')('script[type="application/ld+json"]').text());
+  const how = JSON.parse(load('how-keelwise-trading-works/index.html')('script[type="application/ld+json"]').text());
   const howApp = how['@graph'].find((n) => n['@type'] === 'SoftwareApplication');
   assert.equal(howApp.name, 'Rosie');
   assert.equal(howApp.offers, undefined);
@@ -116,7 +116,7 @@ test('seo: VideoObject appears where the videos are embedded, with self-hosted t
   assert.equal(durationToIso('15:17'), 'PT15M17S');
   const cases = [
     ['index.html', ['The Steady Hand', 'At the Helm']],
-    ['how-rosie-works/index.html', ['At the Helm']],
+    ['how-keelwise-trading-works/index.html', ['At the Helm']],
     ['blog/index.html', ['The Steady Hand', 'At the Helm']],
   ];
   for (const [file, names] of cases) {
@@ -140,9 +140,9 @@ test('seo: robots.txt allows public pages, lists the sitemap, and the sitemap co
   assert.ok(new Set(locs).size === locs.length, 'no duplicate sitemap URLs');
   for (const url of [
     `${SITE_ORIGIN}/`,
-    `${SITE_ORIGIN}/how-rosie-works/`,
+    `${SITE_ORIGIN}/how-keelwise-trading-works/`,
     `${SITE_ORIGIN}/indicators/`,
-    `${SITE_ORIGIN}/try-rosie/`,
+    `${SITE_ORIGIN}/try-keelwise-trading/`,
     `${SITE_ORIGIN}/help/`,
     `${SITE_ORIGIN}/guides/opening-your-account/`,
     `${SITE_ORIGIN}/what-youll-need/`,
@@ -166,9 +166,9 @@ test('seo: robots.txt allows public pages, lists the sitemap, and the sitemap co
     assert.ok(locs.includes(`${SITE_ORIGIN}/harbor-now/${date}/`), `sitemap missing harbor ${date}`);
   }
   for (const banned of [
-    '/buy-rosie/thank-you/',
-    '/rosie-demo/',
-    '/rosie-demo-schwab/',
+    '/buy-keelwise-trading/thank-you/',
+    '/keelwise-trading-demo/',
+    '/keelwise-trading-demo-schwab/',
     '/blog/moderate/',
     '/indicators/thanks/',
     '/indicators/gift-thanks/',

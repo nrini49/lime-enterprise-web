@@ -6,7 +6,7 @@
  * the Keelwise site. This module turns the menu pages into the same <nav>
  * links on every page, including Harbor Now and the mobile menu.
  *
- * Links are root-relative ("/how-rosie-works/"), folder + index.html, so the output runs
+ * Links are root-relative ("/how-keelwise-trading-works/"), folder + index.html, so the output runs
  * as plain static files on GoDaddy, which serves index.html for a folder.
  * Links between the site's own pages open in the same window
  * (owner default, 2026-11-22); links to other sites still open a new window. The current
@@ -78,7 +78,7 @@ export function legalNav({ social = true } = {}) {
     : '';
   return `<nav class="foot__support" aria-label="Help">
             <a href="/help/">Help</a>
-            <a href="/try-rosie/">Download Rosie</a>
+            <a href="/try-keelwise-trading/">Download Rosie</a>
           </nav>
           <nav class="foot__legal" aria-label="Legal">
             <a href="/privacy/">Privacy Policy</a>

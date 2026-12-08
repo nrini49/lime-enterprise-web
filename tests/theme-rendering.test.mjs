@@ -58,7 +58,7 @@ const DARK_PAGES = [
     ],
   },
   {
-    path: 'how-rosie-works/',
+    path: 'how-keelwise-trading-works/',
     label: 'How Rosie Works',
     surfaces: [
       ...COMMON_SURFACES,
@@ -608,7 +608,7 @@ test('rendered: the demo disclosure is visible next to the call to action before
         });
         const page = await context.newPage();
         // 2026-11-22: the demo section sits on How Rosie Works.
-        await page.goto(ORIGIN + 'how-rosie-works/', { waitUntil: 'networkidle' });
+        await page.goto(ORIGIN + 'how-keelwise-trading-works/', { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
 
         const cta = page.locator('a.cta');
@@ -648,7 +648,7 @@ test('rendered: the demo disclosure is visible next to the call to action before
 
         // 2026-10-28: the call to action is the on-site sample-data demo; the hosted
         // demo and its sign-in line are retired from the home page.
-        assert.equal(await cta.getAttribute('href'), '/rosie-demo-schwab/');
+        assert.equal(await cta.getAttribute('href'), '/keelwise-trading-demo-schwab/');
         // 2026-11-01: every link that leaves the page opens in a new window.
         assert.equal(await cta.getAttribute('target'), '_blank', 'the demo opens in a new window');
         assert.equal(await page.locator('[data-demo-signin]').count(), 0, 'no sign-in line');
@@ -851,9 +851,9 @@ test('rendered: the page is complete and usable with JavaScript disabled', async
       assert.ok(await page.locator(selector).isVisible(), `${selector} must render without JS`);
     }
     assert.equal(await page.locator('button:not([type="submit"])').count(), 0, 'no inert control without JS on Home');
-    await page.goto(ORIGIN + 'how-rosie-works/', { waitUntil: 'load' });
+    await page.goto(ORIGIN + 'how-keelwise-trading-works/', { waitUntil: 'load' });
     for (const selector of ['a.cta', '[data-demo-disclosure]', '[data-demo-ask]', '#what-we-do', '#partners', '[data-contact]']) {
-      assert.ok(await page.locator(selector).isVisible(), `how-rosie-works: ${selector} must render without JS`);
+      assert.ok(await page.locator(selector).isVisible(), `how-keelwise-trading-works: ${selector} must render without JS`);
     }
     assert.equal(
       await page.locator('[data-demo-disclosure]').innerText(),

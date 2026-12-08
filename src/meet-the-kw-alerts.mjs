@@ -89,7 +89,7 @@ export function renderMeetTheKwAlerts() {
           </div>
 
           <div class="section__head alerts-copy" id="close">
-            <p><a href="/try-rosie/">See Rosie</a> and let her take the helm.</p>
+            <p><a href="/try-keelwise-trading/">See Rosie</a> and let her take the helm.</p>
             <p>Write ${HARBOR_CREW_EMAIL}.</p>
             <p class="btn-row"><a class="btn btn--ghost" href="#contact">Write to us</a></p>
             <p class="offer-risk" data-risk-note>Trading has risk. This is education, not advice.</p>

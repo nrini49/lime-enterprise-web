@@ -100,7 +100,7 @@ export function renderRosieHelp() {
                   <div class="hover-panel__inner">
                     <p>Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300).</p>
                     <p class="btn-row">
-                    <a class="btn btn--ghost" href="/try-rosie/">Your first month for $1</a>
+                    <a class="btn btn--ghost" href="/try-keelwise-trading/">Your first month for $1</a>
                   </p>
                   </div>
                 </div>

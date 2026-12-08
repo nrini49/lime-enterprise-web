@@ -11,7 +11,7 @@ const load = (rel) => cheerio.load(readFileSync(new URL('../' + rel, import.meta
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
 test('videos: the in-house Rosie line sits right under the videos on Home and How Rosie Works', () => {
-  for (const rel of ['index.html', 'how-rosie-works/index.html']) {
+  for (const rel of ['index.html', 'how-keelwise-trading-works/index.html']) {
     const $ = load(rel);
     const notes = $('[data-video-note]');
     assert.equal(notes.length, 1, rel + ' has the line once');
@@ -42,8 +42,8 @@ test('help: the five questions are hover panels, collapsed by default, with no c
   assert.match($('body').html(), /hover-panel\.js/);
 });
 
-test('rosie-demo: every panel starts closed and opens on hover; no carets show', () => {
-  const html = readFileSync(new URL('../rosie-demo/index.html', import.meta.url), 'utf8');
+test('keelwise-trading-demo: every panel starts closed and opens on hover; no carets show', () => {
+  const html = readFileSync(new URL('../keelwise-trading-demo/index.html', import.meta.url), 'utf8');
   const $ = cheerio.load(html);
   assert.equal($('details.panel').length, 16);
   assert.equal($('details[open]').length, 0, 'every panel starts collapsed');
@@ -51,8 +51,8 @@ test('rosie-demo: every panel starts closed and opens on hover; no carets show',
   assert.match(html, /svg\.chev,\.chev\{display:none !important\}/);
 });
 
-test('rosie-demo-schwab: no Keelwise standing alone (the web address is a link label, not a name)', () => {
-  const $ = load('rosie-demo-schwab/index.html');
+test('keelwise-trading-demo-schwab: no Keelwise standing alone (the web address is a link label, not a name)', () => {
+  const $ = load('keelwise-trading-demo-schwab/index.html');
   $('script,style').remove();
   const text = norm($.root().text()).replace(/KeelwiseTrading\.com/gi, '');
   assert.doesNotMatch(text, /Keelwise(?! Trading)/);

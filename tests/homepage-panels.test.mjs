@@ -15,8 +15,8 @@ test('home: the "All for you" and "Honest" cards sit inside one hover panel', ()
   assert.equal(panel.find('[class*="caret"], [class*="chevron"]').length, 0, 'no carets');
 });
 
-test('how-rosie-works: the rules list sits in a hover panel with a pause after every third rule', () => {
-  const list = cheerio.load(readFileSync(new URL('../how-rosie-works/index.html', import.meta.url), 'utf8'))('#rules .hover-panel > .hover-panel__body ol.rules-full');
+test('how-keelwise-trading-works: the rules list sits in a hover panel with a pause after every third rule', () => {
+  const list = cheerio.load(readFileSync(new URL('../how-keelwise-trading-works/index.html', import.meta.url), 'utf8'))('#rules .hover-panel > .hover-panel__body ol.rules-full');
   assert.equal(list.length, 1);
   assert.ok(list.hasClass('list-groups-of-3'));
 });
@@ -43,7 +43,7 @@ test('blog: each post card shows the title as a link; the one sentence opens on 
 });
 
 test('hover panels: our panels stay open until hover-panel.js runs (hover-panel--wait-js)', () => {
-  const pages = { 'index.html': '.ww-cards-panel', 'how-rosie-works/index.html': '#rules .hover-panel', 'blog/index.html': '.blog-card-panel' };
+  const pages = { 'index.html': '.ww-cards-panel', 'how-keelwise-trading-works/index.html': '#rules .hover-panel', 'blog/index.html': '.blog-card-panel' };
   for (const [page, sel] of Object.entries(pages)) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), 'utf8');
     const p = cheerio.load(html);

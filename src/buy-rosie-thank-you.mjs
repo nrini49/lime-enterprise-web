@@ -2,7 +2,7 @@ import { NEW_WINDOW } from './site.mjs';
 import { ROSIE_INSTALLER_HREF, renderSetupHelp } from './rosie-installer.mjs';
 export { ROSIE_INSTALLER_HREF };
 /**
- * Confirmation page at /buy-rosie/thank-you/ after a Rosie payment.
+ * Confirmation page at /buy-keelwise-trading/thank-you/ after a Rosie payment.
  * The installer button points at the hosted customer zip Bubba posted.
  * Copy matches /workspace/marketing/buyer-emails-final.md: first month $1,
  * practice mode, live license after the first $183.33 payment or the same day

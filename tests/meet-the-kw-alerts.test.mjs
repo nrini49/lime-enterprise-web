@@ -102,7 +102,7 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
   assert.equal(write.length, 1);
   assert.equal(norm(write.text()), 'Write to us');
   assert.equal($('[data-meet-the-kw-alerts] a[href="/indicators/"]').length, 1);
-  const rosie = $('[data-meet-the-kw-alerts] a[href="/try-rosie/"]');
+  const rosie = $('[data-meet-the-kw-alerts] a[href="/try-keelwise-trading/"]');
   assert.equal(rosie.length, 1);
   assert.equal(norm(rosie.text()), 'See Rosie');
   assert.equal(rosie.attr('target') || null, null);

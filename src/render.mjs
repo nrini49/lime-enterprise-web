@@ -725,7 +725,7 @@ async function main() {
         }),
       );
     } else if (pg.id === 'how-rosie-works') {
-      extras.push(rosieApplicationJsonLd({ url: `${SITE_ORIGIN}/how-rosie-works/`, description: pg.description }));
+      extras.push(rosieApplicationJsonLd({ url: `${SITE_ORIGIN}/how-keelwise-trading-works/`, description: pg.description }));
     } else if (pg.id === 'indicators') {
       extras.push(...indicatorsApplicationJsonLd());
     } else if (pg.id === 'blog') {
@@ -921,7 +921,7 @@ async function main() {
     console.log(`built ${page.file}`);
   }
   {
-    const file = 'buy-rosie/thank-you/index.html';
+    const file = 'buy-keelwise-trading/thank-you/index.html';
     const body = linkAcross(renderRosieThankYou(), 'buy-rosie-thank-you');
     const thanksTitle = 'You’re in — next steps for Rosie — LIME Signalworks';
     const thanksDescription = 'Thank you. Download the Rosie installer and send your PC code so we can prepare your license.';
@@ -935,7 +935,7 @@ async function main() {
           '<meta name="robots" content="index, follow" />',
           '<meta name="robots" content="noindex, nofollow" />',
         ),
-      { path: '/buy-rosie/thank-you/', title: thanksTitle, description: thanksDescription, contact: canonical.contact },
+      { path: '/buy-keelwise-trading/thank-you/', title: thanksTitle, description: thanksDescription, contact: canonical.contact },
     );
     assertSingleH1(out, file);
     assertUniqueIds(out);
@@ -947,7 +947,7 @@ async function main() {
 
   const rosieSupportPages = [
     {
-      file: 'try-rosie/index.html',
+      file: 'try-keelwise-trading/index.html',
       title: 'Try Rosie on your computer — LIME Signalworks',
       description: 'Download Rosie and run her in practice mode on your Windows PC. Setup needs your own Schwab or tastytrade connection; we will help you set it up.',
       body: renderTryRosie(),
@@ -963,7 +963,7 @@ async function main() {
   ];
   for (const page of rosieSupportPages) {
     const body = linkAcross(page.body, page.marker);
-    const supportPath = page.marker === 'try-rosie' ? '/try-rosie/' : '/help/';
+    const supportPath = page.marker === 'try-rosie' ? '/try-keelwise-trading/' : '/help/';
     const extras = [rosieApplicationJsonLd({ url: `${SITE_ORIGIN}${supportPath}`, description: page.description })];
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)

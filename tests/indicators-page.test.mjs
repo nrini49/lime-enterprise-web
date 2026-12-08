@@ -85,7 +85,7 @@ test('indicators: What you get says the indicators do not trade, and invites Ros
     norm(invite.text()),
     "See Rosie and let her take the helm.",
   );
-  const link = invite.find('a[href="/try-rosie/"]');
+  const link = invite.find('a[href="/try-keelwise-trading/"]');
   assert.equal(link.length, 1);
   assert.equal(norm(link.text()), 'See Rosie');
   assert.equal(link.attr('target') || null, null);
@@ -251,7 +251,7 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
   assert.equal(pointer.length, 1);
   assert.match(norm(pointer.text()), /If you'd rather have Rosie follow her rules for you, on your computer, see Rosie/);
   assert.match(norm(pointer.text()), /She trades by her own written rules\. Every buy she makes comes with a protective stop at your broker/);
-  const rosieLink = pointer.find('a[href="/how-rosie-works/"]');
+  const rosieLink = pointer.find('a[href="/how-keelwise-trading-works/"]');
   assert.equal(rosieLink.length, 1);
   assert.equal(norm(rosieLink.text()), 'Rosie');
   assert.equal(rosieLink.attr('target') || null, null);
