@@ -3770,3 +3770,13 @@ main .btn {
 .stages > li {
   min-width: 0;
 }
+
+/* Indicator chart pictures inside an indicator panel: hidden until the panel opens on hover. */
+.indicator-chart {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  height: auto;
+  margin-top: var(--space-3, 0.75rem);
+  border-radius: 8px;
+}
