@@ -160,7 +160,7 @@
   "images": [
     {
       "file": "assets/img/rosie-schwab-dashboard-preview.png",
-      "page": "rosie-demo-schwab/index.html",
+      "page": "keelwise-trading-demo-schwab/index.html",
       "width": 1200,
       "height": 750,
       "note": "Hero picture: re-shot from the branded Schwab demo page, because the original has the old company name in the picture."
@@ -177,8 +177,8 @@
       "from": "brands/keelwise/assets/img/lighthouse-loop.mp4",
       "to": [
         "assets/img/lighthouse-loop.mp4",
-        "rosie-demo/static/lighthouse-loop.mp4",
-        "rosie-demo-schwab/static/lighthouse-loop.mp4"
+        "keelwise-trading-demo/static/lighthouse-loop.mp4",
+        "keelwise-trading-demo-schwab/static/lighthouse-loop.mp4"
       ],
       "note": "Header logo loop, plus the two sample-data demo copies of the same file."
     },

@@ -113,7 +113,7 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
 
     await t.test('phones collapse the page menu on Home, How Rosie Works and Blog, and reach every page', async () => {
       // 2026-11-22: the menu links the four pages instead of homepage sections.
-      for (const [pathName, width] of [['/', 360], ['/', 390], ['/', 320], ['/how-rosie-works/', 390], ['/blog/', 320]]) {
+      for (const [pathName, width] of [['/', 360], ['/', 390], ['/', 320], ['/how-keelwise-trading-works/', 390], ['/blog/', 320]]) {
         const context = await browser.newContext({
           viewport: { width, height: 800 },
           colorScheme: 'light',
@@ -163,7 +163,7 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
         ['/harbor-now/', 1280],
         ['/harbor-now/2026-09-29/', 1440],
         ['/', 1280],
-        ['/how-rosie-works/', 1440],
+        ['/how-keelwise-trading-works/', 1440],
         ['/blog/', 1280],
       ]) {
         const context = await browser.newContext({ viewport: { width, height: 900 } });
@@ -194,7 +194,7 @@ test('mobile nav: Harbor Now and the homepage collapse only the masthead links',
     });
 
     await t.test('without JavaScript the links stay visible and no button is shown', async () => {
-      for (const path of ['/harbor-now/', '/', '/how-rosie-works/', '/blog/']) {
+      for (const path of ['/harbor-now/', '/', '/how-keelwise-trading-works/', '/blog/']) {
         const context = await browser.newContext({
           viewport: { width: 390, height: 800 },
           javaScriptEnabled: false,

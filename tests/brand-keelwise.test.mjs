@@ -118,7 +118,7 @@ test('keelwise build: installer zip name has no _ib', () => {
     assert.ok(!t.includes('_ib-'), `${path.relative(out, f)} still has _ib-`);
     if (t.includes(NEW_ZIP)) seen += 1;
   }
-  assert.ok(seen >= 3, `new installer filename should appear on try-rosie, help, and thank-you (saw ${seen})`);
+  assert.ok(seen >= 3, `new installer filename should appear on try-keelwise-trading, help, and thank-you (saw ${seen})`);
 });
 
 test('keelwise build: Harbor Now heading uses the full Keelwise Trading name', () => {
@@ -132,8 +132,8 @@ test('keelwise build: brand artwork overrides the lighthouse and At the Helm thu
     'assets/img/lighthouse-poster.png',
     'assets/img/lighthouse-loop.mp4',
     'assets/img/video/pBUAwrPCVLQ.jpg',
-    'rosie-demo/static/lighthouse-loop.mp4',
-    'rosie-demo-schwab/static/lighthouse-loop.mp4',
+    'keelwise-trading-demo/static/lighthouse-loop.mp4',
+    'keelwise-trading-demo-schwab/static/lighthouse-loop.mp4',
   ];
   for (const rel of paths) {
     const built = readFileSync(path.join(out, rel));

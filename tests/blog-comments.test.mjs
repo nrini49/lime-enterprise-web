@@ -65,7 +65,7 @@ test('comments: every full post has a comments section with rules and the not-ad
 });
 
 test('comments: only the blog and moderator pages load the comments script', () => {
-  for (const rel of ['index.html', 'how-rosie-works/index.html', 'harbor-now/index.html', 'privacy/index.html', 'terms/index.html']) {
+  for (const rel of ['index.html', 'how-keelwise-trading-works/index.html', 'harbor-now/index.html', 'privacy/index.html', 'terms/index.html']) {
     assert.ok(!read(rel).includes('comments.js'), `${rel} does not load comments.js`);
   }
   const $ = cheerio.load(read('blog/moderate/index.html'));

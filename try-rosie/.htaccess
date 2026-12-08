@@ -1,0 +1,7 @@
+# Old address /try-rosie/ now permanently redirects (301) to /try-keelwise-trading/ (2026-12-07).
+# The folder holds only this file, so the old address keeps working for links already shared.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^index[.]html$ /try-keelwise-trading/ [R=301,L]
+  RewriteRule ^(.*)$ /try-keelwise-trading/$1 [R=301,L]
+</IfModule>

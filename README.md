@@ -6,7 +6,7 @@ Static site for limesignalworks.com, in four pages (split from the single homepa
 | Page | URL | File | Built from |
 | --- | --- | --- | --- |
 | Home | `/` | `index.html` | `src/template.html` sections where `page` is `home` |
-| How Rosie Works | `/how-rosie-works/` | `how-rosie-works/index.html` | sections where `page` is `how-rosie-works` |
+| How Rosie Works | `/how-keelwise-trading-works/` | `how-rosie-works/index.html` | sections where `page` is `how-rosie-works` |
 | Harbor Now | `/harbor-now/` | `harbor-now/index.html` (+ dated editions) | `src/harbor.mjs`, plus sections where `page` is `harbor` and the blog strip |
 | Blog | `/blog/` | `blog/index.html` | `data/blog.json` (empty until the first real post) |
 | Privacy Policy | `/privacy/` | `privacy/index.html` | `data/legal.json` (not in the main menu; linked from the footer) |
@@ -101,10 +101,10 @@ Zero-framework static build. No bundler, no CSS preprocessor, no client framewor
 - `rosie-demo-schwab/` — the public Rosie demo linked from the site since 2026-11-22 (Schwab first):
   a static, script-free snapshot of the Rosie Schwab dashboard (nrini49/schwab main d7e8633) with
   invented **sample data**, built by the same method as `rosie-demo/`; checked by
-  `tests/rosie-demo-schwab.test.mjs`. An earlier unlinked demo stays in place at `rosie-demo/`.
+  `tests/keelwise-trading-demo-schwab.test.mjs`. An earlier unlinked demo stays in place at `rosie-demo/`.
 - `rosie-demo/` — an earlier public Rosie demo: a static, script-free snapshot of a Rosie
   Operator Workstation layout filled with **sample data** (invented numbers). Every
-  control is disabled, there are no forms or network calls, and `tests/rosie-demo.test.mjs`
+  control is disabled, there are no forms or network calls, and `tests/keelwise-trading-demo.test.mjs`
   enforces that, the sample-data banner, `noindex`, and broker-held (never trailing) stops.
   `assets/img/rosie-schwab-dashboard-preview.png` (Home hero and How Rosie Works) is a 1200×750 screenshot of
   the Rosie Schwab dashboard (nrini49/schwab main d7e8633, render_page.py) rendered offline with invented sample
@@ -224,7 +224,7 @@ npm run serve           # serve the repo root on http://localhost:4173
   declares light, and no `prefers-color-scheme: dark` rule exists. The dark toggle is optional,
   fully functional, and never persisted to any browser storage.
 - **Exactly one demo call to action**, labelled "Open the Rosie demo", pointing at the static
-  sample-data demo `/rosie-demo-schwab/` on this site (the earlier `/rosie-demo/` until 2026-11-22), with its labelling rendered as the immediately
+  sample-data demo `/keelwise-trading-demo-schwab/` on this site (the earlier `/keelwise-trading-demo/` until 2026-11-22), with its labelling rendered as the immediately
   following static element (never a tooltip, toast, modal, or collapsed content): sample data,
   a paper (practice) account, no broker connection, no real orders, not advice. The hosted demo
   and its sign-in line were retired from the home page on 2026-10-28; the full demo is offered on

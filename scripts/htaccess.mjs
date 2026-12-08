@@ -33,6 +33,11 @@ export function redirectRule(r) {
   const { target, flags } = apacheDestination(r.destination);
   if (r.source.includes(':path*')) {
     const prefix = escapeRegex(r.source.replace(/\/:path\*$/, '').replace(/^\//, ''));
+    // ':path*' at the end of the destination keeps the rest of the old path (as $1).
+    if (r.destination.endsWith(':path*')) {
+      const base = r.destination.replace(/:path\*$/, '');
+      return `  RewriteRule ^${prefix}(?:/(.*))?$ ${base}$1 [R=${code},L]`;
+    }
     return `  RewriteRule ^${prefix}(/.*)?$ ${target} [R=${code}${flags},L]`;
   }
   const page = escapeRegex(r.source.replace(/^\//, '').replace(/\/$/, ''));
