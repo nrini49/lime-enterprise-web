@@ -39,7 +39,7 @@ test('try-keelwise-trading and help: built, indexable, and not in the main menu'
     const labels = $('.masthead__nav a')
       .map((_, el) => norm($(el).text()))
       .get();
-    assert.deepEqual(labels, ['Home', 'How the Keelwise Trading server works', 'Indicators', 'Products', 'Harbor Now', 'Blog', 'Crew']);
+    assert.deepEqual(labels, ['Home', 'How Keelwise Trading Works', 'Indicators', 'Products', 'Harbor Now', 'Blog', 'Crew']);
     assert.equal($('.masthead__nav a[aria-current]').length, 0);
     assert.equal($('.masthead__nav a[href*="try-keelwise-trading"]').length, 0);
     assert.equal($('.masthead__nav a[href*="/help"]').length, 0);

@@ -307,7 +307,7 @@ test('data: the section order and the page each section sits on', () => {
     data.pages.map((p) => [p.id, p.nav, p.path]),
     [
       ['home', 'Home', '/'],
-      ['how-rosie-works', 'How the Keelwise Trading server works', '/how-keelwise-trading-works/'],
+      ['how-rosie-works', 'How Keelwise Trading Works', '/how-keelwise-trading-works/'],
       ['indicators', 'Indicators', '/indicators/'],
       ['products', 'Products', '/products/'],
       ['harbor', 'Harbor Now', '/harbor-now/'],
@@ -388,7 +388,7 @@ test('dom: the masthead menu links the site pages, Home marked as the current pa
     navLinks.map((_, el) => [norm($(el).text()), $(el).attr('href'), $(el).attr('aria-current') || null]).get(),
     [
       ['Home', '#main', 'page'],
-      ['How the Keelwise Trading server works', '/how-keelwise-trading-works/', null],
+      ['How Keelwise Trading Works', '/how-keelwise-trading-works/', null],
       ['Indicators', '/indicators/', null],
       ['Products', '/products/', null],
       ['Harbor Now', '/harbor-now/', null],
