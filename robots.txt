@@ -1,10 +1,10 @@
 User-agent: *
 Allow: /
-Disallow: /rosie-demo/
-Disallow: /rosie-demo-schwab/
+Disallow: /keelwise-trading-demo/
+Disallow: /keelwise-trading-demo-schwab/
 Disallow: /blog/moderate/
 Disallow: /harbor-now/_blog/
-Disallow: /buy-rosie/thank-you/
+Disallow: /buy-keelwise-trading/thank-you/
 Disallow: /indicators/thanks/
 Disallow: /indicators/gift-thanks/
 Sitemap: https://www.limesignalworks.com/sitemap.xml

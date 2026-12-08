@@ -37,7 +37,7 @@ test('htaccess: committed file matches scripts/redirects.json plus the GoDaddy r
   const enroll = redirects.filter((r) => r.destination === '/#evaluation');
   assert.deepEqual(
     enroll.map((r) => r.source),
-    ['/get-rosie', '/get-rosie/', '/buy-rosie', '/buy-rosie/'],
+    ['/buy-keelwise-trading', '/buy-keelwise-trading/', '/get-keelwise-trading', '/get-keelwise-trading/', '/get-rosie', '/get-rosie/', '/buy-rosie', '/buy-rosie/'],
   );
   for (const r of enroll) {
     assert.equal(r.permanent, true, `${r.source} is a permanent redirect`);
@@ -45,7 +45,7 @@ test('htaccess: committed file matches scripts/redirects.json plus the GoDaddy r
   }
   assert.match(text, /RewriteRule \^get-rosie\/\?\$ "\/#evaluation" \[R=301,NE,L\]/);
   assert.match(text, /RewriteRule \^buy-rosie\/\?\$ "\/#evaluation" \[R=301,NE,L\]/);
-  assert.equal(redirects.length, 29);
+  assert.equal(redirects.length, 38);
   assert.equal(existsSync(path.join(root, 'vercel.json')), false);
   assert.equal(existsSync(path.join(root, '.vercelignore')), false);
   const harborIdx = text.indexOf('RewriteRule ^data/harbor(/.*)?$ /harbor-now/ [R=302,L]');
@@ -108,12 +108,12 @@ test('export: public_html set has the pages and .htaccess, not source or preview
       'index.html',
       '404.html',
       '.htaccess',
-      'how-rosie-works/index.html',
+      'how-keelwise-trading-works/index.html',
       'indicators/index.html',
       'indicators/thanks/index.html',
       'indicators/gift-thanks/index.html',
-      'buy-rosie/thank-you/index.html',
-      'try-rosie/index.html',
+      'buy-keelwise-trading/thank-you/index.html',
+      'try-keelwise-trading/index.html',
       'help/index.html',
       'crew/index.html',
       'guides/opening-your-account/index.html',
@@ -124,8 +124,8 @@ test('export: public_html set has the pages and .htaccess, not source or preview
       'blog/index.html',
       'privacy/index.html',
       'terms/index.html',
-      'rosie-demo/index.html',
-      'rosie-demo-schwab/index.html',
+      'keelwise-trading-demo/index.html',
+      'keelwise-trading-demo-schwab/index.html',
       'assets/css/site.css',
       'assets/css/hover-panel.css',
       'assets/js/app.js',

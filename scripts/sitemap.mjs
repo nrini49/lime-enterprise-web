@@ -9,11 +9,11 @@ import { SITE_ORIGIN, absoluteUrl } from '../src/seo.mjs';
 
 export const ROBOTS_TEXT = `User-agent: *
 Allow: /
-Disallow: /rosie-demo/
-Disallow: /rosie-demo-schwab/
+Disallow: /keelwise-trading-demo/
+Disallow: /keelwise-trading-demo-schwab/
 Disallow: /blog/moderate/
 Disallow: /harbor-now/_blog/
-Disallow: /buy-rosie/thank-you/
+Disallow: /buy-keelwise-trading/thank-you/
 Disallow: /indicators/thanks/
 Disallow: /indicators/gift-thanks/
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
@@ -47,10 +47,10 @@ ${rows}
 export async function collectSitemapEntries({ root, posts = [] }) {
   const staticPages = [
     '/',
-    '/how-rosie-works/',
+    '/how-keelwise-trading-works/',
     '/indicators/',
     '/products/',
-    '/try-rosie/',
+    '/try-keelwise-trading/',
     '/help/',
     '/crew/',
     '/what-youll-need/',

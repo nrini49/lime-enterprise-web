@@ -9,7 +9,7 @@
   "opening": "Choose Harbor Light or Harbor Heavy.",
   "openingInvite": {
     "text": "See Rosie and let her take the helm.",
-    "href": "/try-rosie/",
+    "href": "/try-keelwise-trading/",
     "linkText": "See Rosie"
   },
   "ctas": [
@@ -176,7 +176,7 @@
       "- She trades by her own written rules.",
       "- Every buy she makes comes with a protective stop at your broker."
     ],
-    "href": "/how-rosie-works/",
+    "href": "/how-keelwise-trading-works/",
     "linkText": "Rosie"
   },
   "packs": [

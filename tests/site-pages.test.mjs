@@ -19,7 +19,7 @@ const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'))
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 
 test('site: each menu page is built to its folder', () => {
-  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-rosie-works/index.html', 'indicators/index.html', 'products/index.html', 'harbor-now/index.html', 'blog/index.html', 'crew/index.html']);
+  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-keelwise-trading-works/index.html', 'indicators/index.html', 'products/index.html', 'harbor-now/index.html', 'blog/index.html', 'crew/index.html']);
   for (const p of pages) assert.ok(existsSync(path.join(root, p.file)), `${p.file} exists`);
 });
 
@@ -73,7 +73,7 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
 });
 
 test('site: How Rosie Works jump list has five hooks, numbered in order, and no Indicators item', () => {
-  const $how = load('how-rosie-works/index.html');
+  const $how = load('how-keelwise-trading-works/index.html');
   const hooks = $how('[data-hooks] .hook').map((_, el) => ({
     n: norm($how(el).find('.hook__n').text()),
     title: norm($how(el).find('.hook__title').text()),
@@ -93,7 +93,7 @@ test('site: How Rosie Works jump list has five hooks, numbered in order, and no 
 });
 
 test("site: Rosie's Rules body is wrapped in a hover-panel, with the heading and teaser still visible", () => {
-  const $how = load('how-rosie-works/index.html');
+  const $how = load('how-keelwise-trading-works/index.html');
   const section = $how('#rules');
   const panel = section.find('.hover-panel');
   assert.equal(panel.length, 1, '#rules contains one hover-panel');
@@ -110,7 +110,7 @@ test("site: Rosie's Rules body is wrapped in a hover-panel, with the heading and
   assert.equal(panel.find('.hover-panel__body #rules-who-sets').length, 1);
   // The rule text stays in the document for SEO and no-JS readers.
   assert.match(norm(panel.find('.hover-panel__body').text()), /A stop on every buy/);
-  const html = readFileSync(path.join(root, 'how-rosie-works/index.html'), 'utf8');
+  const html = readFileSync(path.join(root, 'how-keelwise-trading-works/index.html'), 'utf8');
   assert.match(html, /href="\/assets\/css\/hover-panel\.css"/);
   assert.match(html, /src="\/assets\/js\/hover-panel\.js"/);
 });
@@ -118,9 +118,9 @@ test("site: Rosie's Rules body is wrapped in a hover-panel, with the heading and
 test('site: Home is the short page; How Rosie Works ends with Partners', () => {
   const words = (file) => norm(load(file)('main').text()).split(' ').length;
   const home = words('index.html');
-  const how = words('how-rosie-works/index.html');
+  const how = words('how-keelwise-trading-works/index.html');
   assert.ok(home < how, `Home (${home} words) is shorter than How Rosie Works (${how})`);
-  assert.equal(load('how-rosie-works/index.html')('main section[id]').last().attr('id'), 'partners');
+  assert.equal(load('how-keelwise-trading-works/index.html')('main section[id]').last().attr('id'), 'partners');
   const $ind = load('indicators/index.html');
   assert.equal($ind('main section[id]').first().attr('id'), 'indicators');
 });

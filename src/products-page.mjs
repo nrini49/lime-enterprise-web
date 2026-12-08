@@ -217,7 +217,7 @@ export function renderProductsPage() {
           <div class="section__head" id="rosie-notes">
             <p>Rosie starts with cash only. Forex needs at least $3,000 and futures at least $5,000, because both use margin. Below those levels, Rosie runs in cash-only mode.</p>
             <p>Rosie has no capability to withdraw, transfer or send anybody's money.</p>
-            <p>Want to meet her first? <a href="/try-rosie/">Download Rosie</a> and see her in practice mode. Or see <a href="/how-rosie-works/">how Rosie works</a>.</p>
+            <p>Want to meet her first? <a href="/try-keelwise-trading/">Download Rosie</a> and see her in practice mode. Or see <a href="/how-keelwise-trading-works/">how Rosie works</a>.</p>
             <p>See <a href="/terms/#refunds">terms and the 7-day refund</a>.</p>
           </div>
         </div>

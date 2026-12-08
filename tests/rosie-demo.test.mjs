@@ -1,5 +1,5 @@
 /**
- * Public Rosie demo (rosie-demo/): a static snapshot of an earlier Rosie
+ * Public Rosie demo (keelwise-trading-demo/): a static snapshot of an earlier Rosie
  * Operator Workstation filled with SAMPLE data. These checks keep it static,
  * inert, honest about being a demo, and free of real account data.
  */
@@ -11,7 +11,7 @@ import path from 'node:path';
 import * as cheerio from 'cheerio';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const demoDir = path.join(root, 'rosie-demo');
+const demoDir = path.join(root, 'keelwise-trading-demo');
 const html = readFileSync(path.join(demoDir, 'index.html'), 'utf8');
 const $ = cheerio.load(html);
 const text = $('body').text().replace(/\s+/g, ' ');
