@@ -6,6 +6,6 @@
 
 **On the calendar:** Weekly jobless claims at 8:30 AM ET, then a services activity report and factory orders at 10:00 AM ET. Kroger and Dollar General report before the open, Ulta and DocuSign after the close, and the November jobs report arrives tomorrow.
 
-**What Rosie did:** She rested quietly overnight with no buys or sells, and she is set to be back on watch before the 9:30 AM ET opening bell.
+**What the Keelwise Trading server did:** It rested quietly overnight with no buys or sells, and it is set to be back on watch before the 9:30 AM ET opening bell.
 
 **What we're watching at the open:** Whether gold keeps its shine as stocks find their footing, and how big tech takes the Senate hearing.
