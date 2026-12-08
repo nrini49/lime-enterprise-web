@@ -9,7 +9,7 @@
     "terms/index.html"
   ],
   "legalKeep": [
-    "LIME Signalworks LLC makes Rosie",
+    "LIME Signalworks LLC makes the Keelwise Trading server",
     "trading software from LIME Signalworks LLC that runs on your own Windows PC"
   ],
   "protect": [
@@ -154,7 +154,7 @@
     ]
   ],
   "legalInsertBefore": [
-    "<p>LIME Signalworks LLC makes Rosie",
+    "<p>LIME Signalworks LLC makes the Keelwise Trading server",
     "<p>These terms cover this website"
   ],
   "images": [

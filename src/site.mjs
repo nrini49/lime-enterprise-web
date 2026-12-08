@@ -68,7 +68,7 @@ export function legalNav({ social = true } = {}) {
     : '';
   return `<nav class="foot__support" aria-label="Help">
             <a href="/help/">Help</a>
-            <a href="/try-keelwise-trading/">Download Rosie</a>
+            <a href="/try-keelwise-trading/">Download the Keelwise Trading server</a>
             <a href="/crew/">Crew</a>
             <a href="/harbor-crew/">Harbor Crew</a>
           </nav>

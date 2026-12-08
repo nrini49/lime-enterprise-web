@@ -3,7 +3,7 @@
   "canonical": {
     "rosieIntro": "Places rules-based trades automatically for you, in any account you choose.",
     "demoUrl": "/keelwise-trading-demo-schwab/",
-    "demoCtaLabel": "Open the Rosie demo",
+    "demoCtaLabel": "Open the Keelwise Trading server demo",
     "demoDisclosure": "Demo with sample data. Buttons are display only; nothing connects to a broker.",
     "demoAsk": "If you'd like the full demo, write harborcrew@limesignalworks.com.",
     "contact": {
@@ -63,8 +63,8 @@
       "nav": "Home",
       "path": "/",
       "file": "index.html",
-      "title": "LIME Enterprise — Rosie, the automated trading operator who never blinks",
-      "description": "Rosie is an automated trading operator from LIME Signalworks. She watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy she makes, while you supervise. Your first month is $1.",
+      "title": "LIME Enterprise — The Keelwise Trading server, the automated trading operator who never blinks",
+      "description": "The Keelwise Trading server is an automated trading operator from LIME Signalworks. It watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy it makes, while you supervise. Your first month is $1.",
       "hero": {
         "display": [
           "Monitors your trades continuously, while you enjoy your life."
@@ -88,13 +88,13 @@
     },
     {
       "id": "how-rosie-works",
-      "nav": "How Rosie Works",
+      "nav": "How the Keelwise Trading server works",
       "path": "/how-keelwise-trading-works/",
       "file": "how-keelwise-trading-works/index.html",
-      "title": "How Rosie Works — LIME Signalworks",
-      "description": "How Rosie works: the three steps, a protective stop at your broker on every buy she makes, the risk limits she keeps, the markets she handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™.",
-      "eyebrow": "LIME Signalworks · How Rosie Works",
-      "heading": "How Rosie Works",
+      "title": "How the Keelwise Trading server works — LIME Signalworks",
+      "description": "How the Keelwise Trading server works: the three steps, a protective stop at your broker on every buy it makes, the risk limits it keeps, the markets it handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™.",
+      "eyebrow": "LIME Signalworks · How the Keelwise Trading server works",
+      "heading": "How the Keelwise Trading server works",
       "lede": [
         "Watches, sizes, places and protects. You set the rules and stay in charge."
       ],
@@ -114,7 +114,7 @@
       "hooks": [
         {
           "label": "Three steps",
-          "title": "You set the rules. Rosie proposes. You supervise.",
+          "title": "You set the rules. The Keelwise Trading server proposes. You supervise.",
           "href": "#how-it-works"
         },
         {
@@ -230,12 +230,12 @@
     {
       "id": "life",
       "page": "how-rosie-works",
-      "eyebrow": "Your life with Rosie"
+      "eyebrow": "Your life with the Keelwise Trading server"
     },
     {
       "id": "rules",
       "page": "how-rosie-works",
-      "eyebrow": "Rosie's rules"
+      "eyebrow": "The Keelwise Trading server's rules"
     },
     {
       "id": "what-we-do",
@@ -265,7 +265,7 @@
     {
       "id": "evidence",
       "page": "how-rosie-works",
-      "eyebrow": "Rosie · Evidence"
+      "eyebrow": "The Keelwise Trading server · Evidence"
     },
     {
       "id": "partners",
@@ -339,11 +339,11 @@
     ]
   },
   "pricing": {
-    "heading": "Rosie pricing",
+    "heading": "Pricing for the Keelwise Trading server",
     "status": [
-      "Cancel any time, no questions asked. If payments stop, Rosie pauses until they resume.",
+      "Cancel any time, no questions asked. If payments stop, the Keelwise Trading server pauses until they resume.",
       "Maintenance covers software updates and the daily market report.",
-      "Start Rosie on the Products page, or write harborcrew@limesignalworks.com."
+      "Start the Keelwise Trading server on the Products page, or write harborcrew@limesignalworks.com."
     ],
     "rows": [
       {
@@ -360,14 +360,14 @@
       }
     ],
     "includes": [
-      "Rosie on your computer, for a personal account you care about; cash-only mode until an account reaches $3,000 for forex or $5,000 for futures.",
+      "The Keelwise Trading server on your computer, for a personal account you care about; cash-only mode until an account reaches $3,000 for forex or $5,000 for futures.",
       "Risk limits by season (Conservative, Normal, Aggressive): per trade 1.5%, 2.5%, 3.5%; daily stop 2.5%, 3.5%, 5%; total open risk 4.5%, 7.5%, 10.5%.",
       "Each buy capped at 20%, 35% or 50% of cash.",
       "The daily market report, and setup help by email."
     ],
     "notThis": [
       "Not a signal service to copy.",
-      "Not hands-off: you supervise Rosie and can stop her at any time."
+      "Not hands-off: you supervise the Keelwise Trading server and can stop it at any time."
     ]
   },
   "startCards": [],

@@ -6,20 +6,20 @@
       "path": "/privacy/",
       "file": "privacy/index.html",
       "title": "Privacy Policy — LIME Signalworks",
-      "description": "How LIME Signalworks handles information on this website and in Rosie, the trading software that runs on your own Windows PC.",
+      "description": "How LIME Signalworks handles information on this website and in the Keelwise Trading server, the trading software that runs on your own Windows PC.",
       "heading": "Privacy Policy",
       "lede": "A short, plain-English account of what stays on your computer, and what this website does and does not collect.",
       "sections": [
         {
           "heading": "Who we are",
           "paragraphs": [
-            "LIME Signalworks LLC makes Rosie (Keelwise), trading software that runs on your own Windows PC, and this website, limesignalworks.com."
+            "LIME Signalworks LLC makes the Keelwise Trading server, trading software that runs on your own Windows PC, and this website, limesignalworks.com."
           ]
         },
         {
           "heading": "What stays on your computer",
           "paragraphs": [
-            "Rosie runs on your computer. Your broker keys, Schwab or tastytrade sign-in tokens, and account data stay on that PC. We do not receive them. We do not sell them.",
+            "The Keelwise Trading server runs on your computer. Your broker keys, Schwab or tastytrade sign-in tokens, and account data stay on that PC. We do not receive them. We do not sell them.",
             "Never send your key or secret to anyone, including us."
           ]
         },
@@ -57,26 +57,26 @@
       "path": "/terms/",
       "file": "terms/index.html",
       "title": "Terms of Use — LIME Signalworks",
-      "description": "Short terms for the LIME Signalworks website and for Rosie, the trading software that runs on your own Windows PC.",
+      "description": "Short terms for the LIME Signalworks website and for the Keelwise Trading server, the trading software that runs on your own Windows PC.",
       "heading": "Terms of Use",
-      "lede": "A short, plain-English set of terms for this website and for Rosie.",
+      "lede": "A short, plain-English set of terms for this website and for the Keelwise Trading server.",
       "sections": [
         {
           "heading": "Who we are",
           "paragraphs": [
-            "These terms cover this website and Rosie (Keelwise), trading software from LIME Signalworks LLC that runs on your own Windows PC."
+            "These terms cover this website and the Keelwise Trading server, trading software from LIME Signalworks LLC that runs on your own Windows PC."
           ]
         },
         {
-          "heading": "What Rosie is",
+          "heading": "What the Keelwise Trading server is",
           "paragraphs": [
-            "Rosie is an educational tool. She is not personalized investment advice. You are responsible for your trades and your results."
+            "The Keelwise Trading server is an educational tool. It is not personalized investment advice. You are responsible for your trades and your results."
           ]
         },
         {
           "heading": "How orders work",
           "paragraphs": [
-            "By default, Rosie waits for your confirm click before placing an order. Auto mode is optional. Only you can turn it on, and you control it.",
+            "By default, the Keelwise Trading server waits for your confirm click before placing an order. Auto mode is optional. Only you can turn it on, and you control it.",
             "Your broker keys and sign-in tokens stay on your computer. Never send your key or secret to anyone, including us."
           ]
         },
@@ -90,7 +90,7 @@
           "id": "about-results",
           "heading": "About results",
           "paragraphs": [
-            "Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. Rosie is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy."
+            "Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. The Keelwise Trading server is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy."
           ]
         },
         {
