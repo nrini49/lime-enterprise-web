@@ -111,7 +111,7 @@ test('keelwise build: brand, domain and no never-words in public copy', () => {
 });
 
 test('keelwise build: installer zip name has no _ib', () => {
-  const NEW_ZIP = 'Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
+  const NEW_ZIP = 'KeelwiseTrading-Server-Setup-sc-2c72a3d-d2d9f10-protected.zip';
   let seen = 0;
   for (const f of textFiles) {
     const t = readFileSync(f, 'utf8');

@@ -19,16 +19,9 @@ const ALLOWED = [
   "I sleep like a baby now, and not only because I found the right device. I know Rosie is on watch, with my stops already in place. I know what's protecting me while I rest.",
 ];
 
-// The two sample-data demo pages mirror the Operator Workstation screen. ROSIE there is the name
-// printed on the workstation's own POWER / ROSIE / ROUTE switches, so those labels stay.
-const DEMO_CONTROL_LABELS = [
-  /ROSIE: (ON|OFF)/g,
-  /POWER, ROSIE and (ROUTE|the route)/g,
-  /POWER \/ ROSIE \/ ROUTE/g,
-  /Power → Rosie → Arm/g,
-  /POWER on, ROSIE on/g,
-  /^ROSIE$/g,
-];
+// The two sample-data demo pages mirror the Operator Workstation screen, whose switch is now labelled SERVER
+// (POWER / SERVER / ROUTE), so no "ROSIE" label is allowed there either.
+const DEMO_CONTROL_LABELS = [];
 
 function htmlFiles(dir, top = true) {
   const out = [];

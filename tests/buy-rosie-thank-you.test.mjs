@@ -54,7 +54,7 @@ test('buy-rosie thank-you: first month is $1, practice mode, no free trial wordi
 
 test('buy-rosie thank-you: installer uses the hosted zip URL, and the PC-code button goes to /#contact', () => {
   const installerUrl =
-    'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip';
+    'https://www.limesignalworks.com/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/KeelwiseTrading-Server-Setup-sc-2c72a3d-d2d9f10-protected.zip';
   assert.equal(ROSIE_INSTALLER_HREF, installerUrl);
   const download = $('[data-installer="download"]');
   assert.equal(download.length, 1);
