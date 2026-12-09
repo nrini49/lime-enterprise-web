@@ -140,6 +140,14 @@ export function renderProductsPage() {
             <h1 id="page-title">${PAGE_H1}</h1>
             <p>Welcome aboard. Choose what fits you, then press the button.</p>
             <p>Checkout opens on Stripe’s own page.</p>
+            <ul data-products-list>
+              <li><a href="#harbor">Harbor Light and Harbor Heavy, Keelwise Trading chart tools for TradingView. Choose which ones you want. Save $$ on three or more.</a></li>
+              <li><a href="#rosie">The Keelwise Trading server</a></li>
+              <li><a href="#server-maintenance">Keelwise Trading server maintenance</a></li>
+              <li>Alerts, one at a time or as a group for a better price</li>
+              <li><a href="/harbor-now/">Harbor Now, a free public service</a></li>
+              <li>Harbor Now by email, with alerts</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -185,7 +193,7 @@ export function renderProductsPage() {
               </ul>
               <p class="btn-row">${buy('rosie-start', 'Start the Keelwise Trading server · $1 first month')}</p>
             </article>
-            <article class="panel plan-card" data-plan="rosie-maintenance">
+            <article class="panel plan-card" id="server-maintenance" data-plan="rosie-maintenance">
               <div class="panel__head">
                 <p class="label">Keelwise Trading server maintenance</p>
               </div>
