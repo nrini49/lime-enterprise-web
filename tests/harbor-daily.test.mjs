@@ -645,10 +645,16 @@ test('workflow: weekday 12:30 PM ET crons, midday flag, dry run by default, no m
   assert.match(wf, /vars\.HARBOR_DRY_RUN == 'false' && 'false' \|\| 'true'/);
   assert.match(wf, /--midday/);
   assert.doesNotMatch(wf, /sendmail|nodemailer|\bsmtp\b|mailgun|\bamazon ses\b/i);
-  assert.match(wf, /mirror --reverse --only-newer --verbose harbor-now /);
+  assert.match(wf, /mirror --reverse --ignore-time --verbose harbor-now /);
   assert.doesNotMatch(wf, /--delete/);
   assert.match(wf, /ftp:ssl-force true/);
   assert.match(wf, /--env-password/);
   assert.doesNotMatch(wf, /echo[^\n]*\$\{?\{?\s*(secrets\.|\w*PASSWORD)/);
   for (const s of ['HARBOR_FTP_HOST', 'HARBOR_FTP_USER', 'HARBOR_FTP_PASSWORD']) assert.match(wf, new RegExp(`secrets\\.${s}\\b`));
+});
+
+test('workflow: Harbor Now to www uploads harbor-now/ with --ignore-time and never deletes', () => {
+  const wf = readFileSync(path.join(root, '.github', 'workflows', 'harbor-www.yml'), 'utf8');
+  assert.match(wf, /mirror --reverse --ignore-time --verbose harbor-now /);
+  assert.doesNotMatch(wf, /--delete/);
 });
