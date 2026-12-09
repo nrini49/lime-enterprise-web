@@ -354,6 +354,11 @@ test('harbor: every link and asset on the pages resolves to a built file', () =>
         assert.equal($(el).text(), 'LIME Signalworks, LLC', `${rel}: flagship footer link text`);
         return;
       }
+      // 2026-12-09 (owner): both header icons link back to https://www.limesignalworks.com/.
+      if ($(el).hasClass('masthead__logo-link')) {
+        assert.equal(ref, 'https://www.limesignalworks.com/', `${rel}: header icon link target`);
+        return;
+      }
       assert.ok(!/^(https?:)?\/\//.test(ref), `${rel}: off-origin reference ${ref}`);
       if (ref.startsWith('#')) {
         assert.ok(ids.has(ref.slice(1)), `${rel}: anchor ${ref} has no target`);
