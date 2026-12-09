@@ -56,7 +56,7 @@ test('crew: the approved intros, with the two agreed edits', () => {
   assert.match(text, /Keelwise Trading is Noal and a stunning crew of AI assistants that work 24\/7\./);
   assert.match(text, /Each individual has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject\. Write to harborcrew@limesignalworks\.com\./);
   assert.doesNotMatch(text, /Rest your cursor here|Tap to see what each one does/);
-  assert.equal($('#the-crew-title').text(), 'The Harbor Crew');
+  assert.equal($('#the-crew-title').text(), 'Harbor Crew');
   assert.doesNotMatch(text, /he trained/);
   assert.match(text, /The Keelwise Trading server is the lighthouse at the center/);
   assert.match(text, /You’re at the helm, and the crew keeps its light burning/);

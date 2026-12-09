@@ -96,7 +96,7 @@ export function renderCrewPage() {
 
           <div class="hover-panel hc-crew-panel crew-panel" data-crew-panel id="the-crew-panel">
             <div class="hover-panel__heading" data-crew-heading>
-              <h2 id="the-crew-title">The Harbor Crew</h2>
+              <h2 id="the-crew-title">Harbor Crew</h2>
               <p>Keelwise Trading is Noal and a stunning crew of AI assistants that work 24/7.</p>
               <ul class="hc-names" data-crew-names aria-label="The crew">
                 ${CREW.map((m) => `<li>${esc(m.name)}</li>`).join('\n                ')}

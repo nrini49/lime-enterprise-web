@@ -329,10 +329,12 @@ html {
 }
 
 /* Header logo links (2026-12-09, owner): both header icons link back to
-   https://www.limesignalworks.com/. display: contents keeps each icon itself the
-   flex/grid item, so the header layout is unchanged. */
+   https://www.limesignalworks.com/. display: block keeps the link in the keyboard
+   tab order; the link takes the icon's place as the flex/grid item (see the
+   .masthead__logo-link:has(...) rules below), so the header layout is unchanged. */
 .masthead__logo-link {
-  display: contents;
+  display: block;
+  flex: none;
 }
 
 .masthead__logo {
@@ -394,6 +396,9 @@ html {
     width: 56px;
     height: 56px;
   }
+  .masthead__logo-link:has(> .masthead__rosie) {
+    margin-inline-start: auto;
+  }
   .masthead__rosie ~ .theme-toggle,
   .masthead__logo-link:has(> .masthead__rosie) ~ .theme-toggle {
     margin-inline-start: 0;
@@ -427,6 +432,10 @@ html {
     grid-column: 1;
     grid-row: 1 / span 2;
   }
+  .masthead__logo-link:has(> .masthead__lighthouse) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
   .masthead__inner > .brand {
     grid-column: 2;
     grid-row: 1;
@@ -448,6 +457,10 @@ html {
     justify-self: end;
   }
   .masthead__rosie {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+  .masthead__logo-link:has(> .masthead__rosie) {
     grid-column: 4;
     grid-row: 1 / span 2;
   }
@@ -529,12 +542,19 @@ html {
   html[data-nav-ready] .masthead__lighthouse {
     order: 1;
   }
+  html[data-nav-ready] .masthead__logo-link:has(> .masthead__lighthouse) {
+    order: 1;
+  }
   html[data-nav-ready] .masthead__inner > .brand {
     order: 2;
     flex: 1 1 auto;
     min-width: max-content;
   }
   html[data-nav-ready] .masthead__rosie {
+    order: 3;
+    margin-inline-start: 0;
+  }
+  html[data-nav-ready] .masthead__logo-link:has(> .masthead__rosie) {
     order: 3;
     margin-inline-start: 0;
   }
