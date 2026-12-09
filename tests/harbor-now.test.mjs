@@ -613,7 +613,7 @@ test('voice: Harbor pages have no "From Rosie" label and no leftover I/me/my', (
     assert.ok(!ROSIE_FIRST_PERSON.test(text), `${rel}: first person remains: ${text.match(/.{0,50}${ROSIE_FIRST_PERSON.source}.{0,40}/i)?.[0]}`);
   }
   assert.ok(
-    norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()) === 'Our read of the market three times a day: before the open, at midday, and after the close.',
+    norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()) === 'Read market updates three times a day: the open, midday, and after the close.',
   );
 });
 
@@ -761,7 +761,7 @@ test('harbor: framing has no first-person "my" and no ticker symbols', () => {
   ].join(' '));
   assert.doesNotMatch(frame, /\bmy\b/i);
   assert.doesNotMatch(frame, /\b(SPY|QQQ|DIA|IWM|VIX)\b/);
-  assert.equal(norm($('.hn-head > p:not(.label)').first().text()), 'Our read of the market three times a day: before the open, at midday, and after the close.');
+  assert.equal(norm($('.hn-head > p:not(.label)').first().text()), 'Read market updates three times a day: the open, midday, and after the close.');
   assert.match(norm($('[data-harbor-guide] .hn-fold__inner').text() || $('[data-harbor-guide]').text()), /Harbor Now sits beside the written rules/);
   assert.doesNotMatch(norm($('[data-harbor-guide]').text()), /Harbor Now is the after-the-close read of the market/);
 });
@@ -951,7 +951,7 @@ test('harbor: the index has the Meet Harbor Now video under the intro, with cont
   assert.match(fallback.attr('rel') || '', /noopener/);
   // Under the intro, after the risk notice, before the daily report.
   const mainHtml = $('main').html();
-  const introAt = mainHtml.indexOf('Our read of the market three times a day: before the open, at midday, and after the close.');
+  const introAt = mainHtml.indexOf('Read market updates three times a day: the open, midday, and after the close.');
   const noticeAt = mainHtml.indexOf('data-harbor-notice');
   const videoAt = mainHtml.indexOf('data-meet-harbor-now');
   const reportAt = mainHtml.indexOf('data-harbor-latest');

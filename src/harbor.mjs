@@ -1320,7 +1320,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <p class="label rule-after">Harbor Now · Daily market report</p>
             <h1 class="hn-h1">Harbor Now</h1>
             <p class="label hn-motto">${esc(HARBOR_MOTTO)}</p>
-            <p>Our read of the market three times a day: before the open, at midday, and after the close.</p>
+            <p>Read market updates three times a day: the open, midday, and after the close.</p>
             ${freshness(latest.date, resume)}
           </div>
           ${notice()}
