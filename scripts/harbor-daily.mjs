@@ -37,7 +37,7 @@ import {
   sectorCandidates,
   sessionFromSeries,
 } from '../src/harbor-compose.mjs';
-import { isTradingDay, nyClock, calendarWarning } from '../src/harbor-calendar.mjs';
+import { isTradingDay, nyClock, calendarWarning, prevTradingDay } from '../src/harbor-calendar.mjs';
 import { publicEdition, publicMidday, publicWrapup, longDate, HARBOR_NOTICE } from '../src/harbor.mjs';
 import { fetchSeries, chooseProvider } from './harbor-data.mjs';
 
@@ -116,11 +116,17 @@ async function writeJson(file, obj) {
 
 async function main() {
   const now = publisherClock();
-  const date = typeof args.date === 'string' ? args.date : now.iso;
+  let date = typeof args.date === 'string' ? args.date : now.iso;
   const dry = Boolean(args['dry-run']) || (process.env.HARBOR_DRY_RUN ?? 'true') !== 'false';
   const midday = Boolean(args.midday);
   const cal = await loadJson('data/market-calendar.json');
   const config = await loadJson('data/harbor-config.json');
+  // GitHub often starts scheduled runs hours late. A close run that lands after midnight New York
+  // time, before the market opens, is the late run for the previous trading day, not an early run.
+  if (!midday && args.scheduled && typeof args.date !== 'string' && now.minutes < 9 * 60 + 30) {
+    date = prevTradingDay(now.iso, cal);
+    console.log(`late scheduled run (before the open): describing the previous close, ${date}`);
+  }
   const dataLevel = typeof args['data-level'] === 'string' ? args['data-level'] : process.env.HARBOR_DATA_LEVEL || config.data_level;
   const closeTarget = path.join(root, 'data', 'harbor', `${date}.data.json`);
   const middayTarget = path.join(root, 'data', 'harbor', `${date}.midday.json`);

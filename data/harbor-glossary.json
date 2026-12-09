@@ -12,7 +12,7 @@
       "id": "tide",
       "image": "the tide",
       "inline": "index trend",
-      "meaning": "The direction the whole market is moving, read from the four main index funds (the broad market, big tech, the industrials, and small boats). The tide is rising when all four close above rising trend lines, mixed when only some do, and going out when none do.",
+      "meaning": "The direction the whole market is moving, read from the three main index funds (the broad market, big tech and small boats). The tide is rising when all three close above rising trend lines, mixed when only some do, and going out when none do.",
       "term": "Market trend (broad indexes)"
     },
     {
