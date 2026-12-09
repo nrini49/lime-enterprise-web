@@ -139,7 +139,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           # FTPS (TLS) only: the password never crosses the internet in clear text.
           # Uploads only the harbor-now/ folder, newer files only, never deletes anything remote.
-          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 30; mirror --reverse --only-newer --verbose harbor-now ${FTP_DIR:-/}; bye" \
+          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 30; mirror --reverse --ignore-time --verbose harbor-now ${FTP_DIR:-/}; bye" \
             -u "$FTP_USER" --env-password "$FTP_HOST"
           echo "Uploaded harbor-now/ for ${{ steps.gen.outputs.date }}." >> "$GITHUB_STEP_SUMMARY"
 
