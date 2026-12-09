@@ -93,7 +93,12 @@ export function markdownToBlocks(md) {
     para = [];
   };
   const flushList = () => {
-    if (list) blocks.push({ [list.kind]: list.items });
+    if (list) {
+      const block = { [list.kind]: list.items };
+      // An ordered list that continues from a number other than 1 (a blank line split it) keeps its number.
+      if (list.kind === 'ol' && list.start && list.start !== 1) block.start = list.start;
+      blocks.push(block);
+    }
     list = null;
   };
   let inQuote = false;
@@ -116,6 +121,7 @@ export function markdownToBlocks(md) {
       if (!list || list.kind !== kind) {
         flushList();
         list = { kind, items: [] };
+        if (kind === 'ol') list.start = Number(line.match(/^\s*(\d+)/)[1]);
       }
       list.items.push(m[1].trim());
     } else if ((m = line.match(/^>\s?(.*)$/))) {
@@ -171,7 +177,8 @@ export function renderBody(blocks, indent = '                ') {
       if (b.h2) return `<h2 class="blog-post__subhead">${inline(b.h2)}</h2>`;
       if (b.quote) return `<blockquote class="blog-post__quote"><p>${inline(b.quote)}</p></blockquote>`;
       const kind = b.ul ? 'ul' : 'ol';
-      return `<${kind} class="blog-post__list">${(b[kind] || []).map((i) => `<li>${inline(i)}</li>`).join('')}</${kind}>`;
+      const startAttr = kind === 'ol' && Number.isInteger(b.start) && b.start > 1 ? ` start="${b.start}"` : '';
+      return `<${kind} class="blog-post__list"${startAttr}>${(b[kind] || []).map((i) => `<li>${inline(i)}</li>`).join('')}</${kind}>`;
     })
     .join(`\n${indent}`);
 }
