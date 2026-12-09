@@ -164,3 +164,15 @@
   border: 1px solid rgba(255, 255, 255, 0.45);
 }
 .hn-cw__note { margin-top: var(--space-4); }
+
+/* 2026-12-09 (Gump review): on a phone the two large-print down-day feature charts fit the
+   screen width, so nothing is cut off on the right and no sideways scrolling is needed.
+   Only these two figures; the range meter and week strip keep their sideways scroll. */
+@media (max-width: 40rem) {
+  #down-day-what-rose img,
+  #down-day-pattern-by-year img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+}
