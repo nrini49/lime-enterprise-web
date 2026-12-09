@@ -857,7 +857,7 @@ async function main() {
     (shellBefore + notFoundBody + '\n    ' + shellAfter)
       .replaceAll('{{PAGE_TITLE}}', notFoundTitle)
       .replaceAll('{{PAGE_DESCRIPTION}}', notFoundDescription)
-      .replaceAll('{{BRAND_LINK}}', 'href="/"')
+      .replaceAll('{{BRAND_LINK}}', brandLink())
       .replaceAll('{{NAV}}', siteNav(pages, null))
       .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex" />'),
     { path: '/404.html', title: notFoundTitle, description: notFoundDescription, contact: canonical.contact },
@@ -875,7 +875,7 @@ async function main() {
       (shellBefore + body + '\n    ' + shellAfter)
         .replaceAll('{{PAGE_TITLE}}', esc(page.title))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
-        .replaceAll('{{BRAND_LINK}}', 'href="/"')
+        .replaceAll('{{BRAND_LINK}}', brandLink())
         .replaceAll('{{NAV}}', siteNav(pages, null)),
       { path: page.path, title: page.title, description: page.description, contact: canonical.contact },
     );

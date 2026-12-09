@@ -359,6 +359,12 @@ test('harbor: every link and asset on the pages resolves to a built file', () =>
         assert.equal(ref, 'https://www.limesignalworks.com/', `${rel}: header icon link target`);
         return;
       }
+      // 2026-12-09 (owner): the header words "LIME Signalworks" next to the lighthouse link back too.
+      if ($(el).hasClass('brand')) {
+        assert.equal(ref, 'https://www.limesignalworks.com/', `${rel}: header brand link target`);
+        assert.equal($(el).attr('target'), '_blank', `${rel}: header brand link opens in a new tab`);
+        return;
+      }
       // 2026-12-09 (owner order): the Color Weather note in "How to read Harbor Now" links its TradingView script.
       if ($(el).closest('[data-color-weather]').length) {
         assert.equal(ref, 'https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/', `${rel}: Color Weather link target`);

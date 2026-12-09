@@ -32,9 +32,11 @@ export function siteNav(pages, currentId) {
     .join('\n          ');
 }
 
-/** The brand link: back to the top on the home page, to the home page elsewhere. */
-export const brandLink = (currentId) =>
-  currentId === 'home' ? 'href="#main"' : 'href="/"';
+/** The brand link: the header words "LIME Signalworks" go to the LIME Signalworks website,
+ *  in a new tab, the same as the lighthouse logo beside them (2026-12-09, owner: from the
+ *  Keelwise site you must be able to get back to the LIME Signalworks website). */
+export const brandLink = () =>
+  'href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer"';
 
 /** "Latest from the blog": the newest posts (up to three) or an honest empty state. */
 export function blogStrip(posts) {
