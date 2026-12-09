@@ -509,6 +509,7 @@ function renderBlog(posts, library) {
             <h2 id="blog-posts-title">Posts</h2>
           </div>
           ${list}
+          <p class="blog-list__more" data-advanced-strategies-link><a href="/advanced-strategies/">Advanced Strategies</a>: options strategies that protect your shares or earn a premium, in plain words.</p>
         </div>
       </section>
 `;
