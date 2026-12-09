@@ -126,6 +126,42 @@ export function expectedClose(now, cal, early = 17 * 60 + 15) {
   return null;
 }
 
+/**
+ * Midday date a scheduled midday run is expected to leave. From 12:30 PM ET on a trading day it is
+ * today; before the 9:30 AM ET open it is the previous trading day (a run GitHub started after
+ * midnight). Otherwise null.
+ */
+export function expectedMidday(now, cal) {
+  if (now.minutes < 9 * 60 + 30) return prevTradingDay(now.iso, cal);
+  if (isTradingDay(now.iso, cal) && now.minutes >= 12 * 60 + 30) return now.iso;
+  return null;
+}
+
+async function verifyMidday() {
+  const now = publisherClock();
+  const cal = await loadJson('data/market-calendar.json');
+  if ((process.env.HARBOR_DRY_RUN ?? 'true') !== 'false') {
+    console.log('verify: dry run, nothing is expected to be committed');
+    return;
+  }
+  const date = expectedMidday(now, cal);
+  if (!date) {
+    console.log('verify: no midday is due yet on this run (early cron, weekend or holiday)');
+    return;
+  }
+  // The midday reading is posted either by the midday workflow (data/harbor/<date>.midday.json) or
+  // by hand as "Midday in the harbor" (data/today-in-the-harbor/<date>-midday.md).
+  const auto = path.join(root, 'data', 'harbor', `${date}.midday.json`);
+  const hand = path.join(root, 'data', 'today-in-the-harbor', `${date}-midday.md`);
+  if (!(await exists(auto)) && !(await exists(hand))) {
+    const msg = `The ${date} midday was not posted: neither data/harbor/${date}.midday.json nor data/today-in-the-harbor/${date}-midday.md exists after a scheduled midday run.`;
+    console.error(`::error::${msg}`);
+    await summary(`### Harbor Now midday not posted\n\n${msg}`);
+    process.exit(1);
+  }
+  console.log(`verify: the ${date} midday is in place`);
+}
+
 async function verify() {
   const now = publisherClock();
   const cal = await loadJson('data/market-calendar.json');
@@ -148,7 +184,7 @@ async function verify() {
 }
 
 async function main() {
-  if (args.verify) return verify();
+  if (args.verify) return args.midday ? verifyMidday() : verify();
   const now = publisherClock();
   let date = typeof args.date === 'string' ? args.date : now.iso;
   const dry = Boolean(args['dry-run']) || (process.env.HARBOR_DRY_RUN ?? 'true') !== 'false';
@@ -174,6 +210,13 @@ async function main() {
     const why = cal.full_closures[date] ? `NYSE holiday (${cal.full_closures[date]})` : 'weekend';
     console.log(`skip: ${date} is not a trading day: ${why}`);
     await output({ status: 'skipped', date, reason: why });
+    return;
+  }
+  // A scheduled midday run that starts after 1:30 PM ET can no longer describe 12:30 PM, so it
+  // writes nothing. The guard at the end of the workflow turns a missed midday red.
+  if (midday && args.scheduled && date === now.iso && now.minutes >= 13 * 60 + 30) {
+    console.log('skip: too late for a 12:30 reading (scheduled midday run started after 1:30 PM ET)');
+    await output({ status: 'skipped', date, reason: 'too late for a 12:30 reading' });
     return;
   }
   const early = midday ? 12 * 60 + 15 : 17 * 60 + 15;
