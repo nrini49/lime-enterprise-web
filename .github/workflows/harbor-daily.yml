@@ -31,6 +31,10 @@ on:
     # 5:30 PM New York time on weekdays. Two crons cover EST and EDT; the script skips
     # the early one (before 5:15 PM ET). If the edition is already committed, the later
     # cron still uploads newer harbor-now/ files.
+    # Earlier crons (3:40 PM and 4:40 PM EST): the script skips them before 5:15 PM ET, and
+    # the late-run logic uses them when GitHub starts them after midnight New York time.
+    - cron: '40 20 * * 1-5'
+    - cron: '40 21 * * 1-5'
     - cron: '30 21 * * 1-5'
     - cron: '30 22 * * 1-5'
   workflow_dispatch:
@@ -151,8 +155,8 @@ jobs:
           fi
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           # FTPS (TLS) only: the password never crosses the internet in clear text.
-          # Uploads only the harbor-now/ folder, newer files only, never deletes anything remote.
-          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 30; mirror --reverse --only-newer --verbose harbor-now ${FTP_DIR:-/}; bye" \
+          # Uploads only the harbor-now/ folder and never deletes anything remote. --ignore-time resends every file, so a server clock ahead of the runner cannot make a page look newer and skip it.
+          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 30; mirror --reverse --ignore-time --verbose harbor-now ${FTP_DIR:-/}; bye" \
             -u "$FTP_USER" --env-password "$FTP_HOST"
           echo "Uploaded harbor-now/ for ${{ steps.gen.outputs.date }}." >> "$GITHUB_STEP_SUMMARY"
 

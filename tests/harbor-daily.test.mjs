@@ -277,6 +277,36 @@ test('publisher: a scheduled close run that starts after midnight New York time 
   assert.match(readFileSync(out, 'utf8'), /date=2026-11-27/);
 });
 
+test('publisher: a scheduled midday run that starts after 1:30 PM ET writes nothing and says it is too late for a 12:30 reading', () => {
+  const out = path.join(mkdtempSync(path.join(tmpdir(), 'harbor-midday-late-')), 'github-output');
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/harbor-daily.mjs'), '--midday', '--scheduled'], {
+    encoding: 'utf8',
+    env: { ...process.env, HARBOR_DRY_RUN: 'false', GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: '', HARBOR_NOW_TODAY: '2030-01-02', HARBOR_NOW_MINUTES: String(21 * 60 + 51) },
+  });
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  assert.match(r.stdout, /skip: too late for a 12:30 reading/);
+  assert.doesNotMatch(r.stdout, /wrote /);
+  assert.match(readFileSync(out, 'utf8'), /status=skipped/);
+});
+
+test('publisher: --verify --midday fails a scheduled midday run whose midday is missing, and is quiet otherwise', () => {
+  const run = (today, minutes, dry = 'false') =>
+    spawnSync(process.execPath, [path.join(root, 'scripts/harbor-daily.mjs'), '--verify', '--midday'], {
+      encoding: 'utf8',
+      env: { ...process.env, HARBOR_DRY_RUN: dry, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '', HARBOR_NOW_TODAY: today, HARBOR_NOW_MINUTES: String(minutes) },
+    });
+  // Tue Dec 8, 9:51 PM: due today, and the hand-posted Midday in the harbor exists.
+  assert.equal(run('2026-12-08', 21 * 60 + 51).status, 0);
+  // Wed Jan 2 2030, 9:51 PM: a midday is due and neither midday file exists, so the run goes red.
+  const missing = run('2030-01-02', 21 * 60 + 51);
+  assert.equal(missing.status, 1, missing.stdout + missing.stderr);
+  assert.match(missing.stderr, /The 2030-01-02 midday was not posted/);
+  // Early cron, weekend and dry run stay quiet.
+  assert.equal(run('2030-01-02', 11 * 60 + 30).status, 0);
+  assert.equal(run('2026-11-28', 21 * 60).status, 0);
+  assert.equal(run('2030-01-02', 21 * 60, 'true').status, 0);
+});
+
 test('publisher: --verify fails a scheduled close run that should have left a close and did not, and is quiet otherwise', () => {
   const run = (today, minutes, dry = 'false') =>
     spawnSync(process.execPath, [path.join(root, 'scripts/harbor-daily.mjs'), '--verify'], {
@@ -319,7 +349,9 @@ test('workflow: weekday 5:30 PM ET crons, manual trigger, dry run by default, FT
   assert.match(wf, /status == 'written' \|\| steps\.gen\.outputs\.status == 'upload'/);
   assert.match(wf, /Upload skipped/);
   for (const s of ['HARBOR_FTP_HOST', 'HARBOR_FTP_USER', 'HARBOR_FTP_PASSWORD', 'HARBOR_FTP_DIR']) assert.match(wf, new RegExp(`secrets\\.${s}\\b`));
-  assert.match(wf, /mirror --reverse --only-newer --verbose harbor-now /);
+  assert.match(wf, /mirror --reverse --ignore-time --verbose harbor-now /);
+  assert.match(wf, /cron: '40 20 \* \* 1-5'/);
+  assert.match(wf, /cron: '40 21 \* \* 1-5'/);
   assert.doesNotMatch(wf, /--delete/);
   assert.match(wf, /ftp:ssl-force true/);
   assert.match(wf, /--env-password/, 'the password goes by environment, never on the command line');
