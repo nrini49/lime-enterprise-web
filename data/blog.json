@@ -15,6 +15,64 @@
       "page": true
     },
     {
+      "id": "what-a-trading-journal-is",
+      "date": "2026-12-08",
+      "title": "What a trading journal is, and why keeping one helps",
+      "author": "Noal",
+      "summary": "A trading journal is a written record of your trades. Here's what it is, why keeping one helps, and how the Keelwise Trading server keeps one for you on your dashboard.",
+      "url": "/blog/what-a-trading-journal-is/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "A trading journal is a written record of your trades. Think of a ship's log. The captain writes down each leg of the voyage, so the crew can look back later and see how the trip went.",
+        "Looking back is the best part of a journal, and it's even easier when the journal is kept for you.",
+        {
+          "h2": "What goes in a trading journal"
+        },
+        "A good journal is simple. For each trade, it can note:",
+        {
+          "ul": [
+            "What was bought or sold",
+            "When it happened",
+            "The entry price"
+          ]
+        },
+        {
+          "ul": [
+            "The protective stop",
+            "Your reason for the trade",
+            "How it ended"
+          ]
+        },
+        "With those few notes, you can look back weeks later and see the whole story of a trade, not just a number.",
+        {
+          "h2": "Why keeping one helps"
+        },
+        "A journal turns memory into a record. Busy days blur together, and a written page stays put.",
+        {
+          "ul": [
+            "You can see whether you followed your own written rules.",
+            "You can spot habits, good and bad, that you might miss in the moment.",
+            "You can look back calmly, instead of trying to remember how a day felt."
+          ]
+        },
+        "Whether a rule is worth having shows up over many trades, in real markets, in your own records. A journal is where those records live.",
+        {
+          "h2": "A journal kept for you"
+        },
+        "The Keelwise Trading server keeps a Journal and a Trade Record right on your dashboard, and you keep them.",
+        {
+          "ul": [
+            "The Journal gets an entry after every try to place or close an order, whether it went through, was held back, or needs another look.",
+            "The Trade Record is your trade log, with each signal and each order you approve."
+          ]
+        },
+        "So the keeping is done for you. You get a clean page to look back on, and your day stays yours.",
+        "The Keelwise Trading server carries your written rules for you, on your own computer and in your own Schwab, tastytrade or OANDA account, with a protective stop at your broker on every buy. You're always at the helm.",
+        "If you want the fuller picture, start at [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). You can [meet the Keelwise Trading server on your computer](https://www.limesignalworks.com/try-keelwise-trading/). $1 for the first month (then $183.33 × 18, or $3,300 paid in full). Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact)."
+      ]
+    },
+    {
       "id": "reading-the-water-rosie-market-focus",
       "date": "2026-12-07",
       "title": "Reading the water: how Keelwise Trading decides which market to focus on",
