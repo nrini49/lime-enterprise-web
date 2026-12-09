@@ -1203,12 +1203,12 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="shell masthead__inner">
-        <video class="masthead__logo masthead__lighthouse" src="/assets/img/lighthouse-loop.mp4" poster="/assets/img/lighthouse-poster.png" width="92" height="92" muted loop playsinline preload="metadata" role="img" aria-label="LIME Signalworks logo: a lighthouse shining over the sea" data-header-logo="lighthouse"></video>
+        <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer"><video class="masthead__logo masthead__lighthouse" src="/assets/img/lighthouse-loop.mp4" poster="/assets/img/lighthouse-poster.png" width="92" height="92" muted loop playsinline preload="metadata" role="img" aria-label="LIME Signalworks logo: a lighthouse shining over the sea" data-header-logo="lighthouse"></video></a>
         <a class="brand" ${brandLink('harbor')}>
           <span class="brand__name">LIME Signalworks<span class="brand__unit">LIME Enterprise</span></span>
         </a>
         <nav class="masthead__nav" aria-label="Site pages">${siteNav(pages, current ? 'harbor' : null)}</nav>
-        <img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261202w" width="92" height="92" alt="The Keelwise Trading server: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" />
+        <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer"><img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261209b" width="92" height="92" alt="The Keelwise Trading server: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" /></a>
         <a class="masthead__join" href="https://www.keelwisetrading.com/products/" target="_blank" rel="noopener noreferrer">Join Keelwise Trading Today!!</a>
       </div>
     </header>

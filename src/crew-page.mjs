@@ -96,16 +96,15 @@ export function renderCrewPage() {
 
           <div class="hover-panel hc-crew-panel crew-panel" data-crew-panel id="the-crew-panel">
             <div class="hover-panel__heading" data-crew-heading>
-              <h2 id="the-crew-title">The crew</h2>
-              <p>LIME Signalworks is Noal and a crew of AI assistants who work with him every day.</p>
+              <h2 id="the-crew-title">Harbor Crew</h2>
+              <p>Keelwise Trading is Noal and a stunning crew of AI assistants that work 24/7.</p>
               <ul class="hc-names" data-crew-names aria-label="The crew">
                 ${CREW.map((m) => `<li>${esc(m.name)}</li>`).join('\n                ')}
               </ul>
-              <p class="hc-crew-hint"><span class="hc-crew-hint__pointer">Rest your cursor here to see what each one does.</span><span class="hc-crew-hint__touch">Tap to see what each one does.</span></p>
             </div>
             <div class="hover-panel__body">
               <div class="hover-panel__inner">
-                <p>Each one has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject.</p>
+                <p>Each individual has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject. Write to <a href="mailto:harborcrew@limesignalworks.com">harborcrew@limesignalworks.com</a>.</p>
                 <p>The Keelwise Trading server is the lighthouse at the center. You’re at the helm, and the crew keeps its light burning.</p>
                 <div class="crew__grid" data-crew-grid>
                   ${CREW.map(renderCard).join('')}

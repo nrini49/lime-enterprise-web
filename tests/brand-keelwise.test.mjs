@@ -11,9 +11,10 @@ const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
 const FLAGSHIP_TRADING = 'The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.';
 // 2026-12-08 (Noal, 2:34 PM): in the KW footer flagship line, "LIME Signalworks, LLC" links to https://limesignalworks.com.
 const FLAGSHIP_LINKED = 'The Keelwise Trading server is the flagship product of <a href="https://limesignalworks.com" target="_blank" rel="noopener noreferrer">LIME Signalworks, LLC</a>.';
-const WELCOME_BACK = 'Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, which never blinks.';
+const WELCOME_BACK = 'Welcome to <strong>Keelwise Trading server</strong>, exclusive automated trading operator from LIME Signalworks, never blinks.';
+const LOGO_LINK = '<a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">';
 const HOW_INSTALLS = 'LIME Signalworks installs Keelwise Trading with you on your computer.';
-const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, HOW_INSTALLS];
+const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOW_INSTALLS];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -152,8 +153,8 @@ test('keelwise build: brand artwork overrides the lighthouse and At the Helm thu
 test('keelwise build: crew page keeps harborcrew@limesignalworks.com', () => {
   const html = readFileSync(path.join(out, 'crew/index.html'), 'utf8');
   assert.match(html, /Meet the crew behind Keelwise Trading/);
-  assert.match(html, /Keelwise Trading is Noal and a crew of AI assistants who work with him every day/);
-  assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 1);
+  assert.match(html, /Keelwise Trading is Noal and a stunning crew of AI assistants that work 24\/7\./);
+  assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 2);
   assert.match(html, /Write to <a href="mailto:harborcrew@limesignalworks\.com">harborcrew@limesignalworks\.com<\/a>/);
   assert.doesNotMatch(html, /contact@limesignalworks\.com/);
   assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
