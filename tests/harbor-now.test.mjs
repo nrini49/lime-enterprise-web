@@ -351,6 +351,12 @@ test('harbor: every link and asset on the pages resolves to a built file', () =>
         assert.equal($(el).text(), 'Join Keelwise Trading Today!!');
         return;
       }
+      // 2026-12-09 (owner order): the Color Weather note in "How to read Harbor Now" links its TradingView script.
+      if ($(el).closest('[data-color-weather]').length) {
+        assert.equal(ref, 'https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/', `${rel}: Color Weather link target`);
+        assert.equal($(el).attr('target'), '_blank', `${rel}: Color Weather link opens in a new tab`);
+        return;
+      }
       assert.ok(!/^(https?:)?\/\//.test(ref), `${rel}: off-origin reference ${ref}`);
       if (ref.startsWith('#')) {
         assert.ok(ids.has(ref.slice(1)), `${rel}: anchor ${ref} has no target`);
@@ -610,7 +616,7 @@ test('voice: Harbor pages have no "From Rosie" label and no leftover I/me/my', (
     assert.ok(!ROSIE_FIRST_PERSON.test(text), `${rel}: first person remains: ${text.match(/.{0,50}${ROSIE_FIRST_PERSON.source}.{0,40}/i)?.[0]}`);
   }
   assert.ok(
-    norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()) === 'Our read of the market three times a day: before the open, at midday, and after the close.',
+    norm(load('harbor-now/index.html')('.hn-head > p:not(.label)').first().text()) === 'Read market updates three times a day: the open, midday, and after the close.',
   );
 });
 
@@ -757,7 +763,7 @@ test('harbor: framing has no first-person "my" and no ticker symbols', () => {
   ].join(' '));
   assert.doesNotMatch(frame, /\bmy\b/i);
   assert.doesNotMatch(frame, /\b(SPY|QQQ|DIA|IWM|VIX)\b/);
-  assert.equal(norm($('.hn-head > p:not(.label)').first().text()), 'Our read of the market three times a day: before the open, at midday, and after the close.');
+  assert.equal(norm($('.hn-head > p:not(.label)').first().text()), 'Read market updates three times a day: the open, midday, and after the close.');
   assert.match(norm($('[data-harbor-guide] .hn-fold__inner').text() || $('[data-harbor-guide]').text()), /Harbor Now sits beside the written rules/);
   assert.doesNotMatch(norm($('[data-harbor-guide]').text()), /Harbor Now is the after-the-close read of the market/);
 });
@@ -949,7 +955,7 @@ test('harbor: the index has the Meet Harbor Now video under the intro, with cont
   assert.match(fallback.attr('rel') || '', /noopener/);
   // Under the intro, after the risk notice, before the daily report.
   const mainHtml = $('main').html();
-  const introAt = mainHtml.indexOf('Our read of the market three times a day: before the open, at midday, and after the close.');
+  const introAt = mainHtml.indexOf('Read market updates three times a day: the open, midday, and after the close.');
   const noticeAt = mainHtml.indexOf('data-harbor-notice');
   const videoAt = mainHtml.indexOf('data-meet-harbor-now');
   const reportAt = mainHtml.indexOf('data-harbor-latest');
