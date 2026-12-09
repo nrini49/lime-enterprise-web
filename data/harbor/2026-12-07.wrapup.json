@@ -1,0 +1,22 @@
+{
+  "schema": "rosie-wrapup-v1",
+  "data_level": "words",
+  "heading": "Wrap-up, 4:30 PM ET",
+  "tide": "The tide (index trend) was going out at the close: none of the three index funds finished above a rising trend line",
+  "weather_lights": "The weather (calm or stormy, per the swell) turned stormy, and none of the three lights were on, with Communication Services the leading sector",
+  "range": "Full-day range: SPY near the bottom, QQQ mid-range, IWM near the bottom",
+  "_sources": {
+    "generator": "scripts/harbor-daily.mjs (wrap-up, src/harbor-compose.mjs)",
+    "data": "Yahoo Finance public chart data (end-of-day closes)",
+    "hot_sector": "XLC",
+    "hot_sector_name": "Communication Services",
+    "legs": {
+      "tide": "no",
+      "hot_sector": "no",
+      "names": "no"
+    },
+    "legs_yes": 0,
+    "tide": "falling",
+    "compared_to_midday": false
+  }
+}
