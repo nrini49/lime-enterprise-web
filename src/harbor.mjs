@@ -357,7 +357,7 @@ export const HARBOR_KEY = {
     'thing, listed below, and each edition explains an image in brackets the first time it appears.',
   lightsHeading: 'The three lights the Harbor rules line up',
   lights: [
-    ['The tide.', 'The broad market, big tech, the industrials, and small boats. The tide is rising when all four close above rising trend lines.'],
+    ['The tide.', 'The broad market, big tech and small boats. The tide is rising when all three close above rising trend lines.'],
     ['The hot sector.', 'The sector fund strongest against the tide over recent sessions and today, and whether it is rising with the tide.'],
     ['The strongest names inside it.', "Names in that sector, from the operator's Watchlist I first, that are rising and stronger than the tide."],
   ],
@@ -469,9 +469,9 @@ export const HARBOR_GUIDE = {
     ['Mood before numbers.',
       'The headline gives the shape of the day in a breath: broad green, broad red, mixed, calm or ' +
       'jumpy. Take in the weather before any single figure.'],
-    ['Four funds, side by side.',
-      'The broad market, big tech, the industrials and small boats show whether a move was broad or ' +
-      'narrow. One green fund among four red ones is a narrow day.'],
+    ['Three funds, side by side.',
+      'The broad market, big tech and small boats show whether a move was broad or ' +
+      'narrow. One green fund among two red ones is a narrow day.'],
     ['Volatility is the room temperature.',
       'The swell rising or easing shows how nervous the market felt. It colors the day.'],
     ['A week tells a story.',
@@ -523,14 +523,14 @@ export const HARBOR_GRAPHICS = {
   },
   range: {
     id: 'range',
-    habit: 'Four funds, side by side.',
+    habit: 'Three funds, side by side.',
     glossaryId: null,
     anchor: 'range-meter',
     file: 'range-meter',
     width: 1080,
     height: 860,
     alt:
-      'Range meter, an example: four bars for the S&P 500, Nasdaq 100, small caps and the Dow, each with a 12:30 midday mark and a 4:30 close mark along the day\'s range, from near the bottom to near the top.',
+      'Range meter, an example: three bars for the S&P 500, Nasdaq 100 and small caps, each with a 12:30 midday mark and a 4:30 close mark along the day\'s range, from near the bottom to near the top.',
     caption:
       'Each fund\'s place in the day\'s range, from near the bottom to near the top, at midday and at the close. The marks are an example.',
   },
