@@ -1,0 +1,354 @@
+<!doctype html>
+<!-- data-theme is set in the markup so the dark palette is the default on first paint
+     (no flash of light), even with JavaScript disabled and whatever the operating
+     system prefers. The toggle switches to light for the current page view. -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advanced Strategies — LIME Signalworks</title>
+    <meta
+      name="description"
+      content="Advanced options strategies in plain words: married puts, collars, covered calls and Time Farming, six options strategies, and five mistakes to avoid."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.limesignalworks.com/advanced-strategies/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LIME Signalworks" />
+    <meta property="og:title" content="Advanced Strategies — LIME Signalworks" />
+    <meta property="og:description" content="Advanced options strategies in plain words: married puts, collars, covered calls and Time Farming, six options strategies, and five mistakes to avoid." />
+    <meta property="og:url" content="https://www.limesignalworks.com/advanced-strategies/" />
+    <meta property="og:image" content="https://www.limesignalworks.com/assets/img/rosie-portrait.png?v=20261209b" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Advanced Strategies — LIME Signalworks" />
+    <meta name="twitter:description" content="Advanced options strategies in plain words: married puts, collars, covered calls and Time Farming, six options strategies, and five mistakes to avoid." />
+    <meta name="twitter:image" content="https://www.limesignalworks.com/assets/img/rosie-portrait.png?v=20261209b" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"LIME Signalworks LLC","url":"https://www.limesignalworks.com/","logo":"https://www.limesignalworks.com/assets/img/lighthouse-poster.png","sameAs":["https://www.facebook.com/profile.php?id=61596691006977"],"email":"contact@limesignalworks.com","telephone":"+1-380-200-0288","address":{"@type":"PostalAddress","streetAddress":"2722 Erie Ave, Suite 219","addressLocality":"Cincinnati","addressRegion":"OH","postalCode":"45208","addressCountry":"US"}}]}</script>
+    <!-- Declares dark as the default rendering scheme so a light operating system does
+         not paint the canvas or form controls light before the stylesheet applies. The
+         light palette is reached only through the toggle, via the color-scheme property. -->
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1416" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f6b45'/%3E%3Cg stroke='%23f4f6f4' stroke-width='2.5' fill='none' stroke-linecap='square'%3E%3Cpath d='M6 21l7-7 5 5 8-8'/%3E%3Cpath d='M6 26h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <!-- Self-hosted OFL 1.1 typefaces. No external font service is contacted. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/inter-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/archivo-latin.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/hover-panel.css" />
+    <script>document.documentElement.classList.add('hover-panel-js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- E1 — header and primary call to action -->
+    <header class="masthead">
+      <div class="shell masthead__inner">
+        <!-- Header logos (2026-11-01), the same two as the Operator Workstation header:
+             the lighthouse mark on the left and the server's portrait on the right, equal squares
+             (92px wide screens, 56px tablets, 48px phones, as on the workstation). The
+             lighthouse is the workstation's own looping video; it shows its first frame as a
+             still poster and only plays when app.js starts it (never under reduced motion). -->
+        <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">
+          <video
+          class="masthead__logo masthead__lighthouse"
+          src="/assets/img/lighthouse-loop.mp4"
+          poster="/assets/img/lighthouse-poster.png"
+          width="92"
+          height="92"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          role="img"
+          aria-label="LIME Signalworks logo: a lighthouse shining over the sea"
+          data-header-logo="lighthouse"
+        ></video>
+        </a>
+        <a class="brand" href="/">
+          <span class="brand__name"
+            >LIME Signalworks<span class="brand__unit" data-site-unit>LIME Enterprise</span></span
+          >
+        </a>
+
+        <nav class="masthead__nav" aria-label="Site pages"><a href="/" data-page-link="home">Home</a>
+          <a href="/how-keelwise-trading-works/" data-page-link="how-rosie-works">How Keelwise Trading Works</a>
+          <a href="/indicators/" data-page-link="indicators">Indicators</a>
+          <a href="/products/" data-page-link="products">Products</a>
+          <a href="/harbor-now/" data-page-link="harbor">Harbor Now</a>
+          <a href="/blog/" data-page-link="blog">Blog</a>
+          <a href="/crew/" data-page-link="crew">Crew</a></nav>
+
+        <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">
+          <img
+          class="masthead__logo masthead__rosie"
+          src="/assets/img/rosie-portrait.png?v=20261209b"
+          width="92"
+          height="92"
+          alt="The Keelwise Trading server: a line-art portrait of a woman beside a small multicolored bar chart"
+          data-header-logo="rosie"
+        />
+        </a>
+        <a class="masthead__join" href="https://www.keelwisetrading.com/products/" target="_blank" rel="noopener noreferrer">Join Keelwise Trading Today!!</a>
+
+        <!-- The theme toggle is created by assets/js/app.js, the same script that makes it
+             work. It is deliberately absent from the served markup so that a visitor with
+             JavaScript disabled is never shown a control that cannot do anything. -->
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head" data-page-head="advanced-strategies">
+        <div class="shell">
+          <p class="label rule-after">LIME Signalworks · Advanced Strategies</p>
+          <h1 class="page-head__title" id="page-title">Advanced Strategies</h1>
+          <p class="page-head__lede">Options strategies that protect your shares or earn a premium, and five mistakes to avoid, in plain words.</p>
+        </div>
+      </div>
+
+      <section class="section blog" aria-labelledby="page-title" data-advanced-strategies>
+        <div class="shell">
+          <p>Options are contracts tied to a stock, an index or a commodity. They can protect what you own, or earn a premium.</p>
+
+          <div class="advanced-strategies-panels" data-advanced-strategies-panels data-hover-panel-single>
+            <div class="blog-list__item" data-strategy="married-puts" data-blog-entry="strategy-married-puts" id="married-puts">
+              <div class="hover-panel hover-panel--wait-js blog-card-panel">
+                <div class="hover-panel__heading">
+                <h3 class="blog-post__title">Married puts</h3>
+                <p class="blog-post__summary">A married put is shares plus a put bought at the same time, like insurance on a house.</p>
+                </div>
+                <div class="hover-panel__body"><div>
+                <p>When you own shares, a sudden drop can hurt. Ernie Zerenner and Michael Chupka wrote a book about protecting against that drop: <em>Protective Options Strategies: Married Puts and Collar Spreads</em> (2008).</p>
+                <p>A <strong>put</strong> option gives you the right to sell a stock at a set price, called the strike price. A <strong>married put</strong> means you buy the shares and buy a put on them at the same time.</p>
+                <ul style="padding-inline-start: 1.4em">
+                  <li>Think of the put as insurance on a house.</li>
+                  <li>If the stock falls, the put lets you sell at the strike price.</li>
+                  <li>If the stock rises, you keep the gain, minus what the put cost.</li>
+                </ul>
+                <p>The authors like a put that is a little "in the money," meaning its strike is a bit above today's price. They also like puts that last many months, because longer protection costs less per month.</p>
+                <h3>A stop order and a put are not the same</h3>
+                <p>A stop order tells your broker to sell if the price falls to a certain level. It works well on most days. But if a stock drops sharply overnight, it can open below your stop, and the sale happens at the lower opening price.</p>
+                <p>A put is a contract right to sell at the strike. That floor holds through an overnight gap. The catch: the floor lasts only until the put expires.</p>
+                </div></div>
+              </div>
+            </div>
+
+            <div class="blog-list__item" data-strategy="collars" data-blog-entry="strategy-collars" id="collars">
+              <div class="hover-panel hover-panel--wait-js blog-card-panel">
+                <div class="hover-panel__heading">
+                <h3 class="blog-post__title">Collars</h3>
+                <p class="blog-post__summary">A collar adds a sold call to a married put, so the put is a floor and the call is a ceiling.</p>
+                </div>
+                <div class="hover-panel__body"><div>
+                <p>A <strong>collar</strong> is a married put with one more piece: you also sell a call option on your shares. This comes from the same book by Ernie Zerenner and Michael Chupka, <em>Protective Options Strategies</em> (2008).</p>
+                <ul style="padding-inline-start: 1.4em">
+                  <li>The money you collect from selling the call helps pay for the put.</li>
+                  <li>The put sets a floor under your shares.</li>
+                  <li>The call puts a ceiling on your gains. If the stock climbs past the call's strike, your shares may be sold at that price.</li>
+                </ul>
+                <p>So a collar often costs less up front than a married put. In exchange, you give up some upside.</p>
+                <h3>The honest costs of puts and collars</h3>
+                <ul style="padding-inline-start: 1.4em">
+                  <li>Protection costs money. If the stock goes nowhere, the put's cost is a drag.</li>
+                  <li>A collar caps your gains in a rising market.</li>
+                  <li>One option contract covers 100 shares. Smaller positions can't be matched one-for-one.</li>
+                  <li>Puts with long dates can have wide gaps between the buying and selling price, which adds cost.</li>
+                </ul>
+                <p>A floor limits some losses, but it doesn't remove all of them, and it never promises a profit. If you hold these in a taxable account, a tax advisor can help you check the rules. We like these strategies because they put protection first, just like a good harbor.</p>
+                </div></div>
+              </div>
+            </div>
+
+            <div class="blog-list__item" data-strategy="covered-calls-time-farming" data-blog-entry="strategy-covered-calls-time-farming" id="covered-calls">
+              <div class="hover-panel hover-panel--wait-js blog-card-panel">
+                <div class="hover-panel__heading">
+                <h3 class="blog-post__title">Covered calls and Time Farming</h3>
+                <p class="blog-post__summary">Don A. Singletary teaches selling covered calls on shares you own, and his commodity method called Time Farming.</p>
+                </div>
+                <div class="hover-panel__body"><div>
+                <p>Don A. Singletary is a writer and educator who says he spent more than 25 years as a commodity risk-management consultant. He wrote several books about options, including <em>The Amazing Covered Call: Triple Income Made Easy</em> (2017) and <em>Selling Commodity Options: The Time Farming Income Machine</em> (2017).</p>
+                <h3>Covered calls</h3>
+                <p>If you already own 100 shares of a stock, you can sell a call option against them. The buyer pays you a premium, which is the price of the option.</p>
+                <ul style="padding-inline-start: 1.4em">
+                  <li>You keep the premium if the stock stays below the call's strike price.</li>
+                  <li>If the stock rises past the strike, your shares may be sold at that price.</li>
+                  <li>If the stock falls, the premium helps a little, but you still feel the drop.</li>
+                </ul>
+                <h3>"Time Farming"</h3>
+                <p>Singletary's commodity method is called Time Farming. The idea is to sell options on commodity futures, like corn, wheat, crude oil or gold, at prices far from where the market trades now.</p>
+                <ul style="padding-inline-start: 1.4em">
+                  <li>Most of the time, those far-away options expire unused, and the seller keeps the premium.</li>
+                  <li>He uses seasonal patterns, like harvest time for crops, to help pick which side to sell.</li>
+                  <li>His own chart book says these patterns can also warn you when prices move against the season.</li>
+                </ul>
+                <h3>His rules for managing risk</h3>
+                <ul style="padding-inline-start: 1.4em">
+                  <li>Keep the margin in use to about 25% to 50% of the account.</li>
+                  <li>Consider closing a trade once about half of the possible profit is there.</li>
+                  <li>If the price of the option you sold doubles, get out. He calls this the "200% rule."</li>
+                  <li>A vertical credit spread can limit the worst loss, though it also lowers the premium.</li>
+                </ul>
+                <h3>The honest risks</h3>
+                <p>Selling an option without protection can lose much more than the premium you collected. His own blog says the risk of selling naked options is "theoretically unlimited."</p>
+                <p>In November 2018, OptionSellers.com lost about $150 million of client money in a few days when natural gas prices spiked, a lasting reminder to respect that risk.</p>
+                <p>Forex needs at least $3,000 and futures at least $5,000, because both use margin. Margin can grow when the market moves against you.</p>
+                <p>A broker's practice account lets you learn a method with no real money at stake.</p>
+                </div></div>
+              </div>
+            </div>
+
+            <div class="blog-list__item" data-strategy="six-options-strategies" data-blog-entry="strategy-six-options-strategies" id="six-options-strategies">
+              <div class="hover-panel hover-panel--wait-js blog-card-panel">
+                <div class="hover-panel__heading">
+                <h3 class="blog-post__title">Six options strategies</h3>
+                <p class="blog-post__summary">A plain tour of six options strategies for everyday investors, each with its honest risks.</p>
+                </div>
+                <div class="hover-panel__body"><div>
+                <ol style="padding-inline-start: 1.6em">
+                  <li><strong>Covered calls.</strong> You own 100 shares and sell a call against them, and you collect a premium. If the stock rises past the strike, your shares may be sold at that price.</li>
+                  <li><strong>Cash-secured puts and the wheel.</strong> You sell a put and set aside enough cash to buy 100 shares at the strike. The wheel repeats the loop: sell puts, and if you end up owning the shares, sell covered calls on them.</li>
+                  <li><strong>Collars.</strong> 100 shares, a bought put and a sold call. The call helps pay for the put. The put is a floor, and the call is a ceiling.</li>
+
+                  <li><strong>Married puts.</strong> 100 shares plus a bought put. You keep all the upside, minus the put's cost. The put's floor holds even if the stock drops overnight, until the put expires.</li>
+                  <li><strong>Index put hedges.</strong> One put on a stock index, like the S&amp;P 500, can help protect several smaller positions at once. It's insurance for the whole portfolio. It costs money, and it won't match every stock exactly.</li>
+                  <li><strong>Selling commodity options.</strong> Some traders sell options on commodity futures, like corn, crude oil or gold, far from today's price. The seller often keeps the premium, but a sharp move can cause a large loss.</li>
+                </ol>
+                <h3>Good habits across all six</h3>
+                <ul style="padding-inline-start: 1.4em">
+                  <li>Know your worst case before you start.</li>
+                  <li>Keep each position small.</li>
+                  <li>Have a written plan for taking a profit and for cutting a loss.</li>
+                  <li>Practice first, in a broker's practice account.</li>
+                </ul>
+                </div></div>
+              </div>
+            </div>
+
+            <div class="blog-list__item" data-strategy="five-mistakes" data-blog-entry="strategy-five-mistakes" id="five-mistakes">
+              <div class="hover-panel hover-panel--wait-js blog-card-panel">
+                <div class="hover-panel__heading">
+                <h3 class="blog-post__title">Five mistakes to avoid</h3>
+                <p class="blog-post__summary">Peter Mallouk names five habits that can hurt investors, with simple ways to avoid them.</p>
+                </div>
+                <div class="hover-panel__body"><div>
+                <p>Peter Mallouk is a financial planner who wrote <em>The 5 Mistakes Every Investor Makes and How to Avoid Them: Getting Investing Right</em> (2014, updated 2021). His main message is simple: many investors lose ground through their own choices, not because the market is unkind.</p>
+                <ol style="padding-inline-start: 1.6em">
+                  <li><strong>Market timing.</strong> Trying to jump in before the market rises and jump out before it falls. Sitting in cash while you wait is also timing.</li>
+                  <li><strong>Active trading.</strong> Buying and selling often to beat the market. Every trade has a cost, and costs add up.</li>
+                  <li><strong>Misreading performance and news.</strong> Judging a result with nothing to compare it to, or treating a loud headline as advice.</li>
+
+                  <li><strong>Letting yourself get in the way.</strong> Fear, greed, overconfidence and following the crowd can push us to act at the wrong time.</li>
+                  <li><strong>Working with the wrong advisor.</strong> Picking someone who holds your money, has a conflict of interest, or isn't a good fit for you.</li>
+                </ol>
+                <p>Mallouk points out that a market timer has to be right twice: once when leaving, and again when coming back. He offers a gentle picture: the car will reach its destination, he writes, "unless you personally drive it off the cliff."</p>
+                <h3>What helps</h3>
+                <ul style="padding-inline-start: 1.4em">
+                  <li>Have a clear, written plan, and follow it.</li>
+                  <li>Judge results against a simple comparison, over a long time.</li>
+                  <li>Keep costs in view. They are part of every trade.</li>
+
+                  <li>Keep your money at a trusted broker, in your own name.</li>
+                  <li>Review the plan on a schedule, not after a bad day.</li>
+                </ul>
+                <p>We trade actively, with written rules, so Mallouk's second mistake is aimed right at us. We take it seriously. Written rules help with discipline and costs. They don't take away risk, and they don't promise a profit.</p>
+                </div></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="blog-post__risk" data-risk-note>Options involve risk, including the loss of money. This page is education, not advice. Your own plan and choices are always yours. <a href="/terms/#about-results">About results</a></p>
+          <p>For a calm look at the market each day, visit <a href="/harbor-now/">Harbor Now</a>, our free daily market note.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- E12 — footer -->
+    <footer class="foot">
+      <div class="shell foot__grid">
+        <div>
+          <p class="label">LIME Signalworks LLC · LIME Enterprise</p>
+          <p class="foot__note">
+            The Keelwise Trading server is the flagship product of <a href="https://limesignalworks.com" target="_blank" rel="noopener noreferrer">LIME Signalworks, LLC</a>. LIME Signalworks also offers the
+            <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report,
+            <a class="anchor-link" href="/harbor-now/" data-harbor-link>Harbor Now</a>, is published on this
+            site.
+          </p>
+          <!-- Contact is the footer block at #contact. Telephone works; the contact@ mailbox is not in this block until it works. The form takes a topic and an optional TradingView username. -->
+          <div class="contact" id="contact" data-contact>
+            <h2 class="contact__title">Contact the Harbor Team Today!</h2>
+            <p class="contact__line">Telephone: <a class="contact__link" href="tel:+13802000288" data-contact-phone>+1 380-200-0288</a> · Office: 2722 Erie Ave, Suite 219, Cincinnati, OH 45208 · By appointment.</p>
+            
+            <form class="contact-form" data-contact-form action="/contact-api/index.php" method="post">
+              <p class="contact-form__intro">Send a message and we will get back to you. If you are writing about a pack, choose it and add your TradingView username so we can set up access.</p>
+              <p class="contact-form__field">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-pack">Topic</label>
+                <select id="contact-pack" name="pack"><option value="">Please choose</option><option value="light">Harbor Light</option><option value="heavy">Harbor Heavy</option><option value="rosie">The Keelwise Trading server</option><option value="question">A question</option></select>
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-tradingview">TradingView username <span class="contact-form__optional">(optional)</span></label>
+                <input id="contact-tradingview" name="tradingview" type="text" autocomplete="username" maxlength="64">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" required maxlength="4000" rows="6"></textarea>
+              </p>
+              <p class="contact-form__trap" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </p>
+              <p class="contact-form__buttons">
+                <button type="submit" class="btn btn--primary">Send message</button>
+              </p>
+              <p class="contact-form__status" role="status" data-contact-status></p>
+            </form>
+          </div>
+          <p class="foot__disclaimer" data-footer-disclaimer>General market education from LIME Signalworks, shared for learning. Trading carries risk, including the loss of money. Your own plan and choices are always yours.</p>
+          <p class="foot__twin">You're in the right place. keelwisetrading.com and limesignalworks.com carry the same pages, and LIME Signalworks is the flagship behind them.</p>
+          <p class="foot__copyright">© 2026 LIME Signalworks LLC.</p>
+          <nav class="foot__support" aria-label="Help">
+            <a href="/help/">Help</a>
+            <a href="/try-keelwise-trading/">Download the Keelwise Trading server</a>
+            <a href="/crew/">Crew</a>
+            <a href="/harbor-crew/">Harbor Crew</a>
+          </nav>
+          <nav class="foot__legal" aria-label="Legal">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Use</a>
+            <a href="/terms/#about-results">About results</a>
+          </nav>
+          <nav class="foot__social" aria-label="Social">
+            <a href="https://www.facebook.com/profile.php?id=61596691006977" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/hover-panel.js" defer></script>
+    <script src="/assets/js/contact-form.js" defer></script>
+  </body>
+</html>

@@ -27,7 +27,7 @@ function htmlFiles(dir) {
 
 // 2026-11-22 (owner default): links between the site's own pages (Home, How Rosie Works,
 // Harbor Now and its dated editions, Indicators, Blog and its daily post pages, Crew, plus the footer Privacy and Terms pages) stay in the same window too.
-const EXEMPT = /^(#|mailto:|tel:|\/(how-keelwise-trading-works\/|indicators\/|products\/|harbor-now\/(\d{4}-\d\d-\d\d\/)?|blog\/([a-z0-9]+(?:-[a-z0-9]+)*\/)?|privacy\/|terms\/|try-keelwise-trading\/|help\/|crew\/|what-youll-need\/|meet-the-kw-alerts\/|harbor-crew\/|guides\/(opening-your-account|forex-and-your-money)\/)?(\?[^#]*)?(#[\w-]*)?$)/i;
+const EXEMPT = /^(#|mailto:|tel:|\/(how-keelwise-trading-works\/|indicators\/|products\/|harbor-now\/(\d{4}-\d\d-\d\d\/)?|blog\/([a-z0-9]+(?:-[a-z0-9]+)*\/)?|privacy\/|terms\/|try-keelwise-trading\/|help\/|crew\/|what-youll-need\/|meet-the-kw-alerts\/|harbor-crew\/|guides\/(opening-your-account|forex-and-your-money)\/|advanced-strategies\/)?(\?[^#]*)?(#[\w-]*)?$)/i;
 const files = htmlFiles(root);
 
 test('links: the scan covers the home page, Harbor Now and the demo', () => {
