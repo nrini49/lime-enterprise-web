@@ -415,6 +415,35 @@ export function checkKey(g, k = HARBOR_KEY) {
   if (pluralVoice(text)) throw new HarborVoiceError('Harbor key says "we/us"');
 }
 
+/* Color Weather's seven bands (owner order, 2026-12-09): gray first, then the rising bands,
+ * then the falling bands, ending in red. Colors are the 7-band layer of LIME_Color_Weather.pine.
+ * Plain lines describe the momentum reading only; they never say what to do. */
+export const COLOR_WEATHER_BANDS = [
+  ['Neutral', '#222222', 'Calm. No clear push up or down yet.'],
+  ['Weak Bull', '#003F7F', 'A gentle upward push is starting to show.'],
+  ['Mid Bull', '#005F7F', 'A steadier upward push, growing stronger.'],
+  ['Strong Bull', '#007F7F', 'A strong rising push. Buyers are firmly in charge.'],
+  ['Weak Bear', '#5F3F00', 'A gentle downward push is starting to show.'],
+  ['Mid Bear', '#7F1F00', 'A steadier downward push, growing stronger.'],
+  ['Strong Bear', '#5F0000', 'A strong falling push. Sellers are firmly in charge.'],
+];
+export const COLOR_WEATHER_URL = 'https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/';
+
+function renderColorWeatherBands() {
+  const items = COLOR_WEATHER_BANDS.map(([name, hex, line], i) => {
+    const gap = i === 2 || i === 5 ? ' hn-cw__item--gap' : '';
+    return `
+                <li class="hn-cw__item${gap}"><span class="hn-cw__bar" style="background:${hex}" aria-hidden="true"></span><span class="hn-cw__text"><strong>${esc(name)}.</strong> ${esc(line)}</span></li>`;
+  }).join('');
+  return `
+              <div class="hn-cw" data-color-weather>
+              <h4 class="hn-cw__h">KW Color Weather&trade;: seven color bars, from gray to red</h4>
+              <ol class="hn-cw__list">${items}
+              </ol>
+              <p class="hn-cw__note"><a href="${COLOR_WEATHER_URL}" target="_blank" rel="noopener noreferrer">KW Color Weather&trade;</a> is a very important indicator for TradingView.</p>
+              </div>`;
+}
+
 function renderKey(g, k = HARBOR_KEY) {
   const lights = k.lights.map(([t, b]) => `
               <li><strong>${esc(t)}</strong> ${esc(b)}</li>`).join('');
@@ -423,7 +452,7 @@ function renderKey(g, k = HARBOR_KEY) {
       ? `<a href="/how-keelwise-trading-works/#evidence">${esc(e.term)}</a>`
       : esc(e.term);
   const entries = g.entries.map((e) => {
-    const graphic = e.id === 'weather' ? renderGraphic('weather') : '';
+    const graphic = e.id === 'weather' ? renderGraphic('weather') + renderColorWeatherBands() : '';
     return `
               <div><dt>${esc(cap1(e.image))} <span class="hn-key__term">${termHtml(e)}</span></dt><dd>${esc(e.meaning)}</dd>${graphic}</div>`;
   }).join('');
@@ -1277,7 +1306,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <p class="label rule-after">Harbor Now · Daily market report</p>
             <h1 class="hn-h1">Harbor Now</h1>
             <p class="label hn-motto">${esc(HARBOR_MOTTO)}</p>
-            <p>Our read of the market three times a day: before the open, at midday, and after the close.</p>
+            <p>Read market updates three times a day: the open, midday, and after the close.</p>
           </div>
           ${notice()}
           ${renderMeetHarborNowVideo()}
