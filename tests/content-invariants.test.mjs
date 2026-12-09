@@ -668,7 +668,9 @@ test('dom: the only off-origin destinations are YouTube, the Facebook Page, and 
   const cards = $('a.video-card').map((_, el) => $(el).attr('href')).get();
   for (const href of cards) assert.ok(library.has(href), `video card for a listed video: ${href}`);
   const extras = hrefs.filter((h) => !library.has(h));
-  assert.ok(extras.length <= 5, `only the Facebook Page, LIME Signalworks, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
+  // 2026-12-09 (owner): the header words "LIME Signalworks" next to the lighthouse also link back
+  // to https://www.limesignalworks.com/, so one more off-site link is allowed.
+  assert.ok(extras.length <= 6, `only the Facebook Page, LIME Signalworks, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
   links.each((_, el) => {
     assert.equal($(el).attr('target'), '_blank', 'off-site links open in a new window');
     assert.equal($(el).attr('rel'), 'noopener noreferrer');
