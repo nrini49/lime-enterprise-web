@@ -4,7 +4,7 @@
  *
  *   node scripts/harbor-daily.mjs [--date=YYYY-MM-DD] [--dry-run] [--scheduled]
  *                                 [--data-level=words|pct] [--force] [--out=FILE]
- *                                 [--midday]
+ *                                 [--midday] [--verify]
  *
  *   --date        the session to describe (default: today in New York)
  *   --midday      write the 12:30 update (YYYY-MM-DD.midday.json and the operator
@@ -17,6 +17,11 @@
  *                 EST and one for EDT). When the close edition already exists, leave
  *                 the commentary and report status "upload" so the later cron can
  *                 still send newer files.
+ *   --verify      guard for a scheduled close run (run after the edition steps): exit 1
+ *                 when this is a run that should have written a close edition (after
+ *                 5:15 PM ET, or before the 9:30 AM ET open for the previous close) and
+ *                 data/harbor/<date>.data.json is missing. Quiet on weekends, holidays,
+ *                 the early cron and dry runs.
  *   --data-level  override data/harbor-config.json for this run (close edition only;
  *                 midday and wrap-up stay words-only).
  *
@@ -37,7 +42,7 @@ import {
   sectorCandidates,
   sessionFromSeries,
 } from '../src/harbor-compose.mjs';
-import { isTradingDay, nyClock, calendarWarning } from '../src/harbor-calendar.mjs';
+import { isTradingDay, nyClock, calendarWarning, prevTradingDay } from '../src/harbor-calendar.mjs';
 import { publicEdition, publicMidday, publicWrapup, longDate, HARBOR_NOTICE } from '../src/harbor.mjs';
 import { fetchSeries, chooseProvider } from './harbor-data.mjs';
 
@@ -114,13 +119,48 @@ async function writeJson(file, obj) {
   await writeFile(file, JSON.stringify(obj, null, 2) + '\n', 'utf8');
 }
 
-async function main() {
+/** Close date a scheduled close run is expected to leave, or null while none is due yet. */
+export function expectedClose(now, cal, early = 17 * 60 + 15) {
+  if (now.minutes < 9 * 60 + 30) return prevTradingDay(now.iso, cal);
+  if (isTradingDay(now.iso, cal) && now.minutes >= early) return now.iso;
+  return null;
+}
+
+async function verify() {
   const now = publisherClock();
-  const date = typeof args.date === 'string' ? args.date : now.iso;
+  const cal = await loadJson('data/market-calendar.json');
+  if ((process.env.HARBOR_DRY_RUN ?? 'true') !== 'false') {
+    console.log('verify: dry run, nothing is expected to be committed');
+    return;
+  }
+  const date = expectedClose(now, cal);
+  if (!date) {
+    console.log('verify: no close is due yet on this run (early cron, weekend or holiday)');
+    return;
+  }
+  if (!(await exists(path.join(root, 'data', 'harbor', `${date}.data.json`)))) {
+    const msg = `The ${date} close was not posted: data/harbor/${date}.data.json is missing after a scheduled close run.`;
+    console.error(`::error::${msg}`);
+    await summary(`### Harbor Now close not posted\n\n${msg}`);
+    process.exit(1);
+  }
+  console.log(`verify: data/harbor/${date}.data.json is in place`);
+}
+
+async function main() {
+  if (args.verify) return verify();
+  const now = publisherClock();
+  let date = typeof args.date === 'string' ? args.date : now.iso;
   const dry = Boolean(args['dry-run']) || (process.env.HARBOR_DRY_RUN ?? 'true') !== 'false';
   const midday = Boolean(args.midday);
   const cal = await loadJson('data/market-calendar.json');
   const config = await loadJson('data/harbor-config.json');
+  // GitHub often starts scheduled runs hours late. A close run that lands after midnight New York
+  // time, before the market opens, is the late run for the previous trading day, not an early run.
+  if (!midday && args.scheduled && typeof args.date !== 'string' && now.minutes < 9 * 60 + 30) {
+    date = prevTradingDay(now.iso, cal);
+    console.log(`late scheduled run (before the open): describing the previous close, ${date}`);
+  }
   const dataLevel = typeof args['data-level'] === 'string' ? args['data-level'] : process.env.HARBOR_DATA_LEVEL || config.data_level;
   const closeTarget = path.join(root, 'data', 'harbor', `${date}.data.json`);
   const middayTarget = path.join(root, 'data', 'harbor', `${date}.midday.json`);

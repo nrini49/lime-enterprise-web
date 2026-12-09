@@ -266,6 +266,38 @@ test('publisher: an existing edition stays put and is marked for a later upload'
   assert.doesNotMatch(r.stdout, /wrote /);
 });
 
+test('publisher: a scheduled close run that starts after midnight New York time describes the previous trading day', () => {
+  const out = path.join(mkdtempSync(path.join(tmpdir(), 'harbor-late-')), 'github-output');
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/harbor-daily.mjs'), '--scheduled'], {
+    encoding: 'utf8',
+    env: { ...process.env, HARBOR_DRY_RUN: 'false', GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: '', HARBOR_NOW_TODAY: '2026-11-30', HARBOR_NOW_MINUTES: String(2 * 60) },
+  });
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  assert.match(r.stdout, /late scheduled run .* 2026-11-27/);
+  assert.match(readFileSync(out, 'utf8'), /date=2026-11-27/);
+});
+
+test('publisher: --verify fails a scheduled close run that should have left a close and did not, and is quiet otherwise', () => {
+  const run = (today, minutes, dry = 'false') =>
+    spawnSync(process.execPath, [path.join(root, 'scripts/harbor-daily.mjs'), '--verify'], {
+      encoding: 'utf8',
+      env: { ...process.env, HARBOR_DRY_RUN: dry, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '', HARBOR_NOW_TODAY: today, HARBOR_NOW_MINUTES: String(minutes) },
+    });
+  // Mon Nov 30, 2 AM: the late run for Fri Nov 27, whose edition exists.
+  assert.equal(run('2026-11-30', 120).status, 0);
+  // Tue Dec 1, 6 PM: due today, and 2026-12-01 exists.
+  assert.equal(run('2026-12-01', 18 * 60).status, 0);
+  // Wed Jan 2 2030, 6 PM: a close is due and there is no 2030-01-02 file, so the run goes red.
+  const missing = run('2030-01-02', 18 * 60);
+  assert.equal(missing.status, 1, missing.stdout + missing.stderr);
+  assert.match(missing.stderr, /The 2030-01-02 close was not posted/);
+  // Early cron, weekend, holiday and dry run stay quiet.
+  assert.equal(run('2030-01-02', 16 * 60 + 30).status, 0);
+  assert.equal(run('2026-11-28', 18 * 60).status, 0);
+  assert.equal(run('2026-11-26', 18 * 60).status, 0);
+  assert.equal(run('2030-01-02', 18 * 60, 'true').status, 0);
+});
+
 test('publisher: skips weekends and NYSE holidays without touching the network', () => {
   for (const [date, why] of [['2026-11-26', 'Thanksgiving'], ['2026-11-28', 'weekend']]) {
     const r = spawnSync(process.execPath, [path.join(root, 'scripts', 'harbor-daily.mjs'), `--date=${date}`, '--dry-run'], { encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' } });

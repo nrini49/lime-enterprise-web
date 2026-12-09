@@ -155,3 +155,9 @@ jobs:
           lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 30; mirror --reverse --only-newer --verbose harbor-now ${FTP_DIR:-/}; bye" \
             -u "$FTP_USER" --env-password "$FTP_HOST"
           echo "Uploaded harbor-now/ for ${{ steps.gen.outputs.date }}." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guard - a scheduled close run must leave its close
+        # Turns a silent green skip into a red run (GitHub emails the owner) when the expected
+        # close data is not in the checkout after the edition steps.
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        run: node scripts/harbor-daily.mjs --verify
