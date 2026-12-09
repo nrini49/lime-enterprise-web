@@ -1179,7 +1179,7 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
           <span class="brand__name">LIME Signalworks<span class="brand__unit">LIME Enterprise</span></span>
         </a>
         <nav class="masthead__nav" aria-label="Site pages">${siteNav(pages, current ? 'harbor' : null)}</nav>
-        <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer"><img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261209a" width="92" height="92" alt="The Keelwise Trading server: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" /></a>
+        <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer"><img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261209b" width="92" height="92" alt="The Keelwise Trading server: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" /></a>
         <a class="masthead__join" href="https://www.keelwisetrading.com/products/" target="_blank" rel="noopener noreferrer">Join Keelwise Trading Today!!</a>
       </div>
     </header>
