@@ -8,6 +8,8 @@
 # Optional, only if keelwisetrading.com needs its own FTP account (for example when the
 # shared account is limited to the limesignalworks.com harbor-now folder):
 #   KW_FTP_USER, KW_FTP_PASSWORD, KW_FTP_DIR  (KW_FTP_DIR = the Keelwise Trading site root)
+#   KW_FTP_HARBOR_DIR  (the exact folder that receives harbor-now/, for an FTP account limited to
+#                       /public_html/keelwise/harbor-now: use "/"; skips the site-root search)
 #
 # Where the Keelwise Trading site root is: KW_FTP_DIR when set (a separate KW account whose
 # home is the site root uses "/"); otherwise the first of these that holds the site's
@@ -47,6 +49,16 @@ else
   CANDIDATES=("/public_html/keelwise" "public_html/keelwise" "/keelwise" "../keelwise")
 fi
 
+if [ -n "${KW_FTP_HARBOR_DIR:-}" ]; then
+  TARGET="${KW_FTP_HARBOR_DIR%/}"
+  [ -z "$TARGET" ] && TARGET="/"
+  if ! run_lftp "cd \"$TARGET\"" >/dev/null 2>&1; then
+    echo "::error::The Keelwise Trading harbor-now folder $TARGET is not reachable with this FTP account."
+    exit 1
+  fi
+  echo "Keelwise Trading harbor-now folder on the FTP server: $TARGET"
+  ROOT="$TARGET"
+else
 ROOT=""
 for c in "${CANDIDATES[@]}"; do
   if run_lftp "cd \"$c\" && cls -1 index.html" >/dev/null 2>&1; then ROOT="$c"; break; fi
@@ -59,12 +71,13 @@ if [ -z "$ROOT" ]; then
   echo "  ${START:-/}"
   echo "Top-level names it can see that matter here:"
   run_lftp "cls -1 /" 2>&1 | grep -E -i 'keelwise|harbor|public_html|www' | head -10 || true
-  echo "Fix: create an FTP account in cPanel whose home folder is /public_html/keelwise and add the repository secrets HARBOR_KW_FTP_USER and HARBOR_KW_FTP_PASSWORD (or set HARBOR_KW_FTP_DIR to the right path for the existing account)."
+  echo "Fix: create an FTP account in cPanel whose home folder is /public_html/keelwise and add the repository secrets HARBOR_KW_FTP_USER and HARBOR_KW_FTP_PASSWORD (or set the repository variable HARBOR_KW_FTP_DIR to the right path for the existing account, or HARBOR_KW_FTP_HARBOR_DIR for an account limited to the harbor-now folder)."
   exit 1
 fi
 echo "Keelwise Trading site root on the FTP server: $ROOT"
-
 TARGET="${ROOT%/}/harbor-now"
+fi
+
 FILES=$(find "$SRC" -type f | wc -l | tr -d ' ')
 echo "Uploading $FILES files from the Keelwise Trading harbor-now/ build to $TARGET (nothing is deleted)."
 run_lftp "mirror --reverse --ignore-time --verbose \"$SRC\" \"$TARGET\""

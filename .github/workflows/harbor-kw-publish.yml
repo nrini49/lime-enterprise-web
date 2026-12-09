@@ -20,7 +20,9 @@
 # HARBOR_FTP_PASSWORD, repo variable HARBOR_FTP_VERIFY_CERT). The script finds the Keelwise Trading folder
 # at /public_html/keelwise. If that account cannot see it, add the optional secrets HARBOR_KW_FTP_USER and
 # HARBOR_KW_FTP_PASSWORD (an FTP account whose home is /public_html/keelwise), or set the repository
-# variable HARBOR_KW_FTP_DIR to the site root path.
+# variable HARBOR_KW_FTP_DIR to the site root path (or HARBOR_KW_FTP_HARBOR_DIR for an account limited to
+# /public_html/keelwise/harbor-now, for example "/"). To pause this job without a code change, set the
+# repository variable HARBOR_KW_PUBLISH to "off" (the daily and midday workflows then skip it).
 name: Harbor Now to Keelwise Trading
 
 on:
@@ -117,6 +119,7 @@ jobs:
           KW_FTP_USER: ${{ secrets.HARBOR_KW_FTP_USER }}
           KW_FTP_PASSWORD: ${{ secrets.HARBOR_KW_FTP_PASSWORD }}
           KW_FTP_DIR: ${{ vars.HARBOR_KW_FTP_DIR }}
+          KW_FTP_HARBOR_DIR: ${{ vars.HARBOR_KW_FTP_HARBOR_DIR }}
           FTP_VERIFY_CERT: ${{ vars.HARBOR_FTP_VERIFY_CERT || 'yes' }}
           LFTP_PASSWORD: ${{ secrets.HARBOR_FTP_PASSWORD }} # read by lftp --env-password
         run: |

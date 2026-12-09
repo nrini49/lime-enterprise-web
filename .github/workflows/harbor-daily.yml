@@ -176,7 +176,7 @@ jobs:
   # the guard are done by then), so it cannot break or block them. If it fails, this run shows red.
   keelwise:
     needs: edition
-    if: ${{ !cancelled() && (needs.edition.outputs.status == 'written' || needs.edition.outputs.status == 'upload') && needs.edition.outputs.date != '' }}
+    if: ${{ !cancelled() && (needs.edition.outputs.status == 'written' || needs.edition.outputs.status == 'upload') && needs.edition.outputs.date != '' && vars.HARBOR_KW_PUBLISH != 'off' }}
     permissions:
       contents: write
     uses: ./.github/workflows/harbor-kw-publish.yml

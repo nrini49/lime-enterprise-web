@@ -116,6 +116,7 @@ test('the after-close and midday workflows start the Keelwise Trading job after 
     assert.ok(job.length > 20, file + ' has a keelwise job');
     assert.match(job, /needs: edition/);
     assert.match(job, /!cancelled\(\)/);
+    assert.match(job, /vars\.HARBOR_KW_PUBLISH != 'off'/);
     assert.match(job, /status == 'written' \|\| needs\.edition\.outputs\.status == 'upload'/);
     assert.match(job, /uses: \.\/\.github\/workflows\/harbor-kw-publish\.yml/);
     assert.match(job, /contents: write/);
@@ -155,7 +156,7 @@ test('the upload script is FTPS-only, ignore-time, never --delete, and prints no
   assert.ok(!/echo[^\n]*(\$LFTP_PASSWORD|\$KW_FTP_PASSWORD)/.test(code));
 });
 
-async function fakeLftp({ visible, size }) {
+async function fakeLftp({ visible, size, rootOk = false }) {
   const dir = await tmp();
   const log = path.join(dir, 'calls.log');
   const script = [
@@ -163,6 +164,7 @@ async function fakeLftp({ visible, size }) {
     'echo "$*" >> "' + log + '"',
     'cmds="$*"',
     'if [[ "$cmds" == *"cd \\"/public_html/keelwise\\""* ]]; then ' + (visible ? 'exit 0' : 'exit 1') + '; fi',
+    'if [[ "$cmds" == *"cd \\"/limited\\""* ]]; then ' + (rootOk ? 'exit 0' : 'exit 1') + '; fi',
     'if [[ "$cmds" == *"cd "* ]]; then exit 1; fi',
     'if [[ "$cmds" == *"cls -l"* ]]; then echo "-rw-r--r-- 1 u g ' + size + ' Dec  9 12:00 index.html"; exit 0; fi',
     'exit 0',
@@ -216,4 +218,17 @@ test('upload script: a separate Keelwise Trading FTP account uses its own home a
   const r = await runUpload(fake, { KW_FTP_USER: 'kwuser', KW_FTP_PASSWORD: 'kw-secret-abc' });
   assert.match(r.out, /separate Keelwise Trading FTP account/);
   assert.ok(!r.out.includes('kw-secret-abc'));
+});
+
+test('upload script: an account limited to the harbor-now folder mirrors straight into it', async () => {
+  const fake = await fakeLftp({ visible: false, size: 5, rootOk: true });
+  const r = await runUpload(fake, { KW_FTP_USER: 'kwuser', KW_FTP_PASSWORD: 'kw-secret-abc', KW_FTP_HARBOR_DIR: '/limited' });
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /harbor-now folder on the FTP server: \/limited/);
+  const calls = await readFile(fake.log, 'utf8');
+  assert.match(calls, /mirror --reverse --ignore-time --verbose .* "\/limited"/);
+  assert.ok(!calls.includes('--delete') && !r.out.includes('kw-secret-abc'));
+  const bad = await runUpload(await fakeLftp({ visible: false, size: 5, rootOk: false }), { KW_FTP_HARBOR_DIR: '/limited' });
+  assert.notEqual(bad.code, 0);
+  assert.match(bad.out, /not reachable/);
 });
