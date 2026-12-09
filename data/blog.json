@@ -15,6 +15,276 @@
       "page": true
     },
     {
+      "id": "why-i-trade-with-written-rules",
+      "date": "2026-12-09",
+      "title": "Why I trade with written rules",
+      "author": "Noal",
+      "summary": "I trade with rules I can read when the day gets loud. That is why I built Keelwise Trading, and it is the thread that runs through The Steady Hand.",
+      "url": "/blog/why-i-trade-with-written-rules/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "I trade with written rules so I can read them when the day gets loud. I made [The Steady Hand](https://youtu.be/G7WIsoKyC1E) so I could say this in my own voice, without a pitch. I wanted to keep a still mind, the seed corn protected, and a day that still belongs to me.",
+        "A feeling arrives fast: a headline, a dip, a friend's tip. The rule I wrote when I was calm is still there when the room gets noisy. I can read it and check it. A rule does not make the market kind, or take the risk out of a trade. It keeps me from inventing a new plan in the moment.",
+        "In the video I talk about seed corn: the part of an account you do not put at risk. A protective stop at the broker is one of those rules: if the price falls to this level, close the position. It does not promise an exact exit price, especially in a fast market. I also wanted my hours back. A written plan is something a tool can carry. A mood is not.",
+        "Keelwise Trading is the assistant I built to carry those rules. It runs on my own computer, in my own account, and can run on yours in your own Schwab or tastytrade account, with a protective stop at your broker on every buy. You're always at the helm. In the video: 3:14, reading the water; 7:59, why automate; 8:49, Keelwise Trading itself; 10:17, the protections and a month to learn; 12:26, the hours given back. At the Helm is the dashboard tour.",
+        "Whether Keelwise Trading follows a rule can be checked in the record. Whether a rule is worth having shows up over many trades, in real markets, in your own records. That part belongs to you.",
+        "The LIME [TradingView indicators](https://www.limesignalworks.com/indicators/) are a separate way to read a chart and do not place trades. Keelwise Trading is for the hours you do not want to spend watching. $1 for the first month (then $183.33 × 18, or $3,300 paid in full). Read [How Keelwise Trading Works](https://www.limesignalworks.com/how-rosie-works/), or [meet Keelwise Trading on your computer](https://www.limesignalworks.com/try-rosie/). Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact)."
+      ]
+    },
+    {
+      "id": "peter-mallouk-five-mistakes-every-investor-makes",
+      "date": "2026-12-09",
+      "title": "Peter Mallouk's five mistakes every investor makes, in plain words",
+      "author": "LIME Signalworks",
+      "summary": "Peter Mallouk's book, The 5 Mistakes Every Investor Makes, names five habits that can hurt investors. Here they are in plain words, with simple ways to avoid them.",
+      "url": "/blog/peter-mallouk-five-mistakes-every-investor-makes/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Peter Mallouk is a financial planner who wrote *The 5 Mistakes Every Investor Makes and How to Avoid Them: Getting Investing Right*. It came out in 2014 and was updated in 2021.",
+        "His main message is simple. Many investors lose ground through their own choices, not because the market is unkind.",
+        {
+          "h2": "The five mistakes"
+        },
+        {
+          "ol": [
+            "**Market timing.** Trying to jump in before the market rises and jump out before it falls. Sitting in cash while you wait is also timing.",
+            "**Active trading.** Buying and selling often to beat the market. Every trade has a cost, and costs add up.",
+            "**Misreading performance and news.** Judging a result with nothing to compare it to, or treating a loud headline as advice."
+          ]
+        },
+        {
+          "ol": [
+            "**Letting yourself get in the way.** Fear, greed, overconfidence and following the crowd can push us to act at the wrong time.",
+            "**Working with the wrong advisor.** Picking someone who holds your money, has a conflict of interest, or isn't a good fit for you."
+          ],
+          "start": 4
+        },
+        {
+          "h2": "Why jumping in and out is so hard"
+        },
+        "Mallouk points out that a market timer has to be right twice: once when leaving, and again when coming back. Sitting on the sidelines can mean missing the rise for good.",
+        {
+          "h2": "Feelings at the wheel"
+        },
+        "The fourth mistake is about us. Fear can make us sell after a drop. Greed can make us chase a hot stock. Overconfidence can make us bet too big after a winning streak.",
+        "Mallouk offers a gentle picture. The car will reach its destination, he writes, \"unless you personally drive it off the cliff.\"",
+        {
+          "h2": "What helps"
+        },
+        {
+          "ul": [
+            "Have a clear, written plan, and follow it.",
+            "Judge results against a simple comparison, over a long time.",
+            "Keep costs in view. They are part of every trade."
+          ]
+        },
+        {
+          "ul": [
+            "Keep your money at a trusted broker, in your own name.",
+            "Review the plan on a schedule, not after a bad day."
+          ]
+        },
+        {
+          "h2": "An honest word from us"
+        },
+        "We trade actively, with written rules. Mallouk's second mistake is aimed right at that. We take it seriously.",
+        "Written rules help with discipline and costs. They don't take away risk, and they don't promise a profit. Active trading has to prove itself, over many trades, measured honestly.",
+        "At LIME, we like his first rule best: have a clearly defined plan. That's a lesson for every investor, whichever path you choose.",
+        "If you enjoy a calm look at the market each day, visit Harbor Now, our free daily market note, at [limesignalworks.com](https://www.limesignalworks.com/harbor-now/)."
+      ]
+    },
+    {
+      "id": "married-puts-and-collars-insurance-for-your-shares",
+      "date": "2026-12-09",
+      "title": "Married puts and collars: insurance for the shares you own",
+      "author": "LIME Signalworks",
+      "summary": "Ernie Zerenner and Michael Chupka's book, Protective Options Strategies, explains two ways to put a floor under shares you own: the married put and the collar. Here's how each one works, in plain words.",
+      "url": "/blog/married-puts-and-collars-insurance-for-your-shares/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "When you own shares, a sudden drop can hurt. Ernie Zerenner and Michael Chupka wrote a book about protecting against that drop. It's called *Protective Options Strategies: Married Puts and Collar Spreads* (2008).",
+        "Their idea uses options, which are contracts tied to a stock. Let's walk through it slowly.",
+        {
+          "h2": "What is a married put?"
+        },
+        "A **put** option gives you the right to sell a stock at a set price, called the strike price.",
+        "A **married put** means you buy the shares and buy a put on them at the same time.",
+        {
+          "ul": [
+            "Think of the put as insurance on a house.",
+            "If the stock falls, the put lets you sell at the strike price.",
+            "If the stock rises, you keep the gain, minus what the put cost."
+          ]
+        },
+        "The authors like a put that is a little \"in the money,\" meaning its strike is a bit above today's price. They also like puts that last many months. Longer protection costs less per month.",
+        {
+          "h2": "What is a collar?"
+        },
+        "A **collar** is a married put with one more piece: you also sell a call option on your shares.",
+        {
+          "ul": [
+            "The money you collect from selling the call helps pay for the put.",
+            "The put sets a floor under your shares.",
+            "The call puts a ceiling on your gains. If the stock climbs past the call's strike, your shares may be sold at that price."
+          ]
+        },
+        "So a collar often costs less up front than a married put. In exchange, you give up some upside.",
+        {
+          "h2": "A stop order and a put are not the same"
+        },
+        "A stop order tells your broker to sell if the price falls to a certain level. It works well on most days.",
+        "But if a stock drops sharply overnight, it can open below your stop. Then the sale happens at the lower opening price.",
+        "A put is a contract right to sell at the strike. That floor holds through an overnight gap. The catch: the floor lasts only until the put expires.",
+        {
+          "h2": "The honest costs"
+        },
+        {
+          "ul": [
+            "Protection costs money. If the stock goes nowhere, the put's cost is a drag.",
+            "A collar caps your gains in a rising market.",
+            "One option contract covers 100 shares. Smaller positions can't be matched one-for-one.",
+            "Puts with long dates can have wide gaps between the buying and selling price, which adds cost."
+          ]
+        },
+        "Options carry risk. A floor limits some losses, but it doesn't remove all of them, and it never promises a profit. If you hold these in a taxable account, a tax advisor can help you check the rules.",
+        "We like these strategies because they put protection first, just like a good harbor.",
+        "For a calm look at the market each day, visit Harbor Now, our free daily market note, at [limesignalworks.com](https://www.limesignalworks.com/harbor-now/)."
+      ]
+    },
+    {
+      "id": "don-singletary-options-covered-calls-time-farming",
+      "date": "2026-12-09",
+      "title": "Don A. Singletary's books on options, covered calls and \"Time Farming\"",
+      "author": "LIME Signalworks",
+      "summary": "Don A. Singletary wrote several books on selling options for income, including covered calls and his commodity method called Time Farming. Here's a plain look at his ideas, and the risks that come with them.",
+      "url": "/blog/don-singletary-options-covered-calls-time-farming/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Don A. Singletary is a writer and educator who says he spent more than 25 years as a commodity risk-management consultant. He wrote several books about options.",
+        "Four of his titles are:",
+        {
+          "ul": [
+            "*The Amazing Covered Call: Triple Income Made Easy* (2017)",
+            "*Selling Commodity Options: The Time Farming Income Machine* (2017)",
+            "*Options Exposed PlayBook: The Most Popular and Profitable Strategies of All Time* (2015)",
+            "*Seasonal Commodity Charts: Designed by Mother Nature* (2018)"
+          ]
+        },
+        {
+          "h2": "Covered calls"
+        },
+        "If you already own 100 shares of a stock, you can sell a call option against them. The buyer pays you a premium, which is the price of the option.",
+        {
+          "ul": [
+            "You keep the premium if the stock stays below the call's strike price.",
+            "If the stock rises past the strike, your shares may be sold at that price.",
+            "If the stock falls, the premium helps a little, but you still feel the drop."
+          ]
+        },
+        {
+          "h2": "\"Time Farming\""
+        },
+        "Singletary's commodity method is called Time Farming. The idea is to sell options on commodity futures, like corn, wheat, crude oil or gold, at prices far from where the market trades now.",
+        {
+          "ul": [
+            "Most of the time, those far-away options expire unused, and the seller keeps the premium.",
+            "He uses seasonal patterns, like harvest time for crops, to help pick which side to sell.",
+            "His own chart book says these patterns can also warn you when prices move against the season."
+          ]
+        },
+        {
+          "h2": "His rules for managing risk"
+        },
+        "From his free blog, here are some rules he shares:",
+        {
+          "ul": [
+            "Keep the margin in use to about 25% to 50% of the account.",
+            "Consider closing a trade once about half of the possible profit is there.",
+            "If the price of the option you sold doubles, get out. He calls this the \"200% rule.\"",
+            "A vertical credit spread can limit the worst loss, though it also lowers the premium."
+          ]
+        },
+        {
+          "h2": "The honest risks"
+        },
+        "Selling an option without protection can lose much more than the premium you collected. His own blog says the risk of selling naked options is \"theoretically unlimited.\"",
+        "In November 2018, a firm called OptionSellers.com lost about $150 million of client money in a few days. It had sold far out-of-the-money natural gas options, and gas prices spiked.",
+        "Forex needs at least $3,000 and futures at least $5,000, because both use margin. Margin can grow when the market moves against you.",
+        "Options carry risk, and no method promises a profit. Practice accounts, like those at tastytrade and OANDA, let you learn a method with no real money at stake.",
+        "For a calm look at the market each day, visit Harbor Now, our free daily market note, at [limesignalworks.com](https://www.limesignalworks.com/harbor-now/)."
+      ]
+    },
+    {
+      "id": "six-options-strategies-in-plain-words",
+      "date": "2026-12-09",
+      "title": "Six options strategies for everyday investors, in plain words",
+      "author": "LIME Signalworks",
+      "summary": "A plain-language tour of six options strategies: covered calls, cash-secured puts and the wheel, collars, married puts, index put hedges, and selling commodity options. Each one comes with its honest risks.",
+      "url": "/blog/six-options-strategies-in-plain-words/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Options are contracts tied to a stock, an index or a commodity. They can be used to earn a premium, or to protect what you own.",
+        "Here are six strategies, explained simply.",
+        {
+          "h2": "1. Covered calls"
+        },
+        "You own 100 shares and sell a call option against them. You collect a premium.",
+        {
+          "ul": [
+            "If the stock stays below the call's strike, you keep the premium.",
+            "If it rises past the strike, your shares may be sold at that price.",
+            "If it falls, the premium softens the loss a little, but the shares still drop."
+          ]
+        },
+        {
+          "h2": "2. Cash-secured puts and the wheel"
+        },
+        "You sell a put and set aside enough cash to buy 100 shares at the strike. You collect a premium.",
+        {
+          "ul": [
+            "If the stock stays above the strike, you keep the premium.",
+            "If it falls below, you may have to buy the shares at the strike.",
+            "The **wheel** repeats the loop: sell puts, and if you end up owning the shares, sell covered calls on them."
+          ]
+        },
+        {
+          "h2": "3. Collars"
+        },
+        "A collar is 100 shares, a bought put and a sold call. The call helps pay for the put. The put is a floor, and the call is a ceiling.",
+        {
+          "h2": "4. Married puts"
+        },
+        "A married put is 100 shares plus a bought put. You keep all the upside, minus the put's cost. The put's floor holds even if the stock drops overnight, until the put expires.",
+        {
+          "h2": "5. Index put hedges"
+        },
+        "One put on a stock index, like the S&P 500, can help protect several smaller positions at once. It's insurance for the whole portfolio. It costs money, and it won't match every stock exactly.",
+        {
+          "h2": "6. Selling commodity options"
+        },
+        "Some traders sell options on commodity futures, like corn, crude oil or gold, far from today's price. Don A. Singletary calls his version \"Time Farming.\" The seller often keeps the premium, but a sharp move can cause a large loss.",
+        "In November 2018, OptionSellers.com lost about $150 million of client money in a few days when natural gas prices spiked, a lasting reminder to respect that risk.",
+        {
+          "h2": "Good habits across all six"
+        },
+        {
+          "ul": [
+            "Know your worst case before you start.",
+            "Keep each position small.",
+            "Have a written plan for taking a profit and for cutting a loss.",
+            "Practice first, in a broker's practice account."
+          ]
+        },
+        "Options carry risk. None of these strategies promises a profit. Futures use margin, so futures needs at least $5,000, and forex needs at least $3,000.",
+        "For a calm look at the market each day, visit Harbor Now, our free daily market note, at [limesignalworks.com](https://www.limesignalworks.com/harbor-now/)."
+      ]
+    },
+    {
       "id": "what-a-trading-journal-is",
       "date": "2026-12-08",
       "title": "What a trading journal is, and why keeping one helps",
