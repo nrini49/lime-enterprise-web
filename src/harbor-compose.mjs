@@ -249,7 +249,7 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
       ? 'The tide, the hot sector and its strongest names all point the same way today. This is the line-up the Harbor rules look for.'
       : `Today ${['none', 'one', 'two'][legsYes]} of the three ${legsYes === 1 ? 'points' : 'point'} the same way. The Harbor rules look for all three together.`,
     items: [
-      `${status(leg1)}: the tide. ${leg1 === 'yes' ? 'All four index funds closed above rising trend lines' : tide === 'falling' ? 'None of the four index funds closed above a rising trend line' : `${listWords(risingFunds.map((f) => f.symbol))} closed above rising trend lines, ${listWords(funds.filter((f) => !f.a.rising).map((f) => f.symbol))} did not`}.`,
+      `${status(leg1)}: the tide. ${leg1 === 'yes' ? 'All three index funds closed above rising trend lines' : tide === 'falling' ? 'None of the three index funds closed above a rising trend line' : `${listWords(risingFunds.map((f) => f.symbol))} closed above rising trend lines, ${listWords(funds.filter((f) => !f.a.rising).map((f) => f.symbol))} did not`}.`,
       `${status(leg2)}: the hot sector. ${hotName} (${hot.etf}) leads the sector funds against SPY${pct ? ` and moved ${about(hot.a.p)} ${hot.a.p >= 0 ? 'up' : 'down'}` : ''}, ${trendWords(hot.a)}${divergence ? ', while the indexes are not rising' : ''}.`,
       `${status(leg3)}: the strongest names. ${top.length ? `${topWords} ${top.length === 1 ? 'is' : 'are'} rising and stronger than SPY inside ${hotName}` : `No ${hotName} name on the operator's lists is both rising and stronger than SPY`}${top.length && leg2 !== 'yes' ? ', though the sector itself is not lined up' : ''}.`,
     ],
