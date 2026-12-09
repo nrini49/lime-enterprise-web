@@ -191,8 +191,8 @@ function renderCards(cards) {
 const INDICATOR_ART = {
   sniper: `
                 <path class="art__line" d="M16 118 L58 90 L96 104 L138 58 L176 72 L224 28" />
-                <circle class="art__rule" cx="124.304" cy="73" r="14" />
-                <path class="art__rule" d="M124.304 53v40M104.304 73h40" />`,
+                <circle class="art__rule" cx="117" cy="81" r="14" />
+                <path class="art__rule" d="M117 61v40M97 81h40" />`,
   weather: `
                 <rect class="art__fill-a" x="0" y="0" width="240" height="38" />
                 <rect class="art__fill-b" x="0" y="38" width="240" height="38" />
