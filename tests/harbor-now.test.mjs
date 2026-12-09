@@ -354,6 +354,12 @@ test('harbor: every link and asset on the pages resolves to a built file', () =>
         assert.equal($(el).text(), 'LIME Signalworks, LLC', `${rel}: flagship footer link text`);
         return;
       }
+      // 2026-12-09 (owner order): the Color Weather note in "How to read Harbor Now" links its TradingView script.
+      if ($(el).closest('[data-color-weather]').length) {
+        assert.equal(ref, 'https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/', `${rel}: Color Weather link target`);
+        assert.equal($(el).attr('target'), '_blank', `${rel}: Color Weather link opens in a new tab`);
+        return;
+      }
       assert.ok(!/^(https?:)?\/\//.test(ref), `${rel}: off-origin reference ${ref}`);
       if (ref.startsWith('#')) {
         assert.ok(ids.has(ref.slice(1)), `${rel}: anchor ${ref} has no target`);
