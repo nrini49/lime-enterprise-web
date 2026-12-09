@@ -328,6 +328,15 @@ html {
   scroll-padding-top: 8rem;
 }
 
+/* Header logo links (2026-12-09, owner): both header icons link back to
+   https://www.limesignalworks.com/. display: block keeps the link in the keyboard
+   tab order; the link takes the icon's place as the flex/grid item (see the
+   .masthead__logo-link:has(...) rules below), so the header layout is unchanged. */
+.masthead__logo-link {
+  display: block;
+  flex: none;
+}
+
 .masthead__logo {
   flex: none;
   display: block;
@@ -387,7 +396,11 @@ html {
     width: 56px;
     height: 56px;
   }
-  .masthead__rosie ~ .theme-toggle {
+  .masthead__logo-link:has(> .masthead__rosie) {
+    margin-inline-start: auto;
+  }
+  .masthead__rosie ~ .theme-toggle,
+  .masthead__logo-link:has(> .masthead__rosie) ~ .theme-toggle {
     margin-inline-start: 0;
   }
   .masthead__lighthouse {
@@ -419,6 +432,10 @@ html {
     grid-column: 1;
     grid-row: 1 / span 2;
   }
+  .masthead__logo-link:has(> .masthead__lighthouse) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
   .masthead__inner > .brand {
     grid-column: 2;
     grid-row: 1;
@@ -440,6 +457,10 @@ html {
     justify-self: end;
   }
   .masthead__rosie {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+  .masthead__logo-link:has(> .masthead__rosie) {
     grid-column: 4;
     grid-row: 1 / span 2;
   }
@@ -507,6 +528,9 @@ html {
   html[data-nav-ready] .masthead__lighthouse {
     order: 1;
   }
+  html[data-nav-ready] .masthead__logo-link:has(> .masthead__lighthouse) {
+    order: 1;
+  }
   html[data-nav-ready] .masthead__inner > .brand {
     order: 2;
     flex: 1 1 auto;
@@ -516,11 +540,16 @@ html {
     order: 3;
     margin-inline-start: 0;
   }
+  html[data-nav-ready] .masthead__logo-link:has(> .masthead__rosie) {
+    order: 3;
+    margin-inline-start: 0;
+  }
   html[data-nav-ready] .masthead__nav-toggle {
     order: 4;
   }
   html[data-nav-ready] .theme-toggle,
-  html[data-nav-ready] .masthead__rosie ~ .theme-toggle {
+  html[data-nav-ready] .masthead__rosie ~ .theme-toggle,
+  html[data-nav-ready] .masthead__logo-link:has(> .masthead__rosie) ~ .theme-toggle {
     order: 5;
     margin-inline-start: 0;
   }

@@ -121,7 +121,7 @@ test('every page: none of the old person-like or in-house phrasings is back', ()
 
 test('site pages: the welcome and footer wording, the new sleep quote and the SERVER chapter line are in place', () => {
   const home = readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.ok(home.includes('Welcome to <strong>the Keelwise Trading server</strong>, our automated trading operator from LIME Signalworks, which never blinks.'), 'welcome banner');
+  assert.ok(home.includes('Welcome to <strong>Keelwise Trading server</strong>, exclusive automated trading operator from LIME Signalworks, never blinks.'), 'welcome banner');
   assert.ok(home.includes('The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.'), 'footer flagship line');
   const how = path.join(root, 'how-keelwise-trading-works/index.html');
   assert.ok(
