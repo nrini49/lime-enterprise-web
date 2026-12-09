@@ -1,6 +1,6 @@
 /**
  * Public page at /what-youll-need/.
- * The approved "What you'll need" video and the five setup items, in the
+ * The approved "What you'll need" video and the three setup items, in the
  * same order and wording as the on-screen text. Self-hosted like the
  * site's other mp4 (assets/), with a poster and a controls player.
  * No scores, no "paper", no Chrome Remote Desktop, and tastytrade stays lowercase.
@@ -11,7 +11,7 @@ export const PAGE_PATH = '/what-youll-need/';
 export const PAGE_H1 = 'What you’ll need';
 export const PAGE_TITLE = 'What you’ll need — LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  "Getting the Keelwise Trading server ready takes four things: Grok Bot, your Schwab or tastytrade account, Remote Help, and Tailscale. A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.";
+  "Getting the Keelwise Trading server ready takes three things: Grok Bot, your Schwab or tastytrade account, and Remote Help. A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.";
 export const VIDEO_SRC = '/assets/video/what-youll-need.mp4';
 export const VIDEO_POSTER = '/assets/img/video/what-youll-need-poster.png';
 export const VIDEO_DURATION = '1:11';
@@ -25,7 +25,7 @@ export function renderWhatYoullNeed() {
             <p class="label rule-after">LIME Signalworks</p>
             <h1 id="page-title">${PAGE_H1}</h1>
             <p>A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.</p>
-            <p>Getting the Keelwise Trading server ready takes four things.</p>
+            <p>Getting the Keelwise Trading server ready takes three things.</p>
           </div>
 
           <figure class="page-video">
@@ -44,15 +44,17 @@ export function renderWhatYoullNeed() {
           </figure>
 
           <div class="section__head" id="the-five-things">
-            <h2>The four things</h2>
+            <h2>The three things</h2>
             <ol class="need-list">
               <li>Grok Bot</li>
               <li>
                 Your Schwab account, or a new tastytrade account
                 <p class="need-list__note">A tastytrade account also comes with a free practice mode, so you can try the Keelwise Trading server before using real money.</p>
               </li>
-              <li>Remote Help (free, from Google)</li>
-              <li>Tailscale (free, for your phone)</li>
+              <li>
+                Remote Help (free, from Google)
+                <p class="need-list__note">It lets you see your server on your phone, and lets us help when you ask.</p>
+              </li>
             </ol>
             <p>Leave your PC on.</p>
             <p>Questions? Email <a href="mailto:${HARBOR_CREW_EMAIL}">${HARBOR_CREW_EMAIL}</a>.</p>
