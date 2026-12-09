@@ -328,6 +328,13 @@ html {
   scroll-padding-top: 8rem;
 }
 
+/* Header logo links (2026-12-09, owner): both header icons link back to
+   https://www.limesignalworks.com/. display: contents keeps each icon itself the
+   flex/grid item, so the header layout is unchanged. */
+.masthead__logo-link {
+  display: contents;
+}
+
 .masthead__logo {
   flex: none;
   display: block;
@@ -387,7 +394,8 @@ html {
     width: 56px;
     height: 56px;
   }
-  .masthead__rosie ~ .theme-toggle {
+  .masthead__rosie ~ .theme-toggle,
+  .masthead__logo-link:has(> .masthead__rosie) ~ .theme-toggle {
     margin-inline-start: 0;
   }
   .masthead__lighthouse {
@@ -520,7 +528,8 @@ html {
     order: 4;
   }
   html[data-nav-ready] .theme-toggle,
-  html[data-nav-ready] .masthead__rosie ~ .theme-toggle {
+  html[data-nav-ready] .masthead__rosie ~ .theme-toggle,
+  html[data-nav-ready] .masthead__logo-link:has(> .masthead__rosie) ~ .theme-toggle {
     order: 5;
     margin-inline-start: 0;
   }

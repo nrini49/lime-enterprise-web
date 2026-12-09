@@ -638,6 +638,7 @@ test('dom: every mention of real-time data is negated', () => {
 
 const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61596691006977';
 const KEELWISE_ORIGIN = 'https://www.keelwisetrading.com/';
+const LIME_HOME_LOGO_LINK = 'https://www.limesignalworks.com/';
 // Off-origin links go to specific YouTube watch URLs, to a business YouTube
 // channel when one is set in canonical.videos.channelUrl, to the public
 // Facebook Page, or (2026-12-06, owner) to the Keelwise Trading site from the
@@ -649,7 +650,8 @@ test('dom: the only off-origin destinations are YouTube, the Facebook Page, and 
   assert.ok(hrefs.includes(FACEBOOK_PAGE_URL), 'the Facebook Page link is present');
   assert.ok(hrefs.includes(KEELWISE_ORIGIN), 'the welcome "go there now" link to Keelwise Trading is present');
   for (const href of hrefs) {
-    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === KEELWISE_ORIGIN;
+    // 2026-12-09 (owner): both header icons link back to https://www.limesignalworks.com/.
+    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === KEELWISE_ORIGIN || href === LIME_HOME_LOGO_LINK;
     assert.ok(ok, `off-origin link that is not YouTube, Facebook or Keelwise Trading: ${href}`);
     assert.doesNotMatch(href, /noel|rini/i, `YouTube link must not be a personal handle: ${href}`);
   }
@@ -717,17 +719,25 @@ test('dom: the opening names Schwab, tastytrade and OANDA in Rosie\'s voice, the
 test('dom: the header carries the lighthouse logo left and Rosie\'s portrait right', () => {
   const inner = $('header.masthead .masthead__inner');
   const kids = inner.children().toArray();
-  const lighthouse = inner.children('video[data-header-logo="lighthouse"]');
-  const rosie = inner.children('img[data-header-logo="rosie"]');
+  // 2026-12-09 (owner): both header icons sit inside a link back to https://www.limesignalworks.com/.
+  const logoLinks = inner.children('a.masthead__logo-link');
+  assert.equal(logoLinks.length, 2, 'both header icons are links');
+  for (const a of logoLinks.toArray()) {
+    assert.equal($(a).attr('href'), 'https://www.limesignalworks.com/');
+    assert.equal($(a).attr('target'), '_blank');
+    assert.match($(a).attr('rel') || '', /noopener/);
+  }
+  const lighthouse = logoLinks.find('video[data-header-logo="lighthouse"]');
+  const rosie = logoLinks.find('img[data-header-logo="rosie"]');
   assert.equal(lighthouse.length, 1);
   assert.equal(rosie.length, 1);
-  assert.equal(kids[0], lighthouse[0], 'the lighthouse is first (left)');
+  assert.equal(kids[0], logoLinks[0], 'the lighthouse link is first (left)');
   const join = inner.children('a.masthead__join');
   assert.equal(join.length, 1, 'the header has the Keelwise join link');
   assert.equal(join.attr('href'), 'https://www.keelwisetrading.com/');
   assert.equal(norm(join.text()), 'Join Keelwise Trading Today!!');
   assert.equal(kids[kids.length - 1], join[0], 'the join link is last in the markup (right end, before the toggle)');
-  assert.equal(kids[kids.length - 2], rosie[0], 'Rosie sits just left of the join link');
+  assert.equal(kids[kids.length - 2], logoLinks[1], 'the portrait link sits just left of the join link');
   assert.equal(norm(inner.find('.brand__name').contents().first().text()), 'LIME Signalworks', 'brand text kept');
   assert.ok((lighthouse.attr('aria-label') || '').length > 20, 'the lighthouse has a text alternative');
   assert.equal(lighthouse.attr('autoplay'), undefined, 'no autoplay attribute (app.js starts it)');
@@ -759,7 +769,7 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.equal($('main p').not('.label, [data-video-note]').first()[0], intro[0], 'the introduction is the first paragraph of the page body');
   assert.equal(
     norm($('[data-welcome] .hero__welcome-title > span').first().text()),
-    'Welcome to the Keelwise Trading server, our automated trading operator from LIME Signalworks, which never blinks.',
+    'Welcome to Keelwise Trading server, exclusive automated trading operator from LIME Signalworks, never blinks.',
   );
   const hook = $('[data-welcome] a.hero__welcome-go');
   assert.equal(hook.length, 1, 'one "go there now" link in the welcome');

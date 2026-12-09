@@ -68,7 +68,7 @@ test('comments: every full post has a comments section with rules and the not-ad
   // The comment box is built by the script. The footer contact form is the only markup form.
   assert.equal($('form, input, textarea, select, button').filter((_, el) => $(el).closest('[data-contact]').length === 0).length, 0);
   assert.equal($('script[src="/assets/js/comments.js"]').length, 1, 'the comments script loads');
-  assert.match(norm($('.page-head, header, main').first().text() + $('main').text()), /your comments/);
+  assert.equal(norm($('.page-head__lede').first().text()), 'Experience Keelwise Trading strategies, Tech Tips, and user feedback.');
   assert.ok(!/later, your comments/.test($('main').text()), 'the "later" wording is gone');
 });
 
