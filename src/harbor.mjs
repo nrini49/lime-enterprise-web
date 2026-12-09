@@ -440,7 +440,7 @@ function renderColorWeatherBands() {
               <h4 class="hn-cw__h">KW Color Weather&trade;: seven color bars, from gray to red</h4>
               <ol class="hn-cw__list">${items}
               </ol>
-              <p class="hn-cw__note"><a href="${COLOR_WEATHER_URL}" target="_blank" rel="noopener noreferrer">KW Color Weather&trade;</a> is a very important indicator for TradingView charts.</p>
+              <p class="hn-cw__note"><a href="${COLOR_WEATHER_URL}" target="_blank" rel="noopener noreferrer">KW Color Weather&trade;</a> is a very important indicator for TradingView.</p>
               </div>`;
 }
 
