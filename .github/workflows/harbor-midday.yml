@@ -10,6 +10,8 @@
 #      advice wording, so nothing advice-like can be committed or uploaded
 #   5. commits the midday files and the rebuilt harbor-now/ folder
 #   6. uploads ONLY harbor-now/ over FTPS to the GoDaddy host
+#   7. then a separate job (harbor-kw-publish.yml) builds keelwisetrading.com's Harbor Now from the same
+#      data and uploads it too; if that job fails the run shows red, but step 6 is already done
 #
 # Safety switch: dry run is the default, using the same HARBOR_DRY_RUN variable as the
 # after-close job. Until that variable is "false", scheduled runs only preview the update
@@ -53,6 +55,9 @@ jobs:
   edition:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      status: ${{ steps.gen.outputs.status }}
+      date: ${{ steps.gen.outputs.date }}
     env:
       # Manual runs use the checkbox; scheduled runs use the repo variable, dry unless "false".
       HARBOR_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run && 'true' || 'false') || (vars.HARBOR_DRY_RUN == 'false' && 'false' || 'true') }}
@@ -147,3 +152,17 @@ jobs:
         # Turns a silent green skip or a too-late run into a red run when the expected midday is missing.
         if: ${{ !cancelled() && github.event_name == 'schedule' }}
         run: node scripts/harbor-daily.mjs --verify --midday
+
+  # Keelwise Trading's Harbor Now, built from this edition's data and uploaded to keelwisetrading.com.
+  # A separate job: it starts after the edition job has finished (the limesignalworks.com upload and
+  # the guard are done by then), so it cannot break or block them. If it fails, this run shows red.
+  keelwise:
+    needs: edition
+    if: ${{ !cancelled() && (needs.edition.outputs.status == 'written' || needs.edition.outputs.status == 'upload') && needs.edition.outputs.date != '' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/harbor-kw-publish.yml
+    with:
+      date: ${{ needs.edition.outputs.date }}
+      midday: true
+    secrets: inherit

@@ -1,0 +1,130 @@
+# Harbor Now to Keelwise Trading: builds keelwisetrading.com's Harbor Now from the same day's data
+# and uploads it, so the Keelwise Trading site updates on its own after each edition.
+# Called by "Harbor Now daily edition" (after close) and "Harbor Now midday update" once their data
+# is committed to main. It is a separate job, so it can never break or hold up the limesignalworks.com
+# upload (which has already finished), and a failure here makes the run show red.
+#
+# What it does:
+#   1. checks out main (the edition just committed there) and site/keelwise-mirror (Keelwise Trading's branch)
+#   2. copies the day's data/harbor files and the today-in-the-harbor files into the Keelwise Trading branch
+#      (scripts/harbor-kw-sync.mjs; nothing deleted, no page wording touched)
+#   3. runs Keelwise Trading's own brand build (scripts/build-brand.mjs keelwise)
+#   4. gate: the day's data and pages exist, and no "Rosie", "paper", "old", "stale" or bare "Keelwise"
+#      shows in the Harbor Now words (scripts/harbor-kw-check.mjs); nothing uploads if this fails
+#   5. commits the copied data files to site/keelwise-mirror so the branch stays current. If the workflow
+#      token cannot push there, that is skipped with a warning in the run summary.
+#   6. uploads ONLY the harbor-now/ output (today-in-the-harbor is inside it) over FTPS with
+#      mirror --reverse --ignore-time and no --delete (scripts/harbor-kw-upload.sh)
+#
+# FTP: the same secrets as the limesignalworks.com upload (HARBOR_FTP_HOST, HARBOR_FTP_USER,
+# HARBOR_FTP_PASSWORD, repo variable HARBOR_FTP_VERIFY_CERT). The script finds the Keelwise Trading folder
+# at /public_html/keelwise. If that account cannot see it, add the optional secrets HARBOR_KW_FTP_USER and
+# HARBOR_KW_FTP_PASSWORD (an FTP account whose home is /public_html/keelwise), or set the repository
+# variable HARBOR_KW_FTP_DIR to the site root path.
+name: Harbor Now to Keelwise Trading
+
+on:
+  workflow_call:
+    inputs:
+      date:
+        description: 'Session date (YYYY-MM-DD) of the edition just committed'
+        type: string
+        required: true
+      midday:
+        description: 'True for the 12:30 PM midday update'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: harbor-kw
+  cancel-in-progress: false
+
+jobs:
+  keelwise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/New_York
+      HARBOR_DATE: ${{ inputs.date }}
+      HARBOR_MIDDAY: ${{ inputs.midday && 'true' || 'false' }}
+    steps:
+      - name: Check out main (the edition's data and these scripts)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          path: lime
+
+      - name: Check out the Keelwise Trading branch
+        uses: actions/checkout@v7
+        with:
+          ref: site/keelwise-mirror
+          path: kw
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: kw/package-lock.json
+
+      - name: Install (no browsers needed)
+        working-directory: kw
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      - name: Copy the day's Harbor Now data into the Keelwise Trading branch
+        run: node lime/scripts/harbor-kw-sync.mjs --from lime --to kw --date "$HARBOR_DATE"
+
+      - name: Build Keelwise Trading
+        working-directory: kw
+        run: node scripts/build-brand.mjs keelwise "$GITHUB_WORKSPACE/kw-out"
+
+      - name: Gate the Keelwise Trading Harbor Now build
+        run: |
+          args=(--site kw-out --kw kw --date "$HARBOR_DATE")
+          if [ "$HARBOR_MIDDAY" = "true" ]; then args+=(--midday); fi
+          node lime/scripts/harbor-kw-check.mjs "${args[@]}"
+
+      - name: Keep the Keelwise Trading branch current (needs push access)
+        working-directory: kw
+        run: |
+          git config user.name "Rosie (Harbor Now publisher)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/harbor data/today-in-the-harbor
+          if git diff --cached --quiet; then
+            echo "The Keelwise Trading branch already has this data; nothing to commit."
+            exit 0
+          fi
+          git commit -q -m "Harbor Now: data for $HARBOR_DATE (from main)"
+          for attempt in 1 2 3; do
+            if git pull --rebase --quiet origin site/keelwise-mirror && git push --quiet origin HEAD:site/keelwise-mirror; then
+              echo "Pushed the $HARBOR_DATE data to site/keelwise-mirror."
+              echo "Keelwise Trading branch: $HARBOR_DATE data pushed." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "push attempt $attempt did not go through"; sleep 4
+          done
+          echo "::warning::Skipped committing the data to site/keelwise-mirror: the workflow token could not push there. The upload still goes ahead from this run's build."
+          echo "Keelwise Trading branch: data NOT committed (the workflow token cannot push to site/keelwise-mirror). The website upload is unaffected." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload harbor-now/ to keelwisetrading.com (FTPS)
+        env:
+          FTP_HOST: ${{ secrets.HARBOR_FTP_HOST }}
+          FTP_USER: ${{ secrets.HARBOR_FTP_USER }}
+          KW_FTP_USER: ${{ secrets.HARBOR_KW_FTP_USER }}
+          KW_FTP_PASSWORD: ${{ secrets.HARBOR_KW_FTP_PASSWORD }}
+          KW_FTP_DIR: ${{ vars.HARBOR_KW_FTP_DIR }}
+          FTP_VERIFY_CERT: ${{ vars.HARBOR_FTP_VERIFY_CERT || 'yes' }}
+          LFTP_PASSWORD: ${{ secrets.HARBOR_FTP_PASSWORD }} # read by lftp --env-password
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::FTP secrets are not set; Keelwise Trading's Harbor Now was not updated."
+            exit 1
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          lftp --version | head -1
+          bash lime/scripts/harbor-kw-upload.sh kw-out/harbor-now
+          echo "Uploaded Keelwise Trading harbor-now/ for $HARBOR_DATE." >> "$GITHUB_STEP_SUMMARY"
