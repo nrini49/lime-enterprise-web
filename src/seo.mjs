@@ -54,10 +54,10 @@ export function organizationJsonLd(contact = {}, { social = true } = {}) {
   if (contact.address) {
     org.address = {
       '@type': 'PostalAddress',
-      streetAddress: '2722 Erie Ave, Suite 219',
-      addressLocality: 'Cincinnati',
+      streetAddress: '475 Metro Place South, Suite 350',
+      addressLocality: 'Dublin',
       addressRegion: 'OH',
-      postalCode: '45208',
+      postalCode: '43017',
       addressCountry: 'US',
     };
   }
