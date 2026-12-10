@@ -1,0 +1,66 @@
+{
+  "schema": "rosie-daily-v1",
+  "data_level": "words",
+  "title": "No line-up: Communication Services rising while the indexes are not",
+  "tag": "Line-up: none of the Keelwise Trading server's three lights today (lining up: the Keelwise Trading server's signals agree).",
+  "lead": [
+    "Line-up: none of the Keelwise Trading server's three lights today (lining up: the Keelwise Trading server's signals agree)",
+    "Tide (index trend): going out, none of the three index funds above a rising trend line (a smoothed average)",
+    "Hot sector (strongest vs the broad market): Communication Services, rising while the tide goes out, a crosscurrent (a sector moving against the tide)",
+    "Top names inside: META, CHTR and RBLX, rising and stronger than SPY"
+  ],
+  "convergence": {
+    "summary": "Today none of the three point the same way. The Harbor rules look for all three together.",
+    "items": [
+      "Not lined up: the tide. None of the three index funds closed above a rising trend line.",
+      "Not lined up: the hot sector. Communication Services (XLC) leads the sector funds against SPY, above a rising trend line, while the indexes are not rising.",
+      "Not lined up: the strongest names. META, CHTR and RBLX are rising and stronger than SPY inside Communication Services, though the sector itself is not lined up."
+    ]
+  },
+  "weather": {
+    "spy": {
+      "read": "Closed flat on the day, below the short, middle and long trend lines"
+    },
+    "qqq": {
+      "read": "Rose on the day, below the short, middle and long trend lines"
+    },
+    "iwm": {
+      "read": "Rose on the day, below the short, middle and long trend lines"
+    },
+    "volatility": "The weather (calm or stormy, per the swell) turned much calmer",
+    "tone": "A split day: QQQ and IWM higher, none lower on the day",
+    "sentiment": {
+      "label": "Mixed",
+      "qualifier": "the crew's read of how many names on the operator's Watchlist I and Watchlist II sit above rising trend lines, not a survey or a forecast"
+    }
+  },
+  "cluster": [
+    "Coolest sector: Consumer Discretionary (XLY), weakest of the sector funds against SPY",
+    "Watchlist I, the names the Harbor rules allow the operator to trade: fewer than half sit above rising trend lines",
+    "Watchlist II, the candidates still being measured: about half sit above rising trend lines"
+  ],
+  "_sources": {
+    "generator": "scripts/harbor-daily.mjs (fixed templates, src/harbor-compose.mjs)",
+    "data": "Yahoo Finance public chart data (end-of-day closes)",
+    "hot_sector": "XLC",
+    "sector_rank": [
+      "XLC",
+      "XLI",
+      "SMH",
+      "XLB",
+      "XLE",
+      "XLK",
+      "XLRE",
+      "XLU",
+      "XLF",
+      "XLP",
+      "XLV",
+      "XLY"
+    ],
+    "legs": {
+      "tide": "no",
+      "hot_sector": "no",
+      "names": "no"
+    }
+  }
+}
