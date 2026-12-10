@@ -450,10 +450,10 @@ test('rendered: the contact channels are visible, sized and keyboard reachable',
         assert.ok(await block.isVisible(), `contact block must be visible at ${width}px`);
         const blockText = await block.innerText();
         assert.ok(
-          blockText.includes('2722 Erie Ave, Suite 219, Cincinnati, OH 45208'),
-          'the office address is on screen',
+          blockText.includes('475 Metro Place South, Suite 350, Dublin, OH 43017'),
+          'the mailing address is on screen',
         );
-        assert.ok(blockText.includes('By appointment'), 'availability is on screen');
+        assert.ok(!/By appointment|Office:/.test(blockText), 'no office or by-appointment wording');
 
         for (const [selector, href, text] of [
           ['[data-contact-phone]', 'tel:+13802000288', '+1 380-200-0288'],

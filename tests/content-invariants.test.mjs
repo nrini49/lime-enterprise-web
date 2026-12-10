@@ -56,7 +56,7 @@ const DEMO_ASK =
 const CONTACT_EMAIL = 'contact@limesignalworks.com';
 const CONTACT_TEL_HREF = 'tel:+13802000288';
 const CONTACT_PHONE_DISPLAY = '+1 380-200-0288';
-const CONTACT_ADDRESS = '2722 Erie Ave, Suite 219, Cincinnati, OH 45208';
+const CONTACT_ADDRESS = '475 Metro Place South, Suite 350, Dublin, OH 43017';
 const HOME_DESCRIPTION =
   'The Keelwise Trading server is an automated trading operator from LIME Signalworks. It watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy it makes, while you supervise. Your first month is $1.';
 const ABOUT_RESULTS =
@@ -585,9 +585,9 @@ test('dom: the contact channels are the approved ones, rendered once each', () =
   assert.equal(block.closest('details, dialog, [popover]').length, 0, 'not collapsed content');
 
   const text = norm(block.text());
-  assert.ok(text.includes(CONTACT_ADDRESS), 'the office address is rendered');
-  assert.ok(text.includes('By appointment'), 'availability is stated');
-  assert.match(text, /Telephone: \+1 380-200-0288 · Office: 2722 Erie Ave, Suite 219, Cincinnati, OH 45208 · By appointment\./);
+  assert.ok(text.includes(CONTACT_ADDRESS), 'the mailing address is rendered');
+  assert.ok(!/By appointment|Office:/.test(text), 'no office or by-appointment wording');
+  assert.match(text, /Telephone: \+1 380-200-0288 · Mailing address: 475 Metro Place South, Suite 350, Dublin, OH 43017/);
   assert.equal($('[data-footer-disclaimer]').length, 1);
   assert.equal(
     norm($('[data-footer-disclaimer]').text()),
