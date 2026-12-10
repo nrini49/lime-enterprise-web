@@ -26,7 +26,7 @@ At sign-up, **make sure options buying is turned on:**
 - **Schwab:** ask for **Level 1, "Purchasing Options."** Level 0 can't buy options.
 - **tastytrade:** a cash account already lets you buy options.
 
-Leave margin (borrowing) and futures off. Those wait until the account holds about $5,000.
+Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much.
 
 No fee or minimum deposit to open. Add money before the Keelwise Trading server can work with the account.
 

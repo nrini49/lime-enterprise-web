@@ -176,7 +176,7 @@ test('blog: every full post shows The Steady Hand at the top and At the Helm at 
 test('blog-daily: the risk-modes post uses Noal’s cash-only levels, not a cash-only-for-stocks promise', () => {
   const post = blog.posts.find((p) => p.id === 'rosie-risk-modes');
   assert.ok(post, 'the risk-modes post is in data/blog.json');
-  const levels = 'cash-only mode until an account reaches $3,000 for forex or $5,000 for futures, since both use margin';
+  const levels = 'Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much.';
   const hay = [post.summary, ...(post.body || []).filter((b) => typeof b === 'string')].join(' ');
   assert.match(hay, new RegExp(levels.replace(/\$/g, '\\$')));
   assert.doesNotMatch(hay, /cash only for stocks/i);

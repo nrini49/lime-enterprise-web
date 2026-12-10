@@ -349,7 +349,7 @@
       }
     ],
     "includes": [
-      "The Keelwise Trading server on your computer, for a personal account you care about; cash-only mode until an account reaches $3,000 for forex or $5,000 for futures.",
+      "The Keelwise Trading server on your computer, for a personal account you care about, with Schwab, tastytrade and OANDA built in. Everything is included from day one. Use what you need, and skip what you don't. Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much.",
       "Risk limits by season (Conservative, Normal, Aggressive):\nConservative: 1.5% per trade, 2.5% daily stop, 4.5% total open risk\nNormal: 2.5% per trade, 3.5% daily stop, 7.5% total open risk\nAggressive: 3.5% per trade, 5% daily stop, 10.5% total open risk",
       "Each buy capped at 20%, 35% or 50% of cash.",
       "The daily market report, and setup help by email."
