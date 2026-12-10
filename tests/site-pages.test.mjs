@@ -100,7 +100,7 @@ test("site: Rosie's Rules body is wrapped in a hover-panel, with the heading and
   assert.equal(norm(section.find('#rules-title').text()), "All of the rules of the Keelwise Trading server, in plain words");
   assert.match(
     norm(panel.find('> .hover-panel__heading').text()),
-    /The guardrails on every order, with Schwab and tastytrade/,
+    /The guardrails on every order, with Schwab, tastytrade and OANDA/,
   );
   assert.equal(panel.find('.hover-panel__heading #rules-title').length, 1);
   assert.equal(panel.find('.hover-panel__body #rules-title').length, 0, 'heading stays outside the collapsed body');
