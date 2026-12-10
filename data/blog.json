@@ -15,6 +15,52 @@
       "page": true
     },
     {
+      "id": "where-money-goes-when-the-market-falls-bonds",
+      "date": "2026-12-10",
+      "title": "Where money goes when the market falls: bonds",
+      "author": "LIME Signalworks",
+      "summary": "On the 473 days since 2010 when the U.S. stock market fell 1% or more, long-term Treasury bonds finished higher about 7 out of 10 times. That pattern held in 14 of 16 years.",
+      "url": "/blog/where-money-goes-when-the-market-falls-bonds/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "When stocks have a hard day, where has money tended to go? This short series, \"Where money goes when the market falls,\" is our plain-language map. First stop: long-term Treasury bonds, which are long loans to the U.S. government.",
+        {
+          "h2": "What the record shows"
+        },
+        {
+          "ul": [
+            "Since 2010 there were 473 days when the S&P 500 fell 1% or more.",
+            "On those days, long-term Treasury bonds finished higher 334 times, about 7 out of 10 (71%).",
+            "The typical move on those days was a rise of 0.61%.",
+            "On an ordinary day, the same bonds finished higher about half the time (52%)."
+          ]
+        },
+        {
+          "h2": "It has held up year after year"
+        },
+        {
+          "ul": [
+            "In 14 of the 16 years with at least five such days, the bonds finished higher at least half the time.",
+            "The two near-misses were 2021 (45%) and 2022 (48%), still close to even.",
+            "The next day was less clear: higher 47% of the time. The same-day pattern is the part that stands out."
+          ]
+        },
+        {
+          "h2": "Next on the map"
+        },
+        {
+          "ul": [
+            "The U.S. dollar and the Japanese yen, which have also finished higher more often than not on these days.",
+            "Gold, silver and crypto.",
+            "Utilities and consumer staples."
+          ]
+        },
+        "It's a record of what has typically happened, so you can see the harbor a little more clearly.",
+        "Follow along in Harbor Now, our free daily market notes, at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/). Updates arrive each weekday at 8:30 a.m., 12:30 p.m. and 4:30 p.m. Eastern Time."
+      ]
+    },
+    {
       "id": "why-i-trade-with-written-rules",
       "date": "2026-12-09",
       "title": "Why I trade with written rules",
