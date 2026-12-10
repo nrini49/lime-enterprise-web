@@ -86,7 +86,7 @@ test('products: copy rules', () => {
   assert.match(norm($('[data-plan="rosie-start"]').text()), /Keelwise Trading server is all you need/);
   assert.doesNotMatch(norm($('[data-plan="rosie-start"]').text()), /and your TradingView username/);
   assert.match(text, /Stripe asks for your TradingView username/);
-  assert.match(text, /The Keelwise Trading server starts with cash only\. Forex needs at least \$3,000 and futures at least \$5,000, because both use margin\. Below those levels, the Keelwise Trading server runs in cash-only mode\./);
+  assert.match(text, /Forex through OANDA is built into every Keelwise Trading server, right alongside Schwab for stocks and ETFs and tastytrade for options and futures\. Everything is included from day one\. Use what you need, and skip what you don\'t\. Forex and futures use margin\. Suggested amounts are about \$3,000 for forex and \$5,000 for futures\. You decide what to use, when, and how much\. OANDA and tastytrade both have free practice accounts\./);
   for (const name of ['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™', 'KW Rubber Band™']) assert.ok(text.includes(name), name);
 });
 

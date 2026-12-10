@@ -223,7 +223,7 @@ export function renderProductsPage() {
             </div>
           </div>
           <div class="section__head" id="rosie-notes">
-            <p>The Keelwise Trading server starts with cash only. Forex needs at least $3,000 and futures at least $5,000, because both use margin. Below those levels, the Keelwise Trading server runs in cash-only mode.</p>
+            <p>Forex through OANDA is built into every Keelwise Trading server, right alongside Schwab for stocks and ETFs and tastytrade for options and futures. Everything is included from day one. Use what you need, and skip what you don't. Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much. OANDA and tastytrade both have free practice accounts.</p>
             <p>The Keelwise Trading server has no capability to withdraw, transfer or send anybody's money.</p>
             <p>Want to see it first? <a href="/try-keelwise-trading/">Download the Keelwise Trading server</a> and see it in practice mode. Or see <a href="/how-keelwise-trading-works/">how Keelwise Trading works</a>.</p>
             <p>See <a href="/terms/#refunds">terms and the 7-day refund</a>.</p>
