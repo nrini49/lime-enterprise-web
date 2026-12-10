@@ -61,6 +61,55 @@
       ]
     },
     {
+      "id": "lime-seasons-summer-in-the-dollar",
+      "date": "2026-12-10",
+      "title": "LIME Seasons: it may be snowing on stocks, but it's summer in the dollar",
+      "author": "LIME Signalworks",
+      "summary": "LIME Seasons gives each part of the market a season, read from what prices are doing now. As of the December 9 close, stocks are in Winter and the U.S. dollar is in Summer.",
+      "url": "/blog/lime-seasons-summer-in-the-dollar/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Every part of the market has its own weather. LIME Seasons gives each one a season, so you can see at a glance where the warmth is.",
+        "Today's line says it well: **It may be snowing on stocks, but it's summer in the dollar.**",
+        {
+          "h2": "The four seasons"
+        },
+        "We read each season from the group's own daily prices, using its long trend (the 200-day average) and its 3-month direction.",
+        {
+          "ul": [
+            "**Summer:** above a rising long trend, and moving up over 3 months.",
+            "**Autumn:** still above the long trend, but cooling.",
+            "**Spring:** under the long trend, with early signs of a thaw.",
+            "**Winter:** under the long trend, with no thaw yet."
+          ]
+        },
+        {
+          "h2": "Where things stand"
+        },
+        "As of the December 9 close:",
+        {
+          "ul": [
+            "**U.S. dollar: Summer.** It's been there since September 15, up 6.7% over 3 months.",
+            "**Stocks: Winter.** U.S. stocks are only 1.1% under their long trend, and that trend is still rising. Over the past year they're up 7.2%.",
+            "**Bonds: Spring.** Treasuries are showing early signs of a thaw.",
+            "**Steady corners: Summer.** Health care and consumer staples have both been in Summer since early October."
+          ]
+        },
+        {
+          "h2": "How to use it"
+        },
+        {
+          "ul": [
+            "Think of LIME Seasons as a weather map of today.",
+            "It shows which parts of the market are warm and which are cool right now.",
+            "Seasons change, so a fresh read comes with the market each day."
+          ]
+        },
+        "Follow along in Harbor Now, our free daily market notes, at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/). Updates arrive each weekday at 8:30 a.m., 12:30 p.m. and 4:30 p.m. Eastern Time."
+      ]
+    },
+    {
       "id": "why-i-trade-with-written-rules",
       "date": "2026-12-09",
       "title": "Why I trade with written rules",
