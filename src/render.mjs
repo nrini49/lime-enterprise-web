@@ -526,7 +526,7 @@ function renderBlog(posts, library) {
 const heroDisplay = (lines) => {
   const parts = Array.isArray(lines) ? lines : [lines];
   if (parts.length === 1) {
-    return `<div class="hero__display"><span>${esc(parts[0])}</span></div>`;
+    return `<div class="hero__display"><span>${esc(parts[0]).replaceAll('\n', '<br>')}</span></div>`;
   }
   const [a, b] = parts;
   return `<div class="hero__display"><span>${esc(a)}</span> <span class="hero__display-accent">${esc(b)}</span></div>`;

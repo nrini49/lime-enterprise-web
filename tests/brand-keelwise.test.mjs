@@ -11,7 +11,7 @@ const COPYRIGHT = '© 2026 LIME Signalworks LLC.';
 const FLAGSHIP_TRADING = 'The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.';
 // 2026-12-08 (Noal, 2:34 PM): in the KW footer flagship line, "LIME Signalworks, LLC" links to https://limesignalworks.com.
 const FLAGSHIP_LINKED = 'The Keelwise Trading server is the flagship product of <a href="https://limesignalworks.com" target="_blank" rel="noopener noreferrer">LIME Signalworks, LLC</a>.';
-const WELCOME_BACK = 'Welcome to <strong>Keelwise Trading server</strong>, exclusive automated trading operator from LIME Signalworks, never blinks.';
+const WELCOME_BACK = 'Welcome to <strong>Keelwise Trading server</strong>, exclusive automated trading operator, with attitude, from LIME Signalworks.';
 const LOGO_LINK = '<a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">';
 const HOW_INSTALLS = 'LIME Signalworks installs Keelwise Trading with you on your computer.';
 const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOW_INSTALLS];
