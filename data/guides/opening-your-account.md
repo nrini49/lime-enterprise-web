@@ -26,7 +26,7 @@ At sign-up, **make sure options buying is turned on:**
 - **Schwab:** ask for **Level 1, "Purchasing Options."** Level 0 can't buy options.
 - **tastytrade:** a cash account already lets you buy options.
 
-Leave margin (borrowing) and futures off. Those wait until the account holds about $5,000.
+Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much.
 
 No fee or minimum deposit to open. Add money before the Keelwise Trading server can work with the account.
 
@@ -42,7 +42,7 @@ It takes about 10 minutes, and most accounts are approved within minutes.
 
 1. Choose **Individual Brokerage**.
 2. Fill in what Schwab asks: name, address, Social Security number, ID, and work details.
-3. Keep it a cash account (or IRA). Choose **Level 1, "Purchasing Options."** Leave margin and futures off.
+3. Keep it a cash account (or IRA). Choose **Level 1, "Purchasing Options."** Whether to add margin or futures is your choice.
 4. Create your Schwab login.
 5. Wait for approval. If Schwab needs more, they'll tell you.
 6. Link your bank and start a bank transfer.
