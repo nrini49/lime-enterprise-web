@@ -1259,9 +1259,9 @@ test('dom: risk choices, approve flow, and STOP ALL match the current servers', 
   assert.match(text, /20% of cash on hand/);
   assert.match(text, /35% in Normal/);
   assert.match(text, /50% in Aggressive/);
-  assert.match(text, /Cash only to start/);
-  assert.match(text, /Forex needs at least \$3,000 and futures at least \$5,000, since both use margin/);
-  assert.match(text, /cash-only mode until an account reaches \$3,000 for forex or \$5,000 for futures/);
+  assert.doesNotMatch(text, /Cash only to start/);  // 2026-12-10: Noal, no limits on the operator's choices
+  assert.match(text, /Forex and futures use margin\. Suggested amounts are about \$3,000 for forex and \$5,000 for futures\. You decide what to use, when, and how much\./);
+  assert.doesNotMatch(text, /cash-only mode until an account reaches/);
   assert.doesNotMatch(text, /never on margin/i);
   assert.doesNotMatch(text, /cash only, no margin/i);
   assert.match(text, /Three manual buys a day/);
