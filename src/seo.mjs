@@ -6,6 +6,10 @@
 import { FACEBOOK_PAGE_URL } from './site.mjs';
 
 export const SITE_ORIGIN = 'https://www.limesignalworks.com';
+// Page address for <link rel="canonical">, og:url and the page-level JSON-LD url /
+// mainEntityOfPage fields on keelwisetrading.com. Asset URLs (og:image, logo,
+// thumbnails, video files) and the Organization/publisher url keep SITE_ORIGIN.
+export const PAGE_ORIGIN = 'https://www.keelwisetrading.com';
 export const SITE_NAME = 'LIME Signalworks';
 export const DEFAULT_OG_PATH = '/assets/img/rosie-portrait.png?v=20261209b';
 
@@ -20,6 +24,13 @@ export function absoluteUrl(path) {
   if (!path) return `${SITE_ORIGIN}/`;
   if (/^https?:\/\//i.test(path)) return path;
   return `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+/** Absolute URL on the page's own site (canonical, og:url, page JSON-LD url). */
+export function pageUrl(path) {
+  if (!path) return `${PAGE_ORIGIN}/`;
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${PAGE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
 export function defaultOgImage() {
@@ -83,7 +94,7 @@ export function rosieApplicationJsonLd({ url, description, offers } = {}) {
     name: 'The Keelwise Trading server',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Windows',
-    url: url || `${SITE_ORIGIN}/`,
+    url: url ? pageUrl(url) : `${PAGE_ORIGIN}/`,
   };
   if (description) app.description = description;
   if (offers) app.offers = offers;
@@ -95,7 +106,7 @@ const indicatorApp = (name, description, offers) => ({
   name,
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'TradingView',
-  url: absoluteUrl('/indicators/'),
+  url: pageUrl('/indicators/'),
   description,
   offers,
 });
@@ -128,9 +139,9 @@ export function blogPostingJsonLd({ title, description, date, author, url }) {
     description,
     datePublished: date,
     author: { '@type': 'Person', name: author || 'Noal' },
-    mainEntityOfPage: absoluteUrl(url),
+    mainEntityOfPage: pageUrl(url),
     publisher: { '@type': 'Organization', name: 'LIME Signalworks LLC', url: `${SITE_ORIGIN}/` },
-    url: absoluteUrl(url),
+    url: pageUrl(url),
   };
 }
 
@@ -138,7 +149,7 @@ export function blogJsonLd() {
   return {
     '@type': 'Blog',
     name: `${SITE_NAME} Blog`,
-    url: absoluteUrl('/blog/'),
+    url: pageUrl('/blog/'),
     publisher: { '@type': 'Organization', name: 'LIME Signalworks LLC', url: `${SITE_ORIGIN}/` },
   };
 }
@@ -155,7 +166,7 @@ export function pageGraph({ contact, videos, extras = [], social = true } = {}) 
 }
 
 export function seoHead({ path, title, description, ogType = 'website', ogImage, jsonLd }) {
-  const url = absoluteUrl(path);
+  const url = pageUrl(path);
   const image = ogImage ? absoluteUrl(ogImage) : defaultOgImage();
   const graph = jsonLd || pageGraph();
   const ld = JSON.stringify(graph).replace(/</g, '\\u003c');

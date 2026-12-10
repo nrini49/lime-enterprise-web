@@ -7,4 +7,4 @@ Disallow: /harbor-now/_blog/
 Disallow: /buy-keelwise-trading/thank-you/
 Disallow: /indicators/thanks/
 Disallow: /indicators/gift-thanks/
-Sitemap: https://www.limesignalworks.com/sitemap.xml
+Sitemap: https://www.keelwisetrading.com/sitemap.xml

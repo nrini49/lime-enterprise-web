@@ -7,8 +7,8 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
-import { SITE_ORIGIN, durationToIso } from '../src/seo.mjs';
-import { ROBOTS_TEXT } from '../scripts/sitemap.mjs';
+import { SITE_ORIGIN, PAGE_ORIGIN, durationToIso } from '../src/seo.mjs';
+import { ROBOTS_TEXT, SITE_ORIGIN as SITEMAP_ORIGIN } from '../scripts/sitemap.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
@@ -41,7 +41,7 @@ const NOINDEX = [
 ];
 
 function assertHead($, file, pathUrl, { article = false } = {}) {
-  const canonical = `${SITE_ORIGIN}${pathUrl}`;
+  const canonical = `${PAGE_ORIGIN}${pathUrl}`; // keelwisetrading.com pages name their own address
   assert.equal($('link[rel="canonical"]').attr('href'), canonical, `${file} canonical`);
   assert.equal($('meta[property="og:url"]').attr('content'), canonical, `${file} og:url`);
   assert.equal($('meta[property="og:site_name"]').attr('content'), 'LIME Signalworks');
@@ -86,7 +86,7 @@ test('seo: blog posts are articles with BlogPosting and both VideoObjects', () =
     const posting = graph.find((n) => n['@type'] === 'BlogPosting');
     assert.equal(posting.headline, p.title);
     assert.equal(posting.datePublished, p.date);
-    assert.equal(posting.mainEntityOfPage, `${SITE_ORIGIN}${p.url}`);
+    assert.equal(posting.mainEntityOfPage, `${PAGE_ORIGIN}${p.url}`);
     const videos = graph.filter((n) => n['@type'] === 'VideoObject').map((n) => n.name);
     assert.deepEqual(videos, ['The Steady Hand', 'At the Helm']);
   }
@@ -133,39 +133,39 @@ test('seo: VideoObject appears where the videos are embedded, with self-hosted t
 
 test('seo: robots.txt allows public pages, lists the sitemap, and the sitemap covers indexable URLs only', () => {
   assert.equal(read('robots.txt'), ROBOTS_TEXT);
-  assert.match(read('robots.txt'), /Sitemap: https:\/\/www\.limesignalworks.com\/sitemap.xml/);
+  assert.match(read('robots.txt'), /Sitemap: https:\/\/www\.keelwisetrading.com\/sitemap.xml/);
   const xml = read('sitemap.xml');
   assert.doesNotMatch(xml, /business\.limesignalworks\.com/);
   assert.doesNotMatch(xml, /index\.html/);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(new Set(locs).size === locs.length, 'no duplicate sitemap URLs');
   for (const url of [
-    `${SITE_ORIGIN}/`,
-    `${SITE_ORIGIN}/how-keelwise-trading-works/`,
-    `${SITE_ORIGIN}/indicators/`,
-    `${SITE_ORIGIN}/try-keelwise-trading/`,
-    `${SITE_ORIGIN}/help/`,
-    `${SITE_ORIGIN}/crew/`,
-    `${SITE_ORIGIN}/guides/opening-your-account/`,
-    `${SITE_ORIGIN}/guides/forex-and-your-money/`,
-    `${SITE_ORIGIN}/what-youll-need/`,
-    `${SITE_ORIGIN}/meet-the-kw-alerts/`,
-    `${SITE_ORIGIN}/blog/`,
-    `${SITE_ORIGIN}/harbor-now/`,
-    `${SITE_ORIGIN}/privacy/`,
-    `${SITE_ORIGIN}/terms/`,
+    `${SITEMAP_ORIGIN}/`,
+    `${SITEMAP_ORIGIN}/how-keelwise-trading-works/`,
+    `${SITEMAP_ORIGIN}/indicators/`,
+    `${SITEMAP_ORIGIN}/try-keelwise-trading/`,
+    `${SITEMAP_ORIGIN}/help/`,
+    `${SITEMAP_ORIGIN}/crew/`,
+    `${SITEMAP_ORIGIN}/guides/opening-your-account/`,
+    `${SITEMAP_ORIGIN}/guides/forex-and-your-money/`,
+    `${SITEMAP_ORIGIN}/what-youll-need/`,
+    `${SITEMAP_ORIGIN}/meet-the-kw-alerts/`,
+    `${SITEMAP_ORIGIN}/blog/`,
+    `${SITEMAP_ORIGIN}/harbor-now/`,
+    `${SITEMAP_ORIGIN}/privacy/`,
+    `${SITEMAP_ORIGIN}/terms/`,
   ]) {
     assert.ok(locs.includes(url), `sitemap missing ${url}`);
   }
   for (const p of blog.posts) {
-    assert.ok(locs.includes(`${SITE_ORIGIN}${p.url}`), `sitemap missing post ${p.id}`);
+    assert.ok(locs.includes(`${SITEMAP_ORIGIN}${p.url}`), `sitemap missing post ${p.id}`);
   }
   const harborDates = readdirSync(path.join(root, 'data/harbor'))
     .filter((f) => /^\d{4}-\d{2}-\d{2}\.data\.json$/.test(f))
     .map((f) => f.slice(0, 10));
   assert.ok(harborDates.length > 0);
   for (const date of harborDates) {
-    assert.ok(locs.includes(`${SITE_ORIGIN}/harbor-now/${date}/`), `sitemap missing harbor ${date}`);
+    assert.ok(locs.includes(`${SITEMAP_ORIGIN}/harbor-now/${date}/`), `sitemap missing harbor ${date}`);
   }
   for (const banned of [
     '/buy-keelwise-trading/thank-you/',

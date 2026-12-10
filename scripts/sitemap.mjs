@@ -5,7 +5,11 @@
  */
 import { writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { SITE_ORIGIN, absoluteUrl } from '../src/seo.mjs';
+// keelwisetrading.com is its own site: its sitemap and robots.txt list its own
+// https://www.keelwisetrading.com addresses. The page templates (src/seo.mjs)
+// still write limesignalworks.com canonical tags; that is a separate fix.
+export const SITE_ORIGIN = 'https://www.keelwisetrading.com';
+const absoluteUrl = (p) => `${SITE_ORIGIN}${p.startsWith('/') ? p : `/${p}`}`;
 
 export const ROBOTS_TEXT = `User-agent: *
 Allow: /
@@ -71,11 +75,18 @@ export async function collectSitemapEntries({ root, posts = [] }) {
   }
   const harborDir = path.join(root, 'data', 'harbor');
   const files = await readdir(harborDir);
-  const dates = [...new Set(
-    files
+  // Every built Harbor Now edition page counts too (e.g. the Dec 3, 2026 overnight
+  // edition has a page but no data/midday/brief JSON), so no public edition is left out.
+  const pagesDir = path.join(root, 'harbor-now');
+  const pageDirs = (await readdir(pagesDir, { withFileTypes: true }))
+    .filter((e) => e.isDirectory() && /^\d{4}-\d{2}-\d{2}$/.test(e.name))
+    .map((e) => e.name);
+  const dates = [...new Set([
+    ...files
       .filter((f) => /^\d{4}-\d{2}-\d{2}\.(data|midday|brief)\.json$/.test(f))
       .map((f) => f.slice(0, 10)),
-  )].sort();
+    ...pageDirs,
+  ])].sort();
   for (const date of dates) {
     entries.push({ loc: `/harbor-now/${date}/`, lastmod: date });
   }
