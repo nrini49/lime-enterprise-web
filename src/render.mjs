@@ -46,7 +46,7 @@ import { renderProductsPage, PAGE_TITLE as PRODUCTS_TITLE, PAGE_DESCRIPTION as P
 import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
 import { renderMeetTheKwAlerts, PAGE_FILE as ALERTS_FILE, PAGE_PATH as ALERTS_PATH, PAGE_TITLE as ALERTS_TITLE, PAGE_DESCRIPTION as ALERTS_DESCRIPTION, VIDEO_SRC as ALERTS_VIDEO, VIDEO_POSTER as ALERTS_POSTER } from './meet-the-kw-alerts.mjs';
 import { renderHarborCrewPage, PAGE_FILE as CREW_FILE, PAGE_PATH as CREW_PATH, PAGE_TITLE as CREW_TITLE, PAGE_DESCRIPTION as CREW_DESCRIPTION, PATCH_IMG as CREW_IMG } from './harbor-crew-page.mjs';
-import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
+import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN, PAGE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
 
@@ -718,7 +718,7 @@ async function main() {
     if (pg.id === 'home') {
       extras.push(
         rosieApplicationJsonLd({
-          url: `${SITE_ORIGIN}/`,
+          url: `${PAGE_ORIGIN}/`,
           description: pg.description,
           offers: {
             '@type': 'Offer',
@@ -729,7 +729,7 @@ async function main() {
         }),
       );
     } else if (pg.id === 'how-rosie-works') {
-      extras.push(rosieApplicationJsonLd({ url: `${SITE_ORIGIN}/how-keelwise-trading-works/`, description: pg.description }));
+      extras.push(rosieApplicationJsonLd({ url: `${PAGE_ORIGIN}/how-keelwise-trading-works/`, description: pg.description }));
     } else if (pg.id === 'indicators') {
       extras.push(...indicatorsApplicationJsonLd());
     } else if (pg.id === 'blog') {
@@ -968,7 +968,7 @@ async function main() {
   for (const page of rosieSupportPages) {
     const body = linkAcross(page.body, page.marker);
     const supportPath = page.marker === 'try-rosie' ? '/try-keelwise-trading/' : '/help/';
-    const extras = [rosieApplicationJsonLd({ url: `${SITE_ORIGIN}${supportPath}`, description: page.description })];
+    const extras = [rosieApplicationJsonLd({ url: `${PAGE_ORIGIN}${supportPath}`, description: page.description })];
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
         .replaceAll('{{PAGE_TITLE}}', esc(page.title))

@@ -7,7 +7,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
-import { SITE_ORIGIN, durationToIso } from '../src/seo.mjs';
+import { SITE_ORIGIN, PAGE_ORIGIN, durationToIso } from '../src/seo.mjs';
 import { ROBOTS_TEXT, SITE_ORIGIN as SITEMAP_ORIGIN } from '../scripts/sitemap.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,7 +41,7 @@ const NOINDEX = [
 ];
 
 function assertHead($, file, pathUrl, { article = false } = {}) {
-  const canonical = `${SITE_ORIGIN}${pathUrl}`;
+  const canonical = `${PAGE_ORIGIN}${pathUrl}`; // keelwisetrading.com pages name their own address
   assert.equal($('link[rel="canonical"]').attr('href'), canonical, `${file} canonical`);
   assert.equal($('meta[property="og:url"]').attr('content'), canonical, `${file} og:url`);
   assert.equal($('meta[property="og:site_name"]').attr('content'), 'LIME Signalworks');
@@ -86,7 +86,7 @@ test('seo: blog posts are articles with BlogPosting and both VideoObjects', () =
     const posting = graph.find((n) => n['@type'] === 'BlogPosting');
     assert.equal(posting.headline, p.title);
     assert.equal(posting.datePublished, p.date);
-    assert.equal(posting.mainEntityOfPage, `${SITE_ORIGIN}${p.url}`);
+    assert.equal(posting.mainEntityOfPage, `${PAGE_ORIGIN}${p.url}`);
     const videos = graph.filter((n) => n['@type'] === 'VideoObject').map((n) => n.name);
     assert.deepEqual(videos, ['The Steady Hand', 'At the Helm']);
   }
