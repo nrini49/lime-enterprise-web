@@ -381,7 +381,7 @@
       ],
       "technical": [
         "- Daily trend filters use the last completed daily bar.",
-        "- Entries trigger on the 5-minute chart."
+        "- Its marks appear on the 5-minute chart."
       ]
     },
     {

@@ -32,13 +32,13 @@
   "tools": [
     {
       "name": "KW Sniper\u2122",
-      "text": "A shares tool that checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a first target, by written rules. Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart.",
+      "text": "A shares tool that checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules. Daily trend filters use the last completed daily bar; its marks appear on the 5-minute chart.",
       "href": "https://www.tradingview.com/script/x0W4VIOU-KW-Sniper/",
       "linkLabel": "View KW Sniper\u2122 on TradingView"
     },
     {
       "name": "KW Exhaustion\u2122 + KW Rubber Band\u2122",
-      "text": "One script with two readings. KW Exhaustion\u2122 is an oscillator in its own pane. KW Rubber Band\u2122 is a daily reading, and its marks appear on price. KW Rubber Band\u2122 is active when a tide filter is on (default: the daily close of the main U.S. stock index is below its 50-period simple moving average), then looks for a stretch, a trigger, a stop area, and a target.",
+      "text": "One script with two readings. KW Exhaustion\u2122 is an oscillator in its own pane. KW Rubber Band\u2122 is a daily reading, and its marks appear on price. KW Rubber Band\u2122 is active when a tide filter is on (default: the daily close of the main U.S. stock index is below its 50-period simple moving average). When the wider market is softer, it marks a stretch (price far from its average) and the places where its written rules see a turn starting, with a stop area and a target level marked by its rules. You decide what to do with each mark.",
       "href": "https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/",
       "linkLabel": "View KW Exhaustion\u2122 + KW Rubber Band\u2122 on TradingView"
     },
@@ -47,7 +47,7 @@
       "text": "The alert companion to KW Exhaustion\u2122. It packages the same KW Exhaustion\u2122 reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
       "href": "https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/",
       "linkLabel": "View KW Notify\u2122 on TradingView",
-      "useLine": "Set the KW Notify\u2122 alerts in TradingView, step away from the screen, and come back when a BUY, EXIT or TRIM alert fires."
+      "useLine": "Set the KW Notify\u2122 alerts in TradingView, and when one arrives, take a calm look at your chart. Each alert is a friendly heads-up, and every choice stays yours."
     }
   ],
   "sourceNote": [
@@ -198,7 +198,7 @@
           "name": "KW Sniper\u2122",
           "text": [
             "A shares tool that, by written rules, checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules.",
-            "- Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart."
+            "- Daily trend filters use the last completed daily bar; its marks appear on the 5-minute chart."
           ],
           "href": "https://www.tradingview.com/script/x0W4VIOU-KW-Sniper/",
           "linkLabel": "View KW Sniper\u2122 on TradingView"
