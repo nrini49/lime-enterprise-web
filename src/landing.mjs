@@ -15,7 +15,9 @@ import { organizationJsonLd, absoluteUrl, SITE_ORIGIN } from './seo.mjs';
 
 // The two videos come from the ONE place for video links (data/homepage.json, canonical.videos.library),
 // so the landing page can never show a link the rest of the site does not know.
-const VIDEO_LIBRARY = JSON.parse(readFileSync(new URL('../data/homepage.json', import.meta.url), 'utf8')).canonical.videos.library.filter((v) => v.pages.includes('home'));
+const VIDEO_LIBRARY = JSON.parse(readFileSync(new URL('../data/homepage.json', import.meta.url), 'utf8')).canonical.videos.library.filter((v) => v.pages.includes('home'))
+  // This section only: Noal listed At the Helm first, then The Steady Hand (2026-12-11 2:53 AM). Other pages keep the library order.
+  .sort((x, y) => ['pBUAwrPCVLQ', 'G7WIsoKyC1E'].indexOf(x.youtubeId) - ['pBUAwrPCVLQ', 'G7WIsoKyC1E'].indexOf(y.youtubeId));
 
 export const KEELWISE_ORIGIN = 'https://www.keelwisetrading.com';
 export const CONTACT_EMAIL = 'contact@limesignalworks.com';

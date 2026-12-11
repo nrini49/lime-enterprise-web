@@ -143,8 +143,8 @@ test('landing page: server picture, the two video links and the attitude gauges 
     await access(path.join(root, img.attr('src')));
   }
   const vids = show.find('[data-landing-videos] a.video-card');
-  assert.deepEqual(vids.map((_, a) => $(a).attr('href')).get(), ['https://www.youtube.com/watch?v=G7WIsoKyC1E', 'https://www.youtube.com/watch?v=pBUAwrPCVLQ']);
-  assert.deepEqual(vids.map((_, a) => $(a).find('.video-card__title').clone().children().remove().end().text()).get().sort(), ['At the Helm', 'The Steady Hand']);
+  assert.deepEqual(vids.map((_, a) => $(a).attr('href')).get(), ['https://www.youtube.com/watch?v=pBUAwrPCVLQ', 'https://www.youtube.com/watch?v=G7WIsoKyC1E']);
+  assert.deepEqual(vids.map((_, a) => $(a).find('.video-card__title').clone().children().remove().end().text()).get(), ['At the Helm', 'The Steady Hand'], 'At the Helm first, The Steady Hand second');
   vids.each((_, a) => {
     assert.equal($(a).attr('target'), '_blank');
     assert.match($(a).attr('rel') || '', /noopener/);
