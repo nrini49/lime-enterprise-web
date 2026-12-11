@@ -215,3 +215,26 @@ test('seo: the Search Console verification file is at the site root and is uncha
   const ship = read('scripts/export-static.mjs');
   assert.match(ship, /google51a6ef7a736f12ff\.html/, 'every GoDaddy zip must include the verification file');
 });
+
+test('seo: every VideoObject has an ISO 8601 uploadDate with a timezone (Search Console 2026-12-11)', () => {
+  const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
+  let count = 0;
+  for (const file of readdirSync('.', { recursive: true }).filter((f) => String(f).endsWith('.html') && !String(f).startsWith('node_modules'))) {
+    const html = read(String(file));
+    for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+      const walk = (o) => {
+        if (Array.isArray(o)) return o.forEach(walk);
+        if (!o || typeof o !== 'object') return;
+        if (o['@type'] === 'VideoObject') {
+          count += 1;
+          assert.match(o.uploadDate || '', iso, `${file}: ${o.name} uploadDate`);
+          for (const k of ['name', 'description', 'thumbnailUrl']) assert.ok(o[k], `${file}: ${o.name} missing ${k}`);
+          assert.ok(o.contentUrl || o.embedUrl, `${file}: ${o.name} missing contentUrl/embedUrl`);
+        }
+        Object.values(o).forEach(walk);
+      };
+      walk(JSON.parse(m[1]));
+    }
+  }
+  assert.ok(count >= 30, `expected VideoObjects, found ${count}`);
+});
