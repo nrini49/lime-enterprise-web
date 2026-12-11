@@ -15,6 +15,98 @@
       "page": true
     },
     {
+      "id": "take-profit-around-halfway",
+      "date": "2026-12-11",
+      "title": "Take profit around halfway: one written trading rule in plain words",
+      "author": "LIME Signalworks",
+      "summary": "One simple written rule: when a trade has earned about half of the gain you hoped for, consider taking that profit. Here's why that helps, and how the Keelwise Trading server carries rules like it for you.",
+      "url": "/blog/take-profit-around-halfway/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Getting into a trade takes one decision. Getting out takes another, and that second one is often harder.",
+        "A trade goes your way, and hope whispers, \"Just a little more.\" Then the market turns, and part of the gain slips away.",
+        "A written exit rule, decided while you're calm, takes that guesswork off your shoulders.",
+        {
+          "h2": "The rule"
+        },
+        "When a trade has earned about half of the gain you hoped for, consider taking that profit and closing it.",
+        "Don A. Singletary, a writer and educator on options, shares this rule on his free blog. In our words, it says: don't wait for the perfect top. Be glad to keep a good part of the gain.",
+        {
+          "h2": "Why halfway helps"
+        },
+        {
+          "ul": [
+            "You decide the exit before the day gets loud.",
+            "You don't have to guess the top.",
+            "You keep part of a good trade, calmly."
+          ]
+        },
+        {
+          "ul": [
+            "Hope and greed have less say.",
+            "Each exit follows the same calm plan."
+          ]
+        },
+        "The rule doesn't promise a profit. It simply gives you a steady way to step out.",
+        {
+          "h2": "How the Keelwise Trading server carries a rule like this"
+        },
+        "The Keelwise Trading server follows written rules, not moods.",
+        {
+          "ul": [
+            "**You set the rules.** You decide them while you're calm.",
+            "**It watches.** It tracks prices against your rules and acts only when they say so.",
+            "**It asks for a plan.** Every manual trade needs a reason, a target and an exit."
+          ]
+        },
+        {
+          "ul": [
+            "**It protects.** Every buy goes out with a protective stop at your broker.",
+            "**It keeps a record.** Each decision goes into a Journal and Trade Record that you keep."
+          ]
+        },
+        "So a rule like \"take profit around halfway\" lives in writing, where you can read it and check it.",
+        "The Keelwise Trading server runs on your own computer, in your own Schwab, tastytrade or OANDA account. It has no capability to withdraw, transfer or send your money anywhere. You're always at the helm.",
+        "If you want the fuller picture, start at [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). You can [meet the Keelwise Trading server on your computer](https://www.limesignalworks.com/try-keelwise-trading/). Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact)."
+      ]
+    },
+    {
+      "id": "not-meant-to-defeat-the-market",
+      "date": "2026-12-11",
+      "title": "You're not meant to defeat the market",
+      "author": "LIME Signalworks",
+      "summary": "An old story holds a good trading lesson: you weren't sent to defeat the foe, but to work with what is in front of you.",
+      "url": "/blog/not-meant-to-defeat-the-market/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "A wizard goes looking for a power that will help him defeat a great enemy. He gets a surprising answer: **\"You're not meant to defeat it at all.\"**",
+        "That's a good trading lesson too.",
+        {
+          "h2": "Work with the weather"
+        },
+        "Nobody beats the market. The traders who last read its weather and move with it. That's what our attitude gauges and LIME Seasons are for: they show what the market is doing now, in plain colors.",
+        {
+          "h2": "Serve the rules"
+        },
+        "In the story, the wise one says **\"the only mastery I know is to be a servant.\"** The Keelwise Trading server works the same way. It serves the operator's rules and the gauges, and it never trades on a hunch.",
+        {
+          "h2": "Start small"
+        },
+        "The wizard asks for a hint, \"a single word, something small.\" Every trade starts the same way: a toe in first, then more only while the lights stay green.",
+        {
+          "h2": "Do it together"
+        },
+        "Later the wizard learns he was sent to save, not to defeat, and **\"only together\"** can the job be done. Trading is a team effort too. The operator sets the rules, and the server keeps watch all day, every day.",
+        {
+          "h2": "Keep singing"
+        },
+        "The story ends with a simple promise: **\"Sing, and I'll be with you.\"** A calm, cheerful trader keeps steady when the weather turns cold, and every season turns.",
+        "Follow along in Harbor Now, our free daily market notes, at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/). Updates arrive each weekday at 8:30 a.m., 12:30 p.m. and 4:30 p.m. Eastern Time."
+      ]
+    },
+    {
       "id": "where-money-goes-when-the-market-falls-bonds",
       "date": "2026-12-10",
       "title": "Where money goes when the market falls: bonds",
