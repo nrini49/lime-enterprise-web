@@ -77,7 +77,7 @@ export function renderProductsPage() {
     panelHeading: 'What’s in Harbor Light',
     items: [
       '<strong>KW Color Weather™:</strong> a regime panel for a stock or ETF chart, with a short table of the current weather reading.',
-      '<strong>KW Sniper™:</strong> checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area and a first target, by written rules.',
+      '<strong>KW Sniper™:</strong> checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules.',
       '<strong>KW Exhaustion™ + KW Rubber Band™:</strong> one script, two readings.',
       'The Harbor Now daily market note.',
     ],
@@ -108,8 +108,8 @@ export function renderProductsPage() {
     items: [
       'Everything in Harbor Light.',
       '<strong>KW Notify™:</strong> BUY, EXIT and TRIM alert conditions you attach in TradingView.',
-      '<strong>KW ScalpAlert+™:</strong> an overlay table of up to ten symbols, with a short-term bias for each.',
-      '<strong>KW Swing+™:</strong> an overlay that marks candidate swing setups, with a small table of the conditions behind them.',
+      '<strong>KW ScalpAlert+™:</strong> an overlay table of up to ten symbols at a glance, with a short-term reading for each (Long, Short or Neutral), like a watch list you can scan.',
+      '<strong>KW Swing+™:</strong> an overlay that marks places where several swing conditions meet, with a small status table showing which conditions are on.',
       'The Harbor Now daily market note.',
     ],
     plans: [

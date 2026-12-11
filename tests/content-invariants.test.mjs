@@ -1201,7 +1201,8 @@ test('voice: Rosie\'s lines use "I", never a "we" or "our team"', () => {
   // the company's offer, not Rosie's line.
   for (const el of $('[data-voice="rosie"]').toArray()) {
     // 2026-12-03: the contact button reads "Write to us" and is company wording, not Rosie's line.
-    const text = norm($(el).clone().find('[data-demo-ask], [data-video-note], a.btn[href="#contact"]').remove().end().text());
+    // 2026-12-11: the Indicators heading is "Our TradingView indicators" (claims audit D8), company wording, not a server line.
+    const text = norm($(el).clone().find('[data-demo-ask], [data-video-note], a.btn[href="#contact"], #indicators-title').remove().end().text());
     assert.ok(!PLURAL_FIRST_PERSON.test(text), `plural first person in Rosie's voice: "${text.slice(0, 120)}"`);
   }
 });
