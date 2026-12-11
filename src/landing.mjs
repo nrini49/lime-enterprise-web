@@ -17,7 +17,7 @@ import { organizationJsonLd, absoluteUrl, SITE_ORIGIN } from './seo.mjs';
 // so the landing page can never show a link the rest of the site does not know.
 const VIDEO_LIBRARY = JSON.parse(readFileSync(new URL('../data/homepage.json', import.meta.url), 'utf8')).canonical.videos.library.filter((v) => v.pages.includes('home'))
   // This section only: Noal listed At the Helm first, then The Steady Hand (2026-12-11 2:53 AM). Other pages keep the library order.
-  .sort((x, y) => ['pBUAwrPCVLQ', 'G7WIsoKyC1E'].indexOf(x.youtubeId) - ['pBUAwrPCVLQ', 'G7WIsoKyC1E'].indexOf(y.youtubeId));
+  .sort((x, y) => ['pBUAwrPCVLQ', '_HA6R6b4I7w'].indexOf(x.youtubeId) - ['pBUAwrPCVLQ', '_HA6R6b4I7w'].indexOf(y.youtubeId));
 
 // Landing section only (Gump review of PR #239): the shared At the Helm thumbnail shows the word "paper", so this page uses a clean crop.
 const LANDING_THUMBS = { pBUAwrPCVLQ: '/assets/img/home/at-the-helm-thumb.jpg' };
