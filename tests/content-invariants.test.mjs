@@ -1425,7 +1425,7 @@ test('videos: Home shows The Steady Hand then At the Helm; How Rosie Works shows
   const home = cheerio.load(readPage('index.html'));
   const how = cheerio.load(readPage('how-keelwise-trading-works/index.html'));
   const hero = home('.hero-copy a.video-card').map((_, el) => home(el).attr('data-video')).get();
-  assert.deepEqual(hero, ['G7WIsoKyC1E', 'pBUAwrPCVLQ']);
+  assert.deepEqual(hero, ['_HA6R6b4I7w', 'pBUAwrPCVLQ']);
   assert.deepEqual(home('[data-rules="home"] a.video-card').length, 0, 'no leftover card beside the rules');
   assert.deepEqual(home('#opening .opening__text a.video-card').length, 0, 'no leftover card beside the story');
   const homeTitles = home('a.video-card .video-card__title').map((_, el) => norm(home(el).clone().find('.sr-only').remove().end().text())).get();

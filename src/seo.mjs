@@ -74,6 +74,10 @@ export function videoObjectJsonLd(video, description) {
   };
   const dur = durationToIso(video.duration);
   if (dur) obj.duration = dur;
+  // 2026-12-11: Search Console reported VideoObjects missing the required
+  // uploadDate. Each library video carries its real upload time (ISO 8601
+  // with timezone).
+  if (video.uploadDate) obj.uploadDate = video.uploadDate;
   return obj;
 }
 

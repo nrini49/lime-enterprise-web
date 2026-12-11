@@ -139,15 +139,15 @@ test('blog: every full post shows The Steady Hand at the top and At the Helm at 
     const bottom = $('[data-blog-video="blog-bottom"] a.video-card');
     assert.equal(top.length, 1, `${where}: one Steady Hand card at the top`);
     assert.equal(bottom.length, 1, `${where}: one At the Helm card at the bottom`);
-    assert.equal(top.attr('data-video'), 'G7WIsoKyC1E');
+    assert.equal(top.attr('data-video'), '_HA6R6b4I7w');
     assert.equal(bottom.attr('data-video'), 'pBUAwrPCVLQ');
     assert.equal(titleOf($, top), 'The Steady Hand');
     assert.equal(titleOf($, bottom), 'At the Helm');
-    assert.equal(top.attr('href'), 'https://www.youtube.com/watch?v=G7WIsoKyC1E');
+    assert.equal(top.attr('href'), 'https://www.youtube.com/watch?v=_HA6R6b4I7w');
     assert.equal(bottom.attr('href'), 'https://www.youtube.com/watch?v=pBUAwrPCVLQ');
     assert.equal(top.attr('target'), '_blank');
     assert.equal(bottom.attr('target'), '_blank');
-    assert.match(top.find('img').attr('src'), /\/assets\/img\/video\/G7WIsoKyC1E\.jpg$/);
+    assert.match(top.find('img').attr('src'), /\/assets\/img\/video\/_HA6R6b4I7w\.jpg$/);
     const topEl = $('[data-blog-video="blog-top"]').get(0);
     const bottomEl = $('[data-blog-video="blog-bottom"]').get(0);
     const bodyEl = $('article .blog-post__title').get(0);

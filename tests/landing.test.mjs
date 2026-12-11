@@ -143,7 +143,7 @@ test('landing page: server picture, the two video links and the attitude gauges 
     await access(path.join(root, img.attr('src')));
   }
   const vids = show.find('[data-landing-videos] a.video-card');
-  assert.deepEqual(vids.map((_, a) => $(a).attr('href')).get(), ['https://www.youtube.com/watch?v=pBUAwrPCVLQ', 'https://www.youtube.com/watch?v=G7WIsoKyC1E']);
+  assert.deepEqual(vids.map((_, a) => $(a).attr('href')).get(), ['https://www.youtube.com/watch?v=pBUAwrPCVLQ', 'https://www.youtube.com/watch?v=_HA6R6b4I7w']);
   assert.deepEqual(vids.map((_, a) => $(a).find('.video-card__title').clone().children().remove().end().text()).get(), ['At the Helm', 'The Steady Hand'], 'At the Helm first, The Steady Hand second');
   vids.each((_, a) => {
     assert.equal($(a).attr('target'), '_blank');
@@ -168,6 +168,6 @@ test('landing page: the new section follows the wording rules', () => {
 test('landing page: At the Helm uses the clean landing thumbnail', async () => {
   const $ = load(landingHtml());
   assert.equal($('[data-landing-videos] a[data-video="pBUAwrPCVLQ"] img').attr('src'), '/assets/img/home/at-the-helm-thumb.jpg');
-  assert.equal($('[data-landing-videos] a[data-video="G7WIsoKyC1E"] img').attr('src'), '/assets/img/video/G7WIsoKyC1E.jpg');
+  assert.equal($('[data-landing-videos] a[data-video="_HA6R6b4I7w"] img').attr('src'), '/assets/img/video/_HA6R6b4I7w.jpg');
   await access(path.join(root, 'assets/img/home/at-the-helm-thumb.jpg'));
 });
