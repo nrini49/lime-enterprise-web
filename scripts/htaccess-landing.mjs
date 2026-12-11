@@ -34,6 +34,8 @@ export const KEEP_PATHS = [
   '/contact-api/',
   '/comments-api/',
   '/assets/', // landing page assets, and images linked from customer emails
+  '/privacy/', // LIME legal pages stay on LIME (Noal, 2026-12-03); shipped in the landing package
+  '/terms/',
   '/.well-known/', // certificate renewals, security.txt
   '/mail/', // mail client autoconfig
   '/webmail/',
@@ -53,6 +55,12 @@ function destination(origin, dest) {
 /** One redirect -> one mod_rewrite rule. Exact sources match with or without a trailing slash. */
 export function landingRule(r, origin) {
   const code = r.permanent === false ? 302 : 301;
+  if (r.sameHost) {
+    // Old legal addresses (/privacy-policy, /terms-of-use) go to the LIME legal page on this host.
+    // A relative target keeps the host (www) and the query string.
+    const page = r.source.replace(/^\//, '').replace(/\/$/, '');
+    return `  RewriteRule ^${escapeRegex(page)}/?$ ${r.destination} [R=${code},L]`;
+  }
   const hasFragment = r.destination.includes('#');
   const flags = `R=${code}${hasFragment ? ',NE' : ''},L`;
   const quote = (t) => (hasFragment ? `"${t}"` : t);
@@ -70,12 +78,19 @@ export function landingRule(r, origin) {
 /** The merged, ordered redirect list: landing rules first, then the legacy ones moved to Keelwise. */
 export function mergeRedirects(landing, legacy) {
   const origin = landing.origin;
+  // Legal pages kept on LIME (landing.keepLegal, e.g. /privacy/, /terms/).
+  const keepLegal = new Set((landing.keepLegal || []).map((k) => k.replace(/\/$/, '') + '/'));
   const out = landing.redirects.map((r) => ({ ...r }));
   const seen = new Set(out.map((r) => r.source.replace(/\/$/, '')));
   for (const l of legacy.redirects || []) {
     const key = l.source.replace(/\/$/, '');
     if (seen.has(key)) continue;
     seen.add(key);
+    const dest = l.destination.startsWith('/') ? l.destination.replace(/\/$/, '') + '/' : l.destination;
+    if (keepLegal.has(dest)) {
+      out.push({ source: l.source, destination: dest, permanent: l.permanent, legacy: true, sameHost: true });
+      continue;
+    }
     out.push({ source: l.source, destination: l.destination, permanent: l.permanent, legacy: true });
   }
   return { origin, redirects: out };
@@ -123,9 +138,10 @@ ErrorDocument 404 /404.html
   # Keep working here, never redirected: the update exe (/download/, served from harbor-now/_download/),
   # the Rosie setup zips (/downloads/rosie/<hash>/Rosie-Setup-*.zip, already on the host),
   # the contact and comments endpoints, Search Console verification, robots and sitemap, the
-  # landing page and its assets, certificate and mail paths.
+  # landing page and its assets, certificate and mail paths, and the LIME legal pages
+  # (/privacy/ and /terms/, Noal 2026-12-03: the LIME legal pages stay on LIME).
   RewriteRule ^(index\\.html|404\\.html|robots\\.txt|sitemap\\.xml|google51a6ef7a736f12ff\\.html)$ - [L]
-  RewriteRule ^(download|downloads|harbor-now/_download|contact-api|comments-api|assets|\\.well-known|mail|webmail|autodiscover|autoconfig|cpanel|cgi-bin)(/|$) - [L]
+  RewriteRule ^(download|downloads|harbor-now/_download|contact-api|comments-api|assets|privacy|terms|\\.well-known|mail|webmail|autodiscover|autoconfig|cpanel|cgi-bin)(/|$) - [L]
 
   # If the whole repo is uploaded by mistake, do not serve source or internals.
   RewriteRule ^(src|tests|scripts|node_modules)(/|$) - [F,L]

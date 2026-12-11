@@ -101,17 +101,21 @@ function get(host, p, extra = []) {
   const [head, ...rest] = res.stdout.split(/\r?\n\r?\n/);
   const status = Number((head.match(/^HTTP\/[\d.]+ (\d+)/m) || [])[1]);
   const loc = (head.match(/^location:\s*(.+)$/im) || [])[1]?.trim();
-  return { status, loc, body: rest.join('\n\n') };
+  // Same-host redirects carry this test server's port; drop it for comparison.
+  const locNoPort = loc?.replace(`:${PORT}/`, '/');
+  return { status, loc, locNoPort, body: rest.join('\n\n') };
 }
 
 const WWW = 'www.limesignalworks.com';
 // [path, expected status, expected Location, or a body marker]
 const cases = [
   ['/', 200, { body: 'Visit Keelwise Trading' }],
-  ['/index.html', 200, { body: 'Visit Keelwise Trading' }],
+  // #242: an explicit /index.html address 301s to the folder address. Apache writes the Location
+  // with this test server's port, so compare without it.
+  ['/index.html', 301, { locNoPort: `https://${WWW}/` }],
   ['/how-keelwise-trading-works/', 301, { loc: `${KW}/how-keelwise-trading-works/` }],
   ['/how-keelwise-trading-works', 301, { loc: `${KW}/how-keelwise-trading-works/` }],
-  ['/how-keelwise-trading-works/index.html', 301, { loc: `${KW}/how-keelwise-trading-works/index.html` }],
+  ['/how-keelwise-trading-works/index.html', 301, { locNoPort: `https://${WWW}/how-keelwise-trading-works/` }],
   ['/indicators/', 301, { loc: `${KW}/indicators/` }],
   ['/indicators/thanks/', 301, { loc: `${KW}/indicators/thanks/` }],
   ['/try-keelwise-trading/', 301, { loc: `${KW}/try-keelwise-trading/` }],
@@ -132,9 +136,17 @@ const cases = [
   ['/blog/rosie-risk-modes/', 301, { loc: `${KW}/blog/` }],
   ['/keelwise-trading-demo/', 301, { loc: `${KW}/keelwise-trading-demo/` }],
   ['/keelwise-trading-demo-schwab/', 301, { loc: `${KW}/keelwise-trading-demo-schwab/` }],
-  ['/privacy/', 301, { loc: `${KW}/privacy/` }],
-  ['/terms/', 301, { loc: `${KW}/terms/` }],
-  ['/privacy-policy', 301, { loc: `${KW}/privacy/` }],
+  // Noal, 2026-12-03: the LIME legal pages stay on LIME (200 here, not sent to Keelwise).
+  ['/privacy/', 200, { body: 'Privacy Policy' }],
+  ['/terms/', 200, { body: 'Terms of Use' }],
+  ['/privacy', 301, { locNoPort: `https://${WWW}/privacy/` }],
+  ['/terms', 301, { locNoPort: `https://${WWW}/terms/` }],
+  ['/privacy/index.html', 301, { locNoPort: `https://${WWW}/privacy/` }],
+  ['/terms/index.html', 301, { locNoPort: `https://${WWW}/terms/` }],
+  ['/privacy/?utm_source=x', 200, { body: 'Privacy Policy' }],
+  ['/privacy-policy', 301, { locNoPort: `https://${WWW}/privacy/` }],
+  ['/terms-of-use', 301, { locNoPort: `https://${WWW}/terms/` }],
+  ['/privacy-policy?utm_source=x', 301, { locNoPort: `https://${WWW}/privacy/?utm_source=x` }],
   ['/about-lime', 301, { loc: `${KW}/` }],
   ['/get-rosie', 301, { loc: `${KW}/#evaluation` }],
   ['/keelwise', 301, { loc: `${KW}/` }],
@@ -158,6 +170,18 @@ const cases = [
   ['/.well-known/acme-challenge/token', 200, { body: 'token-ok' }],
   ['/assets/css/site.css', 200, {}],
   ['/assets/img/lighthouse-poster.png', 200, {}],
+  // What the legal pages load (CSS, fonts, scripts, images) and where their contact form posts.
+  ['/assets/css/base.css', 200, {}],
+  ['/assets/css/fonts.css', 200, {}],
+  ['/assets/css/hover-panel.css', 200, {}],
+  ['/assets/fonts/inter-latin.woff2', 200, {}],
+  ['/assets/fonts/archivo-latin.woff2', 200, {}],
+  ['/assets/js/app.js', 200, {}],
+  ['/assets/js/contact-form.js', 200, {}],
+  ['/assets/js/hover-panel.js', 200, {}],
+  ['/assets/img/lighthouse-loop.mp4', 200, {}],
+  ['/assets/img/rosie-portrait.png?v=20261209b', 200, {}],
+  ['/contact-api/index.php', 'not-redirect', {}],
   ['/contact-api/index.php', 'not-redirect', {}],
   ['/comments-api/index.php', 'not-redirect', {}],
   ['/contact-api/', 'not-redirect', {}],
@@ -171,6 +195,7 @@ for (const [p, want, expect] of cases) {
   const r = get(WWW, p);
   let ok = want === 'not-redirect' ? r.status !== 301 && r.status !== 302 && !(r.loc || '').includes('keelwise') : r.status === want;
   if (expect.loc && r.loc !== expect.loc) ok = false;
+  if (expect.locNoPort && r.locNoPort !== expect.locNoPort) ok = false;
   if (expect.body && !r.body.includes(expect.body)) ok = false;
   if (!ok) bad++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${String(r.status).padEnd(3)} ${p}${r.loc ? `  ->  ${r.loc}` : ''}`);
@@ -214,7 +239,8 @@ for (const host of kwHosts) {
 }
 let swept = 0;
 if (limeFull && keelwiseDir) {
-  const KEEP = /^(assets\/|comments-api\/|contact-api\/|google51a6ef7a736f12ff\.html$|robots\.txt$|sitemap\.xml$|404\.html$|index\.html$|\.htaccess$)/;
+  // privacy/ and terms/ stay on LIME (Noal, 2026-12-03), so the sweep skips them.
+  const KEEP = /^(assets\/|comments-api\/|contact-api\/|privacy\/|terms\/|google51a6ef7a736f12ff\.html$|robots\.txt$|sitemap\.xml$|404\.html$|index\.html$|\.htaccess$)/;
   const walk = (d, base = '') => readdirSync(d).flatMap((n) => {
     const rel = base ? `${base}/${n}` : n;
     return statSync(path.join(d, n)).isDirectory() ? walk(path.join(d, n), rel) : [rel];
