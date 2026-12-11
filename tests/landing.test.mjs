@@ -56,8 +56,14 @@ test('redirects: every destination is on Keelwise, none overlaps a kept path, no
   const sources = new Set();
   for (const r of merged.redirects) {
     const rule = landingRule(r, merged.origin);
-    assert.match(rule, /https:\/\/www\.keelwisetrading\.com\//, rule);
-    assert.doesNotMatch(rule, /limesignalworks/i, rule);
+    if (r.sameHost) {
+      // Old legal addresses go to the LIME legal page on this host.
+      assert.ok(['/privacy/', '/terms/'].includes(r.destination), rule);
+      assert.doesNotMatch(rule, /keelwisetrading/i, rule);
+    } else {
+      assert.match(rule, /https:\/\/www\.keelwisetrading\.com\//, rule);
+      assert.doesNotMatch(rule, /limesignalworks/i, rule);
+    }
     const key = r.source.replace(/\/$/, '');
     assert.ok(!sources.has(key), `duplicate source ${r.source}`);
     sources.add(key);
@@ -100,10 +106,14 @@ test('package: export writes the landing page and does not ship download/, harbo
     for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', '.htaccess', 'google51a6ef7a736f12ff.html', 'assets/css/site.css', 'contact-api/index.php', 'comments-api/index.php']) {
       await access(path.join(out, f));
     }
-    for (const gone of ['download', 'downloads', 'harbor-now', 'keelwise', 'blog', 'how-keelwise-trading-works', 'privacy', 'terms', 'indicators']) {
+    for (const gone of ['download', 'downloads', 'harbor-now', 'keelwise', 'blog', 'how-keelwise-trading-works', 'indicators']) {
       await assert.rejects(access(path.join(out, gone)), gone);
     }
     assert.equal(await readFile(path.join(out, 'index.html'), 'utf8'), landingHtml());
+    // The LIME legal pages ship, so the keep rules have something to serve.
+    for (const f of ['privacy/index.html', 'terms/index.html']) {
+      assert.equal(await readFile(path.join(out, f), 'utf8'), await readFile(path.join(root, f), 'utf8'), f);
+    }
   } finally {
     await rm(out, { recursive: true, force: true });
   }
@@ -170,4 +180,29 @@ test('landing page: At the Helm uses the clean landing thumbnail', async () => {
   assert.equal($('[data-landing-videos] a[data-video="pBUAwrPCVLQ"] img').attr('src'), '/assets/img/home/at-the-helm-thumb.jpg');
   assert.equal($('[data-landing-videos] a[data-video="_HA6R6b4I7w"] img').attr('src'), '/assets/img/video/_HA6R6b4I7w.jpg');
   await access(path.join(root, 'assets/img/home/at-the-helm-thumb.jpg'));
+});
+
+// Noal, 2026-12-03: limesignalworks.com shrinks to a landing page and old LIME pages redirect to
+// their Keelwise twins, but the LIME legal pages stay on LIME.
+test('legal pages stay on LIME: /privacy/ and /terms/ are kept, not redirected, and old legal addresses land on LIME', async () => {
+  const landing = await json('scripts/landing-redirects.json');
+  assert.deepEqual(landing.keepLegal, ['/privacy/', '/terms/']);
+  for (const keep of ['/privacy/', '/terms/']) assert.ok(KEEP_PATHS.includes(keep), keep);
+  const merged = mergeRedirects(landing, await json('scripts/redirects.json'));
+  for (const r of merged.redirects) {
+    assert.ok(!/^\/(privacy|terms)(\/|$)/.test(r.source), `legal page redirected: ${r.source}`);
+  }
+  const alias = Object.fromEntries(merged.redirects.filter((r) => r.sameHost).map((r) => [r.source, r.destination]));
+  assert.deepEqual(alias, { '/privacy-policy': '/privacy/', '/terms-of-use': '/terms/' });
+  const t = landingHtaccessText(merged);
+  const iKeep = t.indexOf('RewriteRule ^(download|downloads|harbor-now/_download|contact-api|comments-api|assets|privacy|terms|');
+  const iGuard = t.indexOf('RewriteCond %{HTTP_HOST} !limesignalworks\\.com$ [NC]');
+  assert.ok(iKeep > 0 && iKeep < iGuard, 'the legal keep rule sits above the host guard and the redirects');
+  assert.match(t, /RewriteRule \^privacy-policy\/\?\$ \/privacy\/ \[R=301,L\]/);
+  assert.match(t, /RewriteRule \^terms-of-use\/\?\$ \/terms\/ \[R=301,L\]/);
+  assert.doesNotMatch(t, /RewriteRule \^privacy\(\?:/);
+  assert.doesNotMatch(t, /RewriteRule \^terms\(\?:/);
+  // Pages that are meant to go to Keelwise still do.
+  assert.match(t, /RewriteRule \^blog\(\?:\/\(\.\*\)\)\?\$ https:\/\/www\.keelwisetrading\.com\/blog\/\$1/);
+  assert.match(t, /RewriteRule \^indicators\(\?:\/\(\.\*\)\)\?\$ https:\/\/www\.keelwisetrading\.com\/indicators\/\$1/);
 });

@@ -87,14 +87,8 @@
     {
       "source": "/keelwise-trading-demo/:path*",
       "destination": "/keelwise-trading-demo/:path*"
-    },
-    {
-      "source": "/privacy/:path*",
-      "destination": "/privacy/:path*"
-    },
-    {
-      "source": "/terms/:path*",
-      "destination": "/terms/:path*"
     }
-  ]
+  ],
+  "_keepOnLime": "Noal, 2026-12-03: the LIME legal pages stay on limesignalworks.com. /privacy/ and /terms/ are NOT redirected to Keelwise; they are in the keep list in scripts/htaccess-landing.mjs and ship in the landing package (scripts/export-landing.mjs). Old addresses /privacy-policy and /terms-of-use (scripts/redirects.json) 301 to the LIME pages on this host.",
+  "keepLegal": ["/privacy/", "/terms/"]
 }

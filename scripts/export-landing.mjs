@@ -8,9 +8,11 @@
  *
  * What ships: the landing page (index.html), a branded 404.html, robots.txt, sitemap.xml (only the
  * landing page), .htaccess (old pages -> Keelwise, see scripts/htaccess-landing.mjs), assets/,
- * contact-api/, comments-api/ and the Search Console verification file.
+ * contact-api/, comments-api/, the Search Console verification file, and the LIME legal pages
+ * privacy/ and terms/ (Noal, 2026-12-03: the LIME legal pages stay on LIME).
  *
- * What deliberately does NOT ship: every other page folder (how-rosie-works, blog, harbor-now ...).
+ * What deliberately does NOT ship: every other page folder (how-rosie-works, blog, harbor-now ...)
+ * except the legal pages privacy/ and terms/.
  * Their sources stay in the repo, so the Keelwise brand build and history are untouched; only the
  * LIME package leaves them out, and .htaccess redirects the old addresses.
  *
@@ -40,6 +42,10 @@ const SHIP = [
   // Search Console verification. Never remove this file from the repo or the zip,
   // or the https://limesignalworks.com property loses verification.
   'google51a6ef7a736f12ff.html',
+  // LIME legal pages stay on LIME (Noal, 2026-12-03). Their .htaccess keep rules serve them
+  // here with 200 instead of redirecting to Keelwise. They use only /assets/ and /contact-api/.
+  'privacy',
+  'terms',
 ];
 
 for (const item of SHIP) {
