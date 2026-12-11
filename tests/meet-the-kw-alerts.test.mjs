@@ -90,7 +90,7 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
     'KW Swing+™',
   ]);
   const text = visible(PAGE_FILE);
-  assert.match(text, /The charts are always fresh and alive\. These invite-only TradingView tools mark the moment on your chart\./);
+  assert.match(text, /The charts are always fresh and alive\. These invite-only TradingView tools mark conditions on your chart, so you can see the water clearly\./);
   assert.match(text, /Harbor Heavy is all six scripts/);
   assert.match(text, /See the Keelwise Trading server and let it take the helm\./);
   assert.match(text, /You.re in the right place\. keelwisetrading\.com and limesignalworks\.com carry the same pages/);
