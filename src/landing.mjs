@@ -19,6 +19,9 @@ const VIDEO_LIBRARY = JSON.parse(readFileSync(new URL('../data/homepage.json', i
   // This section only: Noal listed At the Helm first, then The Steady Hand (2026-12-11 2:53 AM). Other pages keep the library order.
   .sort((x, y) => ['pBUAwrPCVLQ', 'G7WIsoKyC1E'].indexOf(x.youtubeId) - ['pBUAwrPCVLQ', 'G7WIsoKyC1E'].indexOf(y.youtubeId));
 
+// Landing section only (Gump review of PR #239): the shared At the Helm thumbnail shows the word "paper", so this page uses a clean crop.
+const LANDING_THUMBS = { pBUAwrPCVLQ: '/assets/img/home/at-the-helm-thumb.jpg' };
+
 export const KEELWISE_ORIGIN = 'https://www.keelwisetrading.com';
 export const CONTACT_EMAIL = 'contact@limesignalworks.com';
 export const SUBSIDIARY_LINE = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
@@ -166,7 +169,7 @@ const HEAD_COMMON = `    <meta charset="utf-8" />
 const videoCards = () =>
   VIDEO_LIBRARY.map(
     (v) => `<li><a class="video-card" href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}" target="_blank" rel="noopener noreferrer" data-video="${esc(v.youtubeId)}">
-              <span class="video-card__thumb"><img src="/assets/img/video/${esc(v.youtubeId)}.jpg" width="640" height="360" loading="lazy" decoding="async" alt="${esc(v.title)}: a LIME Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">${esc(v.duration)}</span></span>
+              <span class="video-card__thumb"><img src="${esc(LANDING_THUMBS[v.youtubeId] || '/assets/img/video/' + v.youtubeId + '.jpg')}" width="640" height="360" loading="lazy" decoding="async" alt="${esc(v.title)}: a LIME Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">${esc(v.duration)}</span></span>
               <span class="video-card__title">${esc(v.title)}<span class="sr-only"> (video on YouTube, opens in a new tab)</span></span>
             </a></li>`,
   ).join('\n          ');

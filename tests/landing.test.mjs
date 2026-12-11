@@ -163,3 +163,11 @@ test('landing page: the new section follows the wording rules', () => {
   assert.doesNotMatch(show.html(), /rosie/i);
   assert.equal(show.find('ul[data-landing-facts] li').length, 3, 'a three-item list needs no extra spacing');
 });
+
+// Gump review of PR #239: the landing section's At the Helm card uses a clean thumbnail with no "paper" text; other pages keep the shared thumbnail.
+test('landing page: At the Helm uses the clean landing thumbnail', async () => {
+  const $ = load(landingHtml());
+  assert.equal($('[data-landing-videos] a[data-video="pBUAwrPCVLQ"] img').attr('src'), '/assets/img/home/at-the-helm-thumb.jpg');
+  assert.equal($('[data-landing-videos] a[data-video="G7WIsoKyC1E"] img').attr('src'), '/assets/img/video/G7WIsoKyC1E.jpg');
+  await access(path.join(root, 'assets/img/home/at-the-helm-thumb.jpg'));
+});
