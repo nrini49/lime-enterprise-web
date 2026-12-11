@@ -98,6 +98,43 @@ test('htaccess: keep rules sit above the host guard and the redirects, and the d
   assert.doesNotMatch(t, /^\s*Redirect(?:Match)?\s/m); // redirects are all mod_rewrite, so the host guard covers them
 });
 
+// 2026-12-11: the landing .htaccess uploaded at 8:31 AM had no keelwisetrading.com host block,
+// so www.keelwisetrading.com served the LIME files. The host block must come first.
+test('htaccess: keelwisetrading.com is routed into /keelwise/ before every other rule, and the 404 page is wired', async () => {
+  const merged = mergeRedirects(await json('scripts/landing-redirects.json'), await json('scripts/redirects.json'));
+  const t = landingHtaccessText(merged);
+  const lines = t.split('\n');
+  // DirectoryIndex, Options -Indexes and ErrorDocument 404 /404.html come before <IfModule>.
+  const iIf = lines.indexOf('<IfModule mod_rewrite.c>');
+  for (const d of ['DirectoryIndex index.html', 'Options -Indexes', 'ErrorDocument 404 /404.html']) {
+    const i = lines.indexOf(d);
+    assert.ok(i >= 0 && i < iIf, `${d} present and above <IfModule>`);
+  }
+  const block = [
+    '  RewriteCond %{HTTP_HOST} ^(www\\.)?keelwisetrading\\.com$ [NC]',
+    '  RewriteCond %{REQUEST_URI} !^/keelwise/',
+    '  RewriteCond %{REQUEST_URI} !^/harbor-now/_download/',
+    String.raw`  RewriteRule ^(.*)$ /keelwise/$1 [L]`,
+  ];
+  const iEngine = lines.indexOf('  RewriteEngine On');
+  assert.ok(iEngine > iIf, 'RewriteEngine On');
+  // Right after RewriteEngine On, skipping blank lines and comments.
+  const after = lines.slice(iEngine + 1).filter((l) => l.trim() !== '' && !l.trim().startsWith('#'));
+  block.forEach((line, k) => assert.equal(after[k], line, `host block line ${k + 1} right after RewriteEngine On`));
+  const iHost = t.indexOf('RewriteRule ^(.*)\\$ /keelwise/$1 [L]');
+  const firstRule = t.match(/^\s*RewriteRule .*$/m);
+  assert.equal(firstRule[0].trim(), 'RewriteRule ^(.*)$ /keelwise/$1 [L]', 'the host block rule is the first RewriteRule');
+  // Rules above the host guard that could match a keelwisetrading.com request carry a host condition.
+  const iGuard = t.indexOf('RewriteCond %{HTTP_HOST} !limesignalworks\\.com$ [NC]');
+  const lime = 'RewriteCond %{HTTP_HOST} limesignalworks\\.com$ [NC]';
+  for (const rule of ['RewriteRule ^download/(Rosie-Update', 'RewriteRule ^(.*)index\\.html$ /$1 [R=301,L]']) {
+    const i = t.indexOf(rule);
+    assert.ok(i > iHost && i < iGuard, rule);
+    const stmt = t.slice(t.lastIndexOf('\n\n', i), i);
+    assert.ok(stmt.includes(lime), `${rule} guarded by a limesignalworks.com host condition`);
+  }
+});
+
 test('package: export writes the landing page and does not ship download/, harbor-now/ or old pages', async () => {
   const out = await mkdtemp(path.join(os.tmpdir(), 'landing-export-'));
   try {
