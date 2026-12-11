@@ -125,3 +125,41 @@ test('landing page: the header carries the right-justified "Join Keelwise Tradin
   assert.match(landingHtml(), /\.landing__header \{ display: flex; justify-content: flex-end;/);
 });
 
+
+// Noal, 2026-12-11 2:53 AM: a picture of the server, the two video links (At the Helm and The Steady Hand) and the attitude gauges on the LIME homepage, "so people have something tangible to relate to".
+test('landing page: server picture, the two video links and the attitude gauges sit below the Keelwise pointer', async () => {
+  const $ = load(landingHtml());
+  const show = $('section[data-landing-show]');
+  assert.equal(show.length, 1);
+  assert.ok($('[data-landing-cta]').index('*') >= 0 && $('[data-landing-cta]').attr('href') === `${KW}/`, 'the Keelwise pointer stays');
+  const kids = $('main').children().toArray();
+  assert.ok(kids.indexOf(show[0]) > kids.indexOf($('.landing__card')[0]), 'the new section comes after the pointer');
+  const server = show.find('[data-landing-server] img');
+  assert.equal(server.length, 1);
+  const gauges = show.find('[data-landing-gauges] img');
+  assert.equal(gauges.length, 1);
+  for (const img of [server, gauges]) {
+    assert.ok((img.attr('alt') || '').length > 20, 'pictures have real alt text');
+    await access(path.join(root, img.attr('src')));
+  }
+  const vids = show.find('[data-landing-videos] a.video-card');
+  assert.deepEqual(vids.map((_, a) => $(a).attr('href')).get(), ['https://www.youtube.com/watch?v=G7WIsoKyC1E', 'https://www.youtube.com/watch?v=pBUAwrPCVLQ']);
+  assert.deepEqual(vids.map((_, a) => $(a).find('.video-card__title').clone().children().remove().end().text()).get().sort(), ['At the Helm', 'The Steady Hand']);
+  vids.each((_, a) => {
+    assert.equal($(a).attr('target'), '_blank');
+    assert.match($(a).attr('rel') || '', /noopener/);
+  });
+  for (const img of vids.find('img').toArray()) await access(path.join(root, $(img).attr('src')));
+  const ids = (await json('data/homepage.json')).canonical.videos.library.filter((v) => v.pages.includes('home')).map((v) => v.youtubeId);
+  assert.deepEqual(vids.map((_, a) => $(a).attr('data-video')).get().sort(), [...ids].sort(), 'the links are the library links');
+});
+
+test('landing page: the new section follows the wording rules', () => {
+  const $ = load(landingHtml());
+  const show = $('section[data-landing-show]');
+  const text = show.text() + ' ' + show.find('img').map((_, i) => $(i).attr('alt')).get().join(' ');
+  for (const bad of [/rosie/i, /\bIB\b/, /Interactive/i, /\bpaper\b/i, /advice|advis/i, /guarantee/i, /\bshe\b|\bher\b/i, /Tastytrade/]) assert.doesNotMatch(text, bad);
+  assert.match(text, /has no capability to withdraw, transfer or send your money anywhere/);
+  assert.doesNotMatch(show.html(), /rosie/i);
+  assert.equal(show.find('ul[data-landing-facts] li').length, 3, 'a three-item list needs no extra spacing');
+});

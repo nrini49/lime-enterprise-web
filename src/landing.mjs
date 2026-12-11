@@ -10,7 +10,12 @@
  * Look: the same self-hosted fonts and dark palette as the rest of the site (fonts.css,
  * base.css, site.css), the lighthouse badge, one big button.
  */
+import { readFileSync } from 'node:fs';
 import { organizationJsonLd, absoluteUrl, SITE_ORIGIN } from './seo.mjs';
+
+// The two videos come from the ONE place for video links (data/homepage.json, canonical.videos.library),
+// so the landing page can never show a link the rest of the site does not know.
+const VIDEO_LIBRARY = JSON.parse(readFileSync(new URL('../data/homepage.json', import.meta.url), 'utf8')).canonical.videos.library.filter((v) => v.pages.includes('home'));
 
 export const KEELWISE_ORIGIN = 'https://www.keelwisetrading.com';
 export const CONTACT_EMAIL = 'contact@limesignalworks.com';
@@ -31,6 +36,34 @@ export const LANDING_COPY = {
     { label: 'Harbor Now', url: `${KEELWISE_ORIGIN}/harbor-now/` },
     { label: 'How Keelwise Trading Works', url: `${KEELWISE_ORIGIN}/how-keelwise-trading-works/` },
   ],
+  // Noal, 2026-12-11 2:53 AM: "apply an image of our new TastyTrade server and place it on the homepage of the Lime site
+  // along with the two links for the video, the at the helm, and the steady hand. Along with the altitude gauges.
+  // So people have something tangible to relate to." (The gauges are the Market Attitude gauges.)
+  show: {
+    heading: 'See the Keelwise Trading server',
+    intro: 'Something real to look at.',
+    server: {
+      src: '/assets/img/home/server-dashboard-sample.png',
+      width: 1200,
+      height: 750,
+      alt: 'The Keelwise Trading server on a computer screen, shown with sample data: Operator Workstation with Account Overview, Positions, Stops, Trade Ticket and Watchlists.',
+      caption: 'The Keelwise Trading server, shown with sample data.',
+      list: [
+        'Schwab, tastytrade and OANDA are built in.',
+        'Your money stays at your own broker.',
+        'It has no capability to withdraw, transfer or send your money anywhere.',
+      ],
+    },
+    gauges: {
+      src: '/assets/img/home/attitude-gauges.png',
+      width: 1356,
+      height: 358,
+      heading: 'The attitude gauges',
+      alt: 'The Market Attitude gauges: colored lights for Calls on the left and Puts on the right, with a dial in the middle.',
+      line: 'Colored lights for Calls and for Puts, and a dial in the middle. The mood of the market at a glance.',
+    },
+    videosHeading: 'Watch two short videos',
+  },
   risk: 'Trading carries risk, including the loss of money.',
   legal: [
     { label: 'Privacy Policy', url: `${KEELWISE_ORIGIN}/privacy/` },
@@ -64,6 +97,18 @@ const STYLE = `
       .landing__header { display: flex; justify-content: flex-end; padding: var(--space-4) var(--space-5); }
       .landing__header .masthead__join { margin: 0; flex: 0 1 auto; width: auto; max-width: 12.5rem; text-align: right; }
       .landing__card { width: 100%; max-width: 40rem; display: grid; justify-items: center; gap: var(--space-5); }
+      .landing main { align-content: center; gap: var(--space-12); }
+      .landing__show { width: 100%; max-width: 56rem; display: grid; gap: var(--space-8); text-align: center; justify-items: center; }
+      .landing__show h2 { font: 800 var(--text-2xl, 2rem)/1.15 var(--font-display); color: var(--color-text); margin: 0; }
+      .landing__show h3 { font: 700 var(--text-xl)/1.2 var(--font-display); color: var(--color-text); margin: 0; }
+      .landing__show-intro { font-size: var(--text-lg); color: var(--color-text-muted); margin: 0; }
+      .landing__figure { margin: 0; width: 100%; display: grid; gap: var(--space-3); justify-items: center; }
+      .landing__figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--color-border); box-shadow: var(--shadow-md); }
+      .landing__figure figcaption { font-size: var(--text-sm); color: var(--color-text-muted); }
+      .landing__block { width: 100%; display: grid; gap: var(--space-4); justify-items: center; }
+      .landing__facts { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); font-size: var(--text-lg); }
+      .landing__block p { margin: 0; color: var(--color-text-muted); font-size: var(--text-lg); max-width: 36em; }
+      .landing__show .video-cards { width: 100%; max-width: 40rem; text-align: left; }
       .landing__badge {
         width: 148px; height: 148px; aspect-ratio: 1 / 1; object-fit: cover;
         border-radius: 22px; border: 1px solid var(--color-border);
@@ -115,6 +160,43 @@ const HEAD_COMMON = `    <meta charset="utf-8" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
     <style>${STYLE}    </style>`;
+
+const videoCards = () =>
+  VIDEO_LIBRARY.map(
+    (v) => `<li><a class="video-card" href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}" target="_blank" rel="noopener noreferrer" data-video="${esc(v.youtubeId)}">
+              <span class="video-card__thumb"><img src="/assets/img/video/${esc(v.youtubeId)}.jpg" width="640" height="360" loading="lazy" decoding="async" alt="${esc(v.title)}: a LIME Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">${esc(v.duration)}</span></span>
+              <span class="video-card__title">${esc(v.title)}<span class="sr-only"> (video on YouTube, opens in a new tab)</span></span>
+            </a></li>`,
+  ).join('\n          ');
+
+function showSection() {
+  const sh = LANDING_COPY.show;
+  const facts = sh.server.list.map((t) => `<li>${esc(t)}</li>`).join('\n            ');
+  return `      <section class="landing__show" aria-labelledby="show-heading" data-landing-show>
+        <h2 id="show-heading">${esc(sh.heading)}</h2>
+        <p class="landing__show-intro">${esc(sh.intro)}</p>
+        <figure class="landing__figure" data-landing-server>
+          <img src="${esc(sh.server.src)}" width="${sh.server.width}" height="${sh.server.height}" alt="${esc(sh.server.alt)}" decoding="async" />
+          <figcaption>${esc(sh.server.caption)}</figcaption>
+        </figure>
+        <ul class="landing__facts" data-landing-facts>
+            ${facts}
+        </ul>
+        <div class="landing__block" data-landing-gauges>
+          <h3>${esc(sh.gauges.heading)}</h3>
+          <figure class="landing__figure">
+            <img src="${esc(sh.gauges.src)}" width="${sh.gauges.width}" height="${sh.gauges.height}" alt="${esc(sh.gauges.alt)}" loading="lazy" decoding="async" />
+          </figure>
+          <p>${esc(sh.gauges.line)}</p>
+        </div>
+        <div class="landing__block" data-landing-videos>
+          <h3>${esc(sh.videosHeading)}</h3>
+          <ul class="video-cards" data-video-cards>
+          ${videoCards()}
+          </ul>
+        </div>
+      </section>`;
+}
 
 function footer() {
   const legal = LANDING_COPY.legal
@@ -207,6 +289,7 @@ ${HEAD_COMMON}
           ${more}
         </ul>
       </div>
+${showSection()}
     </main>
 ${footer()}
 ${badgeScript}
