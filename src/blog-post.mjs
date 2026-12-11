@@ -19,6 +19,7 @@
  *
  * In data/blog.json a body is an array of blocks: a string is a paragraph, or
  * { "h2": "..." }, { "ul": [..] }, { "ol": [..] }, { "quote": "..." }.
+ * { "faq": [{ "q": "...", "a": "..." }, ...] } renders a short FAQ (added 2026-12-11).
  */
 
 export const DEFAULT_AUTHOR = 'LIME Signalworks';
@@ -141,7 +142,7 @@ export function markdownToBlocks(md) {
 /** Plain text of a body, for copy checks and word counts. */
 export function blocksText(blocks) {
   return blocks
-    .map((b) => (typeof b === 'string' ? b : b.h2 || b.quote || (b.ul || b.ol || []).join(' ')))
+    .map((b) => (typeof b === 'string' ? b : b.h2 || b.quote || (b.faq ? b.faq.map((x) => `${x.q} ${x.a}`).join(' ') : (b.ul || b.ol || []).join(' '))))
     .join('\n');
 }
 
@@ -170,6 +171,10 @@ export function renderBody(blocks, indent = '                ') {
       if (typeof b === 'string') return `<p>${inline(b)}</p>`;
       if (b.h2) return `<h2 class="blog-post__subhead">${inline(b.h2)}</h2>`;
       if (b.quote) return `<blockquote class="blog-post__quote"><p>${inline(b.quote)}</p></blockquote>`;
+      if (b.faq)
+        return `<dl class="blog-post__faq" data-blog-faq>${b.faq
+          .map((x) => `<dt class="blog-post__faq-q">${inline(x.q)}</dt><dd class="blog-post__faq-a"><p>${inline(x.a)}</p></dd>`)
+          .join('')}</dl>`;
       const kind = b.ul ? 'ul' : 'ol';
       return `<${kind} class="blog-post__list">${(b[kind] || []).map((i) => `<li>${inline(i)}</li>`).join('')}</${kind}>`;
     })
@@ -229,4 +234,18 @@ export function reviewVerdict(text) {
   if (/^APPROVED\b/.test(word)) return 'APPROVED';
   if (word.startsWith('CHANGES NEEDED')) return 'CHANGES NEEDED';
   return 'UNKNOWN';
+}
+
+/** FAQ blocks of a post body, as FAQPage JSON-LD whose questions and answers are the visible text. */
+export function faqJsonLd(blocks) {
+  const items = (blocks || []).flatMap((b) => (b && Array.isArray(b.faq) ? b.faq : []));
+  if (!items.length) return null;
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((x) => ({
+      '@type': 'Question',
+      name: x.q,
+      acceptedAnswer: { '@type': 'Answer', text: x.a },
+    })),
+  };
 }

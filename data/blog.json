@@ -160,16 +160,48 @@
       "pinned": false,
       "page": true,
       "body": [
+        {
+          "h2": "What is a protective stop?"
+        },
         "If you have never placed a trade, the word “stop” may sound like a red light. In the market, a protective stop is something kinder and more practical: an instruction you give your broker in advance.",
         "Here is the idea in one picture. You buy a stock or an ETF, which is a fund that holds a basket of stocks. You also tell your broker, “If the price falls to this level, please close the position.” That second instruction is the protective stop. You chose the level while you were thinking clearly, not in the middle of a surprise.",
         "It is a bit like a seat belt. A seat belt does not keep the road from being wet. It does not promise a perfect trip. It simply limits how far a bump can throw you. A protective stop does the same kind of ordinary work for a trade. It does not make a loss impossible. It is there so a loss does not have to run on and on while you are at lunch, in the car, or asleep.",
+        {
+          "h2": "How a protective stop works at your broker"
+        },
         "Two details matter, and both are simple.",
         "First, the stop lives at your broker, not only on a screen in your house. That means it can keep working even if your computer is switched off. You do not have to be watching the price for the instruction to be in place.",
         "Second, the stop is not a promise of an exact price. In a calm market, a close near the level you chose is common. In a fast market, the fill can come a little below that level, because prices can jump over the number you picked. The stop is still doing its job: it is trying to get you out. It just cannot freeze the market in place.",
+        {
+          "h2": "Protective stops and the Keelwise Trading server"
+        },
         "Every stock and ETF buy that Keelwise Trading makes comes with a protective stop, held at your broker. It carries your written rules on your own computer, in your own Schwab or tastytrade account. Every buy it makes goes out with that protection already attached. You do not have to remember it in the moment, because it is part of the way it is built.",
         "You stay in charge. You supervise Keelwise Trading. You can halt it. The stops already at the broker stay in place, so the protection is not pulled away just because you asked it to pause.",
         "If you are new, you do not need a technical vocabulary to use this idea. You only need to know that a trade without a planned exit is a trade that depends on your nerves. A protective stop is the exit you already chose, written down and sent to the firm that holds your account.",
         "That is why we talk about it so often, in plain words, and without drama. It is not a trick, and it is not a promise. It is one of the simplest ways to treat a position with care.",
+        {
+          "h2": "Questions people ask about protective stops"
+        },
+        {
+          "faq": [
+            {
+              "q": "What is a protective stop?",
+              "a": "A protective stop is an instruction you give your broker in advance: “If the price falls to this level, please close the position.” You chose the level while you were thinking clearly, not in the middle of a surprise."
+            },
+            {
+              "q": "Does a protective stop promise the exact price I chose?",
+              "a": "No, it is not a promise of an exact price. In a calm market, a close near the level you chose is common. In a fast market, the fill can come a little below that level, because prices can jump over the number you picked. The stop is still doing its job: it is trying to get you out."
+            },
+            {
+              "q": "Does the protective stop stay in place if my computer is off?",
+              "a": "Yes. The stop lives at your broker, not only on a screen in your house. That means it can keep working even if your computer is switched off. You do not have to be watching the price for the instruction to be in place."
+            },
+            {
+              "q": "Does the Keelwise Trading server place a protective stop on every buy?",
+              "a": "Yes. Every stock and ETF buy that Keelwise Trading makes comes with a protective stop, held at your broker. You do not have to remember it in the moment, because it is part of the way it is built."
+            }
+          ]
+        },
         "You can read more, in the same plain language, on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). If you’d like to meet Keelwise Trading yourself: $1 for the first month (then $183.33 × 18, or $3,300 paid in full). [Call or write to us](https://www.limesignalworks.com/#contact), or start at [limesignalworks.com](https://www.limesignalworks.com/)."
       ]
     },

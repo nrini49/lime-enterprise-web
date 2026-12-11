@@ -34,7 +34,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { buildHarbor } from './harbor.mjs';
 import { siteNav, brandLink, legalNav, NEW_WINDOW as SITE_NEW_WINDOW } from './site.mjs';
-import { renderBody } from './blog-post.mjs';
+import { renderBody, faqJsonLd } from './blog-post.mjs';
 import { renderIndicatorsOffer, renderIndicatorConfirmation } from './indicators-page.mjs';
 import { renderRosieThankYou } from './buy-rosie-thank-you.mjs';
 import { renderTryRosie } from './try-rosie.mjs';
@@ -832,7 +832,7 @@ async function main() {
         description: p.summary,
         ogType: 'article',
         videos: postVideos,
-        extras: [blogPostingJsonLd({ title: p.title, description: p.summary, date: p.date, author: p.author, url: p.url })],
+        extras: [blogPostingJsonLd({ title: p.title, description: p.summary, date: p.date, author: p.author, url: p.url }), faqJsonLd(p.body)],
         contact: canonical.contact,
       },
     );
