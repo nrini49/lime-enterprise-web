@@ -43,7 +43,7 @@ test('indicators: the moved How Rosie Works section sits at the top, above the e
   assert.equal($('main').children().eq(0).hasClass('page-head'), true, 'existing hero stays first');
   assert.equal($('main').children().eq(1).attr('id'), 'indicators', 'moved section is next, at the top of the page body');
   assert.equal($('main').children().eq(2).attr('id'), 'bundle', 'the rest of the offer is unchanged');
-  assert.equal(norm($('#indicators-title').text()), 'Three TradingView indicators');
+  assert.equal(norm($('#indicators-title').text()), 'Our TradingView indicators');
   // Self-link to this same page is gone.
   assert.equal($('#indicators a[href="/indicators/"]').length, 0);
 });
@@ -57,13 +57,13 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   ]) {
     assert.ok(text.includes(name), `missing script title: ${name}`);
   }
-  assert.match(text, /A shares tool that, by written rules, checks the daily trend and the major indexes first, then marks:\s*5-minute entries, a stop area and a first target/);
-  assert.match(text, /Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart/);
+  assert.match(text, /A shares tool that, by written rules, checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules\./);
+  assert.match(text, /Daily trend filters use the last completed daily bar; its marks appear on the 5-minute chart/);
   assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
   assert.match(text, /KW Rubber Band™ is a daily reading/);
   assert.match(text, /does not draw marks on the chart/);
   assert.doesNotMatch(text, /\bREADY\b|\bAIM\b/);
-  assert.match(text, /FIRE alerts watch weekly and monthly charts for FIRE Long and FIRE Short signals/);
+  assert.match(text, /FIRE alerts watch weekly and monthly charts and let you know when a FIRE Long or FIRE Short reading appears, so you can take a look\./);
   assert.match(text, /264 FIRE alerts in all/);
   assert.equal(norm($('[data-plan-limits]').text()).includes(PLAN_LIMITS), true);
   assert.ok(text.includes(PLAN_LIMITS));
@@ -233,7 +233,7 @@ test('indicators: live scripts link to their TradingView listings', () => {
 
 test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie pointer', () => {
   const text = visible();
-  assert.match(text, /Set the KW Notify™ alerts in TradingView\. Step away\. Come back when a BUY, EXIT or TRIM alert fires/);
+  assert.match(text, /Set the KW Notify™ alerts in TradingView, and when one arrives, take a calm look at your chart\. Each alert is a friendly heads-up, and every choice stays yours\./);
   const harbor = $('[data-harbor-benefit]');
   assert.equal(harbor.length, 2);
   assert.match(norm(harbor.text()), /Includes the Harbor Now daily market note\./);
