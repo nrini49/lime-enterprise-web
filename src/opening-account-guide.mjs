@@ -10,8 +10,8 @@ import path from 'node:path';
 
 export const GUIDE_FILE = 'guides/opening-your-account/index.html';
 export const GUIDE_PATH = '/guides/opening-your-account/';
-export const GUIDE_TITLE = 'Opening your Schwab or tastytrade account — LIME Signalworks';
-export const GUIDE_H1 = 'Opening your Schwab or tastytrade account';
+export const GUIDE_TITLE = 'How to Open a Schwab or tastytrade Brokerage Account, Step by Step';
+export const GUIDE_H1 = 'How to Open a Schwab or tastytrade Brokerage Account, Step by Step';
 export const GUIDE_DESCRIPTION =
   'Welcome. This guide walks you through opening your own account at Schwab or tastytrade, in your own name.';
 export const WEEKLY_SIGNIN_PLAIN =

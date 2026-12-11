@@ -1,4 +1,4 @@
-# Opening your Schwab or tastytrade account
+# How to Open a Schwab or tastytrade Brokerage Account, Step by Step
 
 Open your own account, in your own name. You keep the keys. Once it's open and funded, you can connect the Keelwise Trading server.
 
