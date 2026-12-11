@@ -174,6 +174,19 @@ function renderPricingTable(pricing) {
           </div>`;
 }
 
+// 2026-12-11 (Forrest, search brief): the home page links the protective-stop article
+// beside the broker-held stop line, in the same window like the site's other blog links.
+const PROTECTIVE_STOP_LINE = 'Attaches one broker-held stop to every buy.';
+const renderIntroList = (items) =>
+  items
+    .map((item) => {
+      const li = `\n                <li>${esc(item).replaceAll('\n', '<br>')}`;
+      return item === PROTECTIVE_STOP_LINE
+        ? `${li} <a href="/blog/what-a-protective-stop-is/">What a protective stop is, in plain words</a></li>`
+        : `${li}</li>`;
+    })
+    .join('');
+
 const renderList = (items) =>
   items.map((item) => `\n                <li>${esc(item).replaceAll('\n', '<br>')}</li>`).join('');
 
@@ -624,7 +637,7 @@ async function main() {
 
   const html = template
     .replaceAll('{{ROSIE_INTRO}}', esc(canonical.rosieIntro))
-    .replaceAll('{{ROSIE_INTRO_LIST}}', renderList(canonical.rosieIntroList))
+    .replaceAll('{{ROSIE_INTRO_LIST}}', renderIntroList(canonical.rosieIntroList))
     .replaceAll(
       '{{DEMO_CTA}}',
       `<a class="cta" href="${esc(canonical.demoUrl)}"${newWindow(canonical.demoUrl)}>${esc(canonical.demoCtaLabel)}</a>`,

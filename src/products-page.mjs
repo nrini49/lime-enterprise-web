@@ -13,8 +13,8 @@ import { STRIPE_LINKS } from './indicator-checkout.mjs';
 
 export const PAGE_FILE = 'products/index.html';
 export const PAGE_PATH = '/products/';
-export const PAGE_H1 = 'Pick your plan';
-export const PAGE_TITLE = 'Products — LIME Signalworks';
+export const PAGE_H1 = 'Keelwise Trading Products and Plans';
+export const PAGE_TITLE = 'Keelwise Trading Products and Plans — LIME Signalworks';
 export const PAGE_DESCRIPTION =
   'Choose Harbor Light, Harbor Heavy, or the Keelwise Trading server. Pick monthly or yearly, then check out on Stripe.';
 export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
