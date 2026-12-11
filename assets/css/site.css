@@ -3809,3 +3809,9 @@ main .btn {
   margin-top: var(--space-3, 0.75rem);
   border-radius: 8px;
 }
+
+/* Blog post FAQ (2026-12-11): questions stand out, answers sit under them. */
+.blog-post__faq { margin: 0 0 var(--space-4, 1rem); }
+.blog-post__faq-q { font-weight: 700; margin-top: var(--space-4, 1rem); }
+.blog-post__faq-a { margin: var(--space-2, 0.5rem) 0 0; }
+.blog-post__faq-a > p { margin: 0; }
