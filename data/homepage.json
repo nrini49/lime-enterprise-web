@@ -366,10 +366,7 @@
       "name": "KW Sniper™",
       "art": "sniper",
       "answer": [
-        "By written rules, checks the daily trend and the major indexes first, then marks:",
-        "- 5-minute entries",
-        "- a stop area",
-        "- a target"
+        "By written rules, checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules."
       ],
       "technical": [
         "- Daily trend filters use the last completed daily bar.",
@@ -385,11 +382,7 @@
         "- KW Rubber Band™ is a daily reading, with marks on price."
       ],
       "technical": [
-        "KW Rubber Band™ is active when a tide filter is on (default: the main U.S. stock index's daily close below its 50-period simple moving average). It then looks for:",
-        "- a stretch",
-        "- a trigger",
-        "- a stop area",
-        "- a target"
+        "KW Rubber Band™ is active when a tide filter is on (default: the main U.S. stock index's daily close below its 50-period simple moving average). When the wider market is softer, it marks a stretch (price far from its average) and the places where its written rules see a turn starting, with a stop area and a target level marked by its rules. You decide what to do with each mark."
       ]
     },
     {
@@ -403,7 +396,7 @@
       ],
       "technical": [
         "- It does not draw marks on the chart.",
-        "- Set the alerts, step away, come back when one fires."
+        "- Set the KW Notify™ alerts in TradingView, and when one arrives, take a calm look at your chart. Each alert is a friendly heads-up, and every choice stays yours."
       ]
     }
   ]

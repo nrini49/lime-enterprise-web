@@ -231,8 +231,7 @@
         {
           "name": "KW Sniper\u2122",
           "text": [
-            "A shares tool that, by written rules, checks the daily trend and the major indexes first, then marks:",
-            "- 5-minute entries, a stop area and a first target",
+            "A shares tool that, by written rules, checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules.",
             "- Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart."
           ],
           "href": "https://www.tradingview.com/script/x0W4VIOU-KW-Sniper/",
@@ -244,7 +243,7 @@
             "One script, two readings:",
             "- KW Exhaustion\u2122 is an oscillator in its own pane.",
             "- KW Rubber Band\u2122 is a daily reading, with marks on price.",
-            "KW Rubber Band\u2122 is active when a tide filter is on (default: the daily close of the main U.S. stock index below its 50-period simple moving average). Then it looks for a stretch, a trigger, a stop area and a target."
+            "KW Rubber Band\u2122 is active when a tide filter is on (default: the daily close of the main U.S. stock index below its 50-period simple moving average). When the wider market is softer, it marks a stretch (price far from its average) and the places where its written rules see a turn starting, with a stop area and a target level marked by its rules. You decide what to do with each mark."
           ],
           "href": "https://www.tradingview.com/script/GLuXFLAe-KW-Exhaustion-Rubber-Band/",
           "linkLabel": "View KW Exhaustion\u2122 + KW Rubber Band\u2122 on TradingView"
@@ -290,13 +289,13 @@
           "href": "https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/",
           "linkLabel": "View KW Notify\u2122 on TradingView",
           "useLine": [
-            "Set the KW Notify\u2122 alerts in TradingView. Step away. Come back when a BUY, EXIT or TRIM alert fires."
+            "Set the KW Notify\u2122 alerts in TradingView, and when one arrives, take a calm look at your chart. Each alert is a friendly heads-up, and every choice stays yours."
           ]
         },
         {
           "name": "KW ScalpAlert+\u2122",
           "text": [
-            "An overlay table for a stock or ETF chart: up to ten symbols, with a short-term bias for each."
+            "An overlay table for a stock or ETF chart: up to ten symbols at a glance, with a short-term reading for each (Long, Short or Neutral), like a watch list you can scan."
           ],
           "href": "https://www.tradingview.com/script/duN9Rvjz-KW-ScalpAlert/",
           "linkLabel": "View KW ScalpAlert+\u2122 on TradingView"
@@ -304,7 +303,7 @@
         {
           "name": "KW Swing+\u2122",
           "text": [
-            "An overlay that marks candidate swing setups, with a small status table of the conditions behind them."
+            "An overlay that marks places where several swing conditions meet, with a small status table showing which conditions are on."
           ],
           "href": "https://www.tradingview.com/script/8Zql7JOk-KW-Swing/",
           "linkLabel": "View KW Swing+\u2122 on TradingView",

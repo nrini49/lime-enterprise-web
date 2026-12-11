@@ -11,7 +11,7 @@ export const PAGE_PATH = '/meet-the-kw-alerts/';
 export const PAGE_H1 = 'Meet the KW alerts';
 export const PAGE_TITLE = 'Meet the KW alerts — LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  'The charts are always fresh and alive. These invite-only TradingView tools mark the moment on your chart, so you can see the water clearly.';
+  'The charts are always fresh and alive. These invite-only TradingView tools mark conditions on your chart, so you can see the water clearly.';
 export const VIDEO_SRC = '/assets/video/meet-the-kw-alerts.mp4';
 export const VIDEO_POSTER = '/assets/img/video/meet-the-kw-alerts-poster.png';
 export const VIDEO_DURATION = '1:32';
@@ -24,7 +24,7 @@ export function renderMeetTheKwAlerts() {
           <div class="section__head">
             <p class="label rule-after" data-kw-alerts-eyebrow>LIME Signalworks</p>
             <h1 id="page-title">${PAGE_H1}</h1>
-            <p>The charts are always fresh and alive. These invite-only TradingView tools mark the moment on your chart.</p>
+            <p>The charts are always fresh and alive. These invite-only TradingView tools mark conditions on your chart, so you can see the water clearly.</p>
           </div>
 
           <figure class="page-video">
@@ -47,7 +47,7 @@ export function renderMeetTheKwAlerts() {
 
             <h3>KW Exhaustion™ + KW Rubber Band™</h3>
             <ul>
-              <li>KW Rubber Band™ is a daily reading, marked on price. When the wider market is softer, it looks for a stretch (price far from its average), a trigger, a stop area, and a target, and shows when the stretch is confirmed or reclaimed.</li>
+              <li>KW Rubber Band™ is a daily reading, marked on price. When the wider market is softer, it marks a stretch (price far from its average) and the places where its written rules see a turn starting, with a stop area and a target level marked by its rules. You decide what to do with each mark. It shows when the stretch is confirmed or reclaimed.</li>
               <li>KW Exhaustion™ draws lines in a panel below the chart when a move may be tiring.</li>
             </ul>
 
@@ -55,16 +55,16 @@ export function renderMeetTheKwAlerts() {
             <p>Reads market conditions in a short table below the chart.</p>
 
             <h3>KW Sniper™</h3>
-            <p>Checks the daily trend and the major indexes first, then marks 5-minute entries, a stop area, and a first target, by written rules.</p>
+            <p>Checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules.</p>
 
             <h3>KW Notify™</h3>
             <p>The alert companion to the exhaustion reading: BUY, EXIT, and TRIM alert conditions you attach in TradingView.</p>
 
             <h3>KW ScalpAlert+™</h3>
-            <p>An overlay table of up to ten symbols, with a short-term bias for each.</p>
+            <p>An overlay table of up to ten symbols at a glance, with a short-term reading for each (Long, Short or Neutral), like a watch list you can scan.</p>
 
             <h3>KW Swing+™</h3>
-            <p>An overlay that marks candidate swing setups, with a small table of the conditions behind them.</p>
+            <p>An overlay that marks places where several swing conditions meet, with a small status table showing which conditions are on.</p>
           </div>
 
           <div class="section__head alerts-copy" id="two-packs">
