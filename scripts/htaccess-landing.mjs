@@ -112,6 +112,14 @@ ErrorDocument 404 /404.html
   RewriteCond %{DOCUMENT_ROOT}/harbor-now/_download/$1 -f
   RewriteRule ^download/(Rosie-Update\\.exe(?:\\.sha256)?)$ /harbor-now/_download/$1 [L]
 
+  # Explicit /index.html addresses 301 to the folder address, so each page has one URL.
+  # This sits ABOVE the keep list, whose /index.html line would otherwise stop the redirect.
+  # Only the browser's own request counts (THE_REQUEST), so / itself, which Apache serves
+  # from index.html through DirectoryIndex, is not redirected and cannot loop. A folder
+  # address such as /blog/index.html then goes on to its Keelwise redirect below.
+  RewriteCond %{THE_REQUEST} \\s/+([^?\\s]*/)?index\\.html[\\s?] [NC]
+  RewriteRule ^(.*)index\\.html$ /$1 [R=301,L]
+
   # Keep working here, never redirected: the update exe (/download/, served from harbor-now/_download/),
   # the Rosie setup zips (/downloads/rosie/<hash>/Rosie-Setup-*.zip, already on the host),
   # the contact and comments endpoints, Search Console verification, robots and sitemap, the
