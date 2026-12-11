@@ -58,7 +58,7 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
     assert.ok(text.includes(name), `missing script title: ${name}`);
   }
   assert.match(text, /A shares tool that, by written rules, checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules\./);
-  assert.match(text, /Daily trend filters use the last completed daily bar; entries trigger on the 5-minute chart/);
+  assert.match(text, /Daily trend filters use the last completed daily bar; its marks appear on the 5-minute chart/);
   assert.doesNotMatch(text, /guessing mid-candle|not guessing mid-candle|mid-candle/i);
   assert.match(text, /KW Rubber Band™ is a daily reading/);
   assert.match(text, /does not draw marks on the chart/);
