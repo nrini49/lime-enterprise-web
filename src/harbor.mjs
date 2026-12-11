@@ -1393,7 +1393,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     path.join(out, 'index.html'),
     page({
       title: 'Harbor Now — daily market report | LIME Signalworks',
-      description: `Harbor Now, the LIME Signalworks daily market report. Latest edition: ${prettyDate(latest.date)}.`,
+      description: 'Harbor Now: a free daily market report from Keelwise Trading, in plain words. Read market updates three times a day: the open, midday, and after the close.',
       canonicalPath: '/harbor-now/',
       body: indexBody,
       canonical,
