@@ -23,7 +23,7 @@ export function renderTryRosie() {
               <li>It starts in practice mode.</li>
               <li>Real-money orders begin when you turn them on.</li>
             </ul>
-            <p>Getting the Keelwise Trading server ready takes four things. <a href="/what-youll-need/">What you’ll need</a> has:</p>
+            <p>Getting the Keelwise Trading server ready takes three things. <a href="/what-youll-need/">What you’ll need</a> has:</p>
             <ul>
               <li>the short video</li>
               <li>the list</li>

@@ -71,8 +71,8 @@ export const LANDING_COPY = {
   },
   risk: 'Trading carries risk, including the loss of money.',
   legal: [
-    { label: 'Privacy Policy', url: `${KEELWISE_ORIGIN}/privacy/` },
-    { label: 'Terms of Use', url: `${KEELWISE_ORIGIN}/terms/` },
+    { label: 'Privacy Policy', url: '/privacy/' },
+    { label: 'Terms of Use', url: '/terms/' },
   ],
   notFound: {
     title: 'Page not found | LIME Signalworks',
