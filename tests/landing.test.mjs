@@ -98,6 +98,60 @@ test('htaccess: keep rules sit above the host guard and the redirects, and the d
   assert.doesNotMatch(t, /^\s*Redirect(?:Match)?\s/m); // redirects are all mod_rewrite, so the host guard covers them
 });
 
+// 2026-12-11: the landing .htaccess uploaded at 8:31 AM had no keelwisetrading.com host block,
+// so www.keelwisetrading.com served the LIME files. The host block must come first.
+test('htaccess: keelwisetrading.com is routed into /keelwise/ before every other rule, and the 404 page is wired', async () => {
+  const merged = mergeRedirects(await json('scripts/landing-redirects.json'), await json('scripts/redirects.json'));
+  const t = landingHtaccessText(merged);
+  const lines = t.split('\n');
+  // DirectoryIndex, Options -Indexes and ErrorDocument 404 /404.html come before <IfModule>.
+  const iIf = lines.indexOf('<IfModule mod_rewrite.c>');
+  for (const d of ['DirectoryIndex index.html', 'Options -Indexes', 'ErrorDocument 404 /404.html']) {
+    const i = lines.indexOf(d);
+    assert.ok(i >= 0 && i < iIf, `${d} present and above <IfModule>`);
+  }
+  const block = [
+    '  RewriteCond %{HTTP_HOST} ^(www\\.)?keelwisetrading\\.com$ [NC]',
+    '  RewriteCond %{REQUEST_URI} !^/keelwise/',
+    '  RewriteCond %{REQUEST_URI} !^/harbor-now/_download/',
+    String.raw`  RewriteRule ^(.*)$ /keelwise/$1 [L]`,
+  ];
+  const iEngine = lines.indexOf('  RewriteEngine On');
+  assert.ok(iEngine > iIf, 'RewriteEngine On');
+  // Right after RewriteEngine On, skipping blank lines and comments.
+  const after = lines.slice(iEngine + 1).filter((l) => l.trim() !== '' && !l.trim().startsWith('#'));
+  // Canonical keelwisetrading.com redirects come first, on the original address, so the apex,
+  // http and missing-slash cases never reach the /keelwise/ folder's own redirects.
+  const canon = [
+    '  RewriteCond %{HTTP_HOST} ^keelwisetrading\\.com$ [NC]',
+    '  RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=308,L]',
+    '  RewriteCond %{HTTPS} !=on',
+    '  RewriteCond %{HTTP_HOST} ^www\\.keelwisetrading\\.com$ [NC]',
+    '  RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=301,L]',
+    '  RewriteCond %{HTTP_HOST} ^(www\\.)?keelwisetrading\\.com$ [NC]',
+    '  RewriteCond %{REQUEST_URI} !^/keelwise(/|$)',
+    '  RewriteCond %{REQUEST_URI} !^/harbor-now/_download/',
+    '  RewriteCond %{DOCUMENT_ROOT}/keelwise/$1 -d',
+    '  RewriteRule ^(.+[^/])$ https://www.keelwisetrading.com/$1/ [R=301,L]',
+  ];
+  canon.forEach((line, k) => assert.equal(after[k], line, `canonical redirect line ${k + 1} right after RewriteEngine On`));
+  block.forEach((line, k) => assert.equal(after[canon.length + k], line, `host block line ${k + 1} right after the canonical redirects`));
+  const iHost = t.indexOf('RewriteRule ^(.*)\\$ /keelwise/$1 [L]');
+  const firstRule = t.match(/^\s*RewriteRule .*$/m);
+  assert.equal(firstRule[0].trim(), 'RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=308,L]', 'the keelwisetrading.com apex redirect is the first RewriteRule');
+  const rules = lines.filter((l) => /^\s*RewriteRule /.test(l)).map((l) => l.trim());
+  assert.equal(rules[3], 'RewriteRule ^(.*)$ /keelwise/$1 [L]', 'the host block rule comes right after the three canonical redirects');
+  // Rules above the host guard that could match a keelwisetrading.com request carry a host condition.
+  const iGuard = t.indexOf('RewriteCond %{HTTP_HOST} !limesignalworks\\.com$ [NC]');
+  const lime = 'RewriteCond %{HTTP_HOST} limesignalworks\\.com$ [NC]';
+  for (const rule of ['RewriteRule ^download/(Rosie-Update', 'RewriteRule ^(.*)index\\.html$ /$1 [R=301,L]']) {
+    const i = t.indexOf(rule);
+    assert.ok(i > iHost && i < iGuard, rule);
+    const stmt = t.slice(t.lastIndexOf('\n\n', i), i);
+    assert.ok(stmt.includes(lime), `${rule} guarded by a limesignalworks.com host condition`);
+  }
+});
+
 test('package: export writes the landing page and does not ship download/, harbor-now/ or old pages', async () => {
   const out = await mkdtemp(path.join(os.tmpdir(), 'landing-export-'));
   try {

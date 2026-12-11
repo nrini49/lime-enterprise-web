@@ -109,6 +109,40 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # keelwisetrading.com canonical redirects, BEFORE the host block below. Once a request is
+  # rewritten into /public_html/keelwise/, that folder's .htaccess builds its redirects from the
+  # rewritten path, so the address bar would show /keelwise/. These use the browser's original
+  # address, so the redirect lands on the clean www https address in one hop.
+  # Apex keelwisetrading.com (http or https) to https://www, same path (308, like the LIME apex).
+  RewriteCond %{HTTP_HOST} ^keelwisetrading\\.com$ [NC]
+  RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=308,L]
+  # http www.keelwisetrading.com to https on the same address (301, like the LIME http rule).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^www\\.keelwisetrading\\.com$ [NC]
+  RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=301,L]
+
+  # Missing trailing slash on a keelwisetrading.com folder address (for example /products).
+  # Apache's own slash redirect would point at the rewritten /keelwise/products/, so send it
+  # to the clean address with the slash instead, before the host block.
+  RewriteCond %{HTTP_HOST} ^(www\\.)?keelwisetrading\\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/keelwise(/|$)
+  RewriteCond %{REQUEST_URI} !^/harbor-now/_download/
+  RewriteCond %{DOCUMENT_ROOT}/keelwise/$1 -d
+  RewriteRule ^(.+[^/])$ https://www.keelwisetrading.com/$1/ [R=301,L]
+
+  # keelwisetrading.com lives in /public_html/keelwise/ and shares this root .htaccess.
+  # Send every keelwisetrading.com request (www and apex) into that folder FIRST, before any
+  # limesignalworks.com rule, so the landing rules below only ever act on limesignalworks.com.
+  # The folder's own .htaccess then handles it (apex to www, redirects, its own pages).
+  # Skipped when the request already names /keelwise/, and for /harbor-now/_download/, where
+  # the update exe physically lives for both sites. Same block as the old live root file
+  # (restored 2026-12-11 after the 8:31 AM landing upload dropped it).
+  RewriteCond %{HTTP_HOST} ^(www\\.)?keelwisetrading\\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/keelwise/
+  RewriteCond %{REQUEST_URI} !^/harbor-now/_download/
+  RewriteRule ^(.*)$ /keelwise/$1 [L]
+
   RewriteBase /
 
   # Apex → https://www in one hop (308).
@@ -124,6 +158,9 @@ ErrorDocument 404 /404.html
   # harbor-now/). This internal rewrite serves them at /download/... with no redirect.
   # It must stay ABOVE the redirects, and harbor-now/_download/ must stay in the keep list below,
   # because the rewritten URL goes through these rules a second time.
+  # Host-guarded: a keelwisetrading.com request for /harbor-now/_download/... skips the host
+  # block above and reaches this rule, so it is served as-is, never rewritten.
+  RewriteCond %{HTTP_HOST} limesignalworks\\.com$ [NC]
   RewriteCond %{DOCUMENT_ROOT}/harbor-now/_download/$1 -f
   RewriteRule ^download/(Rosie-Update\\.exe(?:\\.sha256)?)$ /harbor-now/_download/$1 [L]
 
@@ -132,6 +169,8 @@ ErrorDocument 404 /404.html
   # Only the browser's own request counts (THE_REQUEST), so / itself, which Apache serves
   # from index.html through DirectoryIndex, is not redirected and cannot loop. A folder
   # address such as /blog/index.html then goes on to its Keelwise redirect below.
+  # Host-guarded: never rewrite a keelwisetrading.com /index.html address here.
+  RewriteCond %{HTTP_HOST} limesignalworks\\.com$ [NC]
   RewriteCond %{THE_REQUEST} \\s/+([^?\\s]*/)?index\\.html[\\s?] [NC]
   RewriteRule ^(.*)index\\.html$ /$1 [R=301,L]
 
