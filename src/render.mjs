@@ -1074,6 +1074,8 @@ async function main() {
         thumbnailUrl: `${SITE_ORIGIN}${NEED_POSTER}`,
         contentUrl: `${SITE_ORIGIN}${NEED_VIDEO}`,
         duration: 'PT1M11S',
+        // First published on the site Dec 3, 2026 (PR #100).
+        uploadDate: '2026-12-03T06:57:55-05:00',
       },
     ];
     const out = withSeo(
@@ -1135,6 +1137,8 @@ async function main() {
         thumbnailUrl: `${SITE_ORIGIN}${ALERTS_POSTER}`,
         contentUrl: `${SITE_ORIGIN}${ALERTS_VIDEO}`,
         duration: 'PT1M32S',
+        // First published on the site Dec 3, 2026 (PR #101).
+        uploadDate: '2026-12-03T07:11:53-05:00',
       },
     ];
     const out = withSeo(

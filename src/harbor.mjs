@@ -1407,6 +1407,8 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
           thumbnailUrl: `${SITE_ORIGIN}${MEET_HARBOR_NOW_POSTER_SRC}`,
           contentUrl: `${SITE_ORIGIN}${MEET_HARBOR_NOW_VIDEO_SRC}`,
           duration: MEET_HARBOR_NOW_DURATION,
+          // First published on the site Dec 3, 2026 (PR #102).
+          uploadDate: '2026-12-03T08:55:32-05:00',
         },
       ],
       // 2026-11-22: the homepage's market-report explainer moved here, and the

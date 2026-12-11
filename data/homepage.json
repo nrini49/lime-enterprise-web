@@ -28,9 +28,10 @@
       },
       "library": [
         {
-          "youtubeId": "G7WIsoKyC1E",
+          "youtubeId": "_HA6R6b4I7w",
           "title": "The Steady Hand",
-          "duration": "15:11",
+          "uploadDate": "2026-12-11T04:40:00-05:00",
+          "duration": "15:09",
           "pages": [
             "home",
             "blog-top"
@@ -39,6 +40,7 @@
         {
           "youtubeId": "pBUAwrPCVLQ",
           "title": "At the Helm",
+          "uploadDate": "2026-11-30T04:45:13-08:00",
           "duration": "15:17",
           "pages": [
             "home",
@@ -47,7 +49,7 @@
           ]
         }
       ],
-      "_libraryComment": "2026-11-30: the sales pages show The Steady Hand (G7WIsoKyC1E) and At the Helm (pBUAwrPCVLQ). Home carries both, Steady Hand first, At the Helm second. How Rosie Works carries At the Helm. Every blog post shows The Steady Hand at the top and At the Helm at the bottom. Titles are the plain video names. Shown as self-hosted thumbnails (assets/img/video/<id>.jpg) that link to YouTube in a new window: no embedded player, no autoplay, nothing loaded from YouTube until clicked. The previous library, including two spiritual pieces, was removed from every page."
+      "_libraryComment": "2026-11-30: the sales pages show The Steady Hand (_HA6R6b4I7w) and At the Helm (pBUAwrPCVLQ). Home carries both, Steady Hand first, At the Helm second. How Rosie Works carries At the Helm. Every blog post shows The Steady Hand at the top and At the Helm at the bottom. Titles are the plain video names. Shown as self-hosted thumbnails (assets/img/video/<id>.jpg) that link to YouTube in a new window: no embedded player, no autoplay, nothing loaded from YouTube until clicked. The previous library, including two spiritual pieces, was removed from every page."
     },
     "_aboutResultsComment": "2026-11-29: one soft results note, and only there: the About results section on /terms/#about-results, linked from the footer. Repeated disclaimers, paper/practice status talk, and not-a-promise lines stay off customer-facing pages.",
     "_ruleBasedComment": "2026-12-05 (owner): Rosie's introduction uses 'rules-based' once, in 'I place rules-based trades automatically for you, in any account you choose.'",
