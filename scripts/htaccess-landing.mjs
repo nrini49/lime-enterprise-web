@@ -110,6 +110,27 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # keelwisetrading.com canonical redirects, BEFORE the host block below. Once a request is
+  # rewritten into /public_html/keelwise/, that folder's .htaccess builds its redirects from the
+  # rewritten path, so the address bar would show /keelwise/. These use the browser's original
+  # address, so the redirect lands on the clean www https address in one hop.
+  # Apex keelwisetrading.com (http or https) to https://www, same path (308, like the LIME apex).
+  RewriteCond %{HTTP_HOST} ^keelwisetrading\\.com$ [NC]
+  RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=308,L]
+  # http www.keelwisetrading.com to https on the same address (301, like the LIME http rule).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^www\\.keelwisetrading\\.com$ [NC]
+  RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=301,L]
+
+  # Missing trailing slash on a keelwisetrading.com folder address (for example /products).
+  # Apache's own slash redirect would point at the rewritten /keelwise/products/, so send it
+  # to the clean address with the slash instead, before the host block.
+  RewriteCond %{HTTP_HOST} ^(www\\.)?keelwisetrading\\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/keelwise(/|$)
+  RewriteCond %{REQUEST_URI} !^/harbor-now/_download/
+  RewriteCond %{DOCUMENT_ROOT}/keelwise/$1 -d
+  RewriteRule ^(.+[^/])$ https://www.keelwisetrading.com/$1/ [R=301,L]
+
   # keelwisetrading.com lives in /public_html/keelwise/ and shares this root .htaccess.
   # Send every keelwisetrading.com request (www and apex) into that folder FIRST, before any
   # limesignalworks.com rule, so the landing rules below only ever act on limesignalworks.com.

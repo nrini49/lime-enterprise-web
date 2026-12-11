@@ -120,10 +120,27 @@ test('htaccess: keelwisetrading.com is routed into /keelwise/ before every other
   assert.ok(iEngine > iIf, 'RewriteEngine On');
   // Right after RewriteEngine On, skipping blank lines and comments.
   const after = lines.slice(iEngine + 1).filter((l) => l.trim() !== '' && !l.trim().startsWith('#'));
-  block.forEach((line, k) => assert.equal(after[k], line, `host block line ${k + 1} right after RewriteEngine On`));
+  // Canonical keelwisetrading.com redirects come first, on the original address, so the apex,
+  // http and missing-slash cases never reach the /keelwise/ folder's own redirects.
+  const canon = [
+    '  RewriteCond %{HTTP_HOST} ^keelwisetrading\\.com$ [NC]',
+    '  RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=308,L]',
+    '  RewriteCond %{HTTPS} !=on',
+    '  RewriteCond %{HTTP_HOST} ^www\\.keelwisetrading\\.com$ [NC]',
+    '  RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=301,L]',
+    '  RewriteCond %{HTTP_HOST} ^(www\\.)?keelwisetrading\\.com$ [NC]',
+    '  RewriteCond %{REQUEST_URI} !^/keelwise(/|$)',
+    '  RewriteCond %{REQUEST_URI} !^/harbor-now/_download/',
+    '  RewriteCond %{DOCUMENT_ROOT}/keelwise/$1 -d',
+    '  RewriteRule ^(.+[^/])$ https://www.keelwisetrading.com/$1/ [R=301,L]',
+  ];
+  canon.forEach((line, k) => assert.equal(after[k], line, `canonical redirect line ${k + 1} right after RewriteEngine On`));
+  block.forEach((line, k) => assert.equal(after[canon.length + k], line, `host block line ${k + 1} right after the canonical redirects`));
   const iHost = t.indexOf('RewriteRule ^(.*)\\$ /keelwise/$1 [L]');
   const firstRule = t.match(/^\s*RewriteRule .*$/m);
-  assert.equal(firstRule[0].trim(), 'RewriteRule ^(.*)$ /keelwise/$1 [L]', 'the host block rule is the first RewriteRule');
+  assert.equal(firstRule[0].trim(), 'RewriteRule ^ https://www.keelwisetrading.com%{REQUEST_URI} [R=308,L]', 'the keelwisetrading.com apex redirect is the first RewriteRule');
+  const rules = lines.filter((l) => /^\s*RewriteRule /.test(l)).map((l) => l.trim());
+  assert.equal(rules[3], 'RewriteRule ^(.*)$ /keelwise/$1 [L]', 'the host block rule comes right after the three canonical redirects');
   // Rules above the host guard that could match a keelwisetrading.com request carry a host condition.
   const iGuard = t.indexOf('RewriteCond %{HTTP_HOST} !limesignalworks\\.com$ [NC]');
   const lime = 'RewriteCond %{HTTP_HOST} limesignalworks\\.com$ [NC]';
