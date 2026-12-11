@@ -55,6 +55,12 @@ ErrorDocument 404 /404.html
   RewriteRule ^get-rosie/?$ "/#evaluation" [R=301,NE,L]
   RewriteRule ^buy-rosie/?$ "/#evaluation" [R=301,NE,L]
 
+  # Explicit /index.html addresses (for example /blog/index.html, an old copy left in
+  # public_html/blog/) 301 to the folder address, so each page has one URL. THE_REQUEST is
+  # the browser's original request, so the internal blog rewrites below are not redirected.
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*)index\.html$ /$1 [R=301,L]
+
   # One blog, on www (2026-12-01). The daily publisher's GitHub Action uploads the built
   # blog/ folder and sitemap.xml over FTPS into harbor-now/_blog/ (the only folder its FTP
   # login can write). These internal rewrites serve that fresher copy at the normal www
