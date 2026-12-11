@@ -73,7 +73,7 @@ export function renderRosieThankYou() {
           </div>
 
           <p class="btn-row">
-            <a class="btn btn--ghost" href="/buy-rosie/"${NEW_WINDOW}>Back to Buy the Keelwise Trading server</a>
+            <a class="btn btn--ghost" href="/">Back to Buy the Keelwise Trading server</a>
             <a class="btn btn--ghost" href="#contact">Write to LIME Signalworks</a>
           </p>
         </div>
