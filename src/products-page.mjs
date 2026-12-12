@@ -237,7 +237,7 @@ export function renderProductsPage() {
             <p>We are happy to help. Write ${HARBOR_CREW_EMAIL}.</p>
           </div>
           <p class="btn-row cta-final__row"><a class="btn btn--ghost" href="#contact">Write to us</a></p>
-          <p class="offer-risk" data-risk-note>Trading has risk. This is education, not advice.</p>
+          <p class="offer-risk" data-risk-note>Trading has risk. This is for learning and education.</p>
         </div>
       </section>
 `;

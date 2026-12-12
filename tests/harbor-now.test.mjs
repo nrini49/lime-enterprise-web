@@ -92,7 +92,8 @@ const assertDec2Brief = (brief, label) => {
   assert.doesNotMatch(text, /Typically down: Information Technology has typically gone down/);
   assert.match(text, /Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&P 500 typically a little higher, with Real Estate and airlines about a coin flip/);
   assert.match(text, /general education note/);
-  assert.match(text, /History, not advice/);
+  assert.match(text, /History, for learning and education/);
+  assert.doesNotMatch(text, /not advice/i);
   assert.equal(brief.find('.hn-brief__bottom').length, 1, `${label} has a bottom line`);
   assert.doesNotMatch(text, /(XLE|XLI|XLY|XLF|XLK|XLU|XLRE|SPY|QQQ)/);
   assert.doesNotMatch(text, /(helps|weighs on|often helps)/i);
