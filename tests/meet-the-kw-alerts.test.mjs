@@ -96,7 +96,7 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
   assert.match(text, /You.re in the right place\. keelwisetrading\.com and limesignalworks\.com carry the same pages/);
   assert.equal(norm($('[data-risk-note]').text()), 'Trading has risk. This is for learning and education.');
   assert.equal($('[data-meet-the-kw-alerts] a[href^="mailto:"]').length, 0, 'no mailto until the mailbox is confirmed');
-  assert.match(text, /harborcrew@limesignalworks\.com/);
+  assert.match(text, /harbor@limesignalworks\.com/);
   const write = $('[data-meet-the-kw-alerts] a[href="#contact"]');
   assert.equal(write.length, 1);
   assert.equal(norm(write.text()), 'Write to us');

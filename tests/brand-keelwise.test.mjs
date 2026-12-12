@@ -14,7 +14,7 @@ const FLAGSHIP_LINKED = 'The Keelwise Trading server is the flagship product of 
 const WELCOME_BACK = 'Welcome to <strong>Keelwise Trading server</strong>, exclusive automated trading operator, with attitude, from LIME Signalworks.';
 const LOGO_LINK = '<a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">';
 const HOW_INSTALLS = 'LIME Signalworks installs Keelwise Trading with you on your computer.';
-const PROTECT = ['harborcrew@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOW_INSTALLS];
+const PROTECT = ['harbor@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOW_INSTALLS];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
@@ -150,12 +150,12 @@ test('keelwise build: brand artwork overrides the lighthouse and At the Helm thu
   assert.match(home, /src="\/assets\/img\/lighthouse-loop\.mp4"/);
 });
 
-test('keelwise build: crew page keeps harborcrew@limesignalworks.com', () => {
+test('keelwise build: crew page keeps harbor@limesignalworks.com', () => {
   const html = readFileSync(path.join(out, 'crew/index.html'), 'utf8');
   assert.match(html, /Meet the crew behind Keelwise Trading/);
   assert.match(html, /Keelwise Trading is Noal and a stunning crew of AI assistants that work 24\/7\./);
-  assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 2);
-  assert.match(html, /Write to <a href="mailto:harborcrew@limesignalworks\.com">harborcrew@limesignalworks\.com<\/a>/);
+  assert.equal((html.match(/mailto:harbor@limesignalworks\.com/g) || []).length, 2);
+  assert.match(html, /Write to <a href="mailto:harbor@limesignalworks\.com">harbor@limesignalworks\.com<\/a>/);
   assert.doesNotMatch(html, /contact@limesignalworks\.com/);
   assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
   assert.doesNotMatch(html, /Shrimp/);
@@ -166,7 +166,7 @@ test('keelwise build: What you\'ll need page uses Keelwise Trading and keeps the
   assert.match(html, /<title>What you’ll need — Keelwise Trading/);
   assert.match(html, /<p class="label rule-after">Keelwise Trading<\/p>/);
   assert.match(html, /canonical" href="https:\/\/www\.keelwisetrading\.com\/what-youll-need\//);
-  assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 1);
+  assert.equal((html.match(/mailto:harbor@limesignalworks\.com/g) || []).length, 1);
   assert.match(html, /<p class="foot__twin">Keelwise Trading is a subsidiary of LIME Signalworks LLC\.<\/p>/);
   assert.doesNotMatch(html, /harborcrew@keelwisetrading\.com/);
   assert.match(html, /src="\/assets\/video\/what-youll-need\.mp4"/);
@@ -177,8 +177,8 @@ test('keelwise build: Meet the KW alerts page uses Keelwise Trading™ and keeps
   assert.match(html, /<title>Meet the KW alerts — Keelwise Trading/);
   assert.match(html, /<p class="label rule-after" data-kw-alerts-eyebrow>Keelwise Trading™<\/p>/);
   assert.match(html, /canonical" href="https:\/\/www\.keelwisetrading\.com\/meet-the-kw-alerts\//);
-  assert.equal((html.match(/mailto:harborcrew@limesignalworks\.com/g) || []).length, 0);
-  assert.match(html, /harborcrew@limesignalworks\.com/);
+  assert.equal((html.match(/mailto:harbor@limesignalworks\.com/g) || []).length, 0);
+  assert.match(html, /harbor@limesignalworks\.com/);
   assert.match(html, /href="#contact">Write to us/);
   // 2026-12-03 (thin copy, pass 2): the page body no longer repeats the "right place" line; the footer keeps the owner line below.
   assert.match(html, /<p class="foot__twin">Keelwise Trading is a subsidiary of LIME Signalworks LLC\.<\/p>/);

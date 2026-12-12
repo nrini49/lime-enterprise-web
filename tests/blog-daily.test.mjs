@@ -77,7 +77,7 @@ test('blog-daily: copy rules refuse promises, unfinished-product wording and the
   ]) {
     assert.ok(copyProblems(bad).length > 0, `refused: ${bad}`);
   }
-  assert.deepEqual(copyProblems('Rules beat gut feel. Backtesting history is one input. Write to contact@limesignalworks.com.'), []);
+  assert.deepEqual(copyProblems('Rules beat gut feel. Backtesting history is one input. Write to harbor@limesignalworks.com.'), []);
   assert.throws(() => postFromMarkdown(SAMPLE.replace('Gut feel', 'Guaranteed gut feel')), /copy rule/);
   assert.throws(() => postFromMarkdown(SAMPLE.replace('slug: why-rules-beat-gut-feel', 'slug: Why Rules')), /slug/);
   assert.throws(() => postFromMarkdown('no front matter'), /front-matter/);

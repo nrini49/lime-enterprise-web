@@ -70,7 +70,7 @@ test('try-keelwise-trading and help: installer sits with a prominent setup-help 
     const text = norm(help.text());
     assert.match(text, /Setup needs your own Schwab or tastytrade connection/);
     assert.match(text, /We’ll help you set it up/);
-    assert.match(text, /harborcrew@limesignalworks\.com/);
+    assert.match(text, /harbor@limesignalworks\.com/);
     const mails = help.find('[data-setup-help-mail]');
     assert.ok(mails.length >= 1, `${p.file} has a setup-help contact link`);
     mails.each((_, el) => {
