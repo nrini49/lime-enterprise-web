@@ -1555,7 +1555,6 @@ test('wording: customer-facing pages keep the canon and one About results note',
       // Approved video closes use this exact risk line.
       // The Harbor Crew page says its shirts are coming soon, by Noal's request (2026-12-03).
       if (label === 'coming soon' && file === 'harbor-crew/index.html') continue;
-      if (label === 'not advice' && (file === 'what-youll-need/index.html' || file === 'meet-the-kw-alerts/index.html')) continue;
       assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
     }
     assert.doesNotMatch(text, /Options and futures add-on|Cryptocurrency and forex/i, `${file} keeps an old module grouping`);

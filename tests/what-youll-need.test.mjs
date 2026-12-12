@@ -102,7 +102,7 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
   assert.match(text, /A TradingView account is optional\. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need\./);
   assert.match(text, /Leave your PC on\./);
   assert.match(text, /Questions\? Email harborcrew@limesignalworks\.com\./);
-  assert.equal(norm($('[data-risk-note]').text()), 'Trading has risk. This is education, not advice.');
+  assert.equal(norm($('[data-risk-note]').text()), 'Trading has risk. This is for learning and education.');
   const mail = $('[data-what-youll-need] a[href^="mailto:"]');
   assert.equal(mail.length, 1);
   assert.equal(mail.attr('href'), `mailto:${HARBOR_CREW_EMAIL}`);
