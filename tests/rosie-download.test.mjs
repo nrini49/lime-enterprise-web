@@ -19,7 +19,7 @@ test('www /download/ serves only the two update files from harbor-now/_download/
     'download/../.htaccess', 'download/Rosie-Update.exe.bak']) {
     assert.ok(!re.test(bad), bad);
   }
-  assert.match(text, /RewriteCond %\{DOCUMENT_ROOT\}\/harbor-now\/_download\/\$1 -f/);
+  assert.match(text, /RewriteCond %1\/harbor-now\/_download\/\$1 -f/);
 });
 
 test('the rewrite sits above the source-folder blocks, and the committed .htaccess matches', async () => {

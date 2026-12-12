@@ -73,20 +73,26 @@ ${rules}
   # One blog, on www (2026-12-01). The daily publisher's GitHub Action uploads the built
   # blog/ folder and sitemap.xml over FTPS into harbor-now/_blog/ (the only folder its FTP
   # login can write). These internal rewrites serve that fresher copy at the normal www
-  # addresses (/blog/, /blog/<slug>/, /sitemap.xml) with no redirect. If the uploaded copy
+  # addresses (/blog/, /blog/<slug>/, /sitemap.xml) with no redirect. Paths are checked
+  # inside this site's own folder (from REQUEST_FILENAME), not DOCUMENT_ROOT, which on an addon
+  # domain can point at the main site's folder. If the uploaded copy
   # is missing, the files from the last cPanel upload are served as before.
-  RewriteCond %{DOCUMENT_ROOT}/harbor-now/_blog/index.html -f
+  RewriteCond %{REQUEST_FILENAME} ^(.*?)/blog(?:/|$)
+  RewriteCond %1/harbor-now/_blog/index.html -f
   RewriteRule ^blog/?$ /harbor-now/_blog/index.html [L]
-  RewriteCond %{DOCUMENT_ROOT}/harbor-now/_blog/$1/index.html -f
+  RewriteCond %{REQUEST_FILENAME} ^(.*?)/blog/
+  RewriteCond %1/harbor-now/_blog/$1/index.html -f
   RewriteRule ^blog/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ /harbor-now/_blog/$1/index.html [L]
-  RewriteCond %{DOCUMENT_ROOT}/harbor-now/_blog/sitemap.xml -f
+  RewriteCond %{REQUEST_FILENAME} ^(.*)/sitemap\\.xml$
+  RewriteCond %1/harbor-now/_blog/sitemap.xml -f
   RewriteRule ^sitemap\\.xml$ /harbor-now/_blog/sitemap.xml [L]
 
   # Rosie one-click update link (prepared 2026-12-01, not live until this .htaccess is uploaded).
   # The rosie-download branch's GitHub Action uploads Rosie-Update.exe and its .sha256 over FTPS
   # into harbor-now/_download/ (the Harbor FTP login can write only harbor-now/). These internal
   # rewrites serve them at https://www.limesignalworks.com/download/... with no redirect.
-  RewriteCond %{DOCUMENT_ROOT}/harbor-now/_download/$1 -f
+  RewriteCond %{REQUEST_FILENAME} ^(.*?)/download/
+  RewriteCond %1/harbor-now/_download/$1 -f
   RewriteRule ^download/(Rosie-Update\\.exe(?:\\.sha256)?)$ /harbor-now/_download/$1 [L]
 
   # If the whole repo is uploaded by mistake, do not serve source or internals.
