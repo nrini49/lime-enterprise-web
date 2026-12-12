@@ -62,7 +62,7 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
   assert.match(text, /KW Rubber Band™ is a daily reading/);
   assert.match(text, /does not draw marks on the chart/);
   assert.doesNotMatch(text, /\bREADY\b|\bAIM\b/);
-  assert.match(text, /FIRE alerts watch weekly and monthly charts and let you know when a FIRE Long or FIRE Short reading appears, so you can take a look\./);
+  assert.match(text, /FIRE alerts watch weekly and monthly charts and let you know when a 'stretched move' reading appears on the weekly or monthly chart, so you can study it\./);
   assert.match(text, /264 FIRE alerts in all/);
   assert.equal(norm($('[data-plan-limits]').text()).includes(PLAN_LIMITS), true);
   assert.ok(text.includes(PLAN_LIMITS));
@@ -82,7 +82,7 @@ test('indicators: What you get says the indicators do not trade, and invites Ros
   assert.equal(invite.length, 1);
   assert.equal(
     norm(invite.text()),
-    "See the Keelwise Trading server and let it take the helm.",
+    "See the Keelwise Trading server, which follows written rules while you stay at the helm.",
   );
   const link = invite.find('a[href="/try-keelwise-trading/"]');
   assert.equal(link.length, 1);
@@ -248,7 +248,7 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
   assert.doesNotMatch(text.replace(/they don['\u2019]t predict or decide for you/g, ''), /prophet|predict|forecast|guarantee/i);
   const pointer = $('[data-rosie-pointer]');
   assert.equal(pointer.length, 1);
-  assert.match(norm(pointer.text()), /If you'd rather have the Keelwise Trading server follow its rules for you, on your computer, see it/);
+  assert.match(norm(pointer.text()), /If you'd like to see written rules carried out steadily on your own computer, see the Keelwise Trading server/);
   assert.match(norm(pointer.text()), /It trades by its own written rules\. Every buy it makes comes with a protective stop at your broker/);
   const rosieLink = pointer.find('a[href="/how-keelwise-trading-works/"]');
   assert.equal(rosieLink.length, 1);

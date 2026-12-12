@@ -2,9 +2,9 @@
   "schema": "rosie-daily-v1",
   "data_level": "pct",
   "title": "No line-up: Consumer Staples rising while the indexes are not",
-  "tag": "Line-up: none of the Keelwise Trading server's three lights today (lining up: the Keelwise Trading server's signals agree).",
+  "tag": "Line-up: none of the Keelwise Trading server's three lights today (lining up: the three readings point the same way).",
   "lead": [
-    "Line-up: none of the Keelwise Trading server's three lights today (lining up: the Keelwise Trading server's signals agree)",
+    "Line-up: none of the Keelwise Trading server's three lights today (lining up: the three readings point the same way)",
     "Tide (index trend): going out, none of the four index funds above a rising trend line (a smoothed average)",
     "Hot sector (strongest vs the broad market): Consumer Staples, rising while the tide goes out, a crosscurrent (a sector moving against the tide)",
     "Top names inside: TGT (+4.7%), WMT (+2.1%) and KR (+4.4%), rising and stronger than SPY"
@@ -43,7 +43,7 @@
   },
   "cluster": [
     "Coolest sector: Semiconductors (SMH), weakest of the sector funds against SPY, -7.3% on the day",
-    "Watchlist I, the names the Harbor rules allow me to trade: only a few sit above rising trend lines (4 of 34)",
+    "Watchlist I, the names the written rules study first (a teaching list): only a few sit above rising trend lines (4 of 34)",
     "Watchlist II, the candidates I am still measuring: only a few sit above rising trend lines (3 of 28)"
   ],
   "_sources": {

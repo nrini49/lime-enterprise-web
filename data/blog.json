@@ -220,7 +220,7 @@
         {
           "h2": "The rule"
         },
-        "When a trade has earned about half of the gain you hoped for, consider taking that profit and closing it.",
+        "One written rule some traders use: when a trade has earned about half of the gain they hoped for, they consider taking that profit and closing it.",
         "Don A. Singletary, a writer and educator on options, shares this rule on his free blog. In our words, it says: don't wait for the perfect top. Be glad to keep a good part of the gain.",
         {
           "h2": "Why halfway helps"
@@ -284,7 +284,7 @@
         {
           "h2": "Start small"
         },
-        "The wizard asks for a hint, \"a single word, something small.\" Every trade starts the same way: a toe in first, then more only while the lights stay green.",
+        "The wizard asks for a hint, \"a single word, something small.\" Every trade starts the same way: a small start first, adding only while the written rules still agree: a teaching example of patience.",
         {
           "h2": "Do it together"
         },
@@ -590,7 +590,7 @@
         },
         "Selling an option without protection can lose much more than the premium you collected. His own blog says the risk of selling naked options is \"theoretically unlimited.\"",
         "In November 2018, a firm called OptionSellers.com lost about $150 million of client money in a few days. It had sold far out-of-the-money natural gas options, and gas prices spiked.",
-        "Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much. Margin can grow when the market moves against you.",
+        "Forex and futures use margin; we suggest at least $3,000 for live forex and $5,000 for futures. You decide what to use, when, and how much. Margin can grow when the market moves against you.",
         "Options carry risk, and no method promises a profit. Practice accounts, like those at tastytrade and OANDA, let you learn a method with no real money at stake.",
         "For a calm look at the market each day, visit Harbor Now, our free daily market note, at [limesignalworks.com](https://www.limesignalworks.com/harbor-now/)."
       ]
@@ -657,7 +657,7 @@
             "Practice first, in a broker's practice account."
           ]
         },
-        "Options carry risk. None of these strategies promises a profit. Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much.",
+        "Options carry risk. None of these strategies promises a profit. Forex and futures use margin; we suggest at least $3,000 for live forex and $5,000 for futures. You decide what to use, when, and how much.",
         "For a calm look at the market each day, visit Harbor Now, our free daily market note, at [limesignalworks.com](https://www.limesignalworks.com/harbor-now/)."
       ]
     },
@@ -815,7 +815,7 @@
       "date": "2026-12-03",
       "title": "Conservative, Normal, and Aggressive: Keelwise Trading's risk modes, in plain words",
       "author": "LIME Signalworks",
-      "summary": "Keelwise Trading's Conservative, Normal, and Aggressive modes set how much it risks on a trade and when it stops for the day. Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much.",
+      "summary": "Keelwise Trading's Conservative, Normal, and Aggressive modes set how much it risks on a trade and when it stops for the day. Forex and futures use margin; we suggest at least $3,000 for live forex and $5,000 for futures. You decide what to use, when, and how much.",
       "url": "/blog/rosie-risk-modes/",
       "pinned": false,
       "page": true,
@@ -824,7 +824,7 @@
         "Keelwise Trading uses named risk modes so that answer is written down. The three modes are Conservative, Normal, and Aggressive. In plain words, they set how much Keelwise Trading risks per trade, and when it stops for the day.",
         "You can picture them as walking speeds. Conservative is a careful pace. Normal is a regular one. Aggressive is a quicker one. None of them is a promise that the walk will be smooth. They only change how large a step it is allowed to take, and how soon it is told to sit down for the rest of the day.",
         "Two other limits sit beside the mode, and both are easy to remember.",
-        "One buy uses at most a share of the cash on hand, and that share depends on the mode. Conservative uses a smaller share. Aggressive uses a larger one. Keelwise Trading will not try to use money that is not sitting there as cash. Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much. Margin, if the word is new, is borrowed money.",
+        "One buy uses at most a share of the cash on hand, and that share depends on the mode. Conservative uses a smaller share. Aggressive uses a larger one. Keelwise Trading will not try to use money that is not sitting there as cash. Forex and futures use margin; we suggest at least $3,000 for live forex and $5,000 for futures. You decide what to use, when, and how much. Margin, if the word is new, is borrowed money.",
         "When two limits both apply to the same trade, the tightest limit wins. That means it takes the smaller, stricter cap, not the looser one. It is the opposite of talking yourself into “just a little more.”",
         "There is also a setting called AUTO. AUTO follows the seasonal calendar, and it shifts to Conservative when markets get rough. If you would rather choose a mode yourself, you can. A hand-picked mode wins. In other words, your deliberate choice is the one Keelwise Trading follows, instead of the automatic calendar.",
         "All of this lives in the written rules you can see. Keelwise Trading carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every position. You're always at the helm. The risk mode is one of the ways those rules stay specific, instead of vague.",
@@ -844,7 +844,7 @@
       "page": true,
       "body": [
         "When people first hear about a trading assistant, they often picture a faraway service that takes the account and gets on with it. Keelwise Trading is not built that way, and the difference is worth saying plainly.",
-        "Keelwise Trading runs on your own computer. The broker account is still yours. Orders go only to that account. It has no way to move your money out. All it can do is place orders with your broker, inside the limits you set, while you supervise.",
+        "Keelwise Trading runs on your own computer. The broker account is still yours. Orders go only to that account. It has no capability to withdraw, transfer or send your money anywhere. All it can do is place orders with your broker, inside the limits you set, while you supervise.",
         "Think of a helper in your own kitchen, using your pantry, not a restaurant that takes your wallet to the back room. The groceries are still yours. The recipes are still yours. You can walk in at any moment and see what is on the stove.",
         "Keelwise Trading carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every position. You're always at the helm. LIME Signalworks helps you set it up on your computer and walks you through the first days. Real-money orders begin when you turn them on. Until then, it is there for you to look at, learn, and judge.",
         "Your sign-in stays close to home. With Schwab or tastytrade, your keys and sign-in live in files on your own computer. That is a dry sentence, but it is a comforting one: it cannot take a key you never gave it.",

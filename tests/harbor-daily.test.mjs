@@ -80,7 +80,7 @@ test('daily: the edition leads with whether the three lights line up, and the le
   // Everything climbing steadily: tide rising, hot sector rising, names rising -> all three.
   const up = make(syntheticSeries(11, { vol: 0.3, drift: (s) => (s === '^VIX' ? -0.5 : 0.4 + (s.length % 3) * 0.15) }));
   assert.equal(up.lead.length, 4, 'four opening bullets');
-  assert.match(up.lead[0], /^Line-up: all three of the Keelwise Trading server\'s lights today \(lining up: the Keelwise Trading server\'s signals agree\)$/);
+  assert.match(up.lead[0], /^Line-up: all three of the Keelwise Trading server\'s lights today \(lining up: the three readings point the same way\)$/);
   assert.match(up.lead[1], /^Tide \(index trend\): rising, /);
   assert.match(up.lead[2], /^Hot sector \(strongest vs the broad market\): .+, rising with the tide$/);
   assert.match(up.lead[3], /^Top names inside: .+, rising and stronger than SPY$/);

@@ -35,7 +35,7 @@ const CREW = [
     rank: 'Second Lieutenant, communications',
     patch: '/assets/img/crew/2lt-gump.jpg',
     alt: 'Rank patch for Ensign Gump',
-    bio: 'Gump writes Harbor Now, the guides and the welcome emails. His job is to keep every word plain, clear and easy to act on.',
+    bio: 'Gump writes Harbor Now, the guides and the welcome emails. His job is to keep every word plain, clear and easy to follow.',
   },
   {
     id: 'chocolate',

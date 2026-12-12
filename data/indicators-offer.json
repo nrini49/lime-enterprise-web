@@ -8,7 +8,7 @@
   "lede": "Harbor Light and Harbor Heavy are LIME Signalworks chart tools for TradingView. They are sold separately from Rosie.",
   "opening": "Choose Harbor Light or Harbor Heavy.",
   "openingInvite": {
-    "text": "See the Keelwise Trading server and let it take the helm.",
+    "text": "See the Keelwise Trading server, which follows written rules while you stay at the helm.",
     "href": "/try-keelwise-trading/",
     "linkText": "See the Keelwise Trading server"
   },
@@ -32,7 +32,7 @@
   "tools": [
     {
       "name": "KW Sniper\u2122",
-      "text": "A shares tool that checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules. Daily trend filters use the last completed daily bar; its marks appear on the 5-minute chart.",
+      "text": "A shares tool that checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules. Lesson example: these marks show where the written rules lined up, so you can study what the rules look for. Daily trend filters use the last completed daily bar; its marks appear on the 5-minute chart.",
       "href": "https://www.tradingview.com/script/x0W4VIOU-KW-Sniper/",
       "linkLabel": "View KW Sniper\u2122 on TradingView"
     },
@@ -44,7 +44,7 @@
     },
     {
       "name": "KW Notify\u2122",
-      "text": "The alert companion to KW Exhaustion\u2122. It packages the same KW Exhaustion\u2122 reading as BUY, EXIT, and TRIM alert conditions you can attach in TradingView. It does not draw marks on the chart.",
+      "text": "The alert companion to KW Exhaustion\u2122. It packages the same KW Exhaustion\u2122 reading as alert conditions named BUY, EXIT and TRIM, which mark study points on your chart. Each alert is a lesson prompt to look and learn. It does not draw marks on the chart.",
       "href": "https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/",
       "linkLabel": "View KW Notify\u2122 on TradingView",
       "useLine": "Set the KW Notify\u2122 alerts in TradingView, and when one arrives, take a calm look at your chart. Each alert is a friendly heads-up, and every choice stays yours."
@@ -171,7 +171,7 @@
     "linkText": "Harbor Now daily market note"
   },
   "rosiePointer": {
-    "text": "If you'd rather have the Keelwise Trading server follow its rules for you, on your computer, see it.",
+    "text": "If you'd like to see written rules carried out steadily on your own computer, see the Keelwise Trading server.",
     "more": [
       "- It trades by its own written rules.",
       "- Every buy it makes comes with a protective stop at your broker."
@@ -250,7 +250,7 @@
         {
           "name": "KW Notify\u2122",
           "text": [
-            "The alert companion to KW Exhaustion\u2122: BUY, EXIT and TRIM alert conditions you attach in TradingView. It does not draw marks on the chart."
+            "The alert companion to KW Exhaustion\u2122: alert conditions named BUY, EXIT and TRIM, which mark study points on your chart. Each alert is a lesson prompt to look and learn. It does not draw marks on the chart."
           ],
           "href": "https://www.tradingview.com/script/mvcyY5Ja-KW-Notify/",
           "linkLabel": "View KW Notify\u2122 on TradingView",
@@ -261,7 +261,7 @@
         {
           "name": "KW ScalpAlert+\u2122",
           "text": [
-            "An overlay table for a stock or ETF chart: up to ten symbols at a glance, with a short-term reading for each (Long, Short or Neutral), like a watch list you can scan."
+            "An overlay table for a stock or ETF chart: up to ten symbols at a glance, with a short-term reading for each (rising, falling or neutral), like a watch list you can scan."
           ],
           "href": "https://www.tradingview.com/script/duN9Rvjz-KW-ScalpAlert/",
           "linkLabel": "View KW ScalpAlert+\u2122 on TradingView"

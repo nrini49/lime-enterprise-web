@@ -14,7 +14,8 @@ const FLAGSHIP_LINKED = 'The Keelwise Trading server is the flagship product of 
 const WELCOME_BACK = 'Welcome to <strong>Keelwise Trading server</strong>, exclusive automated trading operator, with attitude, from LIME Signalworks.';
 const LOGO_LINK = '<a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">';
 const HOW_INSTALLS = 'LIME Signalworks installs Keelwise Trading with you on your computer.';
-const PROTECT = ['harbor@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOW_INSTALLS];
+const EDU_LINE = 'LIME Signalworks is an education service. We teach written trading rules in plain words, and the Keelwise Trading server is one of the tools our students use to put those lessons to work.';
+const PROTECT = ['harbor@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOW_INSTALLS, EDU_LINE];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 

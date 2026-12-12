@@ -175,7 +175,8 @@ export function crewWording(s) {
     [/all three of my lights/gi, "all three of the Keelwise Trading server's lights"],
     [/of my three lights/gi, "of the Keelwise Trading server's three lights"],
     [/of my lights/gi, "of the Keelwise Trading server's lights"],
-    [/my three signals/gi, "the Keelwise Trading server's signals"],
+    [/my three signals agree/gi, "the three readings point the same way"],
+    [/my three signals/gi, "the three readings"],
     [/My watchlists/g, "The operator's watch lists"],
     [/My watch lists/g, "The operator's watch lists"],
     [/my watchlists/g, "the operator's watch lists"],
@@ -188,6 +189,7 @@ export function crewWording(s) {
     [/on my lists/g, "on the operator's lists"],
     [/This is the line-up my rules look for/g, "This is the line-up the Keelwise Trading server's rules look for"],
     [/My rules look for all three together/g, "The Keelwise Trading server's rules look for all three together"],
+    [/the names my rules allow me to trade/g, "the names the written rules study first (a teaching list)"],
     [/my rules allow me to trade/g, "the Keelwise Trading server's rules allow the operator to trade"],
     [/my trading rules/g, "the Keelwise Trading server's rules"],
     [/my rules/g, "the Keelwise Trading server's rules"],
@@ -362,7 +364,7 @@ export const HARBOR_KEY = {
     ['The strongest names inside it.', "Names in that sector, from the operator's Watchlist I first, that are rising and stronger than the tide."],
   ],
   lightsClose:
-    'When all three point the same way, the lights line up. That is a description of the day, not a signal to trade.',
+    'When all three point the same way, the lights line up. That is a picture of the day, for learning.',
   glossaryHeading: 'The images in each edition, and what they mean',
 };
 
@@ -840,23 +842,23 @@ export const daysBetween = (a, b) => Math.round((asUtc(b) - asUtc(a)) / 86400000
 const CANON = [
   ['Operator Logic', [
     'The Keelwise Trading server operates in this order: observe, classify, rank, propose, then execute only if allowed.',
-    "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
+    "In its written rules, the Keelwise Trading server sorts each symbol into Enter, Watch, or Avoid. These are study labels that show how the rules read a chart.",
     'The Keelwise Trading server judges each symbol relative to the broad market\'s weather, not in isolation.',
     'Symbols equal to or slightly stronger than the broad market fit the server\'s entry rules more closely; setups weaker than the broad market fit them less closely.',
   ]],
-  ['Entry Rules', [
+  ['How the written entry rules work (teaching example)', [
     'Blue progression is light blue to medium blue to dark blue. Weakness progression is yellow to orange to red-orange to red.',
     'The Keelwise Trading server uses the 1-hour chart range tool workflow with recurring 1% or 2% structure bands where relevant.',
     'About 0.5% is treated as the conservative seed-entry zone near support.',
-    'The Keelwise Trading server prefers entries near a recent low with the K line crossing above its signal line, rather than entries at extended prices.',
-    'If price leaves the entry band, the rule state moves from Enter to Watch or Avoid.',
+    'In this teaching example, the rules look for a spot near a recent low, with the K line crossing above its signal line, rather than at an extended price.',
+    "When price leaves the band, the rule's state changes from 'entry condition met' to 'watch' or 'not met.' Shown as a teaching example.",
   ]],
-  ['Operator Chart Tools', [
+  ['Chart tools the rules study (teaching example)', [
     'Range Tool 1: maroon arrows, anchored at the left-side peak, expanded to 0.5%.',
     'Range Tool 2: prior high down to the low, color bar set to light blue.',
-    'These tools mark the careful strike zone and pullback structure the server\'s rules use, not a blind trigger.',
+    'These tools mark the pullback area the rules study. Shown for learning and education.',
   ]],
-  ['Risk Rules', [
+  ['How the written risk rules work (teaching example)', [
     'The Keelwise Trading server remains approval-based first.',
     'Risk per trade follows the season: Conservative 1.5%, Normal 2.5%, Aggressive 3.5%.',
     'The daily stop follows the season: Conservative 2.5%, Normal 3.5%, Aggressive 5%.',
@@ -869,7 +871,7 @@ const CANON = [
     'The Keelwise Trading server helps prevent revenge behavior by locking out low-quality re-entries after failed setups until conditions improve.',
     'Near all-time highs, the Keelwise Trading server respects stops sooner; the distance back to support is shorter there.',
   ]],
-  ['Performance Rules', [
+  ['Record-keeping rules', [
     'The Keelwise Trading server maintains a journal and performance review trail so rules can be tuned over time.',
     'Canon and tactics are kept distinct — doctrine governs what the Keelwise Trading server is allowed to do, tactics govern how the Keelwise Trading server interprets setups inside those bounds.',
   ]],
@@ -886,9 +888,10 @@ const CANON = [
  * lines that read as directives were rewritten above (CANON_REWRITTEN lists the originals).
  */
 export const CANON_DESCRIPTIVE = [
-  "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
+  "Record-keeping rules",
+  "In its written rules, the Keelwise Trading server sorts each symbol into Enter, Watch, or Avoid. These are study labels that show how the rules read a chart.",
   'After each entry, the Keelwise Trading server creates or requires protective stop logic immediately, not as an afterthought.',
-  'If price leaves the entry band, the rule state moves from Enter to Watch or Avoid.',
+  "When price leaves the band, the rule's state changes from 'entry condition met' to 'watch' or 'not met.' Shown as a teaching example.",
   'The Keelwise Trading server maintains a journal and performance review trail so rules can be tuned over time.',
 ];
 /**
@@ -897,12 +900,12 @@ export const CANON_DESCRIPTIVE = [
  * the Canon Rules line about the three rule states, and the end of the Color Weather note.
  */
 export const APPROVED_WORDING = [
-  "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
+  "In its written rules, the Keelwise Trading server sorts each symbol into Enter, Watch, or Avoid. These are study labels that show how the rules read a chart.",
   "shows the market's mood in seven colors, from Strong Bull to Strong Bear, right on your TradingView chart.",
 ];
 export const CANON_REWRITTEN = {
   'Rosie prefers entries near a recent low with K line crossing above its signal line, rather than chasing extended price.':
-    'The Keelwise Trading server prefers entries near a recent low with the K line crossing above its signal line, rather than entries at extended prices.',
+    'In this teaching example, the rules look for a spot near a recent low, with the K line crossing above its signal line, rather than at an extended price.',
   'After each buy, Rosie creates or requires protective stop logic immediately, not as an afterthought.':
     'After each entry, the Keelwise Trading server creates or requires protective stop logic immediately, not as an afterthought.',
   'Near-ATH tape means stops must be respected faster — extended distance to support is lower here.':
@@ -1313,6 +1316,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <h1 class="hn-h1">Harbor Now</h1>
             <p class="label hn-motto">${esc(HARBOR_MOTTO)}</p>
             <p>Read market updates three times a day: the open, midday, and after the close.</p>
+            <p>Harbor Now is our daily classroom. Each reading here is a lesson example: something our teachers have learned from studying the market, shared with our operators and with anyone curious to learn.</p>
           </div>
           ${notice()}
           ${renderMeetHarborNowVideo()}
@@ -1393,12 +1397,13 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(ed.date))}</p>
           </div>
           ${notice()}
+          <p class="hn-lesson-line">A dated lesson from the harbor, for learning and education.</p>
           ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}${renderInHarborPanel(ed.date, inHarborByDate)}
           ${renderKey(glossary)}
           ${foldPanel({
             className: 'hn-canon',
-            summary: 'Keelwise Trading server Canon Rules',
-            teaser: 'Reference rules, unchanged day to day.',
+            summary: 'How the written rules work: a teaching example',
+            teaser: 'A teaching example, shared for learning and education.',
             body: `<div class="hn-canon__inner">${renderCanon()}</div>`,
           })}
           <p class="anchor-row hn-pager">
