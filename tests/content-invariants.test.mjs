@@ -60,7 +60,7 @@ const CONTACT_ADDRESS = '475 Metro Place South, Suite 350, Dublin, OH 43017';
 const HOME_DESCRIPTION =
   'The Keelwise Trading server is an automated trading operator from LIME Signalworks. It watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy it makes, while you supervise. Your first month is $1.';
 const ABOUT_RESULTS =
-  'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. It is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy.';
+  'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. It is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets. LIME Signalworks offers general education and tools for learning. Your own plan and choices are always yours.';
 
 /**
  * Terms that must never appear in rendered output or metadata. The first block is the
