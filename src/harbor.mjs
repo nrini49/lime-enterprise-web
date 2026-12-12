@@ -397,10 +397,10 @@ export const COLOR_WEATHER_BANDS = [
   ['Neutral', '#222222', 'Calm. No clear push up or down yet.'],
   ['Weak Bull', '#003F7F', 'A gentle upward push is starting to show.'],
   ['Mid Bull', '#005F7F', 'A steadier upward push, growing stronger.'],
-  ['Strong Bull', '#007F7F', 'A strong rising push. Buyers are firmly in charge.'],
+  ['Strong Bull', '#007F7F', 'A strong rising push. Buyers have the stronger hand in this reading.'],
   ['Weak Bear', '#5F3F00', 'A gentle downward push is starting to show.'],
   ['Mid Bear', '#7F1F00', 'A steadier downward push, growing stronger.'],
-  ['Strong Bear', '#5F0000', 'A strong falling push. Sellers are firmly in charge.'],
+  ['Strong Bear', '#5F0000', 'A strong falling push. Sellers have the stronger hand in this reading.'],
 ];
 export const COLOR_WEATHER_URL = 'https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/';
 
@@ -415,7 +415,7 @@ function renderColorWeatherBands() {
               <h4 class="hn-cw__h">KW Color Weather&trade;: seven color bars, from gray to red</h4>
               <ol class="hn-cw__list">${items}
               </ol>
-              <p class="hn-cw__note"><a href="${COLOR_WEATHER_URL}" target="_blank" rel="noopener noreferrer">KW Color Weather&trade;</a> is a very important indicator for TradingView.</p>
+              <p class="hn-cw__note"><a href="${COLOR_WEATHER_URL}" target="_blank" rel="noopener noreferrer">KW Color Weather&trade;</a> shows the market's mood in seven colors, from Strong Bull to Strong Bear, right on your TradingView chart.</p>
               </div>`;
 }
 
@@ -840,21 +840,21 @@ export const daysBetween = (a, b) => Math.round((asUtc(b) - asUtc(a)) / 86400000
 const CANON = [
   ['Operator Logic', [
     'The Keelwise Trading server operates in this order: observe, classify, rank, propose, then execute only if allowed.',
-    "The Keelwise Trading server's core verdict states are Enter, Watch, and Avoid.",
+    "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
     'The Keelwise Trading server judges each symbol relative to the broad market\'s weather, not in isolation.',
-    'Symbols equal to or slightly stronger than the broad market lean favorable for entry; setups weaker than the broad market are lower quality.',
+    'Symbols equal to or slightly stronger than the broad market fit the server\'s entry rules more closely; setups weaker than the broad market fit them less closely.',
   ]],
   ['Entry Rules', [
     'Blue progression is light blue to medium blue to dark blue. Weakness progression is yellow to orange to red-orange to red.',
     'The Keelwise Trading server uses the 1-hour chart range tool workflow with recurring 1% or 2% structure bands where relevant.',
-    'About 0.5% is treated as the conservative seed-entry strike zone near support.',
+    'About 0.5% is treated as the conservative seed-entry zone near support.',
     'The Keelwise Trading server prefers entries near a recent low with the K line crossing above its signal line, rather than entries at extended prices.',
     'If price leaves the entry band, the verdict downgrades from Enter to Watch or Avoid.',
   ]],
   ['Operator Chart Tools', [
     'Range Tool 1: maroon arrows, anchored at the left-side peak, expanded to 0.5%.',
     'Range Tool 2: prior high down to the low, color bar set to light blue.',
-    'These tools define the safe strike zone and pullback structure, not a blind trigger.',
+    'These tools mark the careful strike zone and pullback structure the server\'s rules use, not a blind trigger.',
   ]],
   ['Risk Rules', [
     'The Keelwise Trading server remains approval-based first.',
@@ -886,10 +886,19 @@ const CANON = [
  * lines that read as directives were rewritten above (CANON_REWRITTEN lists the originals).
  */
 export const CANON_DESCRIPTIVE = [
-  "The Keelwise Trading server's core verdict states are Enter, Watch, and Avoid.",
+  "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
   'After each entry, the Keelwise Trading server creates or requires protective stop logic immediately, not as an afterthought.',
   'If price leaves the entry band, the verdict downgrades from Enter to Watch or Avoid.',
   'The Keelwise Trading server maintains a journal and performance review trail so rules can be tuned over time.',
+];
+/**
+ * Wording approved word for word (claims review, 2026-12-11) that the second-person gate in
+ * ADVICE_BANNED would otherwise reject. Only these exact strings are exempt, and only from that gate:
+ * the Canon Rules line about the three rule states, and the end of the Color Weather note.
+ */
+export const APPROVED_WORDING = [
+  "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
+  "shows the market's mood in seven colors, from Strong Bull to Strong Bear, right on your TradingView chart.",
 ];
 export const CANON_REWRITTEN = {
   'Rosie prefers entries near a recent low with K line crossing above its signal line, rather than chasing extended price.':
@@ -910,7 +919,7 @@ export function checkCanon() {
   const problems = [];
   for (const line of canonLines()) {
     if (looksDirective(line) && !CANON_DESCRIPTIVE.includes(line)) problems.push(`directive-looking canon line: "${line}"`);
-    const hits = adviceHits(line);
+    const hits = APPROVED_WORDING.includes(line) ? [] : adviceHits(line);
     if (hits.length) problems.push(`advice wording in canon line: "${line}" (${hits.join(', ')})`);
   }
   if (problems.length) throw new HarborVoiceError(`Harbor Now canon:\n    - ${problems.join('\n    - ')}`);
@@ -1088,56 +1097,12 @@ const notice = () => foldPanel({
   body: `<p>${esc(HARBOR_NOTICE)}</p>`,
 });
 
-/* ---------- freshness (2026-11-25) ----------
- * A static page is not rebuilt when publishing stops, so a build-time "stale" check can
- * never fire on the live site. Instead every page carries an empty, hidden note that
- * harbor-now/fresh.js fills in the visitor's browser, counting NYSE trading days (same
- * calendar and code as the publisher) between the newest edition and the newest close an
- * edition should exist for (6:30 PM New York time):
- *   0 late   nothing shown
- *   1-2 late soft note    (data-level="soft")
- *   3+ late  clear notice (data-level="clear")
- * Until the first daily-publisher edition exists, a calm line takes its place instead.
+/* ---------- publisher lag (internal only) ----------
+ * Trading-day counts still help the publisher and the build log. They are not
+ * shown on the public pages. A note that an edition is overdue diminishes
+ * confidence, so it is not generated or included.
  */
-export const RESUME_NOTE = 'Daily editions resume soon; the archive below is from July–September.';
-export const FRESH_SOFT_AFTER = 1;
 export const FRESH_CLEAR_AFTER = 3;
-export const freshSoftText = (pretty) =>
-  `The newest edition here is from ${pretty}. The next one is running late.`;
-export const freshClearText = (pretty, n) =>
-  `Harbor Now is behind: the latest edition is from ${pretty}, and ${n} trading days have closed since.`;
-
-const freshness = (latest, resume) =>
-  resume
-    ? `<p class="warm-note hn-stale" data-harbor-resume>${esc(RESUME_NOTE)}</p>`
-    : `<p class="warm-note hn-stale" data-harbor-fresh data-latest="${esc(latest)}" role="status" hidden></p>`;
-
-/** The browser freshness script, built from the same functions the publisher uses. */
-export function buildFreshScript(cal) {
-  const fns = ['isTradingDay', 'addDays', 'expectedEditionDate', 'tradingDaysLate', 'nyClock']
-    .map((n) => harborCalendar[n].toString().replace(/^export /, ''))
-    .join('\n');
-  return `/* Harbor Now freshness note. Generated by src/harbor.mjs from src/harbor-calendar.mjs and
-   data/market-calendar.json; do not edit. Counts NYSE trading days since the newest edition. */
-(function () {
-  'use strict';
-  var CAL = ${JSON.stringify({ calendar_years: cal.calendar_years, full_closures: cal.full_closures })};
-${fns}
-  var freshSoftText = ${freshSoftText.toString()};
-  var freshClearText = ${freshClearText.toString()};
-  var el = document.querySelector('[data-harbor-fresh]');
-  if (!el) return;
-  var latest = el.getAttribute('data-latest');
-  var now = nyClock(new Date());
-  var late = tradingDaysLate(latest, expectedEditionDate(now.iso, now.minutes, CAL), CAL);
-  if (late < ${FRESH_SOFT_AFTER}) return;
-  var pretty = new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  el.textContent = late >= ${FRESH_CLEAR_AFTER} ? freshClearText(pretty, late) : freshSoftText(pretty);
-  el.setAttribute('data-level', late >= ${FRESH_CLEAR_AFTER} ? 'clear' : 'soft');
-  el.hidden = false;
-})();
-`;
-}
 
 /** Open a folded panel when the visitor arrives on its hash (for example #archive). */
 export function buildFoldScript() {
@@ -1241,7 +1206,6 @@ ${after}
       </div>
     </footer>
     <script src="/assets/js/app.js" defer></script>
-    <script src="/harbor-now/fresh.js" defer></script>
     <script src="/assets/js/hover-panel.js" defer></script>
   </body>
 </html>
@@ -1316,7 +1280,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   const out = path.join(root, 'harbor-now');
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
-  await writeFile(path.join(out, 'fresh.js'), buildFreshScript(cal), 'utf8');
   await writeFile(path.join(out, 'fold.js'), buildFoldScript(), 'utf8');
   await copyHarborGraphics(out);
   await copyHarborFeatureCharts(out);
@@ -1350,7 +1313,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <h1 class="hn-h1">Harbor Now</h1>
             <p class="label hn-motto">${esc(HARBOR_MOTTO)}</p>
             <p>Read market updates three times a day: the open, midday, and after the close.</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderMeetHarborNowVideo()}
@@ -1429,7 +1391,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     ].filter(Boolean).join('\n            ');
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(ed.date))}</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}${renderInHarborPanel(ed.date, inHarborByDate)}
@@ -1461,7 +1422,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     const md = midByDate[date];
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}
@@ -1487,7 +1447,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   for (const date of briefOnly) {
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}${renderInHarborPanel(date, inHarborByDate)}
@@ -1515,7 +1474,6 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   for (const date of inHarborOnly) {
     const body = `          <div class="hn-head">
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
-            ${freshness(latest.date, resume)}
           </div>
           ${notice()}
           ${renderInHarborPanel(date, inHarborByDate)}
