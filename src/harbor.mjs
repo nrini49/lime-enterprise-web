@@ -851,7 +851,7 @@ const CANON = [
     'The Keelwise Trading server uses the 1-hour chart range tool workflow with recurring 1% or 2% structure bands where relevant.',
     'About 0.5% is treated as the conservative seed-entry zone near support.',
     'In this teaching example, the rules look for a spot near a recent low, with the K line crossing above its signal line, rather than at an extended price.',
-    "When price leaves the band, the rule's state changes from 'entry condition met' to 'watch' or 'not met.' Shown as a teaching example.",
+    "When price leaves the band, the rule's state changes from 'entry condition met' to 'watch' or 'not met'. Shown as a teaching example.",
   ]],
   ['Chart tools the rules study (teaching example)', [
     'Range Tool 1: maroon arrows, anchored at the left-side peak, expanded to 0.5%.',
@@ -891,7 +891,7 @@ export const CANON_DESCRIPTIVE = [
   "Record-keeping rules",
   "In its written rules, the Keelwise Trading server sorts each symbol into Enter, Watch, or Avoid. These are study labels that show how the rules read a chart.",
   'After each entry, the Keelwise Trading server creates or requires protective stop logic immediately, not as an afterthought.',
-  "When price leaves the band, the rule's state changes from 'entry condition met' to 'watch' or 'not met.' Shown as a teaching example.",
+  "When price leaves the band, the rule's state changes from 'entry condition met' to 'watch' or 'not met'. Shown as a teaching example.",
   'The Keelwise Trading server maintains a journal and performance review trail so rules can be tuned over time.',
 ];
 /**
