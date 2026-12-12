@@ -23,6 +23,7 @@ import {
   HarborVoiceError,
   VOICE_DIR,
   CANON_REWRITTEN,
+  APPROVED_WORDING,
   canonLines,
   pluralVoice,
   crewWording,
@@ -461,7 +462,8 @@ const NOAL_EXAMPLES = [
 
 test('voice: no advice wording appears on any rendered Harbor page', () => {
   for (const rel of pages) {
-    const text = harborText(load(rel));
+    let text = harborText(load(rel));
+    for (const ok of APPROVED_WORDING) text = text.split(ok).join(' ');
     const hits = adviceHits(text);
     assert.deepEqual(hits, [], `${rel}: advice wording ${hits.join(', ')}`);
     for (const re of NOAL_EXAMPLES) assert.ok(!re.test(text), `${rel}: ${re}`);
@@ -515,7 +517,7 @@ test('voice: rewritten text is what renders, and the stance originals do not', (
     assert.ok(!text.includes(orig), `canon original rendered: ${orig}`);
     assert.ok(text.includes(now), `canon rewrite missing: ${now}`);
   }
-  for (const line of canonLines()) assert.deepEqual(adviceHits(line), [], `canon: ${line}`);
+  for (const line of canonLines().filter((l) => !APPROVED_WORDING.includes(l))) assert.deepEqual(adviceHits(line), [], `canon: ${line}`);
 });
 
 /** Build a copy of the archive with one edition's source edited, and return the error. */

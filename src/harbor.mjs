@@ -422,10 +422,10 @@ export const COLOR_WEATHER_BANDS = [
   ['Neutral', '#222222', 'Calm. No clear push up or down yet.'],
   ['Weak Bull', '#003F7F', 'A gentle upward push is starting to show.'],
   ['Mid Bull', '#005F7F', 'A steadier upward push, growing stronger.'],
-  ['Strong Bull', '#007F7F', 'A strong rising push. Buyers are firmly in charge.'],
+  ['Strong Bull', '#007F7F', 'A strong rising push. Buyers have the stronger hand in this reading.'],
   ['Weak Bear', '#5F3F00', 'A gentle downward push is starting to show.'],
   ['Mid Bear', '#7F1F00', 'A steadier downward push, growing stronger.'],
-  ['Strong Bear', '#5F0000', 'A strong falling push. Sellers are firmly in charge.'],
+  ['Strong Bear', '#5F0000', 'A strong falling push. Sellers have the stronger hand in this reading.'],
 ];
 export const COLOR_WEATHER_URL = 'https://www.tradingview.com/script/gLb4aN8w-KW-Color-Weather/';
 
@@ -440,7 +440,7 @@ function renderColorWeatherBands() {
               <h4 class="hn-cw__h">KW Color Weather&trade;: seven color bars, from gray to red</h4>
               <ol class="hn-cw__list">${items}
               </ol>
-              <p class="hn-cw__note"><a href="${COLOR_WEATHER_URL}" target="_blank" rel="noopener noreferrer">KW Color Weather&trade;</a> is a very important indicator for TradingView.</p>
+              <p class="hn-cw__note"><a href="${COLOR_WEATHER_URL}" target="_blank" rel="noopener noreferrer">KW Color Weather&trade;</a> shows the market's mood in seven colors, from Strong Bull to Strong Bear, right on your TradingView chart.</p>
               </div>`;
 }
 
@@ -865,21 +865,21 @@ export const daysBetween = (a, b) => Math.round((asUtc(b) - asUtc(a)) / 86400000
 const CANON = [
   ['Operator Logic', [
     'The Keelwise Trading server operates in this order: observe, classify, rank, propose, then execute only if allowed.',
-    "The Keelwise Trading server's core verdict states are Enter, Watch, and Avoid.",
+    "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
     'The Keelwise Trading server judges each symbol relative to the broad market\'s weather, not in isolation.',
-    'Symbols equal to or slightly stronger than the broad market lean favorable for entry; setups weaker than the broad market are lower quality.',
+    'Symbols equal to or slightly stronger than the broad market fit the server\'s entry rules more closely; setups weaker than the broad market fit them less closely.',
   ]],
   ['Entry Rules', [
     'Blue progression is light blue to medium blue to dark blue. Weakness progression is yellow to orange to red-orange to red.',
     'The Keelwise Trading server uses the 1-hour chart range tool workflow with recurring 1% or 2% structure bands where relevant.',
-    'About 0.5% is treated as the conservative seed-entry strike zone near support.',
+    'About 0.5% is treated as the conservative seed-entry zone near support.',
     'The Keelwise Trading server prefers entries near a recent low with the K line crossing above its signal line, rather than entries at extended prices.',
     'If price leaves the entry band, the verdict downgrades from Enter to Watch or Avoid.',
   ]],
   ['Operator Chart Tools', [
     'Range Tool 1: maroon arrows, anchored at the left-side peak, expanded to 0.5%.',
     'Range Tool 2: prior high down to the low, color bar set to light blue.',
-    'These tools define the safe strike zone and pullback structure, not a blind trigger.',
+    'These tools mark the careful strike zone and pullback structure the server\'s rules use, not a blind trigger.',
   ]],
   ['Risk Rules', [
     'The Keelwise Trading server remains approval-based first.',
@@ -911,10 +911,19 @@ const CANON = [
  * lines that read as directives were rewritten above (CANON_REWRITTEN lists the originals).
  */
 export const CANON_DESCRIPTIVE = [
-  "The Keelwise Trading server's core verdict states are Enter, Watch, and Avoid.",
+  "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
   'After each entry, the Keelwise Trading server creates or requires protective stop logic immediately, not as an afterthought.',
   'If price leaves the entry band, the verdict downgrades from Enter to Watch or Avoid.',
   'The Keelwise Trading server maintains a journal and performance review trail so rules can be tuned over time.',
+];
+/**
+ * Wording approved word for word (claims review, 2026-12-11) that the second-person gate in
+ * ADVICE_BANNED would otherwise reject. Only these exact strings are exempt, and only from that gate:
+ * the Canon Rules line about the three rule states, and the end of the Color Weather note.
+ */
+export const APPROVED_WORDING = [
+  "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
+  "shows the market's mood in seven colors, from Strong Bull to Strong Bear, right on your TradingView chart.",
 ];
 export const CANON_REWRITTEN = {
   'Rosie prefers entries near a recent low with K line crossing above its signal line, rather than chasing extended price.':
@@ -935,7 +944,7 @@ export function checkCanon() {
   const problems = [];
   for (const line of canonLines()) {
     if (looksDirective(line) && !CANON_DESCRIPTIVE.includes(line)) problems.push(`directive-looking canon line: "${line}"`);
-    const hits = adviceHits(line);
+    const hits = APPROVED_WORDING.includes(line) ? [] : adviceHits(line);
     if (hits.length) problems.push(`advice wording in canon line: "${line}" (${hits.join(', ')})`);
   }
   if (problems.length) throw new HarborVoiceError(`Harbor Now canon:\n    - ${problems.join('\n    - ')}`);
