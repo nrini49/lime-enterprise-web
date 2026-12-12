@@ -5,9 +5,9 @@
     "demoUrl": "/keelwise-trading-demo-schwab/",
     "demoCtaLabel": "Open the Keelwise Trading server demo",
     "demoDisclosure": "Demo with sample data. Buttons are display only; nothing connects to a broker.",
-    "demoAsk": "If you'd like the full demo, write harborcrew@limesignalworks.com.",
+    "demoAsk": "If you'd like the full demo, write harbor@limesignalworks.com.",
     "contact": {
-      "email": "contact@limesignalworks.com",
+      "email": "harbor@limesignalworks.com",
       "phone": "+1 380-200-0288",
       "phoneHref": "tel:+13802000288",
       "address": "475 Metro Place South, Suite 350, Dublin, OH 43017"
@@ -333,7 +333,7 @@
     "status": [
       "Cancel any time, no questions asked. If payments stop, the Keelwise Trading server pauses until they resume.",
       "Maintenance covers software updates and the daily market report.",
-      "Enrollment is by email at harborcrew@limesignalworks.com. Nothing is sold or charged on this site."
+      "Enrollment is by email at harbor@limesignalworks.com. Nothing is sold or charged on this site."
     ],
     "rows": [
       {

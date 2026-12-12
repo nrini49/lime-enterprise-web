@@ -55,7 +55,7 @@ function assertHead($, file, pathUrl, { article = false } = {}) {
   assert.ok(types.includes('Organization'), `${file} has Organization JSON-LD`);
   const org = (ld['@graph'] || [ld]).find((n) => n['@type'] === 'Organization');
   assert.equal(org.url, `${SITE_ORIGIN}/`);
-  assert.equal(org.email, 'contact@limesignalworks.com');
+  assert.equal(org.email, 'harbor@limesignalworks.com');
   if (file.startsWith('harbor-now/')) {
     assert.equal(org.sameAs, undefined, `${file} omits sameAs; Harbor pages cannot carry the Facebook Page id`);
   } else {

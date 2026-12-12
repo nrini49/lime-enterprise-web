@@ -218,7 +218,7 @@ export function renderIndicatorConfirmation(copy) {
             <a class="btn btn--primary" href="/indicators/">Back to the indicators</a>
             <a class="btn btn--ghost" href="#contact">Write to us</a>
           </p>
-          <p>harborcrew@limesignalworks.com</p>
+          <p>harbor@limesignalworks.com</p>
         </div>
       </section>
 `;
@@ -305,7 +305,7 @@ ${renderLinkedLine(offer.rosiePointer, '', 'data-rosie-pointer')}
             <a class="btn btn--primary" href="#plans">Choose a plan</a>
             <a class="btn btn--ghost" href="#contact">Write to us</a>
           </p>
-          <p>harborcrew@limesignalworks.com</p>
+          <p>harbor@limesignalworks.com</p>
           <p class="offer-risk" data-risk-note>${esc(offer.risk)}</p>
         </div>
       </section>

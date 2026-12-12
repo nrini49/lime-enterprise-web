@@ -25,7 +25,7 @@ test('landing page: one headline, one big button to Keelwise, at most three smal
   assert.ok($('.landing__more a').length <= 3);
   $('.landing__more a').each((_, a) => assert.ok($(a).attr('href').startsWith(`${KW}/`)));
   assert.match($('.foot').text(), /Keelwise Trading is a subsidiary of LIME Signalworks LLC\./);
-  assert.equal($('[data-contact]').attr('href'), 'mailto:contact@limesignalworks.com');
+  assert.equal($('[data-contact]').attr('href'), 'mailto:harbor@limesignalworks.com');
   const legal = $('.foot__legal a').map((_, a) => $(a).attr('href')).get();
   assert.deepEqual(legal, ['/privacy/', '/terms/']);
   assert.equal($('link[rel=canonical]').attr('href'), 'https://www.limesignalworks.com/');

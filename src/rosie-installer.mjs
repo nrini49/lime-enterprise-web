@@ -38,7 +38,7 @@ export function renderSetupHelp() {
               <p class="setup-help__title">We’ll help you set it up</p>
               <ul>
                 <li>Setup needs your own Schwab or tastytrade connection.</li>
-                <li>Write harborcrew@limesignalworks.com.</li>
+                <li>Write harbor@limesignalworks.com.</li>
               </ul>
               <p class="btn-row">
                 <a class="btn btn--ghost" href="${esc(SETUP_HELP_HREF)}" data-setup-help-mail>Write us to set up the Keelwise Trading server</a>

@@ -13,7 +13,7 @@ export const PAGE_H1 = 'The Harbor Crew';
 export const PAGE_TITLE = 'The Harbor Crew — LIME Signalworks';
 export const PAGE_DESCRIPTION =
   'The story of the Harbor Crew patch, and the crew who rally around it. Harbor Crew shirts with the patch are about $25.';
-export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
+export const HARBOR_CREW_EMAIL = 'harbor@limesignalworks.com';
 export const PATCH_IMG = '/assets/img/harbor-crew/harbor-crew-patch.jpg';
 export const SIZES = ['Small', 'Medium', 'Large', 'XL', '2XL', '3XL'];
 

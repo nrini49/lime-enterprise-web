@@ -52,8 +52,8 @@ const DEMO_LABEL = 'Open the Keelwise Trading server demo';
 const DEMO_DISCLOSURE =
   'Demo with sample data. Buttons are display only; nothing connects to a broker.';
 const DEMO_ASK =
-  "If you'd like the full demo, write harborcrew@limesignalworks.com.";
-const CONTACT_EMAIL = 'contact@limesignalworks.com';
+  "If you'd like the full demo, write harbor@limesignalworks.com.";
+const CONTACT_EMAIL = 'harbor@limesignalworks.com';
 const CONTACT_TEL_HREF = 'tel:+13802000288';
 const CONTACT_PHONE_DISPLAY = '+1 380-200-0288';
 const CONTACT_ADDRESS = '475 Metro Place South, Suite 350, Dublin, OH 43017';
@@ -448,7 +448,7 @@ test('dom: the full demo is offered on request through the existing contact bloc
   assert.equal(ask.find('a[href="#contact"]').length, 1, 'the way to ask is the contact block');
   assert.equal($('#contact[data-contact]').length, 1, 'the contact block it points to exists');
   assert.ok(
-    /full demo, write harborcrew@limesignalworks\.com/i.test(norm($('section#how-to-begin').text())),
+    /full demo, write harbor@limesignalworks\.com/i.test(norm($('section#how-to-begin').text())),
     'the section that discusses the demo repeats the offer',
   );
 });
