@@ -583,7 +583,7 @@ test('voice: a reviewed "descriptive" entry cannot let advice wording through, a
 test('voice: the Harbor notice is the shared education line', () => {
   assert.equal(
     HARBOR_NOTICE,
-    'Everything on this page is history and education, not advice. Trading has risk, including the loss of money.',
+    'Everything on this page is history and education. Trading has risk, including the loss of money.',
   );
 });
 

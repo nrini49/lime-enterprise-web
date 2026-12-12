@@ -55,7 +55,7 @@ export function renderWhatYoullNeed() {
             </ol>
             <p>Leave your PC on.</p>
             <p>Questions? Email <a href="mailto:${HARBOR_CREW_EMAIL}">${HARBOR_CREW_EMAIL}</a>.</p>
-            <p class="offer-risk" data-risk-note>Trading has risk. This is education, not advice.</p>
+            <p class="offer-risk" data-risk-note>Trading has risk. This is for learning and education.</p>
           </div>
         </div>
       </section>

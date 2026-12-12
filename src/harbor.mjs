@@ -34,7 +34,7 @@ import { seoHead, pageGraph, SITE_ORIGIN } from './seo.mjs';
 
 /** The one risk note for every Harbor Now page. It covers the whole page; do not repeat it in panels or editions. */
 export const HARBOR_NOTICE =
-  'Everything on this page is history and education, not advice. Trading has risk, including the loss of money.';
+  'Everything on this page is history and education. Trading has risk, including the loss of money.';
 
 const RISK_CLOSER_RE = /\s*History, not advice\.?/gi;
 
@@ -874,7 +874,7 @@ const CANON = [
     'The Keelwise Trading server uses the 1-hour chart range tool workflow with recurring 1% or 2% structure bands where relevant.',
     'About 0.5% is treated as the conservative seed-entry zone near support.',
     'The Keelwise Trading server prefers entries near a recent low with the K line crossing above its signal line, rather than entries at extended prices.',
-    'If price leaves the entry band, the verdict downgrades from Enter to Watch or Avoid.',
+    'If price leaves the entry band, the rule state moves from Enter to Watch or Avoid.',
   ]],
   ['Operator Chart Tools', [
     'Range Tool 1: maroon arrows, anchored at the left-side peak, expanded to 0.5%.',
@@ -913,7 +913,7 @@ const CANON = [
 export const CANON_DESCRIPTIVE = [
   "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
   'After each entry, the Keelwise Trading server creates or requires protective stop logic immediately, not as an afterthought.',
-  'If price leaves the entry band, the verdict downgrades from Enter to Watch or Avoid.',
+  'If price leaves the entry band, the rule state moves from Enter to Watch or Avoid.',
   'The Keelwise Trading server maintains a journal and performance review trail so rules can be tuned over time.',
 ];
 /**
