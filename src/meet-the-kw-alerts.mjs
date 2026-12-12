@@ -15,7 +15,7 @@ export const PAGE_DESCRIPTION =
 export const VIDEO_SRC = '/assets/video/meet-the-kw-alerts.mp4';
 export const VIDEO_POSTER = '/assets/img/video/meet-the-kw-alerts-poster.png';
 export const VIDEO_DURATION = '1:32';
-export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
+export const HARBOR_CREW_EMAIL = 'harbor@limesignalworks.com';
 
 export function renderMeetTheKwAlerts() {
   return `

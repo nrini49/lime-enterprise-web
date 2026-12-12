@@ -23,7 +23,7 @@ const VIDEO_LIBRARY = JSON.parse(readFileSync(new URL('../data/homepage.json', i
 const LANDING_THUMBS = { pBUAwrPCVLQ: '/assets/img/home/at-the-helm-thumb.jpg' };
 
 export const KEELWISE_ORIGIN = 'https://www.keelwisetrading.com';
-export const CONTACT_EMAIL = 'contact@limesignalworks.com';
+export const CONTACT_EMAIL = 'harbor@limesignalworks.com';
 export const SUBSIDIARY_LINE = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
 
 /** Exact words on the page, kept in one place so tests can pin them. */
