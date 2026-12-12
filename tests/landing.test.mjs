@@ -22,6 +22,8 @@ test('landing page: one headline, one big button to Keelwise, at most three smal
   assert.equal(cta.length, 1);
   assert.equal(cta.attr('href'), `${KW}/`);
   assert.equal(cta.text(), 'Visit Keelwise Trading');
+  assert.equal($('[data-landing-education]').text(), 'LIME Signalworks is an education service. Everything we make is shared for learning and education.');
+  assert.equal($('[data-landing-belief]').text(), 'Our belief: people who study and apply these principles with care come to understand trading.');
   assert.ok($('.landing__more a').length <= 3);
   $('.landing__more a').each((_, a) => assert.ok($(a).attr('href').startsWith(`${KW}/`)));
   assert.match($('.foot').text(), /Keelwise Trading is a subsidiary of LIME Signalworks LLC\./);

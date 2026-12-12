@@ -33,6 +33,9 @@ export const LANDING_COPY = {
   welcome: 'Welcome',
   headline: 'Everything we make now lives at Keelwise Trading.',
   line: 'The Keelwise Trading server, Harbor Now, and all our guides are there.',
+  // Noal, 2026-12-12: LIME Signalworks reads clearly as an education service; the belief line is the team's agreed wording.
+  education: 'LIME Signalworks is an education service. Everything we make is shared for learning and education.',
+  belief: 'Our belief: people who study and apply these principles with care come to understand trading.',
   button: 'Visit Keelwise Trading',
   buttonUrl: `${KEELWISE_ORIGIN}/`,
   // Noal, 2026-12-07 8:25 AM: in the header, right justified, a link to the KW site "Join Keelwise Trading Today!!". Same words, address and look as the header link on the other LIME pages.
@@ -289,6 +292,8 @@ ${HEAD_COMMON}
         <p class="landing__welcome" data-welcome>${esc(c.welcome)}</p>
         <h1>${esc(c.headline)}</h1>
         <p class="landing__line">${esc(c.line)}</p>
+        <p class="landing__line" data-landing-education>${esc(c.education)}</p>
+        <p class="landing__line" data-landing-belief>${esc(c.belief)}</p>
         <a class="btn btn--primary btn--big" href="${esc(c.buttonUrl)}" data-landing-cta>${esc(c.button)}</a>
         <ul class="landing__more" aria-label="More at Keelwise Trading">
           ${more}
