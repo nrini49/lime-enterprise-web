@@ -17,7 +17,7 @@ export const PAGE_H1 = 'Keelwise Trading Products and Plans';
 export const PAGE_TITLE = 'Keelwise Trading Products and Plans — LIME Signalworks';
 export const PAGE_DESCRIPTION =
   'Choose Harbor Light, Harbor Heavy, or the Keelwise Trading server. Pick monthly or yearly, then check out on Stripe.';
-export const HARBOR_CREW_EMAIL = 'harborcrew@limesignalworks.com';
+export const HARBOR_CREW_EMAIL = 'harbor@limesignalworks.com';
 
 const esc = (s) =>
   String(s)

@@ -104,7 +104,7 @@ export function renderCrewPage() {
             </div>
             <div class="hover-panel__body">
               <div class="hover-panel__inner">
-                <p>Each individual has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject. Write to <a href="mailto:harborcrew@limesignalworks.com">harborcrew@limesignalworks.com</a>.</p>
+                <p>Each individual has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject. Write to <a href="mailto:harbor@limesignalworks.com">harbor@limesignalworks.com</a>.</p>
                 <p>The Keelwise Trading server is the lighthouse at the center. You’re at the helm, and the crew keeps its light burning.</p>
                 <div class="crew__grid" data-crew-grid>
                   ${CREW.map(renderCard).join('')}
@@ -113,7 +113,7 @@ export function renderCrewPage() {
             </div>
           </div>
 
-          <p class="crew__close">Have a question? Write to <a href="mailto:harborcrew@limesignalworks.com">harborcrew@limesignalworks.com</a>. A real answer comes back fast, warmly, from the crew member who knows it best.</p>
+          <p class="crew__close">Have a question? Write to <a href="mailto:harbor@limesignalworks.com">harbor@limesignalworks.com</a>. A real answer comes back fast, warmly, from the crew member who knows it best.</p>
         </div>
       </section>
 `;

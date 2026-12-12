@@ -4,7 +4,7 @@ These texts are for fulfillment. They are not shown on the public sales page
 at /indicators/. The gift section on that page stays hidden until gift
 checkout works (`showGift` in `data/indicators-offer.json`).
 
-The sending address listed in the checkout copy is contact@limesignalworks.com.
+The sending address listed in the checkout copy is harbor@limesignalworks.com.
 Stripe Payment Links also send their own receipts. Confirm the from-address
 with Jenny when the links go live.
 
