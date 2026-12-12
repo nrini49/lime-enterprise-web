@@ -1524,8 +1524,6 @@ test('wording: customer-facing pages keep the canon and one About results note',
         'guides/forex-and-your-money/index.html',
       ]);
       if (label === 'practice' && practicePages.has(file)) continue;
-      // Approved video closes use this exact risk line.
-      if (label === 'not advice' && (file === 'what-youll-need/index.html' || file === 'meet-the-kw-alerts/index.html')) continue;
       assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
     }
     assert.doesNotMatch(text, /Options and futures add-on|Cryptocurrency and forex/i, `${file} keeps an old module grouping`);

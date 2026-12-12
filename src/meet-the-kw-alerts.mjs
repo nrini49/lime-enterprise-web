@@ -91,7 +91,7 @@ export function renderMeetTheKwAlerts() {
             <p><a href="/try-keelwise-trading/">See the Keelwise Trading server</a> and let it take the helm.</p>
             <p>Write ${HARBOR_CREW_EMAIL}.</p>
             <p class="btn-row"><a class="btn btn--ghost" href="#contact">Write to us</a></p>
-            <p class="offer-risk" data-risk-note>Trading has risk. This is education, not advice.</p>
+            <p class="offer-risk" data-risk-note>Trading has risk. This is for learning and education.</p>
           </div>
         </div>
       </section>
