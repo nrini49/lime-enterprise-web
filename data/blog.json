@@ -198,10 +198,112 @@
         },
         {
           "ul": [
-            "**Part 2: The four principles on a chart.** We'll look at how breadth, volume, timeframes and price show up in pictures.",
+            "**Part 2: Thinking for Yourself, in Good Company.** We'll look closer at independence and diversity.",
             "**Part 3: Buyers or sellers in charge.** We'll learn to read which side is leading."
           ]
         }
+      ]
+    },
+    {
+      "id": "wisdom-of-crowds-part-2-thinking-for-yourself-in-good-company",
+      "date": "2026-12-12",
+      "title": "The Wisdom of Crowds, Part 2: Thinking for Yourself, in Good Company",
+      "author": "LIME Signalworks",
+      "summary": "Two of Surowiecki's principles, independence and diversity, help explain why a crowd can be wise, and why a crowd that copies itself can lose its way.",
+      "url": "/blog/wisdom-of-crowds-part-2-thinking-for-yourself-in-good-company/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        {
+          "h2": "Where we left off"
+        },
+        "In Part 1, we visited the county fair with Francis Galton. About 800 people guessed an ox's weight, and their average came within about a pound.",
+        "We also met four principles that help a crowd be wise:",
+        {
+          "ul": [
+            "Diversity of opinion",
+            "Independence",
+            "Decentralization",
+            "Aggregation"
+          ]
+        },
+        "In this middle part, we look closer at the first two: independence and diversity.",
+        {
+          "h2": "Independence: thinking for yourself"
+        },
+        "Independence means each person makes up their own mind.",
+        "Think of a town hall meeting. If everyone speaks from their own experience, the room holds many real opinions. If everyone simply repeats what the first speaker said, the room holds one opinion, said many times.",
+        "Here's what independence looks like:",
+        {
+          "ul": [
+            "Each view comes from its own thinking.",
+            "A mistake by one person doesn't spread to everyone."
+          ]
+        },
+        "In the market, independence can fade quickly. When people watch each other instead of the facts, the crowd starts to move as one.",
+        {
+          "h2": "When independence is lost"
+        },
+        "A crowd that copies itself is herding.",
+        {
+          "ul": [
+            "Everyone rushes to the same side.",
+            "Trading suddenly jumps, and the rush draws in even more people."
+          ]
+        },
+        "That sudden jump is what we call a volume spike. Steady, healthy volume looks calmer. It suggests many people acting on their own reasons, not one crowd following the next.",
+        {
+          "h2": "Diversity: many different views"
+        },
+        "Diversity means the crowd is made of different people, with different knowledge.",
+        "At Galton's fair, farmers, butchers and townsfolk each brought something different. Their mistakes went different ways, so the average landed close.",
+        "Here's what diversity brings:",
+        {
+          "ul": [
+            "Different jobs and different experiences",
+            "Different reasons for taking part"
+          ]
+        },
+        "When everyone thinks alike, one shared mistake can pull the whole crowd the same way.",
+        {
+          "h2": "Diversity in the market: breadth"
+        },
+        "In the market, diversity shows up as breadth.",
+        {
+          "ul": [
+            "Breadth asks how many markets, or how many stocks, are moving the same way.",
+            "When many move together, the move is broad.",
+            "When only a few move, while most go the other way, the move is narrow."
+          ]
+        },
+        "A broad move has many different participants behind it. A narrow move rests on fewer shoulders. Neither one tells the future. Each simply describes the crowd.",
+        {
+          "h2": "Four ideas we're exploring"
+        },
+        "Our team is studying four simple rules based on Surowiecki's principles. We share them as ideas we're exploring, and the study is still going on.",
+        {
+          "ul": [
+            "**Breadth:** how many markets move the same way.",
+            "**Volume:** whether trading is healthy and steady, or a sudden spike.",
+            "**Timeframes agreeing:** whether the short view and the long view point the same way.",
+            "**Price and momentum confirming each other:** whether the price move and its momentum tell the same story."
+          ]
+        },
+        "We're studying these ideas on saved market history and in practice, where no real money is at stake.",
+        {
+          "h2": "A simple way to picture it"
+        },
+        {
+          "ul": [
+            "Independence asks: is each person thinking for themselves?",
+            "Diversity asks: are many different views in the mix?"
+          ]
+        },
+        "When both are present, the crowd has a better chance of being wise. When both are missing, the crowd can herd.",
+        {
+          "h2": "Coming next"
+        },
+        "**Part 3: Buyers or sellers in charge.** We'll look at how the other two principles, decentralization and aggregation, can help us read which side is leading."
       ]
     },
     {
