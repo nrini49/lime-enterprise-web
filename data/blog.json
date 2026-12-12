@@ -307,6 +307,98 @@
       ]
     },
     {
+      "id": "wisdom-of-crowds-part-3-buyers-or-sellers-in-charge",
+      "date": "2026-12-12",
+      "title": "The Wisdom of Crowds, Part 3: Buyers or Sellers in Charge",
+      "author": "LIME Signalworks",
+      "summary": "The last two of Surowiecki's principles, decentralization and aggregation, help us read which side of the market is leading, using timeframes and the story price and momentum tell together.",
+      "url": "/blog/wisdom-of-crowds-part-3-buyers-or-sellers-in-charge/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        {
+          "h2": "Where we left off"
+        },
+        "In Part 1, we visited the county fair, where about 800 guesses averaged within about a pound of an ox's weight.",
+        "In Part 2, we looked closer at independence and diversity, and at what happens when a crowd starts to herd.",
+        "That leaves the last two principles:",
+        {
+          "ul": [
+            "Decentralization",
+            "Aggregation"
+          ]
+        },
+        "In this final part, we look at how these two can help us read which side is leading: the buyers or the sellers.",
+        {
+          "h2": "Decentralization: local knowledge"
+        },
+        "Decentralization means people draw on what they know from where they stand.",
+        "Think of a harbor town. The fishers know the tides, the shopkeepers know the day's trade, and the harbor master knows what came in and went out. Each one sees a different piece of the picture, from their own spot.",
+        "Here's what decentralization brings:",
+        {
+          "ul": [
+            "Knowledge gathered close to where things happen",
+            "Many small views, each from a different place"
+          ]
+        },
+        {
+          "h2": "Decentralization in the market: timeframes"
+        },
+        "In the market, decentralization shows up across timeframes.",
+        {
+          "ul": [
+            "A short view, such as an hour or a day, shows what traders are doing right now.",
+            "A long view, such as weeks or months, shows the bigger picture.",
+            "Each timeframe is its own local view of the same market."
+          ]
+        },
+        "When the short view and the long view agree, the local pictures line up. When they disagree, the pictures differ, and the market may be in the middle of a change.",
+        {
+          "h2": "Aggregation: gathering it all together"
+        },
+        "Aggregation is the step that gathers many views into one answer.",
+        "At Galton's fair, that step was the average. Every ticket went into the count, and one number came out.",
+        "In the market, price is the combined vote. Every trade adds a small vote, and the price we see is where all those votes meet.",
+        {
+          "h2": "Price and momentum confirming each other"
+        },
+        "Momentum describes how strongly price is moving, and in which direction.",
+        {
+          "ul": [
+            "When price rises and momentum rises with it, the two tell the same story.",
+            "When price rises but momentum weakens, the two tell different stories.",
+            "The same idea works on the way down."
+          ]
+        },
+        "When price and momentum confirm each other, the combined vote looks steady. When they part ways, the vote may be shifting.",
+        {
+          "h2": "Reading which side is leading"
+        },
+        "Now we can put the ideas together. These are ideas we're exploring, and our study is still going on.",
+        {
+          "ul": [
+            "**Breadth:** many markets moving the same way.",
+            "**Volume:** steady and healthy, rather than a sudden spike.",
+            "**Timeframes agreeing:** the short view and the long view pointing the same way.",
+            "**Price and momentum confirming:** the price move and its momentum telling the same story."
+          ]
+        },
+        "When these line up on the buying side, buyers look to be leading. When they line up on the selling side, sellers look to be leading. When they disagree, the picture is mixed. None of this tells the future. Each one simply describes the crowd.",
+        {
+          "h2": "The series in one picture"
+        },
+        {
+          "ul": [
+            "Diversity asks: are many different views in the mix?",
+            "Independence asks: is each person thinking for themselves?",
+            "Decentralization asks: do the local views, short and long, agree?",
+            "Aggregation asks: does the combined vote tell one clear story?"
+          ]
+        },
+        "Together, these four principles give us a friendly way to read the crowd, one lesson at a time."
+      ]
+    },
+    {
       "id": "take-profit-around-halfway",
       "date": "2026-12-11",
       "title": "Take profit around halfway: one written trading rule in plain words",
