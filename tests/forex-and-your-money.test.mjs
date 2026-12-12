@@ -72,7 +72,7 @@ test('forex guide: public wording covers the agreed points, with the explainer f
   assert.match(text, /Then try it free in a practice account/);
   assert.match(text, /practice account/);
   assert.match(text, /pretend money/);
-  assert.match(text, /Then start small/);
+  assert.match(text, /Many learners then start small, in a practice account first/);
   assert.doesNotMatch(text, /Start with a free OANDA/);
 
   assert.doesNotMatch(body, /\bRosie\b/);

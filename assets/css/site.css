@@ -3191,6 +3191,14 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   font: 600 var(--text-base)/1.35 var(--font-display);
 }
 
+.hero__edu {
+  margin: calc(var(--space-5) * -0.5) 0 var(--space-5);
+  max-width: 46rem;
+  font: 600 var(--text-sm)/1.45 var(--font-body);
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
 .hero__welcome-sub {
   margin: 0;
   font: 600 var(--text-sm)/1.35 var(--font-body);

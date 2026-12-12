@@ -298,7 +298,7 @@ export function compose({ date, series, config, sectors, glossary, dataLevel = c
   const w2r = w2.filter((a) => a.rising).length;
   const cluster = [
     `Coolest sector: ${coolName} (${cool.etf}), weakest of the sector funds against SPY${pct ? `, ${roughPct(cool.a.p)} on the day` : ''}`,
-    `Watchlist I, the names the Harbor rules allow the operator to trade: ${shareWord(w1r, w1.length)} sit above rising trend lines${count(w1r, w1.length)}`,
+    `Watchlist I, the names the written rules study first (a teaching list): ${shareWord(w1r, w1.length)} sit above rising trend lines${count(w1r, w1.length)}`,
     `Watchlist II, the candidates still being measured: ${shareWord(w2r, w2.length)} sit above rising trend lines${count(w2r, w2.length)}`,
   ];
 

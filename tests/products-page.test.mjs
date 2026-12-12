@@ -86,7 +86,7 @@ test('products: copy rules', () => {
   assert.match(norm($('[data-plan="rosie-start"]').text()), /Keelwise Trading server is all you need/);
   assert.doesNotMatch(norm($('[data-plan="rosie-start"]').text()), /and your TradingView username/);
   assert.match(text, /Stripe asks for your TradingView username/);
-  assert.match(text, /Forex through OANDA is built into every Keelwise Trading server, right alongside Schwab for stocks and ETFs and tastytrade for options and futures\. Everything is included from day one\. Use what you need, and skip what you don\'t\. Forex and futures use margin\. Suggested amounts are about \$3,000 for forex and \$5,000 for futures\. You decide what to use, when, and how much\. OANDA and tastytrade both have free practice accounts\./);
+  assert.match(text, /Forex through OANDA is built into every Keelwise Trading server, right alongside Schwab for stocks and ETFs and tastytrade for options and futures\. Everything is included from day one\. Use what you need, and skip what you don\'t\. Forex and futures use margin; we suggest at least \$3,000 for live forex and \$5,000 for futures\. You decide what to use, when, and how much\. OANDA and tastytrade both have free practice accounts\./);
   for (const name of ['KW Color Weather™', 'KW Sniper™', 'KW Exhaustion™', 'KW Rubber Band™']) assert.ok(text.includes(name), name);
 });
 

@@ -90,7 +90,7 @@ const assertDec2Brief = (brief, label) => {
   assert.match(text, /On monthly jobs-report days, the S&P 500 has typically been only a little changed, finishing higher about 6 out of 10 times/);
   assert.match(text, /There is no measured count yet for this kind of headline/);
   assert.doesNotMatch(text, /Typically down: Information Technology has typically gone down/);
-  assert.match(text, /Bottom line: Energy typically up, about 9 out of 10 times; most other sectors and the S&P 500 typically a little higher, with Real Estate and airlines about a coin flip/);
+  assert.match(text, /What our studies show: on past big oil-up days, Energy finished higher about 9 out of 10 times; most other sectors and the S&P 500 typically finished a little higher, with Real Estate and airlines about a coin flip. History, for learning and education/);
   assert.match(text, /general education note/);
   assert.match(text, /History, for learning and education/);
   assert.doesNotMatch(text, /not advice/i);

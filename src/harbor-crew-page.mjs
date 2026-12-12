@@ -59,7 +59,7 @@ export function renderHarborCrewPage() {
                 <li><strong>The flag</strong> sits above the shield: proud and steady.</li>
                 <li><strong>The anchor</strong> is the harbor, a steady place to come back to.</li>
                 <li><strong>The lighthouse</strong> is the Keelwise Trading server. We keep its light shining.</li>
-                <li><strong>The signal waves</strong> are the signals we’re named for, sent from our crew to you.</li>
+                <li><strong>The signal waves</strong> are the lighthouse signals we’re named for, shared from our teachers to you.</li>
                 <li><strong>The rope</strong> is how we work: pulling together.</li>
                 <li><strong>The ribbon</strong> says who we are: the Harbor Crew.</li>
               </ul>

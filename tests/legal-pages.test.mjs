@@ -212,7 +212,7 @@ test('legal: truthful product facts, no people, no profit promises, Schwab and t
   assert.match(privacy, /end the session at any time/);
 
   assert.match(terms, /educational tool/i);
-  assert.match(terms, /not personalized investment advice/i);
+  assert.match(terms, /an educational tool, made for learning/i);
   assert.doesNotMatch(terms, /not a promise of results/i);
   assert.doesNotMatch(terms, /Trading can lose money/);
   assert.match(terms, /You are responsible for your trades/);
@@ -220,14 +220,14 @@ test('legal: truthful product facts, no people, no profit promises, Schwab and t
   assert.equal(norm(about.text()), 'About results');
   assert.equal(
     norm(about.next('p').text()),
-    'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. It is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets; LIME Signalworks offers general education and tools, not personal advice on what to buy.',
+    'Start small, with money you are comfortable setting aside, and stay with an amount that lets you sleep at night. It is built to help you follow a steady, careful plan in your own broker account, and you remain in charge at every step. Results depend on each trader and the markets. LIME Signalworks offers general education and tools for learning.',
   );
   const indicators = load('terms/index.html')('#indicators');
   assert.equal(norm(indicators.text()), 'Indicators');
   const indicatorBlock = norm(indicators.parent().text());
   assert.match(indicatorBlock, /cancel any time/i);
   assert.match(indicatorBlock, /access runs to the end of the period you have already paid/i);
-  assert.match(indicatorBlock, /not personalized investment advice/i);
+  assert.match(indicatorBlock, /These chart tools are for learning and education/i);
   const refunds = load('terms/index.html')('#refunds');
   assert.equal(norm(refunds.text()), 'Refunds');
   const refundBlock = norm(refunds.parent().text());
