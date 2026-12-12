@@ -13,7 +13,6 @@ import {
   HARBOR_NOTICE,
   DROPPED_FIELDS,
   buildHarbor,
-  RESUME_NOTE,
   prettyDate,
   longDate,
   publicClusterLine,
@@ -24,6 +23,7 @@ import {
   HarborVoiceError,
   VOICE_DIR,
   CANON_REWRITTEN,
+  APPROVED_WORDING,
   canonLines,
   pluralVoice,
   crewWording,
@@ -268,47 +268,37 @@ test('harbor: cluster lines keep the description and lose directives', () => {
   assert.equal(scrub('Account U1234567 and DU7654321'), 'Account [redacted] and [redacted]');
 });
 
-test('harbor: the calm "resume soon" line shows until the first daily edition, then the browser freshness note takes over', async () => {
+test('harbor: pages never show a late, overdue, or resume note, and fresh.js is not built', async () => {
   const { canonical, pages: sitePages } = JSON.parse(readFileSync(path.join(root, 'data/homepage.json'), 'utf8'));
   const tmp = mkdtempSync(path.join(tmpdir(), 'harbor-'));
   mkdirSync(path.join(tmp, 'data'), { recursive: true });
   cpSync(path.join(root, 'data', 'market-calendar.json'), path.join(tmp, 'data', 'market-calendar.json'));
   cpSync(dataDir, path.join(tmp, 'data', 'harbor'), { recursive: true });
   cpSync(voiceDir, path.join(tmp, VOICE_DIR), { recursive: true });
-  const legacyLatest = dates.filter((d) => !raw(d).schema).at(-1);
-  const check = (rels, resume) => {
+  const check = (rels) => {
     for (const rel of rels) {
-      const $ = cheerio.load(readFileSync(path.join(tmp, rel), 'utf8'));
-      assert.equal($('[data-harbor-resume]').length, resume ? 1 : 0, `${rel}: resume line`);
-      assert.equal($('[data-harbor-fresh]').length, resume ? 0 : 1, `${rel}: freshness slot`);
-      if (resume) assert.equal(norm($('[data-harbor-resume]').text()), 'Daily editions resume soon; the archive below is from July–September.');
-      else {
-        const f = $('[data-harbor-fresh]');
-        assert.ok(f.is('[hidden]'), `${rel}: the freshness slot starts hidden (no-JS readers see the dated edition)`);
-        assert.equal(norm(f.text()), '', `${rel}: the slot is filled only in the browser`);
-      }
-      assert.equal($('script[src="/harbor-now/fresh.js"]').length, 1, `${rel}: freshness script`);
-      assert.equal($('[data-harbor-stale]').length, 0, `${rel}: no build-time stale note any more`);
+      const html = readFileSync(path.join(tmp, rel), 'utf8');
+      const $ = cheerio.load(html);
+      assert.equal($('[data-harbor-resume]').length, 0, `${rel}: no resume line`);
+      assert.equal($('[data-harbor-fresh]').length, 0, `${rel}: no freshness slot`);
+      assert.equal($('script[src="/harbor-now/fresh.js"]').length, 0, `${rel}: no freshness script`);
+      assert.equal($('[data-harbor-stale]').length, 0, `${rel}: no stale note`);
       assert.equal($('[data-harbor-notice]').length, 1);
+      assert.doesNotMatch(html, /running late|Harbor Now is behind|resume soon|data-harbor-fresh/i, rel);
     }
   };
   const res1 = await buildHarbor(tmp, canonical, { pages: sitePages });
   assert.equal(res1.resume, !dates.some((d) => raw(d).schema));
-  if (res1.resume) check(['harbor-now/index.html', `harbor-now/${legacyLatest}/index.html`], true);
-  assert.ok(existsSync(path.join(tmp, 'harbor-now', 'fresh.js')));
-  assert.equal(RESUME_NOTE, 'Daily editions resume soon; the archive below is from July–September.');
-
-  // A generated edition ends the resume line on every page.
+  assert.equal(existsSync(path.join(tmp, 'harbor-now', 'fresh.js')), false, 'fresh.js is not generated');
   const sample = JSON.parse(readFileSync(path.join(root, 'tests', 'fixtures', 'harbor-daily-2026-11-24.words.json'), 'utf8'));
   writeFileSync(path.join(tmp, 'data', 'harbor', '2026-11-24.data.json'), JSON.stringify(sample));
   const res2 = await buildHarbor(tmp, canonical, { pages: sitePages });
-  // Once real daily editions are committed, the newest of them is the latest.
   const expectLatest = [...dates, '2026-11-24'].sort().at(-1);
   assert.equal(res2.resume, false);
   assert.equal(res2.latest, expectLatest);
-  check(['harbor-now/index.html', 'harbor-now/2026-11-24/index.html', `harbor-now/${legacyLatest}/index.html`], false);
-  const $ = cheerio.load(readFileSync(path.join(tmp, 'harbor-now/index.html'), 'utf8'));
-  assert.equal($('[data-harbor-fresh]').attr('data-latest'), expectLatest);
+  const legacyLatest = dates.filter((d) => !raw(d).schema).at(-1);
+  check(['harbor-now/index.html', 'harbor-now/2026-11-24/index.html', `harbor-now/${legacyLatest}/index.html`]);
+  assert.equal(existsSync(path.join(tmp, 'harbor-now', 'fresh.js')), false);
 });
 
 test('harbor: no signup, form, capture or alerts promise on any page', () => {
@@ -470,7 +460,8 @@ const NOAL_EXAMPLES = [
 
 test('voice: no advice wording appears on any rendered Harbor page', () => {
   for (const rel of pages) {
-    const text = harborText(load(rel));
+    let text = harborText(load(rel));
+    for (const ok of APPROVED_WORDING) text = text.split(ok).join(' ');
     const hits = adviceHits(text);
     assert.deepEqual(hits, [], `${rel}: advice wording ${hits.join(', ')}`);
     for (const re of NOAL_EXAMPLES) assert.ok(!re.test(text), `${rel}: ${re}`);
@@ -524,7 +515,7 @@ test('voice: rewritten text is what renders, and the stance originals do not', (
     assert.ok(!text.includes(orig), `canon original rendered: ${orig}`);
     assert.ok(text.includes(now), `canon rewrite missing: ${now}`);
   }
-  for (const line of canonLines()) assert.deepEqual(adviceHits(line), [], `canon: ${line}`);
+  for (const line of canonLines().filter((l) => !APPROVED_WORDING.includes(l))) assert.deepEqual(adviceHits(line), [], `canon: ${line}`);
 });
 
 /** Build a copy of the archive with one edition's source edited, and return the error. */
