@@ -59,6 +59,7 @@ export function renderTryRosie() {
               <a class="btn btn--ghost" href="#contact">Your first month for $1</a>
               <a class="btn btn--ghost" href="/help/">Help with the Keelwise Trading server</a>
             </p>
+            <p class="panel__note" data-install-service-mention>Prefer we set it up for you? <a href="/products/#installation">Custom professional installation is available for a small fee.</a></p>
           </div>
         </div>
       </section>
