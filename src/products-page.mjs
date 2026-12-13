@@ -26,9 +26,14 @@ const esc = (s) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-// Installation service (2026-12-13): order buttons open an email until the Stripe Payment Links are made.
-const mailOrder = (tier, subject, label) =>
-  `<!-- STRIPE LINK: ${tier} --><a class="btn btn--primary" href="mailto:${HARBOR_CREW_EMAIL}?subject=${encodeURIComponent(subject)}" data-install-order="${tier}">${esc(label)}</a>`;
+// Installation service (2026-12-13): order buttons open Jenny's Stripe Payment Links in a new tab.
+const INSTALL_STRIPE_LINKS = {
+  'tune-up': 'https://buy.stripe.com/28E28s9Jte9a3Ig0PP6Ri0a',
+  'done-for-you': 'https://buy.stripe.com/14A14ocVF7KM5Qo4216Ri0b',
+  care: 'https://buy.stripe.com/6oUbJ2aNxfde2Ec8ih6Ri0c',
+};
+const installOrder = (tier, label) =>
+  `<a class="btn btn--primary" href="${esc(INSTALL_STRIPE_LINKS[tier])}"${NEW_WINDOW} data-install-order="${tier}">${esc(label)}</a>`;
 
 const buy = (key, label) =>
   `<a class="btn btn--primary" href="${esc(STRIPE_LINKS[key])}"${NEW_WINDOW} data-checkout="${esc(key)}">${esc(label)}</a>`;
@@ -259,7 +264,7 @@ export function renderProductsPage() {
                 <li>Switch to a restful dark theme that’s easy on the eyes.</li>
                 <li>Add our security settings, so your computer is safer and runs more smoothly.</li>
               </ul>
-              <p class="btn-row">${mailOrder('tune-up', 'Keelwise Trading PC Tune-Up', 'Order the PC Tune-Up · $149')}</p>
+              <p class="btn-row">${installOrder('tune-up', 'Order the PC Tune-Up · $149')}</p>
             </article>
             <article class="panel plan-card" data-plan="done-for-you">
               <div class="panel__head">
@@ -278,7 +283,7 @@ export function renderProductsPage() {
                 <li>3 weeks of remote support by Chrome Remote Desktop.</li>
               </ul>
               <p class="panel__note">The Keelwise Trading server license is priced separately.</p>
-              <p class="btn-row">${mailOrder('done-for-you', 'Keelwise Trading Done-for-You Setup', 'Order Done-for-You Setup · $399')}</p>
+              <p class="btn-row">${installOrder('done-for-you', 'Order Done-for-You Setup · $399')}</p>
             </article>
             <article class="panel plan-card" data-plan="care">
               <div class="panel__head">
@@ -294,7 +299,7 @@ export function renderProductsPage() {
                 <li>Help with updates, settings, and anything that isn’t behaving the way it should.</li>
                 <li>Month to month. You can stop anytime.</li>
               </ul>
-              <p class="btn-row">${mailOrder('care', 'Keelwise Trading Care', 'Start Keelwise Trading Care · $39 a month')}</p>
+              <p class="btn-row">${installOrder('care', 'Start Keelwise Trading Care · $39 a month')}</p>
             </article>
           </div>
           <div class="section__head" id="installation-notes">
