@@ -11,7 +11,7 @@ export const SITE_ORIGIN = 'https://www.limesignalworks.com';
 // thumbnails, video files) and the Organization/publisher url keep SITE_ORIGIN.
 export const PAGE_ORIGIN = 'https://www.keelwisetrading.com';
 export const SITE_NAME = 'LIME Signalworks';
-export const DEFAULT_OG_PATH = '/assets/img/rosie-portrait.png?v=20261209b';
+export const DEFAULT_OG_PATH = '/assets/img/rosie-portrait.png?v=20261212a';
 
 const esc = (s) =>
   String(s)
