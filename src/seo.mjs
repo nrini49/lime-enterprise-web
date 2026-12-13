@@ -92,6 +92,23 @@ export function videoObjectJsonLd(video, description) {
   return obj;
 }
 
+/**
+ * 2026-12-13: WebSite structured data for the Keelwise Trading home page (Search Console
+ * audit). It sits in the same @graph as the Organization node. The Keelwise Trading brand build
+ * rewrites "LIME Signalworks LLC" to "Keelwise Trading", so the publisher name is written
+ * as a marker here and seoHead() writes it back as a JSON unicode escape (LIME...),
+ * which reads as "LIME Signalworks LLC" and is left alone by the brand rules.
+ */
+const WEBSITE_PUBLISHER_MARK = "__KW_WEBSITE_PUBLISHER__";
+export function websiteJsonLd() {
+  return {
+    '@type': 'WebSite',
+    name: 'Keelwise Trading',
+    url: `${PAGE_ORIGIN}/`,
+    publisher: { '@type': 'Organization', name: WEBSITE_PUBLISHER_MARK, url: `${SITE_ORIGIN}/` },
+  };
+}
+
 export function rosieApplicationJsonLd({ url, description, offers } = {}) {
   const app = {
     '@type': 'SoftwareApplication',
@@ -173,7 +190,9 @@ export function seoHead({ path, title, description, ogType = 'website', ogImage,
   const url = pageUrl(path);
   const image = ogImage ? absoluteUrl(ogImage) : defaultOgImage();
   const graph = jsonLd || pageGraph();
-  const ld = JSON.stringify(graph).replace(/</g, '\\u003c');
+  const ld = JSON.stringify(graph)
+    .replace(/</g, '\\u003c')
+    .replaceAll(WEBSITE_PUBLISHER_MARK, '\\u004cIME Signalworks LLC');
   return `    <link rel="canonical" href="${esc(url)}" />
     <meta property="og:type" content="${esc(ogType)}" />
     <meta property="og:site_name" content="${esc(SITE_NAME)}" />

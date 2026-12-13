@@ -46,7 +46,7 @@ import { renderProductsPage, PAGE_TITLE as PRODUCTS_TITLE, PAGE_DESCRIPTION as P
 import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
 import { renderMeetTheKwAlerts, PAGE_FILE as ALERTS_FILE, PAGE_PATH as ALERTS_PATH, PAGE_TITLE as ALERTS_TITLE, PAGE_DESCRIPTION as ALERTS_DESCRIPTION, VIDEO_SRC as ALERTS_VIDEO, VIDEO_POSTER as ALERTS_POSTER } from './meet-the-kw-alerts.mjs';
 import { renderHarborCrewPage, PAGE_FILE as CREW_FILE, PAGE_PATH as CREW_PATH, PAGE_TITLE as CREW_TITLE, PAGE_DESCRIPTION as CREW_DESCRIPTION, PATCH_IMG as CREW_IMG } from './harbor-crew-page.mjs';
-import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN, PAGE_ORIGIN } from './seo.mjs';
+import { fillSeoHead, pageGraph, rosieApplicationJsonLd, websiteJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN, PAGE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
 
@@ -729,6 +729,7 @@ async function main() {
         : videosFor(pg.id);
     const extras = [];
     if (pg.id === 'home') {
+      extras.push(websiteJsonLd());
       extras.push(
         rosieApplicationJsonLd({
           url: `${PAGE_ORIGIN}/`,
