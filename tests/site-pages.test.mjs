@@ -52,7 +52,7 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
       continue;
     }
     if (p.id === 'products') {
-      assert.deepEqual(rendered, ['harbor', 'rosie', 'close'], `${p.file}: product sections`);
+      assert.deepEqual(rendered, ['harbor', 'rosie', 'installation', 'close'], `${p.file}: product sections`);
       continue;
     }
     if (p.id === 'harbor') {
