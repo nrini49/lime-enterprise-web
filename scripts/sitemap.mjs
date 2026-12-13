@@ -68,7 +68,10 @@ export async function collectSitemapEntries({ root, posts = [] }) {
     '/privacy/',
     '/terms/',
   ];
-  const entries = staticPages.map((loc) => ({ loc }));
+  // 2026-12-13: /products/ carries the new installation section (#installation), so it
+  // gets a fresh lastmod. Anchors do not go in sitemaps.
+  const staticLastmod = { '/products/': '2026-12-13' };
+  const entries = staticPages.map((loc) => ({ loc, lastmod: staticLastmod[loc] }));
   for (const p of posts) {
     if (!p.url || p.draft) continue;
     entries.push({ loc: p.url, lastmod: p.date });
