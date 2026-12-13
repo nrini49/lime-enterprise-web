@@ -28,7 +28,7 @@ const esc = (s) =>
 
 // Installation service (2026-12-13): order buttons open Jenny's Stripe Payment Links in a new tab.
 const INSTALL_STRIPE_LINKS = {
-  'tune-up': 'https://buy.stripe.com/28E28s9Jte9a3Ig0PP6Ri0a',
+  'tune-up': 'https://buy.stripe.com/4gM14o8Fpghi2Ec4216Ri0d',
   'done-for-you': 'https://buy.stripe.com/14A14ocVF7KM5Qo4216Ri0b',
   care: 'https://buy.stripe.com/6oUbJ2aNxfde2Ec8ih6Ri0c',
 };
@@ -253,7 +253,7 @@ export function renderProductsPage() {
                 <p class="label">Keelwise Trading PC Tune-Up</p>
               </div>
               <p class="price-hero">
-                <span class="price-hero__amount">$149</span>
+                <span class="price-hero__amount">$139</span>
                 <span class="price-hero__term">one-time</span>
               </p>
               <p class="panel__note">For anyone who wants a fresh start for their computer.</p>
@@ -264,7 +264,7 @@ export function renderProductsPage() {
                 <li>Switch to a restful dark theme that’s easy on the eyes.</li>
                 <li>Add our security settings, so your computer is safer and runs more smoothly.</li>
               </ul>
-              <p class="btn-row">${installOrder('tune-up', 'Order the PC Tune-Up · $149')}</p>
+              <p class="btn-row">${installOrder('tune-up', 'Order the PC Tune-Up · $139')}</p>
             </article>
             <article class="panel plan-card" data-plan="done-for-you">
               <div class="panel__head">
