@@ -245,7 +245,7 @@ export function renderProductsPage() {
           <div class="plan-grid">
             <article class="panel plan-card" data-plan="tune-up">
               <div class="panel__head">
-                <p class="label">Keelwise PC Tune-Up</p>
+                <p class="label">Keelwise Trading PC Tune-Up</p>
               </div>
               <p class="price-hero">
                 <span class="price-hero__amount">$149</span>
@@ -259,11 +259,11 @@ export function renderProductsPage() {
                 <li>Switch to a restful dark theme that’s easy on the eyes.</li>
                 <li>Add our security settings, so your computer is safer and runs more smoothly.</li>
               </ul>
-              <p class="btn-row">${mailOrder('tune-up', 'Keelwise PC Tune-Up', 'Order the PC Tune-Up · $149')}</p>
+              <p class="btn-row">${mailOrder('tune-up', 'Keelwise Trading PC Tune-Up', 'Order the PC Tune-Up · $149')}</p>
             </article>
             <article class="panel plan-card" data-plan="done-for-you">
               <div class="panel__head">
-                <p class="label">Keelwise Done-for-You Setup</p>
+                <p class="label">Keelwise Trading Done-for-You Setup</p>
               </div>
               <p class="price-hero">
                 <span class="price-hero__amount">$399</span>
@@ -271,18 +271,18 @@ export function renderProductsPage() {
               </p>
               <p class="panel__note">For Keelwise Trading server customers. Let us do the technical work for you.</p>
               <ul>
-                <li>Everything in the Keelwise PC Tune-Up.</li>
+                <li>Everything in the Keelwise Trading PC Tune-Up.</li>
                 <li>Install the Keelwise Trading server.</li>
                 <li>Connect it to your Schwab, tastytrade and OANDA accounts.</li>
                 <li>A guided walkthrough of your Schwab app setup, step by step, at your pace.</li>
                 <li>3 weeks of remote support by Chrome Remote Desktop.</li>
               </ul>
               <p class="panel__note">The Keelwise Trading server license is priced separately.</p>
-              <p class="btn-row">${mailOrder('done-for-you', 'Keelwise Done-for-You Setup', 'Order Done-for-You Setup · $399')}</p>
+              <p class="btn-row">${mailOrder('done-for-you', 'Keelwise Trading Done-for-You Setup', 'Order Done-for-You Setup · $399')}</p>
             </article>
             <article class="panel plan-card" data-plan="care">
               <div class="panel__head">
-                <p class="label">Keelwise Care</p>
+                <p class="label">Keelwise Trading Care</p>
               </div>
               <p class="price-hero">
                 <span class="price-hero__amount">$39</span>
@@ -294,7 +294,7 @@ export function renderProductsPage() {
                 <li>Help with updates, settings, and anything that isn’t behaving the way it should.</li>
                 <li>Month to month. You can stop anytime.</li>
               </ul>
-              <p class="btn-row">${mailOrder('care', 'Keelwise Care', 'Start Keelwise Care · $39 a month')}</p>
+              <p class="btn-row">${mailOrder('care', 'Keelwise Trading Care', 'Start Keelwise Trading Care · $39 a month')}</p>
             </article>
           </div>
           <div class="section__head" id="installation-notes">
