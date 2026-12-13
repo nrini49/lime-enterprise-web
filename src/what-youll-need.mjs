@@ -54,6 +54,7 @@ export function renderWhatYoullNeed() {
               <li>Remote Help (free, from Google)</li>
             </ol>
             <p>Leave your PC on.</p>
+            <p class="panel__note" data-install-service-mention>Prefer we set it up for you? <a href="/products/#installation">Custom professional installation is available for a small fee.</a></p>
             <p>Questions? Email <a href="mailto:${HARBOR_CREW_EMAIL}">${HARBOR_CREW_EMAIL}</a>.</p>
             <p class="offer-risk" data-risk-note>Trading has risk. This is for learning and education.</p>
           </div>
