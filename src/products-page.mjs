@@ -256,7 +256,7 @@ export function renderProductsPage() {
                 <span class="price-hero__amount">$139</span>
                 <span class="price-hero__term">one-time</span>
               </p>
-              <p class="panel__note">Get your computer ready for trading. We connect remotely, with your permission, and clear out junk and unwanted programs, install your Windows updates, fix Wi-Fi troubles, and add our security settings. Then we install the Keelwise Trading server and connect it to your Schwab or tastytrade account, so your first 30 days start smoothly, without the usual setup bumps. You can sit back and watch, or go enjoy a cup of coffee.</p>
+              <p class="panel__note">Perfect if you’d rather not deal with the technical side. Get your computer ready for trading. We connect remotely, with your permission, and clear out junk and unwanted programs, install your Windows updates, fix Wi-Fi troubles, and add our security settings. Then we install the Keelwise Trading server and connect it to your Schwab or tastytrade account, so your first 30 days start smoothly, without the usual setup bumps. You can sit back and watch, or go enjoy a cup of coffee.</p>
               <p class="btn-row">${installOrder('tune-up', 'Order the PC Tune-Up · $139')}</p>
             </article>
             <article class="panel plan-card" data-plan="done-for-you">
