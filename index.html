@@ -168,7 +168,6 @@
             <div class="rosie-intro" data-voice="rosie" data-rosie-intro>
               <p class="rosie-intro__text">Places rules-based trades automatically for you, in any account you choose.</p>
               <ul class="rosie-intro__list">
-                <li>Places trades automatically, under the risk rules you set.</li>
                 <li>Attaches one broker-held stop to every buy. <a href="/blog/what-a-protective-stop-is/">What a protective stop is, in plain words</a></li></ul>
               <!-- 2026-11-23 (owner t2029u, reviewer feedback: "the names don't register"): one line in
                    the server's voice on what the Keelwise Trading name means and what the server does, right after its approved
@@ -187,9 +186,10 @@
               <div class="hover-panel__body">
               <div class="hover-panel__inner">
               <ul class="rules-list">
-                <li>Every buy is an even number of shares, at least 2.</li>
-                <li>Adding shares to an open position starts turned off.</li>
-                <li>Adding to a position is your individual choice.</li>
+                <li>Buys start with 1 share. After 9 minutes comes a group of 3, then 3 more every 9 minutes, while the gauges stay green, using up to half of the available cash.</li>
+                <li>Adding to a position is your individual choice, and it starts turned off.</li>
+                <li>An add-back starts the ladder over from 1 share.</li>
+                <li>Selling goes in thirds, starting when selling picks up, then at 6 and 9 minutes, or 9, 18 and 27 minutes.</li>
                 <li>The daily stop follows the season: 2.5% Conservative, 3.5% Normal, and 5% Aggressive.</li>
                 <li>You control when real-money orders begin.</li>
               </ul>
