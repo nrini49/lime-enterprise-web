@@ -31,7 +31,7 @@ test('products: each of the six buttons opens its exact Stripe link', () => {
     assert.equal(a.attr('target'), '_blank');
     assert.match(a.attr('rel'), /noopener/);
   }
-  assert.equal($('a[href*="buy.stripe.com"]').length, 6);
+  assert.equal($('a[href*="buy.stripe.com"]').length, 9); // six product buttons plus three installation-service buttons (2026-12-13)
 });
 
 test('products: monthly and yearly sit side by side for each Harbor plan', () => {
