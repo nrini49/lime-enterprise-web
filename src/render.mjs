@@ -325,7 +325,7 @@ function withLimeSameAs(html) {
     const data = JSON.parse(json);
     const org = (data['@graph'] || []).find((n) => n && n['@type'] === 'Organization');
     if (!org) return all;
-    const lime = SITE_ORIGIN + '/';
+    const lime = 'https://www.limesignalworks.com/';
     const list = Array.isArray(org.sameAs) ? org.sameAs : [];
     if (!list.includes(lime)) org.sameAs = [...list, lime];
     return open + JSON.stringify(data).replace(/</g, '\\u003c') + close;
