@@ -252,6 +252,16 @@ const badgeScript = `    <script>
       })();
     </script>`;
 
+// 2026-12-14 (Forrest, Search Console fixes): the LIME landing Organization also lists the
+// Keelwise Trading site in sameAs, so Google ties the two brands together.
+function landingOrganization() {
+  const org = organizationJsonLd({ email: CONTACT_EMAIL });
+  const kw = 'https://www.keelwisetrading.com/';
+  const list = Array.isArray(org.sameAs) ? org.sameAs : [];
+  if (!list.includes(kw)) org.sameAs = [...list, kw];
+  return org;
+}
+
 export function landingHtml() {
   const c = LANDING_COPY;
   const more = c.links
@@ -259,7 +269,7 @@ export function landingHtml() {
     .join('\n          ');
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
-    '@graph': [organizationJsonLd({ email: CONTACT_EMAIL })],
+    '@graph': [landingOrganization()],
   });
   return `<!doctype html>
 <html lang="en" data-theme="dark">
