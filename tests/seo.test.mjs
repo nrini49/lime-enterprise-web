@@ -60,7 +60,12 @@ function assertHead($, file, pathUrl, { article = false } = {}) {
   if (file.startsWith('harbor-now/')) {
     assert.equal(org.sameAs, undefined, `${file} omits sameAs; Harbor pages cannot carry the Facebook Page id`);
   } else {
-    assert.deepEqual(org.sameAs, ['https://www.facebook.com/profile.php?id=61596691006977']);
+    if (file === 'index.html') {
+      // Home also names the LIME Signalworks site, linking the two LIME sites.
+      assert.deepEqual(org.sameAs, ['https://www.facebook.com/profile.php?id=61596691006977', 'https://www.limesignalworks.com/']);
+    } else {
+      assert.deepEqual(org.sameAs, ['https://www.facebook.com/profile.php?id=61596691006977']);
+    }
   }
   assert.doesNotMatch(JSON.stringify(ld), /"aggregateRating"|ratingValue/);
 }

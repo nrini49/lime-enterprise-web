@@ -39,14 +39,14 @@ import { renderIndicatorsOffer, renderIndicatorConfirmation } from './indicators
 import { renderRosieThankYou } from './buy-rosie-thank-you.mjs';
 import { renderTryRosie } from './try-rosie.mjs';
 import { renderRosieHelp } from './help-page.mjs';
-import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION } from './opening-account-guide.mjs';
+import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION, GUIDE_FAQ } from './opening-account-guide.mjs';
 import { renderForexAndYourMoney, FOREX_GUIDE_FILE, FOREX_GUIDE_PATH, FOREX_GUIDE_TITLE, FOREX_GUIDE_DESCRIPTION } from './forex-and-your-money.mjs';
 import { renderCrewPage } from './crew-page.mjs';
 import { renderProductsPage, PAGE_TITLE as PRODUCTS_TITLE, PAGE_DESCRIPTION as PRODUCTS_DESCRIPTION } from './products-page.mjs';
 import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
 import { renderMeetTheKwAlerts, PAGE_FILE as ALERTS_FILE, PAGE_PATH as ALERTS_PATH, PAGE_TITLE as ALERTS_TITLE, PAGE_DESCRIPTION as ALERTS_DESCRIPTION, VIDEO_SRC as ALERTS_VIDEO, VIDEO_POSTER as ALERTS_POSTER } from './meet-the-kw-alerts.mjs';
 import { renderHarborCrewPage, PAGE_FILE as CREW_FILE, PAGE_PATH as CREW_PATH, PAGE_TITLE as CREW_TITLE, PAGE_DESCRIPTION as CREW_DESCRIPTION, PATCH_IMG as CREW_IMG } from './harbor-crew-page.mjs';
-import { fillSeoHead, pageGraph, rosieApplicationJsonLd, websiteJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN, PAGE_ORIGIN } from './seo.mjs';
+import { fillSeoHead, pageGraph, rosieApplicationJsonLd, websiteJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN, PAGE_ORIGIN, articleJsonLd, faqPageJsonLd, helpFaqItems } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
 
@@ -182,7 +182,7 @@ const renderIntroList = (items) =>
     .map((item) => {
       const li = `\n                <li>${esc(item).replaceAll('\n', '<br>')}`;
       return item === PROTECTIVE_STOP_LINE
-        ? `${li} <a href="/blog/what-a-protective-stop-is/">What a protective stop is, in plain words</a></li>`
+        ? `${li} Learn more about a <a href="/blog/what-a-protective-stop-is/">protective stop</a>.</li>`
         : `${li}</li>`;
     })
     .join('');
@@ -315,6 +315,23 @@ ${habits}
 const PAGE_TOKENS = ['{{PAGE_TITLE}}', '{{PAGE_DESCRIPTION}}', '{{BRAND_LINK}}', '{{NAV}}', '{{SEO_HEAD}}'];
 
 /** Title, description, canonical, Open Graph, Twitter, and JSON-LD for one page. */
+/**
+ * 2026-12-14 (Forrest, Search Console fixes): on the Keelwise Trading home page only, the
+ * Organization sameAs also lists the LIME Signalworks site, so Google ties the two together.
+ * Only real LIME addresses are used: the Facebook Page and https://www.limesignalworks.com/.
+ */
+function withLimeSameAs(html) {
+  return html.replace(/(<script type="application\/ld\+json">)(.*?)(<\/script>)/s, (all, open, json, close) => {
+    const data = JSON.parse(json);
+    const org = (data['@graph'] || []).find((n) => n && n['@type'] === 'Organization');
+    if (!org) return all;
+    const lime = 'https://www.limesignalworks.com/';
+    const list = Array.isArray(org.sameAs) ? org.sameAs : [];
+    if (!list.includes(lime)) org.sameAs = [...list, lime];
+    return open + JSON.stringify(data).replace(/</g, '\\u003c') + close;
+  });
+}
+
 function withSeo(html, { path, title, description, ogType = 'website', ogImage, videos = [], extras = [], contact }) {
   const image = ogImage || (videos[0] ? `/assets/img/video/${videos[0].youtubeId}.jpg` : undefined);
   return fillSeoHead(html, {
@@ -749,7 +766,7 @@ async function main() {
     } else if (pg.id === 'blog') {
       extras.push(blogJsonLd());
     }
-    const out = withSeo(
+    let out = withSeo(
       (shellBefore + body + '\n    ' + after)
         .replaceAll('{{PAGE_TITLE}}', esc(pg.title))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(pg.description))
@@ -765,6 +782,7 @@ async function main() {
       },
     );
 
+    if (pg.id === 'home') out = withLimeSameAs(out);
     if (pg.id !== 'indicators') assertSectionOrder(out, ids);
     assertUniqueIds(out);
     assertAnchorsResolve(out);
@@ -986,6 +1004,8 @@ async function main() {
     const body = linkAcross(page.body, page.marker);
     const supportPath = page.marker === 'try-rosie' ? '/try-keelwise-trading/' : '/help/';
     const extras = [rosieApplicationJsonLd({ url: `${PAGE_ORIGIN}${supportPath}`, description: page.description })];
+    // 2026-12-14 (Forrest, Search Console fixes): FAQPage from the help page's visible Questions panels.
+    if (supportPath === '/help/') extras.push(faqPageJsonLd(helpFaqItems(body)));
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
         .replaceAll('{{PAGE_TITLE}}', esc(page.title))
@@ -1051,7 +1071,16 @@ async function main() {
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(GUIDE_DESCRIPTION))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null)),
-      { path: GUIDE_PATH, title: GUIDE_TITLE, description: GUIDE_DESCRIPTION, contact: canonical.contact },
+      {
+        path: GUIDE_PATH,
+        title: GUIDE_TITLE,
+        description: GUIDE_DESCRIPTION,
+        extras: [
+          articleJsonLd({ path: GUIDE_PATH, title: GUIDE_TITLE, description: GUIDE_DESCRIPTION }),
+          faqPageJsonLd(GUIDE_FAQ),
+        ],
+        contact: canonical.contact,
+      },
     );
     assertSingleH1(out, file);
     assertUniqueIds(out);
@@ -1070,7 +1099,13 @@ async function main() {
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(FOREX_GUIDE_DESCRIPTION))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null)),
-      { path: FOREX_GUIDE_PATH, title: FOREX_GUIDE_TITLE, description: FOREX_GUIDE_DESCRIPTION, contact: canonical.contact },
+      {
+        path: FOREX_GUIDE_PATH,
+        title: FOREX_GUIDE_TITLE,
+        description: FOREX_GUIDE_DESCRIPTION,
+        extras: [articleJsonLd({ path: FOREX_GUIDE_PATH, title: FOREX_GUIDE_TITLE, description: FOREX_GUIDE_DESCRIPTION })],
+        contact: canonical.contact,
+      },
     );
     assertSingleH1(out, file);
     assertUniqueIds(out);

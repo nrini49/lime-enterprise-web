@@ -10,10 +10,10 @@ import path from 'node:path';
 
 export const GUIDE_FILE = 'guides/opening-your-account/index.html';
 export const GUIDE_PATH = '/guides/opening-your-account/';
-export const GUIDE_TITLE = 'How to Open a Schwab or tastytrade Brokerage Account, Step by Step';
+export const GUIDE_TITLE = 'Schwab or tastytrade Account: Steps and How Long It Takes';
 export const GUIDE_H1 = 'How to Open a Schwab or tastytrade Brokerage Account, Step by Step';
 export const GUIDE_DESCRIPTION =
-  'Welcome. This guide walks you through opening your own account at Schwab or tastytrade, in your own name.';
+  'How long it takes, what to have ready, and each step in plain words for opening your own Schwab or tastytrade account. Open it in your own name.';
 export const WEEKLY_SIGNIN_PLAIN =
   "We'll show you the weekly sign-in when the Keelwise Trading server is set up on your computer.";
 
@@ -192,3 +192,19 @@ export function renderOpeningAccountGuide(root) {
       </section>
 `;
 }
+
+/**
+ * 2026-12-14 (Forrest, Search Console fixes): FAQPage for the account guide. Each answer is
+ * the visible text on the page: the "How long does it take" section, and the "Questions"
+ * section at the end.
+ */
+export const GUIDE_FAQ = [
+  {
+    q: 'How long does it take to open a Schwab account?',
+    a: "The Schwab application takes about 10 minutes, and most accounts are approved within minutes. Many electronic deposits can be used the same day. A bank transfer (MoneyLink) may take up to three business days, and a hold up to five. That's normal.",
+  },
+  {
+    q: 'What do I need to open a Schwab account?',
+    a: "Your full name, home address and Social Security number. A government ID, such as a driver's license. A little about your work (or that you are retired). The login for the bank account you'll use to move money.",
+  },
+];

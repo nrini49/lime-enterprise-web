@@ -2,6 +2,10 @@
 
 Open your own account, in your own name. You keep the keys. Once it's open and funded, you can connect the Keelwise Trading server.
 
+## How long does it take to open a Schwab account?
+
+The Schwab application takes about 10 minutes, and most accounts are approved within minutes. Many electronic deposits can be used the same day. A bank transfer (MoneyLink) may take up to three business days, and a hold up to five. That's normal.
+
 ---
 
 ## Before you begin
@@ -79,8 +83,17 @@ You can also read about account types first at [https://tastytrade.com/accounts/
 
 Once your account is open and funded, you'll connect the Keelwise Trading server when it's set up on your computer.
 
+Every stock and ETF buy the Keelwise Trading server makes comes with a [protective stop](/blog/what-a-protective-stop-is/), held at your broker.
+
 - **Schwab:** you sign in on Schwab's own page and allow the Keelwise Trading server. Schwab asks you to sign it back in about once a week: two minutes, no restart. See [Your 2-minute weekly sign-in](weekly-sign-in.md).
 - **tastytrade:** connect **one time**. The Keelwise Trading server renews it on its own, so there's no weekly sign-in.
+
+
+## Questions
+
+### What do I need to open a Schwab account?
+
+Your full name, home address and Social Security number. A government ID, such as a driver's license. A little about your work (or that you are retired). The login for the bank account you'll use to move money.
 
 ---
 
