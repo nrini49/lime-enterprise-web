@@ -658,7 +658,8 @@ test('dom: the only off-origin destinations are YouTube, the Facebook Page, and 
   assert.ok(hrefs.includes(KEELWISE_PRODUCTS), 'the header join link to Keelwise Trading products is present');
   for (const href of hrefs) {
     // 2026-12-08 (Noal, 2:34 PM): the KW footer flagship link back to https://limesignalworks.com.
-    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === LIME_ORIGIN || href === KEELWISE_PRODUCTS || href === LIME_FLAGSHIP_LINK;
+    const ok = href.startsWith('https://www.youtube.com/') || href === FACEBOOK_PAGE_URL || href === LIME_ORIGIN || href === KEELWISE_PRODUCTS || href === LIME_FLAGSHIP_LINK ||
+      href === 'https://tastytrade.com/welcome/?referralCode=494TXZGXP5'; // tastytrade referral links (Noal, 2026-12-14)
     assert.ok(ok, `off-origin link that is not YouTube, Facebook or LIME Signalworks: ${href}`);
     assert.doesNotMatch(href, /noel|rini/i, `YouTube link must not be a personal handle: ${href}`);
   }
@@ -667,13 +668,16 @@ test('dom: the only off-origin destinations are YouTube, the Facebook Page, and 
   const library = new Set((canonical.videos.library || []).map((v) => `https://www.youtube.com/watch?v=${v.youtubeId}`));
   const cards = $('a.video-card').map((_, el) => $(el).attr('href')).get();
   for (const href of cards) assert.ok(library.has(href), `video card for a listed video: ${href}`);
-  const extras = hrefs.filter((h) => !library.has(h));
+  // tastytrade referral links (Noal, 2026-12-14) are allowed off-site links and are not counted here.
+  const extras = hrefs.filter((h) => !library.has(h) && h !== 'https://tastytrade.com/welcome/?referralCode=494TXZGXP5');
   // 2026-12-09 (owner): the header words "LIME Signalworks" next to the lighthouse also link back
   // to https://www.limesignalworks.com/, so one more off-site link is allowed.
   assert.ok(extras.length <= 6, `only the Facebook Page, LIME Signalworks, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
   links.each((_, el) => {
     assert.equal($(el).attr('target'), '_blank', 'off-site links open in a new window');
-    assert.equal($(el).attr('rel'), 'noopener noreferrer');
+    // tastytrade referral links carry rel="sponsored noopener" (Noal, 2026-12-14).
+    if ($(el).attr('href') === 'https://tastytrade.com/welcome/?referralCode=494TXZGXP5') assert.equal($(el).attr('rel'), 'sponsored noopener');
+    else assert.equal($(el).attr('rel'), 'noopener noreferrer');
   });
 });
 

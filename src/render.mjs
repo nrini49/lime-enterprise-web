@@ -49,6 +49,7 @@ import { renderHarborCrewPage, PAGE_FILE as CREW_FILE, PAGE_PATH as CREW_PATH, P
 import { fillSeoHead, pageGraph, rosieApplicationJsonLd, websiteJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN, PAGE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
+import { applyReferralLinks } from './tastytrade-referral.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -1180,6 +1181,10 @@ async function main() {
     await writeFile(path.join(root, file), out, 'utf8');
     console.log(`built ${file}`);
   }
+
+  // tastytrade referral links and note (Noal, 2026-12-14), added to the built pages.
+  const referralReport = await applyReferralLinks(root);
+  console.log(`tastytrade referral links on ${referralReport.length} page(s)`);
 
   const sitemap = await writeRobotsAndSitemap(root, { posts: blog.posts });
   console.log(`wrote robots.txt and sitemap.xml (${sitemap.urls} URLs)`);
