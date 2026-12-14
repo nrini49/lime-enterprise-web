@@ -238,3 +238,17 @@ test('seo: every VideoObject has an ISO 8601 uploadDate with a timezone (Search 
   }
   assert.ok(count >= 30, `expected VideoObjects, found ${count}`);
 });
+
+test('seo: every sitemap URL\'s page has exactly one canonical naming that same https www address', () => {
+  const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.length >= 1, 'sitemap lists pages');
+  for (const loc of locs) {
+    assert.ok(loc.startsWith(`${PAGE_ORIGIN}/`), `${loc} is on ${PAGE_ORIGIN}`);
+    const p = loc.slice(PAGE_ORIGIN.length);
+    const file = p.endsWith('/') ? `${p.slice(1)}index.html` : p.slice(1);
+    assert.ok(existsSync(path.join(root, file)), `${loc} has a built page (${file})`);
+    const links = load(file)('link[rel="canonical"]');
+    assert.equal(links.length, 1, `${file} has exactly one canonical`);
+    assert.equal(links.attr('href'), loc, `${file} canonical matches its sitemap URL`);
+  }
+});
