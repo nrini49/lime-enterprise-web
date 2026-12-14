@@ -17,7 +17,9 @@ const HOW_INSTALLS = 'LIME Signalworks installs Keelwise Trading with you on you
 const EDU_LINE = 'LIME Signalworks is an education service. We teach written trading rules in plain words, and the Keelwise Trading server is one of the tools our students use to put those lessons to work.';
 // 2026-12-14 (Gump, #291 review): the KW Home Organization sameAs keeps the literal LIME link.
 const HOME_SAMEAS_LIME = '61596691006977","https://www.limesignalworks.com/"';
-const PROTECT = ['harbor@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOME_SAMEAS_LIME, HOW_INSTALLS, EDU_LINE];
+// Dec 14 starts-small post: the approved draft's closing line keeps its LIME Signalworks link (brands protect list).
+const STARTS_SMALL_LIME_LINK = 'Learn more about LIME Signalworks: https://www.limesignalworks.com/';
+const PROTECT = ['harbor@limesignalworks.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOME_SAMEAS_LIME, HOW_INSTALLS, EDU_LINE, STARTS_SMALL_LIME_LINK];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
