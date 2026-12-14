@@ -19,7 +19,7 @@
       "date": "2026-12-14",
       "title": "Why the Keelwise Trading server starts small",
       "author": "LIME Signalworks",
-      "summary": "The Keelwise Trading server dips a toe in with 1 contract or share, then adds 3 more every 9 minutes while the gauges stay green, so each trade grows only as the market keeps saying yes.",
+      "summary": "The Keelwise Trading server dips a toe in with 1 contract or share, then adds 1 more every 9 minutes while the gauges stay green, so each trade grows only as the market keeps saying yes.",
       "url": "/blog/why-the-keelwise-trading-server-starts-small/",
       "pinned": false,
       "page": true,
@@ -32,7 +32,7 @@
         {
           "ul": [
             "It starts with **1 contract or share**.",
-            "Then it adds **3 more every 9 minutes**.",
+            "Then it adds **1 more every 9 minutes**.",
             "It keeps adding only **while the gauges stay green**."
           ]
         },
@@ -45,7 +45,7 @@
         {
           "ul": [
             "The first one is a small test.",
-            "Each group of 3 is added only when the market still looks healthy.",
+            "Each new one is added only when the market still looks healthy.",
             "If the gauges stop showing green, the adding simply pauses."
           ]
         },
@@ -74,7 +74,7 @@
             "Half of the available cash stays on the side."
           ]
         },
-        "Small steps also make learning easier. You can watch a position build, one group at a time, and see how the market behaves while it happens.",
+        "Small steps also make learning easier. You can watch a position build, one step at a time, and see how the market behaves while it happens.",
         {
           "h2": "Your money stays yours"
         },
