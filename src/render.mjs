@@ -819,21 +819,24 @@ async function main() {
     if (p.url !== `/blog/${p.id}/`) throw new Error(`blog post ${p.id} must have url /blog/${p.id}/`);
     const body = linkAcross(renderPostPage(p, canonical.videos.library), 'blog');
     const file = `blog/${p.id}/index.html`;
-    const postTitle = `${p.title} — LIME Signalworks Blog`;
+    // Optional seoTitle / seoDescription (2026-12-14) change only the title tag and meta
+    // descriptions; the visible title, summary and blog cards keep p.title and p.summary.
+    const postTitle = `${p.seoTitle || p.title} — LIME Signalworks Blog`;
+    const postDescription = p.seoDescription || p.summary;
     const postVideos = (canonical.videos.library || []).filter((v) => v.pages.includes('blog-top') || v.pages.includes('blog-bottom'));
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
         .replaceAll('{{PAGE_TITLE}}', esc(postTitle))
-        .replaceAll('{{PAGE_DESCRIPTION}}', esc(p.summary))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(postDescription))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null).replace(`href="${blogPage.path}" data-page-link="blog"`, `href="${blogPage.path}" data-page-link="blog" data-section-current`)),
       {
         path: p.url,
         title: postTitle,
-        description: p.summary,
+        description: postDescription,
         ogType: 'article',
         videos: postVideos,
-        extras: [blogPostingJsonLd({ title: p.title, description: p.summary, date: p.date, author: p.author, url: p.url }), faqJsonLd(p.body)],
+        extras: [blogPostingJsonLd({ title: p.seoTitle || p.title, description: postDescription, date: p.date, author: p.author, url: p.url }), faqJsonLd(p.body)],
         contact: canonical.contact,
       },
     );

@@ -84,7 +84,7 @@ test('seo: blog posts are articles with BlogPosting and both VideoObjects', () =
     const ld = JSON.parse($('script[type="application/ld+json"]').text());
     const graph = ld['@graph'];
     const posting = graph.find((n) => n['@type'] === 'BlogPosting');
-    assert.equal(posting.headline, p.title);
+    assert.equal(posting.headline, p.seoTitle || p.title);
     assert.equal(posting.datePublished, p.date);
     assert.equal(posting.mainEntityOfPage, `${PAGE_ORIGIN}${p.url}`);
     const videos = graph.filter((n) => n['@type'] === 'VideoObject').map((n) => n.name);
