@@ -186,10 +186,93 @@ export function pageGraph({ contact, videos, extras = [], social = true } = {}) 
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
+/**
+ * 2026-12-14 (Forrest, Search Console fixes): BreadcrumbList for every page except Home.
+ * Home > [Blog | Harbor Now >] this page. Page names are the page title without the
+ * " — LIME Signalworks" (or " — Keelwise Trading") ending.
+ */
+export function breadcrumbJsonLd(path, title) {
+  if (!path || path === '/' || path === '/404.html') return null;
+  const crumbs = [{ name: 'Home', url: pageUrl('/') }];
+  const name = String(title || '')
+    .replace(/\s+[—|]\s+(LIME Signalworks Blog|LIME Signalworks|Keelwise Trading)\s*$/, '')
+    .trim();
+  if (/^\/blog\/.+/.test(path)) crumbs.push({ name: 'Blog', url: pageUrl('/blog/') });
+  if (/^\/harbor-now\/.+/.test(path)) crumbs.push({ name: 'Harbor Now', url: pageUrl('/harbor-now/') });
+  crumbs.push({ name: name || path, url: pageUrl(path) });
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+  };
+}
+
+/** Article structured data for the guide pages (/guides/...). */
+export function articleJsonLd({ path, title, description }) {
+  return {
+    '@type': 'Article',
+    headline: String(title || '').replace(/\s+[—|]\s+(LIME Signalworks|Keelwise Trading)\s*$/, '').trim(),
+    description: String(description || ''),
+    url: pageUrl(path),
+    mainEntityOfPage: pageUrl(path),
+    author: { '@type': 'Organization', name: 'LIME Signalworks LLC', url: SITE_ORIGIN + '/' },
+    publisher: { '@type': 'Organization', name: 'LIME Signalworks LLC', url: SITE_ORIGIN + '/' },
+  };
+}
+
+/** FAQPage structured data from [{ q, a }], where each q and a is visible text on the page. */
+export function faqPageJsonLd(items) {
+  if (!items || !items.length) return null;
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((x) => ({
+      '@type': 'Question',
+      name: x.q,
+      acceptedAnswer: { '@type': 'Answer', text: x.a },
+    })),
+  };
+}
+
+/** Visible text of an HTML fragment: tags removed, entities decoded, whitespace collapsed. */
+export function visibleText(html) {
+  return String(html)
+    .replace(/<[^>]+>/g, '')
+    .replaceAll('&amp;', '&')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&nbsp;', ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * The help page's Questions panels (h3 question, answer paragraphs) as FAQ [{ q, a }].
+ * A button-only paragraph (for example the $1 start button) is a link, not answer text,
+ * so it is left out; the answer is the visible sentences.
+ */
+export function helpFaqItems(html) {
+  const items = [];
+  const re = /<div class="faq-item\b[\s\S]*?<h3>([\s\S]*?)<\/h3>[\s\S]*?<div class="hover-panel__inner">([\s\S]*?)<\/div>/g;
+  for (const m of String(html).matchAll(re)) {
+    const q = visibleText(m[1]);
+    const paras = [...m[2].matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)]
+      .filter((p) => !/class="btn-row"/.test(p[1]))
+      .map((p) => visibleText(p[2]))
+      .filter(Boolean);
+    if (q && paras.length) items.push({ q, a: paras.join(' ') });
+  }
+  return items;
+}
+
 export function seoHead({ path, title, description, ogType = 'website', ogImage, jsonLd }) {
   const url = pageUrl(path);
   const image = ogImage ? absoluteUrl(ogImage) : defaultOgImage();
-  const graph = jsonLd || pageGraph();
+  let graph = jsonLd || pageGraph();
+  const crumb = breadcrumbJsonLd(path, title);
+  if (crumb && Array.isArray(graph['@graph']) && !graph['@graph'].some((n) => n && n['@type'] === 'BreadcrumbList')) {
+    graph = { ...graph, '@graph': [...graph['@graph'], crumb] };
+  }
   const ld = JSON.stringify(graph)
     .replace(/</g, '\\u003c')
     .replaceAll(WEBSITE_PUBLISHER_MARK, '\\u004cIME Signalworks LLC');
