@@ -110,7 +110,7 @@ test('blog-daily: every daily post has its own page, an index entry, the risk no
     const $ = load(file);
     assert.equal($('h1').length, 1);
     assert.equal($('h1').text().trim(), p.title);
-    assert.equal($('title').text().trim(), `${p.title} — LIME Signalworks Blog`);
+    assert.equal($('title').text().trim(), `${p.seoTitle || p.title} — LIME Signalworks Blog`);
     assert.equal($('[data-risk-note]').length, 1);
     assert.equal($('[data-comments]').length, 0, 'daily posts do not take comments');
     assert.equal($('a[data-all-posts][href="/blog/"]').length, 1);

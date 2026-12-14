@@ -1116,6 +1116,8 @@
       "title": "What a protective stop is, in plain words",
       "author": "LIME Signalworks",
       "summary": "A protective stop is an order at your broker that can close a trade if the price falls to a level you chose. Why every stock and ETF buy that Keelwise Trading makes comes with one, held at your broker.",
+      "seoTitle": "What Is a Protective Stop? A Plain-Words Guide",
+      "seoDescription": "A protective stop can close a trade if price falls to a level you chose. Here is how it works, in plain words, with a short video.",
       "url": "/blog/what-a-protective-stop-is/",
       "pinned": false,
       "page": true,
@@ -1123,7 +1125,7 @@
         {
           "h2": "What is a protective stop?"
         },
-        "If you have never placed a trade, the word “stop” may sound like a red light. In the market, a protective stop is something kinder and more practical: an instruction you give your broker in advance.",
+        "A protective stop is an order at your broker that can close a trade if the price falls to a level you chose. If you have never placed a trade, the word “stop” may sound like a red light. In the market, a protective stop is something kinder and more practical: an instruction you give your broker in advance.",
         "Here is the idea in one picture. You buy a stock or an ETF, which is a fund that holds a basket of stocks. You also tell your broker, “If the price falls to this level, please close the position.” That second instruction is the protective stop. You chose the level while you were thinking clearly, not in the middle of a surprise.",
         "It is a bit like a seat belt. A seat belt does not keep the road from being wet. It does not promise a perfect trip. It simply limits how far a bump can throw you. A protective stop does the same kind of ordinary work for a trade. It does not make a loss impossible. It is there so a loss does not have to run on and on while you are at lunch, in the car, or asleep.",
         {
