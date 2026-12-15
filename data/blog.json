@@ -15,6 +15,106 @@
       "page": true
     },
     {
+      "id": "what-a-practice-account-is-for",
+      "date": "2026-12-15",
+      "title": "What a practice account is for",
+      "author": "LIME Signalworks",
+      "summary": "A practice account is a place to learn trading with pretend money, so you can watch written rules at work, build good habits, and grow confident before any real money is involved.",
+      "url": "/blog/what-a-practice-account-is-for/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        {
+          "h2": "A safe place to learn"
+        },
+        "Think of a flight simulator. A new pilot learns the controls, the gauges and the routines there, long before flying with passengers.",
+        "A practice account works the same way for trading.",
+        {
+          "ul": [
+            "It looks and feels like a real broker account.",
+            "It uses real market prices.",
+            "The money in it is pretend money."
+          ]
+        },
+        "So you can place trades, watch them play out, and learn from what happens, while your real savings stay safely on the side.",
+        {
+          "h2": "What you can learn there"
+        },
+        "A practice account is a classroom. Here are a few good things to study:",
+        {
+          "ul": [
+            "How an order is placed, filled and closed.",
+            "How prices move through a normal trading day.",
+            "How written rules behave when the market turns.",
+            "What your own feelings do when a trade goes up or down."
+          ]
+        },
+        "That last one matters. Practice shows you how you react, while the lessons are still free.",
+        {
+          "h2": "Watch the rules at work"
+        },
+        "Written rules are easier to understand when you can see them in action.",
+        "Take the Keelwise Trading server's buy ladder:",
+        {
+          "ul": [
+            "It toes in with **1 contract or share**.",
+            "Then it adds **1 more every 9 minutes**.",
+            "It keeps adding only **while the gauges stay green**.",
+            "It uses up to **half of the available cash**."
+          ]
+        },
+        "On a practice account, you can watch each step happen and see why the ladder waits between buys. You can also watch the other ladder rules:",
+        {
+          "ul": [
+            "The $50 share-price cap.",
+            "Selling in thirds, a piece at a time.",
+            "An add-back that restarts from 1."
+          ]
+        },
+        {
+          "h2": "Where to find one"
+        },
+        "Both Schwab and OANDA offer practice accounts. That makes it easy to start learning today.",
+        "A few friendly ways to use practice time:",
+        {
+          "ul": [
+            "Pick one thing to learn each day.",
+            "Keep a short note of what you noticed.",
+            "Repeat the same routine until it feels familiar.",
+            "Ask questions as they come up."
+          ]
+        },
+        {
+          "h2": "Practice builds calm habits"
+        },
+        "Trading well is mostly about steady habits. Practice is where those habits grow.",
+        {
+          "ul": [
+            "You learn to follow the plan instead of the mood.",
+            "You learn to wait, which is a skill of its own.",
+            "You learn the screens, so nothing feels strange later."
+          ]
+        },
+        "Every hour of practice is an hour of learning, and learning adds up.",
+        {
+          "h2": "Your choices stay yours"
+        },
+        "LIME Signalworks is an education service. We share information and capabilities, and each operator decides what to use, when, and how much.",
+        {
+          "ul": [
+            "Want to practice first? A practice account is a fine place to start.",
+            "Thinking about forex or futures later? Our suggested starting amounts are about $3,000 for forex and $5,000 for futures, and the choice is always yours."
+          ]
+        },
+        "The Keelwise Trading server runs on your computer, in your own broker account. It has no capability to withdraw, transfer or send your money anywhere.",
+        {
+          "h2": "A gentle next step"
+        },
+        "Learn one thing at a time, and enjoy the practice.",
+        "Questions? Write to us at harbor@limesignalworks.com"
+      ]
+    },
+    {
       "id": "why-the-keelwise-trading-server-starts-small",
       "date": "2026-12-14",
       "title": "Why the Keelwise Trading server starts small",
@@ -85,7 +185,7 @@
         "Each operator decides what to use, when, and how much. LIME just provides information and capabilities.",
         {
           "ul": [
-            "Want to watch first? Try it on a practice account. Both tastytrade and OANDA offer practice accounts.",
+            "Want to watch first? Try it on a practice account. Both Schwab and OANDA offer practice accounts.",
             "Want to go slower? Pick the Conservative risk mode.",
             "Thinking about forex or futures? Our suggested starting amounts are about $3,000 for forex and $5,000 for futures, but the choice is always yours."
           ]
