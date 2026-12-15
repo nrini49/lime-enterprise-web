@@ -58,6 +58,14 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
+  # 404 error document (2026-12-11). Apache fetches /404.html as an internal redirect
+  # with REDIRECT_STATUS=404. If a later rule rewrites that request again, the error page
+  # itself 404s and Apache shows "Additionally, a 404 Not Found error was encountered".
+  # Stop here so the error document is served as the file it names. Normal requests to
+  # /404.html have no REDIRECT_STATUS and are unchanged.
+  RewriteCond %{ENV:REDIRECT_STATUS} =404
+  RewriteRule ^404\\.html$ - [L]
+
   # Apex → https://www in one hop (308).
   RewriteCond %{HTTP_HOST} ^${HOST_RE}$ [NC]
   RewriteRule ^ https://${WWW}%{REQUEST_URI} [R=308,L]
