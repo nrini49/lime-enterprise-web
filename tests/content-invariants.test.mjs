@@ -1523,6 +1523,10 @@ test('wording: customer-facing pages keep the canon and one About results note',
         'help/index.html',
         'what-youll-need/index.html',
         'guides/forex-and-your-money/index.html',
+        // Dec 15, 2026: the approved post "What a practice account is for" puts "practice"
+        // on the blog index card and in the Harbor Now "Latest from the blog" strip.
+        'blog/index.html',
+        'harbor-now/index.html',
       ]);
       if (label === 'practice' && practicePages.has(file)) continue;
       assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
