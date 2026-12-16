@@ -208,7 +208,7 @@
       "date": "2026-12-13",
       "title": "Prefer we set it up for you? Custom professional installation for the Keelwise Trading server",
       "author": "LIME Signalworks",
-      "summary": "Prefer we set it up for you? Our team offers custom professional installation for the Keelwise Trading server: the PC Tune-Up, Done-for-You Setup and Care.",
+      "summary": "Prefer we set it up for you? Our team offers custom professional installation for the Keelwise Trading server: the Professional PC Installation Package and Care.",
       "url": "/blog/prefer-we-set-it-up-for-you/",
       "pinned": false,
       "page": true,
@@ -217,25 +217,11 @@
           "h2": "A helping hand with the technical side"
         },
         "Some folks love setting up a new computer themselves. Others would rather skip the technical side and get straight to the fun part. If that sounds like you, good news: our team can do the technical work for you.",
-        "Prefer we set it up for you? Our team connects to your PC remotely, with your permission, and does the technical work for you. There are three friendly ways to get that help.",
+        "Prefer we set it up for you? Our team connects to your PC remotely, with your permission, and does the technical work for you. There are two friendly ways to get that help.",
         {
-          "h2": "Keelwise Trading PC Tune-Up, $139 one-time"
+          "h2": "Professional PC Installation Package, $169 one-time"
         },
         "“Perfect if you’d rather not deal with the technical side. Get your computer ready for trading. We connect remotely, with your permission, and clear out junk and unwanted programs, install your Windows updates, fix Wi-Fi troubles, and add our security settings. Then we install the Keelwise Trading server and connect it to your Schwab or tastytrade account, so your first 30 days start smoothly, without the usual setup bumps. You can sit back and watch, or go enjoy a cup of coffee.”",
-        {
-          "h2": "Keelwise Trading Done-for-You Setup, $399 one-time"
-        },
-        "For Keelwise Trading server customers. Let us do the technical work for you.",
-        {
-          "ul": [
-            "Everything in the Keelwise Trading PC Tune-Up.",
-            "Install the Keelwise Trading server.",
-            "Connect it to your Schwab, tastytrade and OANDA accounts.",
-            "A guided walkthrough of your Schwab app setup, step by step, at your pace.",
-            "3 weeks of remote support by Chrome Remote Desktop."
-          ]
-        },
-        "The Keelwise Trading server license is priced separately.",
         {
           "h2": "Keelwise Trading Care, $39 a month"
         },
@@ -260,7 +246,7 @@
           ]
         },
         "**Extra help, $95 an hour.** Need a little more help? We’re glad to lend a hand for $95 an hour, with a 30-minute minimum. We’ll always tell you the cost and get your OK before we begin, and we invoice after the work.",
-        "See all three choices on our [Custom professional installation](https://www.keelwisetrading.com/products/#installation) section of the Products page. Whichever way you begin, we’re glad to help you get comfortable with the Keelwise Trading server.",
+        "See both choices on our [Custom professional installation](https://www.keelwisetrading.com/products/#installation) section of the Products page. Whichever way you begin, we’re glad to help you get comfortable with the Keelwise Trading server.",
         "To order, press a button there or write harbor@limesignalworks.com."
       ]
     },

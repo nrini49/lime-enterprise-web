@@ -31,7 +31,7 @@ test('products: each of the six buttons opens its exact Stripe link', () => {
     assert.equal(a.attr('target'), '_blank');
     assert.match(a.attr('rel'), /noopener/);
   }
-  assert.equal($('a[href*="buy.stripe.com"]').length, 9); // six product buttons plus three installation-service buttons (2026-12-13)
+  assert.equal($('a[href*="buy.stripe.com"]').length, 7); // six product buttons plus the $169 installation-package button (2026-12-16; the $399 and $39 buttons were removed)
 });
 
 test('products: monthly and yearly sit side by side for each Harbor plan', () => {
