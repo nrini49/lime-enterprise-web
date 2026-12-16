@@ -1529,12 +1529,6 @@ test('wording: customer-facing pages keep the canon and one About results note',
         'harbor-now/index.html',
       ]);
       if (label === 'practice' && practicePages.has(file)) continue;
-      // Dec 16, 2026: the approved "Crypto you already own" note on What You'll Need says
-      // Schwab's crypto transfers are "(still in beta)". Only that phrase is allowed there.
-      if (label === 'beta' && file === 'what-youll-need/index.html') {
-        assert.doesNotMatch(text.replace(/\(still in beta\)/g, ''), re, `${file} reintroduces "${label}"`);
-        continue;
-      }
       assert.doesNotMatch(text, re, `${file} reintroduces "${label}"`);
     }
     assert.doesNotMatch(text, /Options and futures add-on|Cryptocurrency and forex/i, `${file} keeps an old module grouping`);

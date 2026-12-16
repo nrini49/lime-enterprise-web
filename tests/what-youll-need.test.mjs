@@ -136,7 +136,7 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
   assert.deepEqual(
     cryptoList.children('li').map((_, el) => norm($c(el).text())).get(),
     [
-      'Schwab: move in Bitcoin and Ethereum (still in beta), sell for dollars, then move the cash to your Schwab brokerage account to trade.',
+      'Schwab: move in Bitcoin and Ethereum, sell for dollars, then move the cash to your Schwab brokerage account to trade.',
       'tastytrade: deposit coins from your own wallet. Stablecoins like USDC become cash you can trade with right away.',
       "OANDA: coins can't move in or out, but you can buy and sell 9 coins with dollars inside the account.",
     ],
@@ -163,8 +163,7 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
   assert.match(text, /tastytrade/);
   assert.doesNotMatch(text, /Tastytrade|TastyTrade|TASTYTRADE/);
   assert.doesNotMatch(text, /Chrome Remote Desktop|Vercel|\bIBKR\b|\bIB\b|Interactive Brokers|Redis|Upstash/i);
-  // Dec 16, 2026: the approved "Crypto you already own" note says Schwab's crypto transfers are "(still in beta)".
-  assert.doesNotMatch(text.replace(/\(still in beta\)/g, ''), /\bpaper\b|\bbeta\b|free trial|free month/i);
+  assert.doesNotMatch(text, /\bpaper\b|\bbeta\b|free trial|free month/i);
   assert.doesNotMatch(text, /Nrini|win rate|scores? \d|\$\d/);
 });
 
