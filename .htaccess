@@ -20,6 +20,14 @@ ErrorDocument 404 /404.html
 
   # Old paths, from scripts/redirects.json (301 unless marked otherwise).
   # /data/harbor/* is a 302 to /harbor-now/, and must sit above the /data/ block.
+  RewriteRule ^blog/who-judges-rosies-rules/?$ /blog/who-judges-the-rules/ [R=301,L]
+  RewriteRule ^blog/reading-the-water-rosie-market-focus/?$ /blog/reading-the-water-market-focus/ [R=301,L]
+  RewriteRule ^blog/why-noal-built-rosie/?$ /blog/why-noal-built-keelwise-trading/ [R=301,L]
+  RewriteRule ^blog/rosie-risk-modes/?$ /blog/keelwise-trading-risk-modes/ [R=301,L]
+  RewriteRule ^blog/rosie-on-your-computer-your-account/?$ /blog/keelwise-trading-on-your-computer-your-account/ [R=301,L]
+  RewriteRule ^blog/two-new-videos-what-rosie-is/?$ /blog/two-new-videos-what-keelwise-trading-is/ [R=301,L]
+  RewriteRule ^downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected\.zip/?$ /downloads/keelwise-trading-server/fde8374977a2f6fbbad2bbb871cfe023/Keelwise-Trading-Server-Setup-sc-2c72a3d-d2d9f10-protected.zip [R=301,L]
+  RewriteRule ^downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/KeelwiseTrading-Server-Setup-sc-2c72a3d-d2d9f10-protected\.zip/?$ /downloads/keelwise-trading-server/fde8374977a2f6fbbad2bbb871cfe023/Keelwise-Trading-Server-Setup-sc-2c72a3d-d2d9f10-protected.zip [R=301,L]
   RewriteRule ^home/?$ / [R=301,L]
   RewriteRule ^about-lime/?$ / [R=301,L]
   RewriteRule ^how-lime-works/?$ /how-keelwise-trading-works/ [R=301,L]

@@ -1,6 +1,54 @@
 {
   "redirects": [
     {
+      "source": "/blog/who-judges-rosies-rules",
+      "destination": "/blog/who-judges-the-rules/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/reading-the-water-rosie-market-focus",
+      "destination": "/blog/reading-the-water-market-focus/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/why-noal-built-rosie",
+      "destination": "/blog/why-noal-built-keelwise-trading/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/rosie-risk-modes",
+      "destination": "/blog/keelwise-trading-risk-modes/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/rosie-on-your-computer-your-account",
+      "destination": "/blog/keelwise-trading-on-your-computer-your-account/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/two-new-videos-what-rosie-is",
+      "destination": "/blog/two-new-videos-what-keelwise-trading-is/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/Rosie-Setup-sc-2c72a3d-d2d9f10-protected.zip",
+      "destination": "/downloads/keelwise-trading-server/fde8374977a2f6fbbad2bbb871cfe023/Keelwise-Trading-Server-Setup-sc-2c72a3d-d2d9f10-protected.zip",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/downloads/rosie/fde8374977a2f6fbbad2bbb871cfe023/KeelwiseTrading-Server-Setup-sc-2c72a3d-d2d9f10-protected.zip",
+      "destination": "/downloads/keelwise-trading-server/fde8374977a2f6fbbad2bbb871cfe023/Keelwise-Trading-Server-Setup-sc-2c72a3d-d2d9f10-protected.zip",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
       "source": "/home",
       "destination": "/",
       "permanent": true
