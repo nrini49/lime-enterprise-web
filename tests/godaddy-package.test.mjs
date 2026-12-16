@@ -45,7 +45,7 @@ test('htaccess: committed file matches scripts/redirects.json plus the GoDaddy r
   }
   assert.match(text, /RewriteRule \^get-rosie\/\?\$ "\/#evaluation" \[R=301,NE,L\]/);
   assert.match(text, /RewriteRule \^buy-rosie\/\?\$ "\/#evaluation" \[R=301,NE,L\]/);
-  assert.equal(redirects.length, 40);
+  assert.equal(redirects.length, 48);
   assert.equal(existsSync(path.join(root, 'vercel.json')), false);
   assert.equal(existsSync(path.join(root, '.vercelignore')), false);
   const harborIdx = text.indexOf('RewriteRule ^data/harbor(/.*)?$ /harbor-now/ [R=302,L]');
