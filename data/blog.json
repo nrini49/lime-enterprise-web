@@ -15,6 +15,44 @@
       "page": true
     },
     {
+      "id": "taking-profit-by-our-signals-exhaustion",
+      "date": "2026-12-16",
+      "title": "Taking profit by our signals: what exhaustion means",
+      "author": "LIME Signalworks",
+      "summary": "LIME takes profit according to its signals, and typically the exhaustion is the signal: a time when aggravation approaches a balance and causes price to stop.",
+      "url": "/blog/taking-profit-by-our-signals-exhaustion/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        {
+          "h2": "We take profit according to our signals"
+        },
+        "We take profit according to our signals. The signals guide the timing, so each exit follows what the market is showing.",
+        {
+          "h2": "What exhaustion means"
+        },
+        "Typically, the exhaustion is our signal. Exhaustion is a time when aggravation approaches a balance and causes price to stop.",
+        "That is a clear moment to read, and the exhaustion signal marks it.",
+        {
+          "h2": "The Keelwise Trading server follows the signals"
+        },
+        "The Keelwise Trading server works by written rules, and it takes profit according to its signals, typically exhaustion. Because the signal sets the timing, taking profit follows the market as it unfolds.",
+        {
+          "h2": "Learn to read the signal"
+        },
+        "Knowing what exhaustion means helps you read a chart with more confidence. Watch for the moment when aggravation approaches a balance and price stops, and you will see the signal for yourself.",
+        {
+          "h2": "Your choices stay yours"
+        },
+        "LIME Signalworks is an education service. We share information and capabilities, and each operator decides what to use, when, and how much.",
+        {
+          "h2": "A gentle next step"
+        },
+        "Learn one signal at a time, and enjoy the practice of reading the market.",
+        "Questions? Write to us at harbor@limesignalworks.com"
+      ]
+    },
+    {
       "id": "take-profit-around-halfway",
       "date": "2026-12-11",
       "title": "Take profit around halfway: one written trading rule in plain words",
