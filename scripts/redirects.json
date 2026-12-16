@@ -1,6 +1,18 @@
 {
   "redirects": [
     {
+      "source": "/blog/take-profit-around-halfway",
+      "destination": "/blog/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/not-meant-to-defeat-the-market",
+      "destination": "/blog/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
       "source": "/blog/who-judges-rosies-rules",
       "destination": "/blog/who-judges-the-rules/",
       "permanent": true,
