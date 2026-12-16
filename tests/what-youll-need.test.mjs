@@ -79,7 +79,7 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
   const items = $('[data-what-youll-need] .need-list > li')
     .toArray()
     .map((el) => {
-      const note = norm($(el).find('p.need-list__note').text());
+      const note = norm($(el).find('p.need-list__note').not('[data-crypto-owned], [data-crypto-owned-close]').text());
       const title = norm($(el).clone().find('.need-list__note').remove().end().text());
       return { title, note };
     });
@@ -114,6 +114,41 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
     brokerItem.find('p.need-list__note').next('ul[data-broker-markets]').length === 1,
     'broker market list sits under the practice-accounts line',
   );
+  const $c = load(PAGE_FILE);
+  const cryptoItem = $c('[data-what-youll-need] .need-list > li').eq(1);
+  const cryptoLead = cryptoItem.find('p[data-crypto-owned]');
+  assert.equal(cryptoLead.length, 1, 'crypto note appears once, inside the broker item');
+  assert.equal($c('[data-what-youll-need] [data-crypto-owned]').length, 1);
+  assert.ok(cryptoLead.hasClass('need-list__note'), 'crypto note uses the note style');
+  assert.equal(cryptoLead.find('strong').length, 1, 'lead-in is bold');
+  assert.equal(norm(cryptoLead.find('strong').text()), 'Crypto you already own.');
+  assert.equal(
+    norm(cryptoLead.text()),
+    "Crypto you already own. Here's what each broker lets you do with coins from your own wallet:",
+  );
+  assert.ok(
+    cryptoItem.find('ul[data-broker-markets]').next('p[data-crypto-owned]').length === 1,
+    'crypto note sits directly under the broker-markets list',
+  );
+  const cryptoList = cryptoLead.next('ul[data-crypto-owned-list]');
+  assert.equal(cryptoList.length, 1, 'crypto broker list follows the lead-in');
+  assert.ok(cryptoList.hasClass('need-list__note'), 'crypto broker list uses the note style');
+  assert.deepEqual(
+    cryptoList.children('li').map((_, el) => norm($c(el).text())).get(),
+    [
+      'Schwab: move in Bitcoin and Ethereum (still in beta), sell for dollars, then move the cash to your Schwab brokerage account to trade.',
+      'tastytrade: deposit coins from your own wallet. Stablecoins like USDC become cash you can trade with right away.',
+      "OANDA: coins can't move in or out, but you can buy and sell 9 coins with dollars inside the account.",
+    ],
+  );
+  const cryptoClose = cryptoList.next('p[data-crypto-owned-close]');
+  assert.equal(cryptoClose.length, 1, 'closing line follows the crypto broker list');
+  assert.ok(cryptoClose.hasClass('need-list__note'), 'closing line uses the note style');
+  assert.equal(
+    norm(cryptoClose.text()),
+    'At all three, crypto is held or sold for dollars, not used as collateral or margin. Your crypto becomes trading money once you sell it.',
+  );
+  assert.equal(cryptoClose.next().length, 0, 'closing line ends the broker item');
   const text = visible(PAGE_FILE);
   assert.match(text, /Getting the Keelwise Trading server ready takes three things\./);
   assert.match(text, /A TradingView account is optional\. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need\./);
@@ -128,7 +163,8 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
   assert.match(text, /tastytrade/);
   assert.doesNotMatch(text, /Tastytrade|TastyTrade|TASTYTRADE/);
   assert.doesNotMatch(text, /Chrome Remote Desktop|Vercel|\bIBKR\b|\bIB\b|Interactive Brokers|Redis|Upstash/i);
-  assert.doesNotMatch(text, /\bpaper\b|\bbeta\b|free trial|free month/i);
+  // Dec 16, 2026: the approved "Crypto you already own" note says Schwab's crypto transfers are "(still in beta)".
+  assert.doesNotMatch(text.replace(/\(still in beta\)/g, ''), /\bpaper\b|\bbeta\b|free trial|free month/i);
   assert.doesNotMatch(text, /Nrini|win rate|scores? \d|\$\d/);
 });
 
