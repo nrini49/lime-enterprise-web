@@ -260,7 +260,7 @@ export function renderProductsPage() {
                 <li>Junk icons and programs are removed, and Windows Security is confirmed on.</li>
                 <li>Your PC is hardened: back doors closed, and junk and trash cleared out.</li>
                 <li>Dark mode everywhere and comfortable display scaling.</li>
-                <li>The Keelwise Trading server is installed and connected to your Schwab or tastytrade account, starting at boot and kept running.</li>
+                <li>The Keelwise Trading server is installed and connected to your Schwab, tastytrade or OANDA account, starting at boot and kept running.</li>
                 <li>The PC stays awake during market hours and won’t restart on its own.</li>
                 <li>You type your own passwords; we never see or keep them.</li>
                 <li>Chrome reopens with your trading tabs after a restart.</li>
