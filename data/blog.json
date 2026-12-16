@@ -74,7 +74,7 @@
         {
           "h2": "Where to find one"
         },
-        "OANDA offers a free practice account, which makes it easy to start learning today.",
+        "Both tastytrade and OANDA offer practice accounts, which makes it easy to start learning today.",
         "A few friendly ways to use practice time:",
         {
           "ul": [
@@ -185,7 +185,7 @@
         "Each operator decides what to use, when, and how much. LIME just provides information and capabilities.",
         {
           "ul": [
-            "Want to watch first? Try it on a practice account. OANDA offers a free practice account.",
+            "Want to watch first? Try it on a practice account. Both tastytrade and OANDA offer practice accounts.",
             "Want to go slower? Pick the Conservative risk mode.",
             "Thinking about forex or futures? Our suggested starting amounts are about $3,000 for forex and $5,000 for futures, but the choice is always yours."
           ]
@@ -374,7 +374,7 @@
         {
           "h2": "A fair, an ox, and 800 guesses"
         },
-        "In 1906, the British scientist Francis Galton visited a county fair. One contest asked people to guess the weight of an ox.",
+        "In 1906, a British scientist visited a county fair. One contest asked people to guess the weight of an ox.",
         {
           "ul": [
             "About 800 people entered a guess.",
@@ -382,12 +382,12 @@
             "Some guesses were far too high. Some were far too low."
           ]
         },
-        "Galton gathered the tickets and averaged them. The average came within about a pound of the ox's real weight. It was closer than most of the single guesses.",
-        "Years later, in 2004, the writer James Surowiecki built on this story in his book \"The Wisdom of Crowds.\"",
+        "The tickets were gathered and averaged. The average came within about a pound of the ox's real weight. It was closer than most of the single guesses.",
+        "Years later, in 2004, this story was taken up again in the book \"The Wisdom of Crowds.\"",
         {
           "h2": "The four principles of a wise crowd"
         },
-        "Surowiecki described four things that help a crowd be wise. Each one has a market version.",
+        "Four things help a crowd be wise. Each one has a market version.",
         {
           "ul": [
             "**Diversity of opinion:** many different views, not one view copied many times. In the market, this is breadth: how many different stocks are rising or falling.",
@@ -459,7 +459,7 @@
       "date": "2026-12-12",
       "title": "The Wisdom of Crowds, Part 2: Thinking for Yourself, in Good Company",
       "author": "LIME Signalworks",
-      "summary": "Two of Surowiecki's principles, independence and diversity, help explain why a crowd can be wise, and why a crowd that copies itself can lose its way.",
+      "summary": "Two principles of a wise crowd, independence and diversity, help explain why a crowd can be wise, and why a crowd that copies itself can lose its way.",
       "url": "/blog/wisdom-of-crowds-part-2-thinking-for-yourself-in-good-company/",
       "pinned": false,
       "page": true,
@@ -467,7 +467,7 @@
         {
           "h2": "Where we left off"
         },
-        "In Part 1, we visited the county fair with Francis Galton. About 800 people guessed an ox's weight, and their average came within about a pound.",
+        "In Part 1, we visited the county fair. About 800 people guessed an ox's weight, and their average came within about a pound.",
         "We also met four principles that help a crowd be wise:",
         {
           "ul": [
@@ -506,7 +506,7 @@
           "h2": "Diversity: many different views"
         },
         "Diversity means the crowd is made of different people, with different knowledge.",
-        "At Galton's fair, farmers, butchers and townsfolk each brought something different. Their mistakes went different ways, so the average landed close.",
+        "At the county fair, farmers, butchers and townsfolk each brought something different. Their mistakes went different ways, so the average landed close.",
         "Here's what diversity brings:",
         {
           "ul": [
@@ -530,7 +530,7 @@
         {
           "h2": "Four ideas we're exploring"
         },
-        "Our team is studying four simple rules based on Surowiecki's principles. We share them as ideas we're exploring, and the study is still going on.",
+        "Our team is studying four simple rules based on these principles. We share them as ideas we're exploring, and the study is still going on.",
         {
           "ul": [
             "**Breadth:** how many markets move the same way.",
@@ -561,7 +561,7 @@
       "date": "2026-12-12",
       "title": "The Wisdom of Crowds, Part 3: Buyers or Sellers in Charge",
       "author": "LIME Signalworks",
-      "summary": "The last two of Surowiecki's principles, decentralization and aggregation, help us read which side of the market is leading, using timeframes and the story price and momentum tell together.",
+      "summary": "The last two principles of a wise crowd, decentralization and aggregation, help us read which side of the market is leading, using timeframes and the story price and momentum tell together.",
       "url": "/blog/wisdom-of-crowds-part-3-buyers-or-sellers-in-charge/",
       "pinned": false,
       "page": true,
@@ -607,7 +607,7 @@
           "h2": "Aggregation: gathering it all together"
         },
         "Aggregation is the step that gathers many views into one answer.",
-        "At Galton's fair, that step was the average. Every ticket went into the count, and one number came out.",
+        "At the county fair, that step was the average. Every ticket went into the count, and one number came out.",
         "In the market, price is the combined vote. Every trade adds a small vote, and the price we see is where all those votes meet.",
         {
           "h2": "Price and momentum confirming each other"
@@ -665,7 +665,7 @@
           "h2": "The rule"
         },
         "One written rule some traders use: when a trade has earned about half of the gain they hoped for, they consider taking that profit and closing it.",
-        "Don A. Singletary, a writer and educator on options, shares this rule on his free blog. In our words, it says: don't wait for the perfect top. Be glad to keep a good part of the gain.",
+        "In our words, it says: don't wait for the perfect top. Be glad to keep a good part of the gain.",
         {
           "h2": "Why halfway helps"
         },
@@ -854,17 +854,17 @@
       ]
     },
     {
-      "id": "peter-mallouk-five-mistakes-every-investor-makes",
+      "id": "five-mistakes-every-investor-makes",
       "date": "2026-12-09",
-      "title": "Peter Mallouk's five mistakes every investor makes, in plain words",
+      "title": "Five mistakes every investor makes, in plain words",
       "author": "LIME Signalworks",
-      "summary": "Peter Mallouk's book, The 5 Mistakes Every Investor Makes, names five habits that can hurt investors. Here they are in plain words, with simple ways to avoid them.",
-      "url": "/blog/peter-mallouk-five-mistakes-every-investor-makes/",
+      "summary": "Five habits that can hurt investors. Here they are in plain words, with simple ways to avoid them.",
+      "url": "/blog/five-mistakes-every-investor-makes/",
       "pinned": false,
       "page": true,
       "body": [
-        "Peter Mallouk is a financial planner who wrote *The 5 Mistakes Every Investor Makes and How to Avoid Them: Getting Investing Right*. It came out in 2014 and was updated in 2021.",
-        "His main message is simple. Many investors lose ground through their own choices, not because the market is unkind.",
+        "Five mistakes come up again and again in lessons about investing, first gathered in *The 5 Mistakes Every Investor Makes and How to Avoid Them: Getting Investing Right* (2014, updated in 2021).",
+        "The main message is simple. Many investors lose ground through their own choices, not because the market is unkind.",
         {
           "h2": "The five mistakes"
         },
@@ -885,12 +885,12 @@
         {
           "h2": "Why jumping in and out is so hard"
         },
-        "Mallouk points out that a market timer has to be right twice: once when leaving, and again when coming back. Sitting on the sidelines can mean missing the rise for good.",
+        "It's worth noting that a market timer has to be right twice: once when leaving, and again when coming back. Sitting on the sidelines can mean missing the rise for good.",
         {
           "h2": "Feelings at the wheel"
         },
         "The fourth mistake is about us. Fear can make us sell after a drop. Greed can make us chase a hot stock. Overconfidence can make us bet too big after a winning streak.",
-        "Mallouk offers a gentle picture. The car will reach its destination, he writes, \"unless you personally drive it off the cliff.\"",
+        "Here is a gentle picture. The car will reach its destination, as the saying goes, \"unless you personally drive it off the cliff.\"",
         {
           "h2": "What helps"
         },
@@ -910,9 +910,9 @@
         {
           "h2": "An honest word from us"
         },
-        "We trade actively, with written rules. Mallouk's second mistake is aimed right at that. We take it seriously.",
+        "We trade actively, with written rules. The second mistake is aimed right at that. We take it seriously.",
         "Written rules help with discipline and costs. They don't take away risk, and they don't promise a profit. Active trading has to prove itself, over many trades, measured honestly.",
-        "At LIME, we like his first rule best: have a clearly defined plan. That's a lesson for every investor, whichever path you choose.",
+        "At LIME, we like the first rule best: have a clearly defined plan. That's a lesson for every investor, whichever path you choose.",
         "If you enjoy a calm look at the market each day, visit Harbor Now, our free daily market note, at [limesignalworks.com](https://www.limesignalworks.com/harbor-now/)."
       ]
     },
@@ -921,13 +921,13 @@
       "date": "2026-12-09",
       "title": "Married puts and collars: insurance for the shares you own",
       "author": "LIME Signalworks",
-      "summary": "Ernie Zerenner and Michael Chupka's book, Protective Options Strategies, explains two ways to put a floor under shares you own: the married put and the collar. Here's how each one works, in plain words.",
+      "summary": "Two ways to put a floor under shares you own: the married put and the collar. Here's how each one works, in plain words.",
       "url": "/blog/married-puts-and-collars-insurance-for-your-shares/",
       "pinned": false,
       "page": true,
       "body": [
-        "When you own shares, a sudden drop can hurt. Ernie Zerenner and Michael Chupka wrote a book about protecting against that drop. It's called *Protective Options Strategies: Married Puts and Collar Spreads* (2008).",
-        "Their idea uses options, which are contracts tied to a stock. Let's walk through it slowly.",
+        "When you own shares, a sudden drop can hurt. There are ways to protect against that drop, explained in *Protective Options Strategies: Married Puts and Collar Spreads* (2008).",
+        "This approach uses options, which are contracts tied to a stock. Let's walk through it slowly.",
         {
           "h2": "What is a married put?"
         },
@@ -940,7 +940,7 @@
             "If the stock rises, you keep the gain, minus what the put cost."
           ]
         },
-        "The authors like a put that is a little \"in the money,\" meaning its strike is a bit above today's price. They also like puts that last many months. Longer protection costs less per month.",
+        "A common choice is a put that is a little \"in the money,\" meaning its strike is a bit above today's price. Puts that last many months are also common. Longer protection costs less per month.",
         {
           "h2": "What is a collar?"
         },
@@ -976,17 +976,17 @@
       ]
     },
     {
-      "id": "don-singletary-options-covered-calls-time-farming",
+      "id": "options-covered-calls-time-farming",
       "date": "2026-12-09",
-      "title": "Don A. Singletary's books on options, covered calls and \"Time Farming\"",
+      "title": "Options, covered calls and \"Time Farming\", in plain words",
       "author": "LIME Signalworks",
-      "summary": "Don A. Singletary wrote several books on selling options for income, including covered calls and his commodity method called Time Farming. Here's a plain look at his ideas, and the risks that come with them.",
-      "url": "/blog/don-singletary-options-covered-calls-time-farming/",
+      "summary": "Selling options for income, including covered calls and the commodity method called Time Farming, in plain words, with the risks that come with them.",
+      "url": "/blog/options-covered-calls-time-farming/",
       "pinned": false,
       "page": true,
       "body": [
-        "Don A. Singletary is a writer and educator who says he spent more than 25 years as a commodity risk-management consultant. He wrote several books about options.",
-        "Four of his titles are:",
+        "Selling options for income has long been taught in books and lessons, including covered calls and selling options on commodity futures.",
+        "Four well-known titles on the subject are:",
         {
           "ul": [
             "*The Amazing Covered Call: Triple Income Made Easy* (2017)",
@@ -1009,30 +1009,30 @@
         {
           "h2": "\"Time Farming\""
         },
-        "Singletary's commodity method is called Time Farming. The idea is to sell options on commodity futures, like corn, wheat, crude oil or gold, at prices far from where the market trades now.",
+        "One commodity method is called Time Farming. The idea is to sell options on commodity futures, like corn, wheat, crude oil or gold, at prices far from where the market trades now.",
         {
           "ul": [
             "Most of the time, those far-away options expire unused, and the seller keeps the premium.",
-            "He uses seasonal patterns, like harvest time for crops, to help pick which side to sell.",
-            "His own chart book says these patterns can also warn you when prices move against the season."
+            "Seasonal patterns, like harvest time for crops, can help pick which side to sell.",
+            "Seasonal chart studies note that these patterns can also warn you when prices move against the season."
           ]
         },
         {
-          "h2": "His rules for managing risk"
+          "h2": "Rules for managing risk"
         },
-        "From his free blog, here are some rules he shares:",
+        "Here are some common rules for managing this risk:",
         {
           "ul": [
             "Keep the margin in use to about 25% to 50% of the account.",
             "Consider closing a trade once about half of the possible profit is there.",
-            "If the price of the option you sold doubles, get out. He calls this the \"200% rule.\"",
+            "If the price of the option you sold doubles, get out. This is called the \"200% rule.\"",
             "A vertical credit spread can limit the worst loss, though it also lowers the premium."
           ]
         },
         {
           "h2": "The honest risks"
         },
-        "Selling an option without protection can lose much more than the premium you collected. His own blog says the risk of selling naked options is \"theoretically unlimited.\"",
+        "Selling an option without protection can lose much more than the premium you collected. The risk of selling naked options is often described as \"theoretically unlimited.\"",
         "In November 2018, a firm called OptionSellers.com lost about $150 million of client money in a few days. It had sold far out-of-the-money natural gas options, and gas prices spiked.",
         "Forex and futures use margin; we suggest at least $3,000 for live forex and $5,000 for futures. You decide what to use, when, and how much. Margin can grow when the market moves against you.",
         "Options carry risk, and no method promises a profit. Practice accounts, like those at tastytrade and OANDA, let you learn a method with no real money at stake.",
@@ -1088,7 +1088,7 @@
         {
           "h2": "6. Selling commodity options"
         },
-        "Some traders sell options on commodity futures, like corn, crude oil or gold, far from today's price. Don A. Singletary calls his version \"Time Farming.\" The seller often keeps the premium, but a sharp move can cause a large loss.",
+        "Some traders sell options on commodity futures, like corn, crude oil or gold, far from today's price. One version of this is called \"Time Farming.\" The seller often keeps the premium, but a sharp move can cause a large loss.",
         "In November 2018, OptionSellers.com lost about $150 million of client money in a few days when natural gas prices spiked, a lasting reminder to respect that risk.",
         {
           "h2": "Good habits across all six"
