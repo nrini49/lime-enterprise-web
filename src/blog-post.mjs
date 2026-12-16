@@ -54,7 +54,7 @@ export const COPY_RULES = [
   [/\bwill (make|earn) you\b/i, 'a profit promise'],
   [/\bset it and forget it\b/i, '"set it and forget it"'],
   [/\b\d{6,}\b/, 'a long number (possible account number or private detail)'],
-  [/[\w.+-]+@(?!limesignalworks\.com\b)[\w-]+\.[\w.]+/i, 'an email address other than the company one'],
+  [/[\w.+-]+@(?!(?:limesignalworks|keelwisetrading)\.com\b)[\w-]+\.[\w.]+/i, 'an email address other than the company one'],
 ];
 
 /** Every copy-rule problem in the text, as readable reasons (empty when clean). */
