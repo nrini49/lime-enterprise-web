@@ -6,7 +6,8 @@
  *
  * Fails (exit 1) when:
  *   - the checkout has no data for the date (close: data/harbor/<date>.data.json;
- *     midday: data/harbor/<date>.midday.json or data/today-in-the-harbor/<date>-midday.md)
+ *     midday: data/harbor/<date>.midday.json, or that day's midday, overnight or
+     rollup file in data/today-in-the-harbor/)
  *   - harbor-now/index.html or harbor-now/<date>/index.html is missing from the build
  *   - the visible words on any harbor-now page show "Rosie", "paper", "old", "stale",
  *     or "Keelwise" without "Trading" after it
@@ -46,7 +47,7 @@ export async function checkKeelwiseHarbor({ site, kw, date, midday = false }) {
   const problems = [];
   const data = path.join(kw, 'data', 'harbor');
   if (midday) {
-    const ok = (await exists(path.join(data, date + '.midday.json'))) || (await exists(path.join(kw, 'data', 'today-in-the-harbor', date + '-midday.md')));
+    const ok = (await exists(path.join(data, date + '.midday.json'))) || (await exists(path.join(kw, 'data', 'today-in-the-harbor', date + '-midday.md'))) || (await exists(path.join(kw, 'data', 'today-in-the-harbor', date + '-overnight.md'))) || (await exists(path.join(kw, 'data', 'today-in-the-harbor', date + '-rollup.md')));
     if (!ok) problems.push('no ' + date + ' midday data in the Keelwise Trading branch');
   } else if (!(await exists(path.join(data, date + '.data.json')))) {
     problems.push('no data/harbor/' + date + '.data.json in the Keelwise Trading branch');
