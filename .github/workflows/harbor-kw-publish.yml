@@ -36,6 +36,27 @@ on:
         description: 'True for the 12:30 PM midday update'
         type: boolean
         default: false
+  # Catch-up by hand: Actions > Harbor Now to Keelwise Trading > Run workflow. Leave the date empty
+  # to publish the newest edition on main. Does not depend on the daily or midday crons.
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Session date (YYYY-MM-DD). Empty = the newest edition on main.'
+        type: string
+        required: false
+        default: ''
+  # Every edition committed to main, whether by a scheduled run, a manual run or by hand,
+  # publishes Keelwise Trading's Harbor Now. Same paths as "Harbor Now to www".
+  push:
+    branches: [main]
+    paths:
+      - 'harbor-now/**'
+      - 'data/today-in-the-harbor/**'
+      - 'data/harbor/**'
+      - 'src/harbor.mjs'
+      - 'src/harbor-in-harbor.mjs'
+      - 'assets/css/harbor-graphics.css'
+      - 'assets/img/harbor/**'
 
 permissions:
   contents: write
@@ -46,17 +67,19 @@ concurrency:
 
 jobs:
   keelwise:
+    if: ${{ vars.HARBOR_KW_PUBLISH != 'off' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       TZ: America/New_York
       HARBOR_DATE: ${{ inputs.date }}
       HARBOR_MIDDAY: ${{ inputs.midday && 'true' || 'false' }}
+      HARBOR_EVENT: ${{ github.event_name }}
     steps:
       - name: Check out main (the edition's data and these scripts)
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.event_name == 'workflow_call' && github.ref_name || 'main' }}
           path: lime
 
       - name: Check out the Keelwise Trading branch
@@ -77,8 +100,31 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
 
+      - name: Choose the edition date (push and manual runs use the newest edition on main)
+        id: pick
+        working-directory: lime
+        run: |
+          if [ -n "$HARBOR_DATE" ]; then
+            date="$HARBOR_DATE"
+          else
+            date=$(ls data/today-in-the-harbor data/harbor 2>/dev/null | grep -oE '^[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort -u | tail -1)
+          fi
+          if ! [[ "$date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::No edition date given and none found on main."
+            exit 1
+          fi
+          midday="$HARBOR_MIDDAY"
+          if [ "$HARBOR_EVENT" != "workflow_call" ]; then
+            # Hand-written overnight and midday editions have no data/harbor/<date>.data.json,
+            # so check them the way the midday update is checked.
+            if [ -f "data/harbor/$date.data.json" ]; then midday=false; else midday=true; fi
+          fi
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+          echo "midday=$midday" >> "$GITHUB_OUTPUT"
+          echo "Edition date: $date (midday check: $midday, event: $HARBOR_EVENT)"
+
       - name: Copy the day's Harbor Now data into the Keelwise Trading branch
-        run: node lime/scripts/harbor-kw-sync.mjs --from lime --to kw --date "$HARBOR_DATE"
+        run: node lime/scripts/harbor-kw-sync.mjs --from lime --to kw --date "${{ steps.pick.outputs.date }}"
 
       - name: Build Keelwise Trading
         working-directory: kw
@@ -86,8 +132,8 @@ jobs:
 
       - name: Gate the Keelwise Trading Harbor Now build
         run: |
-          args=(--site kw-out --kw kw --date "$HARBOR_DATE")
-          if [ "$HARBOR_MIDDAY" = "true" ]; then args+=(--midday); fi
+          args=(--site kw-out --kw kw --date "${{ steps.pick.outputs.date }}")
+          if [ "${{ steps.pick.outputs.midday }}" = "true" ]; then args+=(--midday); fi
           node lime/scripts/harbor-kw-check.mjs "${args[@]}"
 
       - name: Keep the Keelwise Trading branch current (needs push access)
@@ -100,11 +146,11 @@ jobs:
             echo "The Keelwise Trading branch already has this data; nothing to commit."
             exit 0
           fi
-          git commit -q -m "Harbor Now: data for $HARBOR_DATE (from main)"
+          git commit -q -m "Harbor Now: data for ${{ steps.pick.outputs.date }} (from main)"
           for attempt in 1 2 3; do
             if git pull --rebase --quiet origin site/keelwise-mirror && git push --quiet origin HEAD:site/keelwise-mirror; then
-              echo "Pushed the $HARBOR_DATE data to site/keelwise-mirror."
-              echo "Keelwise Trading branch: $HARBOR_DATE data pushed." >> "$GITHUB_STEP_SUMMARY"
+              echo "Pushed the ${{ steps.pick.outputs.date }} data to site/keelwise-mirror."
+              echo "Keelwise Trading branch: ${{ steps.pick.outputs.date }} data pushed." >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             echo "push attempt $attempt did not go through"; sleep 4
@@ -130,4 +176,4 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
           lftp --version | head -1
           bash lime/scripts/harbor-kw-upload.sh kw-out/harbor-now
-          echo "Uploaded Keelwise Trading harbor-now/ for $HARBOR_DATE." >> "$GITHUB_STEP_SUMMARY"
+          echo "Uploaded Keelwise Trading harbor-now/ for ${{ steps.pick.outputs.date }}." >> "$GITHUB_STEP_SUMMARY"
