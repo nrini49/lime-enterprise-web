@@ -50,6 +50,11 @@ export function renderWhatYoullNeed() {
               <li>
                 Your Schwab account, or a new tastytrade account
                 <p class="need-list__note">Both tastytrade and OANDA offer practice accounts.</p>
+                <ul class="need-list__note" data-broker-markets>
+                  <li>Schwab: stocks, ETFs, options and crypto</li>
+                  <li>tastytrade: stocks, ETFs, options, futures and crypto</li>
+                  <li>OANDA: forex and crypto</li>
+                </ul>
               </li>
               <li>Remote Help (free, from Google)</li>
             </ol>
