@@ -79,7 +79,7 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
   const items = $('[data-what-youll-need] .need-list > li')
     .toArray()
     .map((el) => {
-      const note = norm($(el).find('.need-list__note').text());
+      const note = norm($(el).find('p.need-list__note').text());
       const title = norm($(el).clone().find('.need-list__note').remove().end().text());
       return { title, note };
     });
@@ -98,6 +98,22 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
   items.forEach((i, idx) => {
     if (idx !== 1) assert.equal(i.note, '');
   });
+  const $b = load(PAGE_FILE);
+  const brokerItem = $b('[data-what-youll-need] .need-list > li').eq(1);
+  const markets = brokerItem.find('ul[data-broker-markets] > li');
+  assert.deepEqual(
+    markets.map((_, el) => norm($b(el).text())).get(),
+    [
+      'Schwab: stocks, ETFs, options and crypto',
+      'tastytrade: stocks, ETFs, options, futures and crypto',
+      'OANDA: forex and crypto',
+    ],
+  );
+  assert.equal($b('[data-what-youll-need] ul[data-broker-markets]').length, 1, 'broker market list appears once, under the broker item');
+  assert.ok(
+    brokerItem.find('p.need-list__note').next('ul[data-broker-markets]').length === 1,
+    'broker market list sits under the practice-accounts line',
+  );
   const text = visible(PAGE_FILE);
   assert.match(text, /Getting the Keelwise Trading server ready takes three things\./);
   assert.match(text, /A TradingView account is optional\. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need\./);
