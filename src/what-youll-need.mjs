@@ -49,7 +49,7 @@ export function renderWhatYoullNeed() {
               <li>Grok Bot</li>
               <li>
                 Your Schwab account, or a new tastytrade account
-                <p class="need-list__note">A tastytrade account also comes with a free practice mode, so you can try the Keelwise Trading server before using real money.</p>
+                <p class="need-list__note">Both tastytrade and OANDA offer practice accounts.</p>
               </li>
               <li>Remote Help (free, from Google)</li>
             </ol>
