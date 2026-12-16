@@ -92,7 +92,7 @@ test('what-youll-need: the five items, close, email, and risk line use the appro
   );
   assert.equal(
     items[1].note,
-    'A tastytrade account also comes with a free practice mode, so you can try the Keelwise Trading server before using real money.',
+    'Both tastytrade and OANDA offer practice accounts.',
   );
   items.forEach((i, idx) => {
     if (idx !== 1) assert.equal(i.note, '');
