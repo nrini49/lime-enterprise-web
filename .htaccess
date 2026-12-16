@@ -20,6 +20,8 @@ ErrorDocument 404 /404.html
 
   # Old paths, from scripts/redirects.json (301 unless marked otherwise).
   # /data/harbor/* is a 302 to /harbor-now/, and must sit above the /data/ block.
+  RewriteRule ^blog/take-profit-around-halfway/?$ /blog/ [R=301,L]
+  RewriteRule ^blog/not-meant-to-defeat-the-market/?$ /blog/ [R=301,L]
   RewriteRule ^blog/who-judges-rosies-rules/?$ /blog/who-judges-the-rules/ [R=301,L]
   RewriteRule ^blog/reading-the-water-rosie-market-focus/?$ /blog/reading-the-water-market-focus/ [R=301,L]
   RewriteRule ^blog/why-noal-built-rosie/?$ /blog/why-noal-built-keelwise-trading/ [R=301,L]
