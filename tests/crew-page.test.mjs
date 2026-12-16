@@ -54,17 +54,17 @@ test('crew: the approved intros, with the two agreed edits', () => {
   const text = visible();
   assert.match(text, /Meet the crew behind LIME Signalworks/);
   assert.match(text, /Keelwise Trading is Noal and a stunning crew of AI assistants that work 24\/7\./);
-  assert.match(text, /Each individual has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject\. Write to harbor@limesignalworks\.com\./);
+  assert.match(text, /Each individual has one job and does it well, so you always get a quick, friendly answer from someone who knows the subject\. Write to harbor@keelwisetrading\.com\./);
   assert.doesNotMatch(text, /Rest your cursor here|Tap to see what each one does/);
   assert.equal($('#the-crew-title').text(), 'Harbor Crew');
   assert.doesNotMatch(text, /he trained/);
   assert.match(text, /The Keelwise Trading server is the lighthouse at the center/);
   assert.match(text, /You’re at the helm, and the crew keeps its light burning/);
-  assert.match(text, /Write to harbor@limesignalworks\.com/);
+  assert.match(text, /Write to harbor@keelwisetrading\.com/);
   assert.match(text, /A real answer comes back fast, warmly, from the crew member who knows it best/);
-  assert.equal($('a[href="mailto:harbor@limesignalworks.com"]').length, 2);
+  assert.equal($('a[href="mailto:harbor@keelwisetrading.com"]').length, 2);
   assert.doesNotMatch(text, /contact@limesignalworks\.com/);
-  assert.doesNotMatch($('.crew__close').text(), /keelwisetrading\.com/i);
+  assert.doesNotMatch($('.crew__close').text().replaceAll('harbor@keelwisetrading.com', ''), /keelwisetrading\.com/i); // Dec 16, 2026: the support address is now harbor@keelwisetrading.com
   assert.doesNotMatch(html, /Notes for Dan|Owner\/builder|intros-draft/);
 });
 
