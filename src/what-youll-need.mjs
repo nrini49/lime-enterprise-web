@@ -50,6 +50,18 @@ export function renderWhatYoullNeed() {
               <li>
                 Your Schwab account, or a new tastytrade account
                 <p class="need-list__note">Both tastytrade and OANDA offer practice accounts.</p>
+                <ul class="need-list__note" data-broker-markets>
+                  <li>Schwab: stocks, ETFs, options and crypto</li>
+                  <li>tastytrade: stocks, ETFs, options, futures and crypto</li>
+                  <li>OANDA: forex and crypto</li>
+                </ul>
+                <p class="need-list__note" data-crypto-owned><strong>Crypto you already own.</strong> Here's what each broker lets you do with coins from your own wallet:</p>
+                <ul class="need-list__note" data-crypto-owned-list>
+                  <li>Schwab: move in Bitcoin and Ethereum, sell for dollars, then move the cash to your Schwab brokerage account to trade.</li>
+                  <li>tastytrade: deposit coins from your own wallet. Stablecoins like USDC become cash you can trade with right away.</li>
+                  <li>OANDA: coins can't move in or out, but you can buy and sell 9 coins with dollars inside the account.</li>
+                </ul>
+                <p class="need-list__note" data-crypto-owned-close>At all three, crypto is held or sold for dollars, not used as collateral or margin. Your crypto becomes trading money once you sell it.</p>
               </li>
               <li>Remote Help (free, from Google)</li>
             </ol>

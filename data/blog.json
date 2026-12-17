@@ -15,6 +15,44 @@
       "page": true
     },
     {
+      "id": "taking-profit-by-our-signals-exhaustion",
+      "date": "2026-12-16",
+      "title": "Taking profit by our signals: what exhaustion means",
+      "author": "LIME Signalworks",
+      "summary": "Keelwise Trading takes profit according to its signals, and typically the exhaustion is the signal: a time when aggravation approaches a balance and causes price to stop.",
+      "url": "/blog/taking-profit-by-our-signals-exhaustion/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        {
+          "h2": "We take profit according to our signals"
+        },
+        "We take profit according to our signals. The signals guide the timing, so each exit follows what the market is showing.",
+        {
+          "h2": "What exhaustion means"
+        },
+        "Typically, the exhaustion is our signal. Exhaustion is a time when aggravation approaches a balance and causes price to stop.",
+        "That is a clear moment to read, and the exhaustion signal marks it.",
+        {
+          "h2": "The Keelwise Trading server follows the signals"
+        },
+        "The Keelwise Trading server works by written rules, and it takes profit according to its signals, typically exhaustion. Because the signal sets the timing, taking profit follows the market as it unfolds.",
+        {
+          "h2": "Learn to read the signal"
+        },
+        "Knowing what exhaustion means helps you read a chart with more confidence. Watch for the moment when aggravation approaches a balance and price stops, and you will see the signal for yourself.",
+        {
+          "h2": "Your choices stay yours"
+        },
+        "LIME Signalworks is an education service. We share information and capabilities, and each operator decides what to use, when, and how much.",
+        {
+          "h2": "A gentle next step"
+        },
+        "Learn one signal at a time, and enjoy the practice of reading the market.",
+        "Questions? Write to us at harbor@limesignalworks.com"
+      ]
+    },
+    {
       "id": "what-a-practice-account-is-for",
       "date": "2026-12-15",
       "title": "What a practice account is for",
@@ -239,7 +277,6 @@
             "Please be on hand during the session: you, or whoever holds the PC admin password."
           ]
         },
-        "**Extra help, $95 an hour.** Need a little more help? We’re glad to lend a hand for $95 an hour, with a 30-minute minimum. We’ll always tell you the cost and get your OK before we begin, and we invoice after the work.",
         "See both choices on our [Custom professional installation](https://www.keelwisetrading.com/products/#installation) section of the Products page. Whichever way you begin, we’re glad to help you get comfortable with the Keelwise Trading server.",
         "To order, press a button there or write harbor@keelwisetrading.com."
       ]

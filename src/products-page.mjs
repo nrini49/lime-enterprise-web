@@ -287,7 +287,6 @@ export function renderProductsPage() {
               <li>You keep your own passwords and keys.</li>
               <li>Please be on hand during the session: you, or whoever holds the PC admin password.</li>
             </ul>
-            <p><strong>Extra help, $95 an hour.</strong> Need a little more help? We’re glad to lend a hand for $95 an hour, with a 30-minute minimum. We’ll always tell you the cost and get your OK before we begin, and we invoice after the work.</p>
             <p>To order, press a button above or write ${HARBOR_CREW_EMAIL}.</p>
           </div>
         </div>
