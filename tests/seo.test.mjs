@@ -55,7 +55,9 @@ function assertHead($, file, pathUrl, { article = false } = {}) {
   assert.ok(types.includes('Organization'), `${file} has Organization JSON-LD`);
   const org = (ld['@graph'] || [ld]).find((n) => n['@type'] === 'Organization');
   assert.equal(org.url, `${SITE_ORIGIN}/`);
-  assert.equal(org.email, 'harbor@limesignalworks.com');
+  // Dec 16, 2026 (Noal): the LIME legal pages carry the business address; other pages keep the support address.
+  const legal = file === 'privacy/index.html' || file === 'terms/index.html';
+  assert.equal(org.email, legal ? 'contact@limesignalworks.com' : 'harbor@keelwisetrading.com');
   if (file.startsWith('harbor-now/')) {
     assert.equal(org.sameAs, undefined, `${file} omits sameAs; Harbor pages cannot carry the Facebook Page id`);
   } else {

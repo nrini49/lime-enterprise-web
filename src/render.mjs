@@ -44,6 +44,8 @@ import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Dec 16, 2026 (Noal): business and legal matters use contact@limesignalworks.com, so the LIME legal pages' Organization email is contact@.
+const LEGAL_CONTACT_EMAIL = 'contact@limesignalworks.com';
 
 const esc = (s) =>
   String(s)
@@ -870,7 +872,7 @@ async function main() {
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
         .replaceAll('{{BRAND_LINK}}', 'href="/"')
         .replaceAll('{{NAV}}', siteNav(pages, null)),
-      { path: page.path, title: page.title, description: page.description, contact: canonical.contact },
+      { path: page.path, title: page.title, description: page.description, contact: { ...canonical.contact, email: LEGAL_CONTACT_EMAIL } },
     );
     assertSingleH1(out, page.file);
     assertUniqueIds(out);
