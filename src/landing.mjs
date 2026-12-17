@@ -1,3 +1,34 @@
+import { HEADLINE as TWT_HEADLINE, SUBHEAD as TWT_SUBHEAD, PANELS as TWT_PANELS, DISCLOSURE as TWT_DISCLOSURE,
+  CLOSING_BEFORE as TWT_CLOSING_BEFORE, CLOSING_AFTER as TWT_CLOSING_AFTER, SUPPORT_EMAIL as TWT_EMAIL } from './tools-we-trust.mjs';
+const TWT_CSS = `
+      .landing main:has(> .twt) { padding-top: var(--space-6); }
+      /* Referral panel (draft 2026-12-17), front and center. */
+      .twt { width: 100%; max-width: 68rem; display: grid; gap: var(--space-5); justify-items: center; text-align: center;
+        padding: var(--space-8) var(--space-6) var(--space-8); border-radius: 22px;
+        border: 2px solid color-mix(in oklab, var(--color-accent) 70%, transparent);
+        background: radial-gradient(40rem 18rem at 50% 0%, color-mix(in oklab, var(--color-accent) 26%, transparent), transparent 75%),
+          color-mix(in oklab, var(--color-accent) 6%, var(--color-bg));
+        box-shadow: 0 0 48px color-mix(in oklab, var(--color-accent) 28%, transparent), var(--shadow-md); }
+      .twt__eyebrow { margin: 0; font: 700 var(--text-sm)/1.2 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent); }
+      .twt h2 { margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
+        font-size: clamp(1.9rem, 1.2rem + 3vw, 3.1rem); color: var(--color-text); max-width: 18em; }
+      .twt__sub { margin: 0; font-size: var(--text-lg); color: var(--color-text-muted); max-width: 40em; }
+      .twt__grid { width: 100%; display: grid; gap: var(--space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .twt__card { display: flex; flex-direction: column; gap: var(--space-3); text-align: left; padding: var(--space-5);
+        border-radius: 16px; background: var(--color-surface, #101c1f);
+        border: 1px solid color-mix(in oklab, var(--color-accent) 45%, var(--color-border)); }
+      .twt__card h3 { margin: 0; font: 800 var(--text-lg, 1.125rem)/1.25 var(--font-display); color: var(--color-text); }
+      .twt__card p { margin: 0; color: var(--color-text-muted); }
+      .twt__card .twt__small { font-size: var(--text-sm); }
+      .twt__card .btn { margin-top: auto; width: 100%; min-height: 3.25rem; justify-content: center; }
+      .twt__disclosure { margin: var(--space-2) auto 0; max-width: 46em; padding: var(--space-3) var(--space-5); border-radius: 12px;
+        border: 1px dashed color-mix(in oklab, var(--color-accent) 55%, var(--color-border)); color: var(--color-text); }
+      .twt__closing { margin: 0; color: var(--color-text-muted); }
+      .twt__closing a { color: var(--color-primary); }
+      @media (max-width: 64rem) { .twt__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 36rem) { .twt__grid { grid-template-columns: 1fr; } .twt { padding: var(--space-6) var(--space-4); } }
+`;
+
 /**
  * The limesignalworks.com landing page (2026-12-04, owner decision): Keelwise Trading is the
  * main site, and limesignalworks.com is ONE page that sends visitors there.
@@ -23,7 +54,7 @@ const VIDEO_LIBRARY = JSON.parse(readFileSync(new URL('../data/homepage.json', i
 const LANDING_THUMBS = { pBUAwrPCVLQ: '/assets/img/home/at-the-helm-thumb.jpg' };
 
 export const KEELWISE_ORIGIN = 'https://www.keelwisetrading.com';
-export const CONTACT_EMAIL = 'contact@limesignalworks.com';
+export const CONTACT_EMAIL = 'harbor@keelwisetrading.com';
 export const SUBSIDIARY_LINE = 'Keelwise Trading is a subsidiary of LIME Signalworks LLC.';
 
 /** Exact words on the page, kept in one place so tests can pin them. */
@@ -167,7 +198,7 @@ const HEAD_COMMON = `    <meta charset="utf-8" />
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
-    <style>${STYLE}    </style>`;
+    <style>${STYLE}${TWT_CSS}    </style>`;
 
 const videoCards = () =>
   VIDEO_LIBRARY.map(
@@ -176,6 +207,29 @@ const videoCards = () =>
               <span class="video-card__title">${esc(v.title)}<span class="sr-only"> (video on YouTube, opens in a new tab)</span></span>
             </a></li>`,
   ).join('\n          ');
+
+
+// DRAFT 2026-12-17: referral panel, front and center on the landing page (words by Dan, two approved fixes).
+
+
+function referralSection() {
+  const cards = TWT_PANELS.map((p) => `
+          <article class="twt__card" data-referral-panel="${p.id}">
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.text)}</p>${p.small ? `\n            <p class="twt__small">${esc(p.small)}</p>` : ''}
+            <a class="btn btn--primary" href="https://www.keelwisetrading.com${esc(p.href)}" target="_blank" rel="noopener noreferrer" data-referral-link="${p.id}">${esc(p.button)}</a>
+          </article>`).join('');
+  return `      <section class="twt" aria-labelledby="twt-heading" data-referral-panel-section>
+        <p class="twt__eyebrow">Tools We Trust</p>
+        <h2 id="twt-heading">${esc(TWT_HEADLINE)}</h2>
+        <p class="twt__sub">${esc(TWT_SUBHEAD)}</p>
+        <div class="twt__grid">${cards}
+        </div>
+        <p class="twt__disclosure" data-referral-disclosure>${esc(TWT_DISCLOSURE)}</p>
+        <p class="twt__closing" data-referral-closing>${esc(TWT_CLOSING_BEFORE)}<a href="mailto:${TWT_EMAIL}">${TWT_EMAIL}</a>${esc(TWT_CLOSING_AFTER)}<a href="https://www.keelwisetrading.com/harbor-now/" target="_blank" rel="noopener noreferrer">Harbor Now</a>.</p>
+      </section>
+`;
+}
 
 function showSection() {
   const sh = LANDING_COPY.show;
@@ -296,6 +350,7 @@ ${HEAD_COMMON}
       <a class="masthead__join" href="${esc(c.join.url)}" target="_blank" rel="noopener noreferrer" data-landing-join>${esc(c.join.label)}</a>
     </header>
     <main id="main">
+${referralSection()}
       <div class="landing__card">
         ${badge}
         <p class="landing__name">LIME Signalworks</p>
