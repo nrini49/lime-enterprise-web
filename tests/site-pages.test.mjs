@@ -19,7 +19,7 @@ const load = (file) => cheerio.load(readFileSync(path.join(root, file), 'utf8'))
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 
 test('site: each menu page is built to its folder', () => {
-  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-keelwise-trading-works/index.html', 'indicators/index.html', 'products/index.html', 'harbor-now/index.html', 'blog/index.html', 'crew/index.html']);
+  assert.deepEqual(pages.map((p) => p.file), ['index.html', 'how-keelwise-trading-works/index.html', 'indicators/index.html', 'products/index.html', 'tools-we-trust/index.html', 'harbor-now/index.html', 'blog/index.html', 'crew/index.html']);
   for (const p of pages) assert.ok(existsSync(path.join(root, p.file)), `${p.file} exists`);
 });
 
@@ -202,10 +202,10 @@ test('site: no page names anyone outside the approved credits', () => {
 test('blog: the pinned first post is a hover card, by Noal, with the title linking to the post', () => {
   const $ = load('blog/index.html');
   const first = $('[data-blog-posts] > li').first();
-  assert.equal(first.attr('data-blog-post'), 'who-judges-rosies-rules');
+  assert.equal(first.attr('data-blog-post'), 'who-judges-the-rules');
   assert.equal(first.find('[data-pinned]').length, 1, 'marked as pinned');
   assert.equal(norm(first.find('h3').text()), "Who judges whether Keelwise Trading's rules work?");
-  assert.equal(first.find('h3 a').attr('href'), '/blog/who-judges-rosies-rules/');
+  assert.equal(first.find('h3 a').attr('href'), '/blog/who-judges-the-rules/');
   assert.equal(first.find('time').attr('datetime'), '2026-11-22');
   assert.equal(norm(first.find('time').text()), 'November 22, 2026');
   assert.equal(norm(first.find('[data-attribution]').text()), 'Noal');
@@ -220,7 +220,7 @@ test('blog: the pinned first post is a hover card, by Noal, with the title linki
     "Whether Keelwise Trading follows its rules can be checked today. Whether the rules are worth having shows up in your own records. Your experience is the test.",
   );
   assert.equal(first.find('[inert]').length, 0, 'inert is not in the static markup (no-JS must stay usable)');
-  assert.equal($('[data-comments="who-judges-rosies-rules"]').length, 1, 'comments stay on the blog index');
+  assert.equal($('[data-comments="who-judges-the-rules"]').length, 1, 'comments stay on the blog index');
   assert.ok(!/Read the post|Open this post on its own page/i.test(panel.text()), 'no Read the post prompt');
   assert.equal(panel.find('[class*="caret"], [class*="chevron"], [class*="arrow"]').length, 0, 'no caret classes');
   assert.equal($('#contact').length, 1, 'the contact section is on the page');

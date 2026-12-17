@@ -132,7 +132,7 @@ test('site pages: the welcome and footer wording, the new sleep quote and the SE
       ),
     'signed sleep quote, with the server named',
   );
-  const videos = readFileSync(path.join(root, 'blog/two-new-videos-what-rosie-is/index.html'), 'utf8');
+  const videos = readFileSync(path.join(root, 'blog/two-new-videos-what-keelwise-trading-is/index.html'), 'utf8');
   assert.ok(videos.includes('2:48, the header and the three gates: POWER, SERVER, and ROUTE'), 'blog chapter line');
 });
 

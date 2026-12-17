@@ -173,6 +173,13 @@
       "description": "Choose Harbor Light, Harbor Heavy, or Rosie Keelwise Trading. Pick monthly or yearly, then check out on Stripe."
     },
     {
+      "id": "tools-we-trust",
+      "nav": "Trusted Tools",
+      "path": "/tools-we-trust/",
+      "file": "tools-we-trust/index.html",
+      "title": "Tools We Trust — LIME Signalworks"
+    },
+    {
       "id": "harbor",
       "nav": "Harbor Now",
       "path": "/harbor-now/",

@@ -54,6 +54,7 @@ export async function collectSitemapEntries({ root, posts = [] }) {
     '/how-keelwise-trading-works/',
     '/indicators/',
     '/products/',
+    '/tools-we-trust/',
     '/try-keelwise-trading/',
     '/help/',
     '/crew/',

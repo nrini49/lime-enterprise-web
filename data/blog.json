@@ -2,17 +2,196 @@
   "_comment": "Blog posts, newest first (a pinned post stays on top). Never add an invented post. Each post: { \"id\": \"slug\", \"date\": \"YYYY-MM-DD\", \"title\": \"...\", \"author\": \"...\", \"summary\": \"...\", \"url\": \"/blog/#slug\", \"pinned\": true|false, \"body\": [\"paragraph\", ...] }. A post with a body is shown in full on the Blog page. A post with a body ends with a 'Share your experience' link to the contact section and takes reader comments (assets/js/comments.js + comments-api/index.php on the GoDaddy host; the list of posts that take comments is generated into comments-api/posts.json).",
   "posts": [
     {
-      "id": "who-judges-rosies-rules",
+      "id": "who-judges-the-rules",
       "date": "2026-11-22",
       "title": "Who judges whether Keelwise Trading's rules work?",
       "author": "Noal",
       "pinned": true,
       "summary": "Whether Keelwise Trading follows its rules can be checked today. Whether the rules are worth having shows up in your own records. Your experience is the test.",
-      "url": "/blog/who-judges-rosies-rules/",
+      "url": "/blog/who-judges-the-rules/",
       "body": [
         "Rules you wrote on a calm day, kept on a loud one. Whether Keelwise Trading follows those rules can be checked in the record. Whether a rule is worth having shows up over many trades, in real markets, in your own records. That's where you come in. Tell us what you saw: a stop that saved you, a rule that felt too tight, a day you didn't have to watch. Your experience is the test."
       ],
       "page": true
+    },
+    {
+      "id": "spotting-the-christmas-rally-and-other-seasonal-rallies",
+      "date": "2026-12-17",
+      "title": "Spotting the Christmas rally and the other strong seasons of the year",
+      "author": "LIME Signalworks",
+      "summary": "Some times of the year have tended to bring stronger markets. Learn when the Christmas rally comes, which other seasonal windows are worth watching, and how to tell whether a rally is really getting under way.",
+      "url": "/blog/spotting-the-christmas-rally-and-other-seasonal-rallies/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "On December 17, 2026, the major markets began recoiling upward, back toward their normal direction, at the start of the Christmas season.",
+        "There are times during the year when rallies like this one come around. Knowing when they tend to arrive helps you be there, ready and willing.",
+        {
+          "h2": "The rubber band, in plain words"
+        },
+        "Think of a rubber band pulled too far. Sooner or later it snaps back toward its normal shape.",
+        "Markets can stretch the same way. After a selloff, prices sit well below their usual level, and a snapback is the turn, when they start recovering.",
+        "A rubber band snapback signals a recovery from a selloff. It is not a signal for any particular season. In past Decembers it has often stayed quiet, and that is normal. When it does appear, treat it as a reason to watch closely, not as proof that a rally has started.",
+        {
+          "h2": "The Christmas rally"
+        },
+        "The Santa Claus rally is the best-known part of the Christmas season: the last 5 trading days of December plus the first 2 trading days of January. This year that runs from December 24 to January 5, 2027.",
+        {
+          "ul": [
+            "Since 1950, the S&P 500 rose in about 76% of those Santa windows and averaged about +1.25%.",
+            "December has the highest share of up years of any month for the S&P 500, rising in 72% of 98 years since 1928.",
+            "Small caps have been strongest in the second half of December. From December 15 to 31, the Russell 2000 averaged about +2.5%, against about +1.3% for large caps."
+          ]
+        },
+        "The pattern has faded lately. The last three Santa windows, in 2023, 2024 and 2025, all finished slightly lower. The calendar tells you when to watch closely. It does not promise what will happen.",
+        {
+          "h2": "Other strong seasons of the year"
+        },
+        {
+          "ul": [
+            "**The holiday rally:** from the Tuesday before Thanksgiving to the second trading day of January, the Russell 2000 rose in about 76% of years and averaged about +3.1%.",
+            "**The best six months:** from November through April, the S&P 500 averaged about +5.2%, against about +2.4% from May through October, since 1928. It is a tilt, not a reason to leave the market in summer.",
+            "**The midterm sweet spot:** 2026 was a midterm election year. The stretch from the fourth quarter of a midterm year through the second quarter of the next year has been one of the strongest of the four-year cycle. We are in that stretch now.",
+            "**The October low:** October is known for swings, and many bear markets have turned around there, ahead of the strength from November into January.",
+            "**The day before a holiday:** since 1957, the S&P 500 rose on about 64% of the days before a market holiday, against about 53% of all trading days.",
+            "**January:** January is the best month for the Nasdaq-100, averaging about +2.5% and rising in about 71% of years since 1986."
+          ]
+        },
+        "And one season for caution: September has the weakest record of any month for the S&P 500, averaging about −1.1% and finishing higher in only 45% of years since 1928. It is a reason for care, not a sure decline.",
+        {
+          "h2": "The weather reading is the better confirmer"
+        },
+        "The market has weather too. The weather reading shows whether the market's momentum is falling or rising, and it is the better way to confirm that a rally is under way.",
+        {
+          "ul": [
+            "After past year-end and October lows, the weather reading often turned to a rising reading a few trading days later.",
+            "In those cases, the next 10 trading days were up more often than not.",
+            "The weather reading works best as a confirmation after a low, alongside the other signs below, not as a timer on its own."
+          ]
+        },
+        {
+          "h2": "How to tell a rally is getting under way"
+        },
+        "Right now, the signs are forming. Here is how a reader can confirm them, checking after the close, one day at a time. The more of these you see, the stronger the case:",
+        {
+          "ol": [
+            "**A higher low.** The pullback low holds, and the next dip stops above it.",
+            "**Back above the short average.** The S&P 500 closes back above its 20-day average and stays there for 2 closes.",
+            "**Back above the 50-day average.** A close back above it adds weight.",
+            "**Leaders lead.** Small caps, technology and semiconductors rise faster than the broad market.",
+            "**More stocks join in.** The share of S&P 500 stocks above their own 50-day average climbs toward half. On December 16 it was 28%.",
+            "**Worry eases.** The VIX, the market's fear gauge, falls back toward its long-run average of about 19.4. On December 16 it closed at 23.77.",
+            "**The calendar agrees.** We are inside a strong window, such as the second half of December into early January.",
+            "**The weather reading turns rising.** Treat the rally as confirmed when the weather reading turns to a rising reading."
+          ]
+        },
+        "Warning signs point the other way: a new low below the pullback low, breadth staying under 30%, or the VIX rising on down days.",
+        "Until the weather reading turns rising, step in a little at a time.",
+        {
+          "h2": "Know the risks"
+        },
+        {
+          "ul": [
+            "Past patterns are tendencies, not promises. Some have faded in recent decades.",
+            "A rally can stall or turn, and choppy markets can wear down even a good idea.",
+            "Leveraged funds aim for a multiple of one day's move. In a choppy market they can lose ground even when the index ends up about where it started.",
+            "If the Santa window finishes lower, that is a reason to watch January closely, not an automatic signal to sell.",
+            "Written rules, protective stops and steady habits matter in every season."
+          ]
+        },
+        {
+          "h2": "Your choices stay yours"
+        },
+        "LIME Signalworks is an education service. We share information and capabilities, and each operator decides what to use, when, and how much. A practice account is a good place to watch a seasonal window unfold and practice reading the signs.",
+        {
+          "h2": "Be ready"
+        },
+        "Learn the calendar, watch for the stretch-back, and be there, ready and willing.",
+        "Questions? Write to us at harbor@keelwisetrading.com"
+      ]
+    },
+    {
+      "id": "what-world-class-sailboat-racing-teaches-about-trading-a-strong-season",
+      "date": "2026-12-17",
+      "title": "What world-class sailboat racing teaches about trading a strong season",
+      "author": "LIME Signalworks",
+      "summary": "America's Cup and SailGP crews read the water ahead, make small steady adjustments, give every hand a clear job, and protect the boat. Here is what those habits teach about trading through a strong season.",
+      "url": "/blog/what-world-class-sailboat-racing-teaches-about-trading-a-strong-season/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "World-class sailboat racing crews, such as those in the America's Cup and SailGP, adjust in an instant, under stiff competition and intense pressure.",
+        "Trading through a strong season asks for much the same. Here are four lessons from those crews, plus one picture of their attitude.",
+        {
+          "h2": "Read the water ahead"
+        },
+        "Great sailors look far ahead and see the wind on the water before it reaches them. Dark, rippled water means a fresh breeze is coming. They check flags and other boats, so one false sign doesn't fool them, and they sail the wind that is really there, not the wind they hope for.",
+        "Keelwise Trading reads the market weather the same way, and checks more than one sign before acting. The [weather reading](/blog/spotting-the-christmas-rally-and-other-seasonal-rallies/) shows whether the market's momentum is falling or rising, and it is the better way to confirm that a rally is under way. We trade the market in front of us today, not the one we wish we had.",
+        {
+          "h2": "Small, steady adjustments"
+        },
+        "The fastest boats in the world rise up on foils, thin wings that lift the hulls out of the water. They stay up through many small, gentle adjustments, not one big push. Many fine settings are chosen before leaving the dock, in calm, and under pressure only small trims are made.",
+        "In trading, stepping in a little at a time is our small, steady adjustment. A plan for protecting a position is best decided in calm, before the pressure arrives. Written rules, protective stops and steady habits matter in every season.",
+        {
+          "h2": "A clear lane and calm callouts"
+        },
+        "On a winning crew, each person owns one job: steering, shaping the sails, managing the foils, or supplying the power. Calls are short and agreed in advance, and the best calls look ahead, telling the crew what is coming.",
+        "A trader can work the same way. Give each part of the day its own job: read the signs, follow the plan, and review the day afterward. Keep the rules short and written down, so a busy moment doesn't turn into a rushed decision.",
+        {
+          "h2": "Protect the boat"
+        },
+        "Great crews protect the boat so they can sail the next leg.",
+        {
+          "ul": [
+            "**Reef early.** To reef is to make the sails smaller, and the old rule is to do it when you first think about it, before the boat is overpowered.",
+            "**Match the bet to your confidence.** Make a small bet when unsure, and move further only when the evidence is strong.",
+            "**Keep room to move.** A boat that sails all the way to the edge of the course can be left with nowhere to turn when the wind shifts.",
+            "**Value steady results.** A big risk might win one leg, but it might also drop a boat to the back."
+          ]
+        },
+        "In a strong season, the same care applies. A rally can stall or turn, and past patterns are tendencies, not promises. Until the weather reading turns rising, step in a little at a time.",
+        {
+          "h2": "Sail to the edge of the eye"
+        },
+        "In the middle of a storm there is a calm centre, but a boat that sits there goes nowhere. A good crew doesn't sit dead in the water in the calm eye of the storm. It moves to the edge of the eye, where the wind pulls with great power.",
+        "That is not a call to charge into danger. It means reading the signs and moving with purpose to where the wind works for you, while keeping the boat safe.",
+        "The season ahead is one such edge. The Christmas season tends to bring stronger markets. To learn when the Christmas rally comes and how to tell whether a rally is getting under way, read [Spotting the Christmas rally and the other strong seasons of the year](/blog/spotting-the-christmas-rally-and-other-seasonal-rallies/).",
+        {
+          "h2": "Your choices stay yours"
+        },
+        "LIME Signalworks is an education service. We share information and capabilities, and each operator decides what to use, when, and how much. A practice account is a good place to watch a seasonal window unfold.",
+        {
+          "h2": "Be ready"
+        },
+        "Read the water ahead, adjust in small steady steps, keep every job clear, and protect the boat. Then sail to the edge of the eye, ready and willing.",
+        "Questions? Write to us at harbor@keelwisetrading.com"
+      ]
+    },
+    {
+      "id": "one-sail-many-threads-how-our-strategies-work-together",
+      "date": "2026-12-17",
+      "title": "One sail, many threads: how our strategies work together",
+      "author": "LIME Signalworks",
+      "summary": "No one tool carries a trading day on its own. See how five simple strategies in the Keelwise Trading server are woven together, like the threads of a sail, and how every operator still decides what to use.",
+      "url": "/blog/one-sail-many-threads-how-our-strategies-work-together/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "A single rope won't hold a sail in a strong wind. Many threads woven together will. Trading works the same way. No one tool wins on its own, but together they carry an operator smoothly through the day.",
+        "Here's how the threads come together in the Keelwise Trading server:",
+        {
+          "ul": [
+            "**Reading the weather.** The server watches the market's weather signals to see which way the wind is blowing, and when a seasonal rally begins to fill the sails.",
+            "**Stepping in a little at a time.** It doesn't jump in all at once. It starts small and adds in measured steps as the move proves itself.",
+            "**Taking profit by the signals.** It takes profit according to its signals, typically exhaustion, when the push begins to balance out and price stops.",
+            "**Guarding the day.** A daily loss limit keeps one rough stretch from becoming a rough week.",
+            "**Home before sundown.** As the close approaches and the wind dies down, it stops opening new trades and brings its own day trades home before the bell, so they're never caught dead in the water."
+          ]
+        },
+        "Each thread is simple. Woven together, they give operators steady power and calm control, and every operator still decides what to use, when, and how much.",
+        "Come see what the wind is doing today at [Harbor Now](/harbor-now/).",
+        "Questions? Write to us at harbor@keelwisetrading.com"
+      ]
     },
     {
       "id": "taking-profit-by-our-signals-exhaustion",
@@ -1181,12 +1360,12 @@
       ]
     },
     {
-      "id": "reading-the-water-rosie-market-focus",
+      "id": "reading-the-water-market-focus",
       "date": "2026-12-07",
       "title": "Reading the water: how Keelwise Trading decides which market to focus on",
       "author": "Noal",
       "summary": "Each morning Keelwise Trading reads the water, picks today's market and shows the pick and the reason on your dashboard, in a line you can read.",
-      "url": "/blog/reading-the-water-rosie-market-focus/",
+      "url": "/blog/reading-the-water-market-focus/",
       "pinned": false,
       "page": true,
       "body": [
@@ -1202,12 +1381,12 @@
       ]
     },
     {
-      "id": "why-noal-built-rosie",
+      "id": "why-noal-built-keelwise-trading",
       "date": "2026-12-06",
       "title": "Why Noal built Keelwise Trading: to get his life back, and for his family",
       "author": "LIME Signalworks",
       "summary": "Noal spent about forty years in the markets, then a full year building Keelwise Trading, so he could get his life back and leave a legacy for his family.",
-      "url": "/blog/why-noal-built-rosie/",
+      "url": "/blog/why-noal-built-keelwise-trading/",
       "pinned": false,
       "page": true,
       "body": [
@@ -1272,12 +1451,12 @@
       ]
     },
     {
-      "id": "rosie-risk-modes",
+      "id": "keelwise-trading-risk-modes",
       "date": "2026-12-03",
       "title": "Conservative, Normal, and Aggressive: Keelwise Trading's risk modes, in plain words",
       "author": "LIME Signalworks",
       "summary": "Keelwise Trading's Conservative, Normal, and Aggressive modes set how much it risks on a trade and when it stops for the day. Forex and futures use margin; we suggest at least $3,000 for live forex and $5,000 for futures. You decide what to use, when, and how much.",
-      "url": "/blog/rosie-risk-modes/",
+      "url": "/blog/keelwise-trading-risk-modes/",
       "pinned": false,
       "page": true,
       "body": [
@@ -1295,12 +1474,12 @@
       ]
     },
     {
-      "id": "rosie-on-your-computer-your-account",
+      "id": "keelwise-trading-on-your-computer-your-account",
       "date": "2026-12-02",
       "title": "Keelwise Trading runs on your computer, in your own account",
       "author": "LIME Signalworks",
       "summary": "Keelwise Trading runs on your own computer and places orders in your own Schwab or tastytrade account. You supervise, and you stay in charge.",
-      "url": "/blog/rosie-on-your-computer-your-account/",
+      "url": "/blog/keelwise-trading-on-your-computer-your-account/",
       "pinned": false,
       "page": true,
       "body": [
@@ -1374,12 +1553,12 @@
       ]
     },
     {
-      "id": "two-new-videos-what-rosie-is",
+      "id": "two-new-videos-what-keelwise-trading-is",
       "date": "2026-11-30",
       "title": "Two new videos: what Keelwise Trading is, and how to drive it",
       "author": "Noal",
       "summary": "Two new videos are up. The Steady Hand is what Keelwise Trading is, and why I built it. At the Helm is a tour of the dashboard, panel by panel. Watch them here, then meet Keelwise Trading on your computer. $1 for the first month (then $183.33 × 18, or $3,300 paid in full).",
-      "url": "/blog/two-new-videos-what-rosie-is/",
+      "url": "/blog/two-new-videos-what-keelwise-trading-is/",
       "pinned": false,
       "page": true,
       "body": [

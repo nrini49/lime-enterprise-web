@@ -23,6 +23,8 @@ const SHIP = [
   'how-keelwise-trading-works',
   'indicators',
   'products',
+  'tools-we-trust',
+  'go',
   'buy-keelwise-trading',
   'try-keelwise-trading',
   'help',

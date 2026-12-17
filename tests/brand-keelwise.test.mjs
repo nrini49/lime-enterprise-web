@@ -19,7 +19,7 @@ const EDU_LINE = 'LIME Signalworks is an education service. We teach written tra
 const HOME_SAMEAS_LIME = '61596691006977","https://www.limesignalworks.com/"';
 // Dec 14 starts-small post: the approved draft's closing line keeps its LIME Signalworks link (brands protect list).
 const STARTS_SMALL_LIME_LINK = 'Learn more about LIME Signalworks: https://www.limesignalworks.com/';
-const PROTECT = ['harbor@keelwisetrading.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOME_SAMEAS_LIME, HOW_INSTALLS, EDU_LINE, STARTS_SMALL_LIME_LINK];
+const PROTECT = ['LIME Signalworks may earn a reward when you sign up through some of these links.', 'harbor@keelwisetrading.com', FLAGSHIP_LINKED, FLAGSHIP_TRADING, WELCOME_BACK, LOGO_LINK, HOME_SAMEAS_LIME, HOW_INSTALLS, EDU_LINE, STARTS_SMALL_LIME_LINK];
 const out = mkdtempSync(path.join(os.tmpdir(), 'kw-brand-'));
 execFileSync('node', ['scripts/build-brand.mjs', 'keelwise', out], { stdio: 'pipe' });
 
