@@ -122,6 +122,7 @@ test('blog-daily: every daily post has its own page, an index entry, the risk no
   const comments = JSON.parse(readFileSync(path.join(root, 'comments-api/posts.json'), 'utf8')).posts;
   for (const p of daily) {
     if (p.pinned) assert.ok(comments.includes(p.id), `${p.id} keeps comments on the blog index`);
+    else if (['spotting-the-christmas-rally-and-other-seasonal-rallies', 'what-world-class-sailboat-racing-teaches-about-trading-a-strong-season', 'one-sail-many-threads-how-our-strategies-work-together'].includes(p.id)) assert.ok(comments.includes(p.id), `${p.id} takes comments (2026-12-17)`);
     else assert.ok(!comments.includes(p.id));
   }
 });

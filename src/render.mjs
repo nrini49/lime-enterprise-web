@@ -42,6 +42,7 @@ import { renderRosieHelp } from './help-page.mjs';
 import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION, GUIDE_FAQ } from './opening-account-guide.mjs';
 import { renderForexAndYourMoney, FOREX_GUIDE_FILE, FOREX_GUIDE_PATH, FOREX_GUIDE_TITLE, FOREX_GUIDE_DESCRIPTION } from './forex-and-your-money.mjs';
 import { renderCrewPage } from './crew-page.mjs';
+import { renderToolsWeTrust, renderGoPage, GO_TARGETS, PAGE_TITLE as TOOLS_TITLE, PAGE_DESCRIPTION as TOOLS_DESCRIPTION } from './tools-we-trust.mjs';
 import { renderProductsPage, PAGE_TITLE as PRODUCTS_TITLE, PAGE_DESCRIPTION as PRODUCTS_DESCRIPTION } from './products-page.mjs';
 import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
 import { renderMeetTheKwAlerts, PAGE_FILE as ALERTS_FILE, PAGE_PATH as ALERTS_PATH, PAGE_TITLE as ALERTS_TITLE, PAGE_DESCRIPTION as ALERTS_DESCRIPTION, VIDEO_SRC as ALERTS_VIDEO, VIDEO_POSTER as ALERTS_POSTER } from './meet-the-kw-alerts.mjs';
@@ -721,7 +722,7 @@ async function main() {
     });
 
   const results = [];
-  for (const pg of pages.filter((p) => p.id !== 'harbor' && p.id !== 'crew' && p.id !== 'products')) {
+  for (const pg of pages.filter((p) => p.id !== 'harbor' && p.id !== 'crew' && p.id !== 'products' && p.id !== 'tools-we-trust')) {
     const ids = sectionOrder.filter((s) => s.page === pg.id).map((s) => s.id);
     // Section numbers follow the page they land on (data/homepage.json sectionOrder).
     let body = ids
@@ -795,6 +796,10 @@ async function main() {
   // Blog comments: the posts that take comments (read by comments-api/index.php), and the
   // unlisted, noindex moderator page.
   const commentPosts = blog.posts.filter((p) => p.body && (p.pinned || !p.page)).map((p) => p.id);
+    // 2026-12-17: the three Dec 17 posts also take comments (their comment sections arrive in the next upload).
+    for (const id of ['spotting-the-christmas-rally-and-other-seasonal-rallies', 'what-world-class-sailboat-racing-teaches-about-trading-a-strong-season', 'one-sail-many-threads-how-our-strategies-work-together']) {
+      if (blog.posts.some((p) => p.id === id) && !commentPosts.includes(id)) commentPosts.push(id);
+    }
   await mkdir(path.join(root, 'comments-api'), { recursive: true });
   await writeFile(
     path.join(root, 'comments-api', 'posts.json'),
@@ -1214,6 +1219,33 @@ async function main() {
     await mkdir(path.dirname(path.join(root, file)), { recursive: true });
     await writeFile(path.join(root, file), out, 'utf8');
     console.log(`built ${file}`);
+  }
+
+
+  {
+    // DRAFT 2026-12-17: Tools We Trust referral page and neutral /go/ forwarding pages.
+    const file = 'tools-we-trust/index.html';
+    const body = linkAcross(renderToolsWeTrust(), 'tools-we-trust');
+    const out = withSeo(
+      (shellBefore + body + '\n    ' + shellAfter)
+        .replaceAll('{{PAGE_TITLE}}', esc(TOOLS_TITLE))
+        .replaceAll('{{PAGE_DESCRIPTION}}', esc(TOOLS_DESCRIPTION))
+        .replaceAll('{{BRAND_LINK}}', brandLink(null))
+        .replaceAll('{{NAV}}', siteNav(pages, 'tools-we-trust')),
+      { path: '/tools-we-trust/', title: TOOLS_TITLE, description: TOOLS_DESCRIPTION, contact: canonical.contact },
+    );
+    assertSingleH1(out, file);
+    assertUniqueIds(out);
+    assertAnchorsResolve(out);
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), out, 'utf8');
+    console.log(`built ${file}`);
+    for (const t of GO_TARGETS) {
+      const goFile = `go/${t.id}/index.html`;
+      await mkdir(path.dirname(path.join(root, goFile)), { recursive: true });
+      await writeFile(path.join(root, goFile), renderGoPage(t), 'utf8');
+      console.log(`built ${goFile}`);
+    }
   }
 
   const sitemap = await writeRobotsAndSitemap(root, { posts: blog.posts });
