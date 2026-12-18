@@ -1,0 +1,66 @@
+{
+  "schema": "rosie-daily-v1",
+  "data_level": "words",
+  "title": "Two of three line up: Communication Services and META, CHTR and RBLX rising, the indexes only partly",
+  "tag": "Line-up: two of the Keelwise Trading server's three lights today (lining up: the Keelwise Trading server's signals agree).",
+  "lead": [
+    "Line-up: two of the Keelwise Trading server's three lights today (lining up: the Keelwise Trading server's signals agree)",
+    "Tide (index trend): mixed, only SPY and QQQ above rising trend lines (a smoothed average)",
+    "Hot sector (strongest vs the broad market): Communication Services, rising with the tide",
+    "Top names inside: META, CHTR and RBLX, rising and stronger than SPY"
+  ],
+  "convergence": {
+    "summary": "Today two of the three point the same way. The Harbor rules look for all three together.",
+    "items": [
+      "Partly lined up: the tide. SPY and QQQ closed above rising trend lines, IWM did not.",
+      "Lined up: the hot sector. Communication Services (XLC) leads the sector funds against SPY, above a rising trend line.",
+      "Lined up: the strongest names. META, CHTR and RBLX are rising and stronger than SPY inside Communication Services."
+    ]
+  },
+  "weather": {
+    "spy": {
+      "read": "Rose firmly on the day, above a rising trend line"
+    },
+    "qqq": {
+      "read": "Rose firmly on the day, above a rising trend line"
+    },
+    "iwm": {
+      "read": "Rose on the day, below the long trend line"
+    },
+    "volatility": "The weather (calm or stormy, per the swell) turned much calmer",
+    "tone": "Gains were broad: all three index funds closed higher on the day",
+    "sentiment": {
+      "label": "Firm",
+      "qualifier": "the crew's read of how many names on the operator's Watchlist I and Watchlist II sit above rising trend lines, not a survey or a forecast"
+    }
+  },
+  "cluster": [
+    "Coolest sector: Materials (XLB), weakest of the sector funds against SPY",
+    "Watchlist I, the names the Harbor rules allow the operator to trade: about half sit above rising trend lines",
+    "Watchlist II, the candidates still being measured: most sit above rising trend lines"
+  ],
+  "_sources": {
+    "generator": "scripts/harbor-daily.mjs (fixed templates, src/harbor-compose.mjs)",
+    "data": "Yahoo Finance public chart data (end-of-day closes)",
+    "hot_sector": "XLC",
+    "sector_rank": [
+      "XLC",
+      "SMH",
+      "XLK",
+      "XLY",
+      "XLRE",
+      "XLI",
+      "XLF",
+      "XLE",
+      "XLP",
+      "XLU",
+      "XLV",
+      "XLB"
+    ],
+    "legs": {
+      "tide": "partly",
+      "hot_sector": "yes",
+      "names": "yes"
+    }
+  }
+}

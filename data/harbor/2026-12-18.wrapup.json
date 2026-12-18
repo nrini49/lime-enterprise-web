@@ -1,0 +1,22 @@
+{
+  "schema": "rosie-wrapup-v1",
+  "data_level": "words",
+  "heading": "Wrap-up, 4:30 PM ET",
+  "tide": "The tide (index trend) was mixed at the close: SPY and QQQ finished above rising trend lines, IWM did not",
+  "weather_lights": "The weather (calm or stormy, per the swell) turned much calmer, and two of the three lights were on, with Communication Services the leading sector",
+  "range": "Full-day range: SPY near the top, QQQ near the top, IWM near the top",
+  "_sources": {
+    "generator": "scripts/harbor-daily.mjs (wrap-up, src/harbor-compose.mjs)",
+    "data": "Yahoo Finance public chart data (end-of-day closes)",
+    "hot_sector": "XLC",
+    "hot_sector_name": "Communication Services",
+    "legs": {
+      "tide": "partly",
+      "hot_sector": "yes",
+      "names": "yes"
+    },
+    "legs_yes": 2,
+    "tide": "mixed",
+    "compared_to_midday": false
+  }
+}
