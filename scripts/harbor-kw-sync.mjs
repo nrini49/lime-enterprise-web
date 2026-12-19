@@ -10,6 +10,7 @@
  *                                    or after --date (that day's data, wrap-up, midday files), so a
  *                                    missed day catches up and today's files are always refreshed
  *   - data/today-in-the-harbor/*.md  the same rule, README.md excluded
+ *   - data/market-watchlist-brief/*.md  the same rule, README.md excluded (daily Market & Watchlist Brief)
  * Files dated before --date that the target already has are left exactly as they are.
  * Prints one "copied <path>" line per file and a final summary.
  */
@@ -26,6 +27,7 @@ export async function syncHarborData({ from, to, date }) {
   const folders = [
     { dir: path.join('data', 'harbor'), accept: () => true },
     { dir: path.join('data', 'today-in-the-harbor'), accept: (n) => n.endsWith('.md') && n !== 'README.md' },
+    { dir: path.join('data', 'market-watchlist-brief'), accept: (n) => n.endsWith('.md') && n !== 'README.md' },
   ];
   for (const { dir, accept } of folders) {
     let names;

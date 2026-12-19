@@ -139,7 +139,7 @@ test('the reusable workflow builds KW from its own branch and uploads only harbo
   assert.match(y, /harbor-kw-check\.mjs/);
   assert.match(y, /harbor-kw-upload\.sh kw-out\/harbor-now/);
   assert.ok(!code.includes('--delete'), 'no --delete');
-  assert.match(y, /git add data\/harbor data\/today-in-the-harbor\n/);
+  assert.match(y, /git add data\/harbor data\/today-in-the-harbor data\/market-watchlist-brief\n/);
   assert.match(y, /data NOT committed/);
   const gate = y.indexOf('harbor-kw-check.mjs');
   const upload = y.indexOf('harbor-kw-upload.sh');

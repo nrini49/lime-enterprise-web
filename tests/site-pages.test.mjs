@@ -60,6 +60,8 @@ test('site: one h1 per page, and each page holds exactly its sections', () => {
       const harborExpected = [
         ...(rendered[0] === 'news-to-sectors' ? ['news-to-sectors'] : []),
         'today-in-the-harbor',
+        // The daily Market & Watchlist Brief panel (Noal, 2026-12-19).
+        ...(rendered.includes('market-watchlist-brief') ? ['market-watchlist-brief'] : []),
         'where-money-goes',
         ...expected,
       ];
