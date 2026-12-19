@@ -176,3 +176,20 @@
     height: auto;
   }
 }
+
+/* Market & Watchlist Brief: daily collapsible panel (title, date and one-sentence
+   teaser stay visible; the full brief opens on mouse rollover, focus, or a tap). */
+.hn-daily-brief > .hover-panel__heading .hn-title {
+  margin: 0;
+}
+.hn-daily-brief__teaser {
+  margin: 0.35rem 0 0;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.hn-daily-brief__earlier {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+}

@@ -95,7 +95,7 @@ jobs:
         run: |
           git config user.name "Rosie (Harbor Now publisher)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/harbor data/today-in-the-harbor
+          git add data/harbor data/today-in-the-harbor data/market-watchlist-brief
           if git diff --cached --quiet; then
             echo "The Keelwise Trading branch already has this data; nothing to commit."
             exit 0

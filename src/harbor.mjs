@@ -25,6 +25,13 @@ import {
   renderInHarborArchiveLinks,
   copyInHarborFiles,
 } from './harbor-in-harbor.mjs';
+import {
+  loadDailyBriefs,
+  dailyBriefDates,
+  renderLatestDailyBriefPanel,
+  renderDailyBriefPanelForDate,
+  copyDailyBriefFiles,
+} from './harbor-daily-brief.mjs';
 import { HARBOR_MOTTO, renderHarborFeature, copyHarborFeatureCharts } from './harbor-feature.mjs';
 import { readFile, writeFile, readdir, mkdir, rm, cp } from 'node:fs/promises';
 import path from 'node:path';
@@ -1289,6 +1296,8 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   await copyMeetHarborNowVideo(out);
   const inHarborByDate = await loadInHarbor(root);
   await copyInHarborFiles(root, out);
+  const dailyBriefsByDate = await loadDailyBriefs(root);
+  await copyDailyBriefFiles(root, out);
   const inHarborDate = latestInHarborDate(inHarborByDate);
 
   const editionsByDate = Object.fromEntries(editions.map((ed) => [ed.date, ed]));
@@ -1333,6 +1342,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             )
             .join('')}
           ${inHarborDate ? renderInHarborPanel(inHarborDate, inHarborByDate) : ''}
+          ${renderLatestDailyBriefPanel(dailyBriefsByDate)}
           ${renderHarborFeature()}
           ${foldPanel({
             className: 'hn-latest-fold',
@@ -1395,7 +1405,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(ed.date))}</p>
           </div>
           ${notice()}
-          ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}${renderInHarborPanel(ed.date, inHarborByDate)}
+          ${renderEditionBody(ed, 'h1')}${extrasFor(ed.date, midByDate, wrapByDate, briefByDate)}${renderInHarborPanel(ed.date, inHarborByDate)}${renderDailyBriefPanelForDate(ed.date, dailyBriefsByDate)}
           ${renderKey(glossary)}
           ${foldPanel({
             className: 'hn-canon',
@@ -1427,7 +1437,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
           </div>
           ${notice()}
           ${renderBrief(briefByDate[date])}
-          ${renderMidday(md)}${renderInHarborPanel(date, inHarborByDate)}
+          ${renderMidday(md)}${renderInHarborPanel(date, inHarborByDate)}${renderDailyBriefPanelForDate(date, dailyBriefsByDate)}
           ${renderKey(glossary)}
           <p class="anchor-row hn-pager">
             <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
@@ -1451,7 +1461,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
           </div>
           ${notice()}
-          ${renderBrief(briefByDate[date])}${renderInHarborPanel(date, inHarborByDate)}
+          ${renderBrief(briefByDate[date])}${renderInHarborPanel(date, inHarborByDate)}${renderDailyBriefPanelForDate(date, dailyBriefsByDate)}
           ${renderKey(glossary)}
           <p class="anchor-row hn-pager">
             <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
@@ -1478,7 +1488,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
             <p class="label rule-after"><a href="/harbor-now/">Harbor Now</a> · ${esc(prettyDate(date))}</p>
           </div>
           ${notice()}
-          ${renderInHarborPanel(date, inHarborByDate)}
+          ${renderInHarborPanel(date, inHarborByDate)}${renderDailyBriefPanelForDate(date, dailyBriefsByDate)}
           ${renderKey(glossary)}
           <p class="anchor-row hn-pager">
             <a class="anchor-link" href="/harbor-now/#archive">All editions</a>
