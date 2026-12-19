@@ -1,0 +1,66 @@
+# Blog to Keelwise Trading: builds the Keelwise Trading branded blog/ and sitemap.xml from
+# site/keelwise-mirror and uploads them over FTPS into harbor-now/_blog/ on keelwisetrading.com
+# (the same _blog/ rewrite target already active in keelwisetrading.com's .htaccess).
+# Never touches limesignalworks.com.
+name: Blog to Keelwise Trading
+
+on:
+  push:
+    branches: [site/keelwise-mirror]
+    paths:
+      - 'data/blog.json'
+      - 'blog/**'
+      - 'sitemap.xml'
+      - '.github/workflows/blog-kw.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-kw
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install (no browsers needed)
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      - name: Build Keelwise Trading branded site
+        run: node scripts/build-brand.mjs keelwise "$GITHUB_WORKSPACE/kw-out"
+
+      - name: Upload blog/ and sitemap.xml to keelwisetrading.com (FTPS)
+        env:
+          FTP_HOST: ${{ secrets.HARBOR_FTP_HOST }}
+          FTP_USER: ${{ secrets.HARBOR_KW_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.HARBOR_KW_FTP_PASSWORD }}
+          FTP_BASE: ${{ vars.HARBOR_KW_FTP_HARBOR_DIR || '/' }}
+          FTP_VERIFY_CERT: ${{ vars.HARBOR_FTP_VERIFY_CERT || 'no' }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::Keelwise FTP secrets are not set; keelwisetrading.com/blog/ was not updated."
+            exit 1
+          fi
+          test -f "$GITHUB_WORKSPACE/kw-out/blog/index.html" && test -f "$GITHUB_WORKSPACE/kw-out/sitemap.xml"
+          rm -rf /tmp/_blog && mkdir -p /tmp/_blog
+          cp -R "$GITHUB_WORKSPACE/kw-out/blog/." /tmp/_blog/
+          cp "$GITHUB_WORKSPACE/kw-out/sitemap.xml" /tmp/_blog/sitemap.xml
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          TARGET="${FTP_BASE%/}/_blog"
+          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 30; mkdir -p -f $TARGET; mirror --reverse --ignore-time --verbose=1 /tmp/_blog $TARGET; bye" \
+            -u "$FTP_USER" --env-password "$FTP_HOST"
+          echo "Uploaded Keelwise Trading blog/ and sitemap.xml to $TARGET for ${GITHUB_SHA::7}." >> "$GITHUB_STEP_SUMMARY"
