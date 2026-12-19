@@ -142,7 +142,7 @@ export function markdownToBlocks(md) {
 /** Plain text of a body, for copy checks and word counts. */
 export function blocksText(blocks) {
   return blocks
-    .map((b) => (typeof b === 'string' ? b : b.h2 || b.quote || (b.faq ? b.faq.map((x) => `${x.q} ${x.a}`).join(' ') : (b.ul || b.ol || []).join(' '))))
+    .map((b) => (typeof b === 'string' ? b : b.h2 || b.quote || b.alt || (b.faq ? b.faq.map((x) => `${x.q} ${x.a}`).join(' ') : (b.ul || b.ol || []).join(' '))))
     .join('\n');
 }
 
@@ -169,6 +169,7 @@ export function renderBody(blocks, indent = '                ') {
   return blocks
     .map((b) => {
       if (typeof b === 'string') return `<p>${inline(b)}</p>`;
+      if (b.img) return `<figure class="blog-post__figure"><img src="${esc(b.img)}" alt="${esc(b.alt || '')}" loading="eager" style="display:block;width:100%;height:auto;border-radius:12px;margin:1.25rem 0;border:1px solid rgba(255,255,255,0.12);" /></figure>`;
       if (b.h2) return `<h2 class="blog-post__subhead">${inline(b.h2)}</h2>`;
       if (b.quote) return `<blockquote class="blog-post__quote"><p>${inline(b.quote)}</p></blockquote>`;
       if (b.faq)
