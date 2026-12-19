@@ -15,6 +15,61 @@
       "page": true
     },
     {
+      "id": "how-keelwise-trading-servers-work-per-broker-login-and-pricing",
+      "date": "2026-12-19",
+      "title": "How Keelwise Trading servers work per broker login — and what it costs",
+      "author": "LIME Signalworks LLC",
+      "summary": "How Keelwise Trading pairs one dedicated server with each unique broker login, how multi-login household and family pricing works on one combined monthly bill, and how one flat $330/year maintenance fee covers the whole household set starting month 19.",
+      "url": "/blog/how-keelwise-trading-servers-work-per-broker-login-and-pricing/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Stepping up to your own **Keelwise Trading** server is a big step up in life, and the pricing should be just as clear as the cockpit itself. One of the first questions solo operators and families ask is simple: how many servers do we need, and how does that translate to what it costs each month?",
+        "The answer comes down to one clean rule: **one dedicated Keelwise Trading server per unique broker login.**",
+        {
+          "h2": "1. One server per unique broker login"
+        },
+        "Each **Keelwise Trading** server connects to one unique broker login ID:",
+        {
+          "ul": [
+            "**Multiple accounts under one login share one server.** If you hold a cash account and an IRA under the same broker login, all accounts under that single login run together on that same server.",
+            "**Separate logins run on separate servers.** When a household or family has separate broker logins — such as two spouses, or a parent and adult children — each unique login gets its own dedicated server so credentials, permissions, and switches stay cleanly separated.",
+            "**30-day practice period first.** Every new operator begins with a 30-day practice period so you can get comfortable with the Operator Workstation before moving to the live Software Service Fee."
+          ]
+        },
+        {
+          "h2": "2. How that translates to monthly cost"
+        },
+        "Every monthly payment is rounded to whole dollars for easy bank autopay. When a household runs more than one unique login, all servers combine onto **one single monthly Software Service Fee bill**, with tiered savings on each additional login:",
+        {
+          "ul": [
+            "**Standard Package (tastytrade + OANDA) — 1st unique login:** **$180/month** for 18 months (**$3,240** total).",
+            "**Standard Package — 2nd unique login:** **$160/month** for 18 months (**$2,880** total).",
+            "**Standard Package — 3rd+ unique login:** **$140/month** for 18 months (**$2,520** total).",
+            "**Schwab (for operators who already hold Schwab accounts) — 1st unique login:** **$200/month** for 18 months (**$3,600** total)."
+          ]
+        },
+        "Here is how that looks on one combined monthly bill under our Standard Package (tastytrade + OANDA):",
+        {
+          "ul": [
+            "**Solo operator (1 login):** **$180/month**.",
+            "**Household with 2 logins (for example, spouses):** **$340/month** ($180 + $160).",
+            "**Family with 3 logins (for example, a parent and adult children on separate logins):** **$480/month** ($180 + $160 + $140)."
+          ]
+        },
+        {
+          "h2": "3. One flat $330/year maintenance fee starting month 19"
+        },
+        "After a server completes its 18-month Software Service Fee schedule, it moves to annual maintenance starting in month 19. To keep things simple and family-friendly, **one single flat $330/year maintenance fee** covers either an individual operator's server or an entire household or family set of servers — you do not pay stacked annual maintenance fees on each login.",
+        "If your household adds another unique broker login later, it simply joins your existing monthly billing day on one combined invoice. Each login tracks its own 18-month clock before rolling into your household's single **$330/year** maintenance fee.",
+        {
+          "h2": "4. Getting set up cleanly from day one"
+        },
+        "Every operator chooses what to run, when to run it, and how much to commit. Our **Custom Professional Installation** smooths out every setup detail so individuals and families get on board quickly and effectively.",
+        "Questions about setting up a solo or family **Keelwise Trading** server package? Write us at **sales@keelwisetrading.com**, or for existing operator support reach **harbor@keelwisetrading.com**."
+      ]
+    },
+    {
       "id": "panic-velocity-and-the-circular-market-cycle",
       "date": "2026-12-19",
       "title": "Panic Velocity™: measuring how fast fear turns the market",
