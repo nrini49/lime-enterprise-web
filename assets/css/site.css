@@ -3952,3 +3952,44 @@ main .btn {
 
 .blog-post__figure { margin: var(--space-5) 0; }
 .blog-post__figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--color-divider); }
+
+/* Priority homepage hero lead, 4-point instructor summary, and corporate cross-link (2026-12-20) */
+.hero-lead {
+  font-size: var(--text-base, 1.05rem);
+  line-height: 1.6;
+  color: var(--color-text);
+  margin: 0 0 var(--space-4);
+  max-width: 44em;
+}
+.hero-points {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0 0 var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+  max-width: 44em;
+}
+.hero-points li {
+  font-size: var(--text-sm, 0.95rem);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+.hero-points li strong {
+  color: var(--color-text);
+}
+.hero-ready {
+  font-size: var(--text-base, 1.05rem);
+  color: var(--color-text);
+  margin: 0 0 var(--space-3);
+}
+.hero-corp-link {
+  font-size: var(--text-sm, 0.9rem);
+  color: var(--color-text-muted);
+  margin: var(--space-4) 0 0;
+  max-width: 42em;
+}
+.hero-corp-link a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+}

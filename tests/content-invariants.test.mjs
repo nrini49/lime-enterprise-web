@@ -672,7 +672,7 @@ test('dom: the only off-origin destinations are YouTube, the Facebook Page, and 
   const extras = hrefs.filter((h) => !library.has(h));
   // 2026-12-09 (owner): the header words "LIME Signalworks" next to the lighthouse also link back
   // to https://www.limesignalworks.com/, so one more off-site link is allowed.
-  assert.ok(extras.length <= 6, `only the Facebook Page, LIME Signalworks, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
+  assert.ok(extras.length <= 7, `only the Facebook Page, LIME Signalworks, optional business channel, optional tour buttons and the video cards go off-site: ${extras.join(', ')}`);
   links.each((_, el) => {
     assert.equal($(el).attr('target'), '_blank', 'off-site links open in a new window');
     assert.equal($(el).attr('rel'), 'noopener noreferrer');
@@ -769,7 +769,7 @@ test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', (
   assert.doesNotMatch($('title').text(), /Rosie Keelwise/);
   assert.match($('meta[name="description"]').attr('content'), /^The Keelwise Trading server /);
   assert.doesNotMatch($('meta[name="description"]').attr('content'), /Rosie Keelwise/);
-  assert.match(norm($('#opening h1').text()), /The Harbor Team built the Keelwise Trading server so you can stop watching/);
+  assert.match(norm($('#opening h1').text()), /A Calmer, More Disciplined Step Up in How You Trade/);
   assert.doesNotMatch(norm($('#opening h1').text()), /Rosie Keelwise/);
   // 2026-12-06 (owner): the welcome headline is "Welcome to Rosie Keelwise Trading"
   // and the subline "From LIME Signalworks, LLC" links back to limesignalworks.com.
@@ -908,7 +908,7 @@ test('dom: Rosie names Noal only in the opening, as a bare marked name', () => {
     assert.equal($(el).closest('[data-voice]').attr('data-voice'), 'rosie', 'Rosie is the one naming him');
   });
   const h1 = norm($('#opening h1').text());
-  assert.match(h1, /^The Harbor Team built the Keelwise Trading server so you can stop watching, relax, and enjoy your family, friends and personal interests\.$/);
+  assert.match(h1, /^A Calmer, More Disciplined Step Up in How You Trade\.$/);
   const opening = norm($('#opening .opening__col').clone().find('[data-brokers]').remove().end().text());
   assert.ok(!/\b(I built|I'm at my|my daughter)\b/.test(opening), 'Noal no longer speaks for himself in the opening');
   assert.match(opening, /stop placed, risk small, the truth told/);

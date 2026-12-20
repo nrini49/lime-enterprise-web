@@ -67,11 +67,11 @@
       "description": "The Keelwise Trading server follows your written trading rules and keeps a protective stop at your broker on every buy it makes, while you supervise.",
       "hero": {
         "display": [
-          "Monitors your trades continuously, while you enjoy your life.\nKeelwise Trading never blinks!!!"
+          "Indicators That Double as Instructors."
         ],
         "ctas": [
           {
-            "label": "Your first month for $1",
+            "label": "Start your first month for $1",
             "href": "/try-keelwise-trading/",
             "kind": "primary"
           },
@@ -82,7 +82,8 @@
           }
         ],
         "chips": [
-          "Schwab, tastytrade and OANDA"
+          "Your first month is $1 — no sneaky auto-billing",
+          "tastytrade, OANDA, or existing Schwab accounts"
         ]
       }
     },
