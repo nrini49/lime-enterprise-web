@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- data-theme is set in the markup so the dark palette is the default on first paint
+     (no flash of light), even with JavaScript disabled and whatever the operating
+     system prefers. The toggle switches to light for the current page view. -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Running a steady home harbor station for 23/5 operation — LIME Signalworks Blog</title>
+    <meta
+      name="description"
+      content="Practical seamanship for keeping your Keelwise Trading server online around the clock: power, battery backup, wired internet, Sunday resets, broker token rhythms, and smooth phone check-ins."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.keelwisetrading.com/blog/running-a-steady-home-harbor-station-for-23-5-operation/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="LIME Signalworks" />
+    <meta property="og:title" content="Running a steady home harbor station for 23/5 operation — LIME Signalworks Blog" />
+    <meta property="og:description" content="Practical seamanship for keeping your Keelwise Trading server online around the clock: power, battery backup, wired internet, Sunday resets, broker token rhythms, and smooth phone check-ins." />
+    <meta property="og:url" content="https://www.keelwisetrading.com/blog/running-a-steady-home-harbor-station-for-23-5-operation/" />
+    <meta property="og:image" content="https://www.limesignalworks.com/assets/img/video/_HA6R6b4I7w.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Running a steady home harbor station for 23/5 operation — LIME Signalworks Blog" />
+    <meta name="twitter:description" content="Practical seamanship for keeping your Keelwise Trading server online around the clock: power, battery backup, wired internet, Sunday resets, broker token rhythms, and smooth phone check-ins." />
+    <meta name="twitter:image" content="https://www.limesignalworks.com/assets/img/video/_HA6R6b4I7w.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"LIME Signalworks LLC","url":"https://www.limesignalworks.com/","logo":"https://www.limesignalworks.com/assets/img/lighthouse-poster.png","sameAs":["https://www.facebook.com/profile.php?id=61596691006977"],"email":"harbor@keelwisetrading.com","telephone":"+1-380-200-0288","address":{"@type":"PostalAddress","streetAddress":"475 Metro Place South, Suite 350","addressLocality":"Dublin","addressRegion":"OH","postalCode":"43017","addressCountry":"US"}},{"@type":"VideoObject","name":"The Steady Hand","description":"The Steady Hand, a LIME Signalworks video.","thumbnailUrl":"https://www.limesignalworks.com/assets/img/video/_HA6R6b4I7w.jpg","contentUrl":"https://www.youtube.com/watch?v=_HA6R6b4I7w","duration":"PT15M9S","uploadDate":"2026-12-11T04:40:00-05:00"},{"@type":"VideoObject","name":"At the Helm","description":"At the Helm, a LIME Signalworks video.","thumbnailUrl":"https://www.limesignalworks.com/assets/img/video/pBUAwrPCVLQ.jpg","contentUrl":"https://www.youtube.com/watch?v=pBUAwrPCVLQ","duration":"PT15M17S","uploadDate":"2026-11-30T04:45:13-08:00"},{"@type":"BlogPosting","headline":"Running a steady home harbor station for 23/5 operation","description":"Practical seamanship for keeping your Keelwise Trading server online around the clock: power, battery backup, wired internet, Sunday resets, broker token rhythms, and smooth phone check-ins.","datePublished":"2026-12-19","author":{"@type":"Person","name":"LIME Signalworks LLC"},"mainEntityOfPage":"https://www.keelwisetrading.com/blog/running-a-steady-home-harbor-station-for-23-5-operation/","publisher":{"@type":"Organization","name":"LIME Signalworks LLC","url":"https://www.limesignalworks.com/"},"url":"https://www.keelwisetrading.com/blog/running-a-steady-home-harbor-station-for-23-5-operation/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.keelwisetrading.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.keelwisetrading.com/blog/"},{"@type":"ListItem","position":3,"name":"Running a steady home harbor station for 23/5 operation","item":"https://www.keelwisetrading.com/blog/running-a-steady-home-harbor-station-for-23-5-operation/"}]}]}</script>
+    <!-- Declares dark as the default rendering scheme so a light operating system does
+         not paint the canvas or form controls light before the stylesheet applies. The
+         light palette is reached only through the toggle, via the color-scheme property. -->
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1416" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f6b45'/%3E%3Cg stroke='%23f4f6f4' stroke-width='2.5' fill='none' stroke-linecap='square'%3E%3Cpath d='M6 21l7-7 5 5 8-8'/%3E%3Cpath d='M6 26h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <!-- Self-hosted OFL 1.1 typefaces. No external font service is contacted. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/inter-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/archivo-latin.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/hover-panel.css" />
+    <script>document.documentElement.classList.add('hover-panel-js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- E1 — header and primary call to action -->
+    <header class="masthead">
+      <div class="shell masthead__inner">
+        <!-- Header logos (2026-11-01), the same two as the Operator Workstation header:
+             the lighthouse mark on the left and the server's portrait on the right, equal squares
+             (92px wide screens, 56px tablets, 48px phones, as on the workstation). The
+             lighthouse is the workstation's own looping video; it shows its first frame as a
+             still poster and only plays when app.js starts it (never under reduced motion). -->
+        <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">
+          <video
+          class="masthead__logo masthead__lighthouse"
+          src="/assets/img/lighthouse-loop.mp4"
+          poster="/assets/img/lighthouse-poster.png"
+          width="92"
+          height="92"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          role="img"
+          aria-label="LIME Signalworks logo: a lighthouse shining over the sea"
+          data-header-logo="lighthouse"
+        ></video>
+        </a>
+        <a class="brand" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">
+          <span class="brand__name"
+            >LIME Signalworks<span class="brand__unit" data-site-unit>LIME Enterprise</span></span
+          >
+        </a>
+
+        <nav class="masthead__nav" aria-label="Site pages"><a href="/" data-page-link="home">Home</a>
+          <a href="/how-keelwise-trading-works/" data-page-link="how-rosie-works">How Keelwise Trading Works</a>
+          <a href="/indicators/" data-page-link="indicators">Indicators</a>
+          <a href="/products/" data-page-link="products">Products</a>
+          <a href="/tools-we-trust/" data-page-link="tools-we-trust">Trusted Tools</a>
+          <a href="/harbor-now/" data-page-link="harbor">Harbor Now</a>
+          <a href="/blog/" data-page-link="blog" data-section-current>Blog</a>
+          <a href="/crew/" data-page-link="crew">Crew</a></nav>
+
+        <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer">
+          <img
+          class="masthead__logo masthead__rosie"
+          src="/assets/img/rosie-portrait.png?v=20261212a"
+          width="92"
+          height="92"
+          alt="The Keelwise Trading server: a line-art portrait of a woman beside a small multicolored bar chart"
+          data-header-logo="rosie"
+        />
+        </a>
+        <a class="masthead__join" href="https://www.keelwisetrading.com/products/" target="_blank" rel="noopener noreferrer">Join Keelwise Trading Today!!</a>
+
+        <!-- The theme toggle is created by assets/js/app.js, the same script that makes it
+             work. It is deliberately absent from the served markup so that a visitor with
+             JavaScript disabled is never shown a control that cannot do anything. -->
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section blog blog-single" aria-labelledby="post-title" data-blog-single="running-a-steady-home-harbor-station-for-23-5-operation">
+        <div class="shell">
+          <p class="label rule-after"><a href="/blog/">LIME Signalworks · Blog</a></p>
+          <article class="blog-post blog-post--single" data-blog-post="running-a-steady-home-harbor-station-for-23-5-operation">
+            <p class="label blog-post__meta"><time datetime="2026-12-19">December 19, 2026</time> · By <span data-attribution>LIME Signalworks LLC</span></p>
+            <h1 id="post-title" class="blog-post__title">Running a steady home harbor station for 23/5 operation</h1>
+            <p class="blog-post__summary" data-blog-summary>Practical seamanship for keeping your Keelwise Trading server online around the clock: power, battery backup, wired internet, Sunday resets, broker token rhythms, and smooth phone check-ins.</p>
+            <div class="blog-post__video" data-blog-video="blog-top"><ul class="video-cards video-cards--blog" data-video-cards>
+              <li><a class="video-card" href="https://www.youtube.com/watch?v=_HA6R6b4I7w" target="_blank" rel="noopener noreferrer" data-video="_HA6R6b4I7w">
+                <span class="video-card__thumb"><img src="/assets/img/video/_HA6R6b4I7w.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The Steady Hand: a LIME Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">15:09</span></span>
+                <span class="video-card__title">The Steady Hand<span class="sr-only"> (video on YouTube, opens in a new tab)</span></span>
+              </a></li>
+            </ul></div>
+            <p>Running your own Keelwise Trading server is a big step up in life. Instead of watching screens from the opening bell to the close, you have a dedicated station working on your behalf across regular stock hours, and right into 23/5 (and future 24/5) futures and forex sessions.</p>
+            <p>When a server runs around the clock at home, almost every unexpected pause comes from outside the server itself: a computer that goes to sleep, a router that reboots at 3 AM, or a one-second flicker in the wall power. A little practical seamanship up front keeps your station calm, steady, and ready for the whole trading week.</p>
+            <h2 class="blog-post__subhead">1. Set your home station up right once</h2>
+            <p>A dedicated trading computer does not need to be complicated, just configured so it never naps mid-session:</p>
+            <ul class="blog-post__list"><li><strong>Turn Windows Sleep off.</strong> Set Sleep to <strong>Never</strong>, set laptop lid-close to <strong>Do nothing</strong> when plugged in, and uncheck your network adapter's power-saving box (&quot;Allow the computer to turn off this device to save power&quot;).</li><li><strong>Put both your PC and router on a UPS battery backup.</strong> A small uninterruptible power supply keeps both your trading computer and your modem/router online through brief flickers so an open session is never dropped.</li><li><strong>Use wired Ethernet, or a dedicated modem.</strong> Plug straight into your router with an Ethernet cable instead of relying on Wi-Fi. For maximum independence from household traffic and router resets, operators can also place the trading PC on its own dedicated 5G/LTE modem or satellite connection (such as Starlink) backed by a UPS.</li><li><strong>Keep Chrome and your PC clock steady.</strong> Add your local server dashboard address to Chrome's &quot;Always keep active&quot; list so Memory Saver never freezes the tab, and leave Windows automatic time sync turned on so broker tokens stay valid.</li><li><strong>Keep the lane clear.</strong> Allow the Keelwise Trading server folder in your antivirus and firewall, and skip consumer VPNs on your dedicated trading machine.</li></ul>
+            <h2 class="blog-post__subhead">2. Know the normal rhythms of 23/5 markets and brokers</h2>
+            <p>Knowing what is normal keeps you from mistaking everyday market or internet housekeeping for a server fault:</p>
+            <ul class="blog-post__list"><li><strong>Overnight updates and ISP resets.</strong> Windows defaults to auto-rebooting around 3 AM after updates, and many home routers or internet providers push overnight firmware updates or modem resets between 2 and 4 AM. Move Windows, Chrome, and antivirus auto-reboots strictly to the weekend closed window.</li><li><strong>Built-in market pauses.</strong> Even on a 23/5 schedule, CME futures pause daily from 5:00 to 6:00 PM ET, and OANDA forex runs its daily rollover around 5:00 PM ET (with the weekend close from Friday 5:00 PM ET to Sunday 5:00–6:00 PM ET).</li><li><strong>Broker login and token rhythms.</strong> With our standard package, <strong>tastytrade</strong> refreshes its access tokens automatically with no weekly manual login, and <strong>OANDA</strong> uses a personal API token with no weekly expiry. For operators who already hold <strong>Schwab</strong> accounts and run the Schwab server, Schwab's refresh token expires every 7 days, so a quick manual browser sign-in every 6 days keeps it running uninterrupted.</li></ul>
+            <h2 class="blog-post__subhead">3. Your 5-minute Sunday reset</h2>
+            <p>Pick one quiet moment on <strong>Sunday afternoon (before 4:30 PM ET)</strong> to run Windows updates and reboot your trading computer clean. That way your station is fresh and settled well before forex and futures reopen at 5:00–6:00 PM ET, and it can run hands-off through the week.</p>
+            <h2 class="blog-post__subhead">4. Checking in smoothly from your phone</h2>
+            <p>When you check your dashboard on the go with Chrome Remote Desktop, a few phone settings keep the view crisp:</p>
+            <ul class="blog-post__list"><li><strong>Turn off battery throttling.</strong> Exclude Chrome Remote Desktop from battery optimization and turn off Low Power Mode while checking in so your phone does not stall the link.</li><li><strong>Keep the signal steady.</strong> Bouncing between weak Wi-Fi and cellular data, or running a phone VPN, can drop the remote screen and make a healthy home server look offline.</li><li><strong>Give the screen breathing room.</strong> Keep Data Saver off and extend your phone's screen-lock timer while checking in so you are not constantly re-entering your PIN.</li></ul>
+            <h2 class="blog-post__subhead">5. If it ever pauses, try this 60-second check</h2>
+            <ul class="blog-post__list"><li><strong>Power and internet.</strong> Confirm your home power, router/modem, and power strip are steady and did not take an overnight ISP reset.</li><li><strong>Broker window or login.</strong> Check whether it is a normal daily rollover/maintenance window, or (for Schwab operators) time for a 6-day browser sign-in.</li><li><strong>Clean restart.</strong> Restart the Keelwise Trading server cleanly and verify that the dashboard loads.</li></ul>
+            <p>As always, each operator decides what to use, when, and how much.</p>
+            <p>Want your home harbor station dialed in from day one? <a href="/blog/prefer-we-set-it-up-for-you/">Custom Professional Installation</a> takes care of your power settings, update schedule, network setup, and server configuration so you get on board quickly and effectively.</p>
+            <p>Come see what the tide is doing today at <a href="/harbor-now/">Harbor Now</a>.</p>
+            <p>Questions about your setup? Write to us at harbor@keelwisetrading.com.</p>
+            <div class="blog-post__video" data-blog-video="blog-bottom"><ul class="video-cards video-cards--blog" data-video-cards>
+              <li><a class="video-card" href="https://www.youtube.com/watch?v=pBUAwrPCVLQ" target="_blank" rel="noopener noreferrer" data-video="pBUAwrPCVLQ">
+                <span class="video-card__thumb"><img src="/assets/img/video/pBUAwrPCVLQ.jpg" width="640" height="360" loading="lazy" decoding="async" alt="At the Helm: a LIME Signalworks video (opens on YouTube)" /><span class="video-card__play" aria-hidden="true"></span><span class="video-card__time">15:17</span></span>
+                <span class="video-card__title">At the Helm<span class="sr-only"> (video on YouTube, opens in a new tab)</span></span>
+              </a></li>
+            </ul></div>
+            <p class="blog-post__risk" data-risk-note>General market education from LIME Signalworks, shared for learning. Trading carries risk, including the loss of money, and your own plan and choices are always yours. <a href="/terms/#about-results">About results</a></p>
+            <p class="btn-row blog-post__share"><a class="btn btn--ghost" href="#contact" data-share-experience>Share your experience</a> <a class="btn btn--ghost" href="/blog/" data-all-posts>All posts</a></p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- E12 — footer -->
+    <footer class="foot">
+      <div class="shell foot__grid">
+        <div>
+          <p class="label">LIME Signalworks LLC · LIME Enterprise</p>
+          <p class="foot__note">
+            The Keelwise Trading server is the flagship product of <a href="https://limesignalworks.com" target="_blank" rel="noopener noreferrer">LIME Signalworks, LLC</a>. LIME Signalworks also offers the
+            <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report,
+            <a class="anchor-link" href="/harbor-now/" data-harbor-link>Harbor Now</a>, is published on this
+            site.
+          </p>
+          <!-- Contact is the footer block at #contact. Telephone works; the contact@ mailbox is not in this block until it works. The form takes a topic and an optional TradingView username. -->
+          <div class="contact" id="contact" data-contact>
+            <h2 class="contact__title">Contact the Harbor Team Today!</h2>
+            <p class="contact__line">Telephone: <a class="contact__link" href="tel:+13802000288" data-contact-phone>+1 380-200-0288</a> · Mailing address: 475 Metro Place South, Suite 350, Dublin, OH 43017</p>
+            
+            <form class="contact-form" data-contact-form action="/contact-api/index.php" method="post">
+              <p class="contact-form__intro">Send a message and we will get back to you. If you are writing about a pack, choose it and add your TradingView username so we can set up access.</p>
+              <p class="contact-form__field">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-pack">Topic</label>
+                <select id="contact-pack" name="pack"><option value="">Please choose</option><option value="light">Harbor Light</option><option value="heavy">Harbor Heavy</option><option value="rosie">The Keelwise Trading server</option><option value="question">A question</option></select>
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-tradingview">TradingView username <span class="contact-form__optional">(optional)</span></label>
+                <input id="contact-tradingview" name="tradingview" type="text" autocomplete="username" maxlength="64">
+              </p>
+              <p class="contact-form__field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" required maxlength="4000" rows="6"></textarea>
+              </p>
+              <p class="contact-form__trap" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </p>
+              <p class="contact-form__buttons">
+                <button type="submit" class="btn btn--primary">Send message</button>
+              </p>
+              <p class="contact-form__status" role="status" data-contact-status></p>
+            </form>
+          </div>
+          <p class="foot__disclaimer" data-footer-disclaimer>General market education from LIME Signalworks, shared for learning. Trading carries risk, including the loss of money. Your own plan and choices are always yours.</p>
+          <p class="foot__twin">You're in the right place. keelwisetrading.com and limesignalworks.com carry the same pages, and LIME Signalworks is the flagship behind them.</p>
+          <p class="foot__copyright">© 2026 LIME Signalworks LLC.</p>
+          <nav class="foot__support" aria-label="Help">
+            <a href="/help/">Help</a>
+            <a href="/try-keelwise-trading/">Download the Keelwise Trading server</a>
+            <a href="/crew/">Crew</a>
+            <a href="/harbor-crew/">Harbor Crew</a>
+          </nav>
+          <nav class="foot__legal" aria-label="Legal">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Use</a>
+            <a href="/terms/#about-results">About results</a>
+          </nav>
+          <nav class="foot__social" aria-label="Social">
+            <a href="https://www.facebook.com/profile.php?id=61596691006977" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/hover-panel.js" defer></script>
+    <script src="/assets/js/contact-form.js" defer></script>
+  </body>
+</html>

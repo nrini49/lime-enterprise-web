@@ -15,6 +15,73 @@
       "page": true
     },
     {
+      "id": "running-a-steady-home-harbor-station-for-23-5-operation",
+      "date": "2026-12-19",
+      "title": "Running a steady home harbor station for 23/5 operation",
+      "author": "LIME Signalworks LLC",
+      "summary": "Practical seamanship for keeping your Keelwise Trading server online around the clock: power, battery backup, wired internet, Sunday resets, broker token rhythms, and smooth phone check-ins.",
+      "url": "/blog/running-a-steady-home-harbor-station-for-23-5-operation/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Running your own Keelwise Trading server is a big step up in life. Instead of watching screens from the opening bell to the close, you have a dedicated station working on your behalf across regular stock hours, and right into 23/5 (and future 24/5) futures and forex sessions.",
+        "When a server runs around the clock at home, almost every unexpected pause comes from outside the server itself: a computer that goes to sleep, a router that reboots at 3 AM, or a one-second flicker in the wall power. A little practical seamanship up front keeps your station calm, steady, and ready for the whole trading week.",
+        {
+          "h2": "1. Set your home station up right once"
+        },
+        "A dedicated trading computer does not need to be complicated, just configured so it never naps mid-session:",
+        {
+          "ul": [
+            "**Turn Windows Sleep off.** Set Sleep to **Never**, set laptop lid-close to **Do nothing** when plugged in, and uncheck your network adapter's power-saving box (\"Allow the computer to turn off this device to save power\").",
+            "**Put both your PC and router on a UPS battery backup.** A small uninterruptible power supply keeps both your trading computer and your modem/router online through brief flickers so an open session is never dropped.",
+            "**Use wired Ethernet, or a dedicated modem.** Plug straight into your router with an Ethernet cable instead of relying on Wi-Fi. For maximum independence from household traffic and router resets, operators can also place the trading PC on its own dedicated 5G/LTE modem or satellite connection (such as Starlink) backed by a UPS.",
+            "**Keep Chrome and your PC clock steady.** Add your local server dashboard address to Chrome's \"Always keep active\" list so Memory Saver never freezes the tab, and leave Windows automatic time sync turned on so broker tokens stay valid.",
+            "**Keep the lane clear.** Allow the Keelwise Trading server folder in your antivirus and firewall, and skip consumer VPNs on your dedicated trading machine."
+          ]
+        },
+        {
+          "h2": "2. Know the normal rhythms of 23/5 markets and brokers"
+        },
+        "Knowing what is normal keeps you from mistaking everyday market or internet housekeeping for a server fault:",
+        {
+          "ul": [
+            "**Overnight updates and ISP resets.** Windows defaults to auto-rebooting around 3 AM after updates, and many home routers or internet providers push overnight firmware updates or modem resets between 2 and 4 AM. Move Windows, Chrome, and antivirus auto-reboots strictly to the weekend closed window.",
+            "**Built-in market pauses.** Even on a 23/5 schedule, CME futures pause daily from 5:00 to 6:00 PM ET, and OANDA forex runs its daily rollover around 5:00 PM ET (with the weekend close from Friday 5:00 PM ET to Sunday 5:00–6:00 PM ET).",
+            "**Broker login and token rhythms.** With our standard package, **tastytrade** refreshes its access tokens automatically with no weekly manual login, and **OANDA** uses a personal API token with no weekly expiry. For operators who already hold **Schwab** accounts and run the Schwab server, Schwab's refresh token expires every 7 days, so a quick manual browser sign-in every 6 days keeps it running uninterrupted."
+          ]
+        },
+        {
+          "h2": "3. Your 5-minute Sunday reset"
+        },
+        "Pick one quiet moment on **Sunday afternoon (before 4:30 PM ET)** to run Windows updates and reboot your trading computer clean. That way your station is fresh and settled well before forex and futures reopen at 5:00–6:00 PM ET, and it can run hands-off through the week.",
+        {
+          "h2": "4. Checking in smoothly from your phone"
+        },
+        "When you check your dashboard on the go with Chrome Remote Desktop, a few phone settings keep the view crisp:",
+        {
+          "ul": [
+            "**Turn off battery throttling.** Exclude Chrome Remote Desktop from battery optimization and turn off Low Power Mode while checking in so your phone does not stall the link.",
+            "**Keep the signal steady.** Bouncing between weak Wi-Fi and cellular data, or running a phone VPN, can drop the remote screen and make a healthy home server look offline.",
+            "**Give the screen breathing room.** Keep Data Saver off and extend your phone's screen-lock timer while checking in so you are not constantly re-entering your PIN."
+          ]
+        },
+        {
+          "h2": "5. If it ever pauses, try this 60-second check"
+        },
+        {
+          "ul": [
+            "**Power and internet.** Confirm your home power, router/modem, and power strip are steady and did not take an overnight ISP reset.",
+            "**Broker window or login.** Check whether it is a normal daily rollover/maintenance window, or (for Schwab operators) time for a 6-day browser sign-in.",
+            "**Clean restart.** Restart the Keelwise Trading server cleanly and verify that the dashboard loads."
+          ]
+        },
+        "As always, each operator decides what to use, when, and how much.",
+        "Want your home harbor station dialed in from day one? [Custom Professional Installation](/blog/prefer-we-set-it-up-for-you/) takes care of your power settings, update schedule, network setup, and server configuration so you get on board quickly and effectively.",
+        "Come see what the tide is doing today at [Harbor Now](/harbor-now/).",
+        "Questions about your setup? Write to us at harbor@keelwisetrading.com."
+      ]
+    },
+    {
       "id": "how-keelwise-trading-servers-work-per-broker-login-and-pricing",
       "date": "2026-12-19",
       "title": "How Keelwise Trading servers work per broker login — and what it costs",
