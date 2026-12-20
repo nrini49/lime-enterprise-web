@@ -59,16 +59,39 @@ export const SUBSIDIARY_LINE = 'Keelwise Trading is a subsidiary of LIME Signalw
 
 /** Exact words on the page, kept in one place so tests can pin them. */
 export const LANDING_COPY = {
-  title: 'LIME Signalworks: everything we make is at Keelwise Trading',
-  description: 'Everything LIME Signalworks makes now lives at Keelwise Trading. Visit Keelwise Trading to meet the Keelwise Trading server.',
-  welcome: 'Welcome',
-  headline: 'Everything we make now lives at Keelwise Trading.',
-  line: 'The Keelwise Trading server, Harbor Now, and all our guides are there.',
+  title: 'LIME Signalworks LLC — Institutional & Trading-Desk Systems',
+  description: 'One unified, in-house operating workstation built for lean trading desks, family offices, boutique RIAs, and treasury teams. Indicators that double as instructors.',
+  welcome: 'Institutional & Trading-Desk Systems',
+  headline: 'Institutional-Grade Market Awareness Without Adding Headcount.',
+  line: 'One unified, in-house operating workstation built by LIME Signalworks LLC for lean trading desks, family offices, boutique RIAs, and treasury teams — where indicators double as live instructors.',
+  corporatePoints: [
+    {
+      title: 'Three Synced Intelligence Panels',
+      text: 'U.S. Market Weather, Foreign Market Weather, and Behavioral Weather lock together with a single selection, giving every seat on the floor one shared, plain-English view of global handoffs, institutional flow, and crowd emotion.',
+    },
+    {
+      title: 'Indicators That Double as Instructors',
+      text: 'Every visual signal teaches disciplined execution as markets move — training operators to set written rules, keep their hands off the controls, and let the Keelwise Trading server execute calmly while the firm stays 100% in command.',
+    },
+    {
+      title: 'Payroll & Capital Leverage',
+      text: 'A lean 3- to 15-seat desk operates with the 23/5 awareness and risk discipline of a much larger floor — one flat, transparent annual license with $0 standard setup instead of months of custom IT integration and extra headcount.',
+    },
+    {
+      title: '3-Day Drop-In Rollout, 100% In-House Privacy',
+      text: 'Runs locally on your firm\u2019s own hardware with your own broker accounts (tastytrade, OANDA, or existing Schwab accounts), keeping positions, rules, and activity logs inside your walls with zero capability to withdraw, transfer, or move funds.',
+    },
+  ],
+  corporateCta: {
+    label: 'Inquire About Corporate Edition',
+    url: `mailto:${CONTACT_EMAIL}?subject=Corporate%20Edition%20Inquiry`,
+  },
   // Noal, 2026-12-12: LIME Signalworks reads clearly as an education service; the belief line is the team's agreed wording.
   education: 'LIME Signalworks is an education service. Everything we make is shared for learning and education.',
   belief: 'Our belief: people who study and apply these principles with care come to understand trading.',
   button: 'Visit Keelwise Trading',
   buttonUrl: `${KEELWISE_ORIGIN}/`,
+  individualNote: 'Looking for an individual operator workstation? Everything for solo operators lives at Keelwise Trading.',
   // Noal, 2026-12-07 8:25 AM: in the header, right justified, a link to the KW site "Join Keelwise Trading Today!!". Same words, address and look as the header link on the other LIME pages.
   join: { label: 'Join Keelwise Trading Today!!', url: `${KEELWISE_ORIGIN}/` },
   links: [
@@ -135,7 +158,15 @@ const STYLE = `
       }
       .landing__header { display: flex; justify-content: flex-end; padding: var(--space-4) var(--space-5); }
       .landing__header .masthead__join { margin: 0; flex: 0 1 auto; width: auto; max-width: 12.5rem; text-align: right; }
-      .landing__card { width: 100%; max-width: 40rem; display: grid; justify-items: center; gap: var(--space-5); }
+      .landing__card { width: 100%; max-width: 60rem; display: grid; justify-items: center; gap: var(--space-5); }
+      .landing__corp-grid { width: 100%; display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: left; margin-top: var(--space-2); }
+      .landing__corp-item { padding: var(--space-5); border-radius: 16px; background: var(--color-surface, #101c1f); border: 1px solid color-mix(in oklab, var(--color-accent) 35%, var(--color-border)); display: grid; gap: var(--space-2); align-content: start; }
+      .landing__corp-item h2 { margin: 0; font: 800 var(--text-lg, 1.125rem)/1.25 var(--font-display); color: var(--color-text); }
+      .landing__corp-item p { margin: 0; font-size: var(--text-base, 1rem); line-height: 1.55; color: var(--color-text-muted); }
+      .landing__cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
+      .landing__cta-row .btn--big { margin-top: 0; }
+      .landing__solo-note { font-size: var(--text-sm); color: var(--color-text-muted); margin: 0; max-width: 42em; }
+      @media (max-width: 44rem) { .landing__corp-grid { grid-template-columns: 1fr; } }
       .landing main { align-content: center; gap: var(--space-12); }
       .landing__show { width: 100%; max-width: 56rem; display: grid; gap: var(--space-8); text-align: center; justify-items: center; }
       .landing__show h2 { font: 800 var(--text-2xl, 2rem)/1.15 var(--font-display); color: var(--color-text); margin: 0; }
@@ -350,20 +381,27 @@ ${HEAD_COMMON}
       <a class="masthead__join" href="${esc(c.join.url)}" target="_blank" rel="noopener noreferrer" data-landing-join>${esc(c.join.label)}</a>
     </header>
     <main id="main">
-${referralSection()}
-      <div class="landing__card">
+      <div class="landing__card" data-corporate-hero>
         ${badge}
-        <p class="landing__name">LIME Signalworks</p>
+        <p class="landing__name">LIME Signalworks LLC</p>
         <p class="landing__welcome" data-welcome>${esc(c.welcome)}</p>
         <h1>${esc(c.headline)}</h1>
-        <p class="landing__line">${esc(c.line)}</p>
-        <p class="landing__line" data-landing-education>${esc(c.education)}</p>
-        <p class="landing__line" data-landing-belief>${esc(c.belief)}</p>
-        <a class="btn btn--primary btn--big" href="${esc(c.buttonUrl)}" data-landing-cta>${esc(c.button)}</a>
+        <p class="landing__line" style="max-width: 42em;">${esc(c.line)}</p>
+        <div class="landing__corp-grid" data-corporate-points>
+          ${c.corporatePoints.map((pt) => `<article class="landing__corp-item"><h2>${esc(pt.title)}</h2><p>${esc(pt.text)}</p></article>`).join('\n          ')}
+        </div>
+        <div class="landing__cta-row">
+          <a class="btn btn--primary btn--big" href="${esc(c.corporateCta.url)}" data-corporate-cta>${esc(c.corporateCta.label)}</a>
+          <a class="btn btn--ghost btn--big" href="${esc(c.buttonUrl)}" data-landing-cta>${esc(c.button)}</a>
+        </div>
+        <p class="landing__solo-note">${esc(c.individualNote)}</p>
+        <p class="landing__line" style="max-width: 42em;" data-landing-education>${esc(c.education)}</p>
+        <p class="landing__line" style="max-width: 42em;" data-landing-belief>${esc(c.belief)}</p>
         <ul class="landing__more" aria-label="More at Keelwise Trading">
           ${more}
         </ul>
       </div>
+${referralSection()}
 ${showSection()}
     </main>
 ${footer()}

@@ -17,7 +17,9 @@ const KW = 'https://www.keelwisetrading.com';
 test('landing page: one headline, one big button to Keelwise, at most three small links', () => {
   const $ = load(landingHtml());
   assert.equal($('h1').length, 1);
-  assert.equal($('h1').text(), 'Everything we make now lives at Keelwise Trading.');
+  assert.equal($('h1').text(), 'Institutional-Grade Market Awareness Without Adding Headcount.');
+  assert.equal($('[data-corporate-points] article').length, 4);
+  assert.equal($('[data-corporate-cta]').length, 1);
   const cta = $('[data-landing-cta]');
   assert.equal(cta.length, 1);
   assert.equal(cta.attr('href'), `${KW}/`);
