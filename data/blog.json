@@ -15,6 +15,62 @@
       "page": true
     },
     {
+      "id": "reading-the-tide-a-compass-for-the-markets-six-time-frames",
+      "date": "2026-12-21",
+      "title": "Reading the tide: a compass for the market's six time frames",
+      "author": "LIME Signalworks LLC",
+      "summary": "Six charts of the broad stock market and six of the market's fear gauge, each on time frames that step up by three, together show whether the main tide is rising, falling or balanced.",
+      "url": "/blog/reading-the-tide-a-compass-for-the-markets-six-time-frames/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "A good sailor looks near and far before choosing a course, not just at the wave beside the boat.",
+        "Reading the market can work the same way. Picture six charts of the broad stock market, side by side across two wide screens, each large enough to see clearly. Each chart uses a different time frame, and each time frame is three times longer than the one before it:",
+        {
+          "ul": [
+            "**5 minutes.** The quick ripples close to the boat.",
+            "**15 minutes.** The short swings of the morning.",
+            "**45 minutes.** The shape of the session so far.",
+            "**135 minutes.** The broader push across the day.",
+            "**405 minutes.** About one full trading session of tide.",
+            "**1,215 minutes.** About three trading sessions of tide."
+          ]
+        },
+        "Together, these six views form a ladder, from the gentlest ripples up to the main tide. The short charts show the motion of the moment, and the longer charts show whether that motion belongs to a steady current.",
+        {
+          "h2": "A second set of charts: the market's fear gauge"
+        },
+        "Now picture the same six time frames again, this time on the market's fear gauge, the reading of how nervous or calm the market feels. That's twelve charts in all.",
+        "The two sets are compared, not read alone. The comparison leads to one of three readings:",
+        {
+          "ul": [
+            "**The tide is rising.** Add in steps in the rising direction.",
+            "**The tide is falling.** Add in steps in the inverse direction.",
+            "**The tide is balanced.** Hold steady in calm water."
+          ]
+        },
+        "It's a clear, beautiful way to see the market, and it's a lot to watch. Keeping twelve charts in view, comparing them across six time frames, and doing it well all day long is more than any person can manage properly. That's exactly why the Keelwise Trading server exists. It's a big step up in life: it is built to carry this kind of watchfulness, the twelve-screen workload no person can keep up with, so the operator can stay calm, clear and confident.",
+        {
+          "h2": "An idea we're working toward: a harbor compass"
+        },
+        "Here's an idea we're working toward. What if all of that reading could be shown on one simple dial, like a compass?",
+        "The dial would have two needles, not one. One needle would show the tide of the broad stock market across its six time frames. The other would show the pressure from the market's fear gauge across its six. At the center, one plain reading would say which way things stand:",
+        {
+          "ul": [
+            "**Aligned up.** Both needles agree, and the tide is rising.",
+            "**Aligned down.** Both needles agree, and the tide is falling.",
+            "**Split, hold steady.** The needles disagree, and the water is in cross-chop."
+          ]
+        },
+        "Two needles matter. If the two readings were blended into a single needle, a day when the two readings pull in opposite directions could average out and look calm, when it's really cross-chop. With two needles, an operator can see at a glance whether the water is truly calm or the currents are crossing.",
+        "A compass like this would give an operator an instant read of the pressures at hand, a clear picture for confidence, and a steady base for quick decisions. For now, think of it as a way of seeing the market: near and far, tide and fear gauge, on one dial.",
+        "As always, each operator decides what to use, when, and how much.",
+        "If you'd like the setup handled for you, [Custom Professional Installation](/blog/prefer-we-set-it-up-for-you/) is available, so you can get on board quickly and comfortably.",
+        "Come see what the tide is doing today at [Harbor Now](/harbor-now/).",
+        "Questions? Write to us at harbor@keelwisetrading.com."
+      ]
+    },
+    {
       "id": "no-more-candles-reading-six-markets-with-panic-velocity",
       "date": "2026-12-20",
       "title": "No more candles: reading six markets at once with Panic Velocity™",
