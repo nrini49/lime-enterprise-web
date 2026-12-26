@@ -2,6 +2,76 @@
   "_comment": "Blog posts, newest first (a pinned post stays on top). Never add an invented post. Each post: { \"id\": \"slug\", \"date\": \"YYYY-MM-DD\", \"title\": \"...\", \"author\": \"...\", \"summary\": \"...\", \"url\": \"/blog/#slug\", \"pinned\": true|false, \"body\": [\"paragraph\", ...] }. A post with a body is shown in full on the Blog page. A post with a body ends with a 'Share your experience' link to the contact section and takes reader comments (assets/js/comments.js + comments-api/index.php on the GoDaddy host; the list of posts that take comments is generated into comments-api/posts.json).",
   "posts": [
     {
+      "id": "safe-harbor-bonds-when-institutional-tides-pull-back",
+      "date": "2026-12-26",
+      "title": "Safe Harbor in Rough Water: Why Bonds Matter When Institutional Tides Pull Back",
+      "author": "LIME Signalworks LLC",
+      "summary": "When institutional money pulls back across stocks, a disciplined operator does not force a race into falling stocks, even on a sharp gap up. Bonds can become the calm safe-harbor watch while equities cool, and when the institutional tide levels off and the crowd flushes, the rules can look back toward stocks.",
+      "url": "/blog/safe-harbor-bonds-when-institutional-tides-pull-back/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Every harbor has its rough days. A squall line rolls in, the wind swings around, and the open water beyond the breakwater turns restless. A seasoned harbor pilot does not race out into that weather just because a wave happens to lift the bow for a moment. The pilot watches the tide, reads where the current is carrying the water, and knows when the calm anchorage is the wiser place to wait.",
+        "Markets have their rough days too. When large institutional money starts pulling back across stocks, the surface can still look lively. A stock can gap sharply higher at the open, headlines can sound exciting, and the urge to jump in can feel strong. Yet a disciplined operator does not force a race into falling stocks, even on a sharp gap up. The deeper tide matters more than the splash on the surface.",
+        "That is where bonds come in. When equities cool, bonds can become the calm safe-harbor watch on the operator's screen, a place to see whether capital is quietly rotating out of stocks and into bonds while the institutional tide works through its pullback.",
+        {
+          "h2": "Reading the Pullback Without Chasing It"
+        },
+        "A pullback in institutional money is not a reason to panic, and it is not a reason to guess. It is a reason to slow down and read the water carefully. The written rules behind Keelwise Trading treat a falling institutional tide with respect:",
+        {
+          "ul": [
+            "**Respect the institutional tide first.** If institutional money is pulling back across stocks, the rules do not fight that current just because one stock looks exciting for a moment.",
+            "**Do not chase a sharp gap up.** A sudden jump at the open can be surface noise. When the underlying institutional tide is still falling, a gap up does not change the bigger picture.",
+            "**Stay steady and at the helm.** Waiting is a decision too. Clear rules, personal share caps, and an always-reachable **Pause** button keep the operator in control while the market sorts itself out."
+          ]
+        },
+        "In plain harbor language: when the tide is running out, you do not row harder against it. You watch, you wait, and you keep your boat ready.",
+        {
+          "h2": "Bonds as the Calm Safe-Harbor Watch"
+        },
+        "Bonds have long been one of the places capital looks for shelter when stocks have a hard run of weather. Earlier this month, we shared a historical record in [Where money goes when the market falls: bonds](/blog/where-money-goes-when-the-market-falls-bonds/), which looks back at how long-term Treasury bonds have often behaved on days the stock market fell sharply. That post is the background record.",
+        "Today's story is about the operator's routine built on top of that idea. When institutional money pulls back across stocks, the question becomes: is capital rotating into bonds? If bonds are firming while equities cool, that rotation is worth watching closely. Short-term bond exposure can serve as the calm safe-harbor watch during that spell, a steady place to keep an eye on while the stock market works through its rough water.",
+        "This is a watch, not a guarantee. Bonds carry their own risk, and no rotation plays out the same way twice. The point is to give the operator a clear, calm lens instead of a screen full of falling stocks and second-guessing.",
+        {
+          "h2": "The Harbor Table: Watchlist 1 and Watchlist 2"
+        },
+        "Keelwise Trading keeps this picture organized on two focused watchlists (the harbor table) so the operator can see stocks and bonds side by side:",
+        {
+          "ul": [
+            "**Watchlist 1: Our Curated 30-Stock Focus List:** Built by cross-checking independent quantitative stock research and refreshed on a steady cadence, this list narrows the stock market down to thirty standout names worth watching closely.",
+            "**Watchlist 2: Active Index, Sector, and Bond Pairs:** A disciplined lineup of core market benchmarks alongside high-movement sector and bond pairs. Because the bond pairs sit right on this list, the operator can watch the stock tide and the bond side of the harbor in one view."
+          ]
+        },
+        "Together, the two watchlists make the rotation easy to follow: how the curated stocks are holding up, how the broad market tide is moving, and whether the bond pairs are drawing capital while equities cool.",
+        {
+          "h2": "When the Tide Levels Off: Looking Back Toward Stocks"
+        },
+        "Safe harbor is a place to wait, not a place to stay forever. The rules also watch for the turn.",
+        "When the institutional tide levels off and the crowd flushes out of its crowded positions, the picture can change. At that point, the rules can look back toward stocks, stepping away from the bond watch and rotating attention toward the stock side of the harbor table again. This is a rotation the rules watch for, step by step. It is not a promise that any turn will arrive on schedule, and every operator's own plan and choices remain their own.",
+        "The rhythm, in simple terms:",
+        {
+          "ul": [
+            "**Institutional money pulls back across stocks.** The operator does not force a race into falling stocks, even on a sharp gap up.",
+            "**Bonds become the safe-harbor watch.** The operator watches whether capital is rotating into bonds while equities cool.",
+            "**The institutional tide levels off and the crowd flushes.** The rules look back toward stocks and the rotation turns again."
+          ]
+        },
+        "Every market carries risk, including bonds, and no tool can promise results or foresee every twist. That is why written rules, personal share caps, and a **Pause** button that is always within reach matter so much. They keep the operator calm, steady, and firmly at the helm in rough water and fair weather alike.",
+        {
+          "h2": "See the Harbor Table in Action"
+        },
+        "Whether you are exploring our [Demo / Simulated mode](/demo/) or following along with our daily market walkthroughs, seeing Watchlist 1 and Watchlist 2 side by side shows how a calm, structured process turns rough market days into clear harbor awareness.",
+        {
+          "ul": [
+            "**Start on Demo / Simulated first:** New operators can begin on **Demo and Simulated accounts** through our standard **tastytrade and OANDA** operator package (with Schwab support ready if you already have Schwab accounts), getting comfortable with the dashboard and written rules before committing real money.",
+            "**A big step up in life:** Running your own Keelwise Trading setup, backed by [Custom Professional Installation](/blog/prefer-we-set-it-up-for-you/) so setup stays smooth and effortless, replaces rough-day guesswork with a calm, repeatable routine.",
+            "**Go deeper at your own pace:** Read our book, [*Harbor Trading*](/book/), watch our [22-minute presentation on YouTube](https://youtu.be/GoQ2makX6KY), or stop by [Harbor Now](/harbor-now/) for a calm daily weather note."
+          ]
+        },
+        "Questions about bonds on the harbor table, Demo / Simulated setup, or Custom Professional Installation? Reach us at **sales@keelwisetrading.com**, or for existing operator support write to **harbor@keelwisetrading.com**."
+      ]
+    },
+    {
       "id": "harbor-sonar-seeing-through-opening-bell-chop",
       "date": "2026-12-25",
       "title": "Harbor Sonar: Seeing Through Opening-Bell Chop to Where the Real Currents Move",
