@@ -19,8 +19,8 @@ const LINKS = {
   'light-yearly': 'https://buy.stripe.com/3cI00kcVFghi7YwgON6Ri05',
   'heavy-monthly': 'https://buy.stripe.com/aFa5kEg7R0ikceMdCB6Ri06',
   'heavy-yearly': 'https://buy.stripe.com/fZu8wQ4p98OQ6Usbut6Ri07',
-  'rosie-start': 'https://buy.stripe.com/dRm5kE8Fp0ik92A7ed6Ri08',
-  'rosie-maintenance': 'https://buy.stripe.com/5kQbJ24p91mo0w41TT6Ri09',
+  'rosie-start': 'https://buy.stripe.com/fZueVedZJc120w4gON6Ri0h',
+  'rosie-maintenance': 'https://buy.stripe.com/8x228sf3Nd561A8dCB6Ri0i',
 };
 
 test('products: each of the six buttons opens its exact Stripe link', () => {
