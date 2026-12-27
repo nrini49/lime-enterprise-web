@@ -4,8 +4,9 @@ export { ROSIE_INSTALLER_HREF };
 /**
  * Confirmation page at /buy-keelwise-trading/thank-you/ after a Rosie payment.
  * The installer button points at the hosted customer zip Bubba posted.
- * Copy matches /workspace/marketing/buyer-emails-final.md: first month $1,
- * practice mode, live license after the first $183.33 payment or the same day
+ * Copy matches the locked pricing: $150/month billed on the 25th for 18 months
+ * ($2,700 total, support and maintenance included), then $25/month support and maintenance,
+ * Demo / Simulated mode, live license after the first $150 payment or the same day
  * as the PC code when paid in full. No "free month" or "free trial".
  */
 const esc = (s) =>
@@ -26,7 +27,7 @@ export function renderRosieThankYou() {
             <h1 id="page-title">You’re in. Here is how to install the Keelwise Trading server.</h1>
             <p>Thank you.</p>
             <ul>
-              <li><strong>Monthly plan:</strong> your first month is $1, in practice mode. Your card is on file, and $183.33 is charged from day 30.</li>
+              <li><strong>Monthly plan:</strong> $150/month billed on the 25th, starting in Demo / Simulated mode. Automatic monthly payment is strongly recommended because service stops immediately if a payment is missed.</li>
               <li><strong>Paid in full:</strong> your payment is in.</li>
             </ul>
             <p>The Keelwise Trading server is a Windows app. Real-money orders begin when you turn them on.</p>
@@ -48,7 +49,7 @@ export function renderRosieThankYou() {
               <li>In the new folder, double-click <strong>START HERE</strong>.</li>
               <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. If it asks “Do you want to run this file?”, click <strong>Run</strong>.</li>
               <li>Click <strong>Continue</strong>. Setup takes about 45 minutes, with long quiet stretches. Keep the window open.</li>
-              <li>Answer the setup questions and set up Schwab or tastytrade. It opens in practice mode.</li>
+              <li>Answer the setup questions and set up Schwab or tastytrade. It opens in Demo / Simulated mode.</li>
             </ol>
             <p>No “Run anyway”? Stop, leave your security settings alone, and <a href="/#contact">write to us</a>.</p>
           </div>
@@ -64,7 +65,7 @@ export function renderRosieThankYou() {
           <div class="section__head" id="license">
             <h2>What happens next</h2>
             <ul>
-              <li><strong>Monthly plan:</strong> after your first $183.33 payment, we will email a signed license the same day.</li>
+              <li><strong>Monthly plan:</strong> after your first $150 payment, we will email a signed license the same day.</li>
               <li>If you paid in full, we will email that license the same day we have your PC code.</li>
               <li>In the Keelwise Trading server, paste the license line or choose the file, then press <strong>Install license</strong>.</li>
               <li>Harbor Heavy is included. Send your TradingView username with the PC code.</li>

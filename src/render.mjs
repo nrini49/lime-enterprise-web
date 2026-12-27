@@ -11,8 +11,8 @@
  *   indicators/thanks/         Confirmation after a monthly or yearly purchase
  *   indicators/gift-thanks/    Confirmation after a gift purchase
  *   buy-rosie/thank-you/       Confirmation after a Rosie payment (installer download)
- *   try-rosie/index.html      Public Rosie download, practice mode
- *   help/index.html           Rosie help: install steps, practice mode, setup help
+ *   try-rosie/index.html      Public Rosie download, Demo / Simulated mode
+ *   help/index.html           Rosie help: install steps, Demo / Simulated mode, setup help
  *   what-youll-need/index.html What you'll need (setup video and the five items)
  *   harbor-crew/index.html    The Harbor Crew (patch story, the crew, and the shirts)
  *   meet-the-kw-alerts/index.html Meet the KW alerts (indicator video and the six scripts)
@@ -718,8 +718,8 @@ async function main() {
           offers: {
             '@type': 'Offer',
             priceCurrency: 'USD',
-            price: '1.00',
-            description: 'Your first month is $1, then $183.33 a month from day 30.',
+            price: '150.00',
+            description: '$150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance.',
           },
         }),
       );
@@ -948,7 +948,7 @@ async function main() {
     {
       file: 'try-keelwise-trading/index.html',
       title: 'Try the Keelwise Trading server on your computer — LIME Signalworks',
-      description: 'Download the Keelwise Trading server and run it in practice mode on your Windows PC. Setup needs your own Schwab or tastytrade connection; we will help you set it up.',
+      description: 'Download the Keelwise Trading server and run it in Demo / Simulated mode on your Windows PC. Setup needs your own Schwab or tastytrade connection; we will help you set it up.',
       body: renderTryRosie(),
       marker: 'try-rosie',
     },

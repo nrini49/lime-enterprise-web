@@ -2,7 +2,7 @@ import { renderInstallerButton, renderSetupHelp } from './rosie-installer.mjs';
 
 /**
  * Public download page at /try-keelwise-trading/.
- * Rosie starts in practice mode. Setup needs the visitor's own Schwab or
+ * Rosie starts in Demo / Simulated mode. Setup needs the visitor's own Schwab or
  * tastytrade connection; we help you set it up. No "free month",
  * "free trial", "paper", "beta", or "coming soon".
  */
@@ -20,7 +20,7 @@ export function renderTryRosie() {
               <li>Same dashboard</li>
             </ul>
             <ul>
-              <li>It starts in practice mode.</li>
+              <li>It starts in Demo / Simulated mode.</li>
               <li>Real-money orders begin when you turn them on.</li>
             </ul>
             <p>Getting the Keelwise Trading server ready takes three things. <a href="/what-youll-need/">What you’ll need</a> has:</p>
@@ -52,11 +52,11 @@ export function renderTryRosie() {
             </ul>
             <p>When you are ready to buy:</p>
             <ul>
-              <li>your first month is $1</li>
-              <li>then $183.33 a month from day 30 (18 payments total, $3,300)</li>
+              <li>$150/month billed on the 25th</li>
+              <li>18 monthly payments, then $25/month support and maintenance billed on the 25th</li>
             </ul>
             <p class="btn-row">
-              <a class="btn btn--ghost" href="#contact">Your first month for $1</a>
+              <a class="btn btn--ghost" href="#contact">Start for $150/month</a>
               <a class="btn btn--ghost" href="/help/">Help with the Keelwise Trading server</a>
             </p>
           </div>

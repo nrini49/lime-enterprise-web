@@ -65,14 +65,14 @@
       "path": "/",
       "file": "index.html",
       "title": "LIME Signalworks — The Keelwise Trading server, the automated trading operator which never blinks",
-      "description": "The Keelwise Trading server is an automated trading operator from LIME Signalworks. It watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy it makes, while you supervise. Your first month is $1.",
+      "description": "The Keelwise Trading server is an automated trading operator from LIME Signalworks. It watches the markets while you live your life, holds to your rules and keeps a protective stop at your broker on every buy it makes, while you supervise. $150/month for 18 months ($2,700 total, support and maintenance included).",
       "hero": {
         "display": [
           "Monitors your trades continuously, while you enjoy your life."
         ],
         "ctas": [
           {
-            "label": "Your first month for $1",
+            "label": "Start for $150/month",
             "href": "/try-keelwise-trading/",
             "kind": "primary"
           },
@@ -107,7 +107,7 @@
           "kind": "primary"
         },
         {
-          "label": "Your first month for $1",
+          "label": "Start for $150/month",
           "href": "/try-keelwise-trading/",
           "kind": "ghost"
         }
@@ -137,7 +137,7 @@
         },
         {
           "label": "Try Keelwise Trading first",
-          "title": "Your first month is $1",
+          "title": "$150/month for 18 months",
           "href": "/#evaluation"
         }
       ]
@@ -337,16 +337,12 @@
     ],
     "rows": [
       {
-        "term": "First month",
-        "price": "$1"
-      },
-      {
-        "term": "Then, from day 30 (18 payments total, $3,300)",
-        "price": "$183.33 a month"
+        "term": "18 monthly payments, $2,700 total (support and maintenance included)",
+        "price": "$150/month"
       },
       {
         "term": "Maintenance from month 19",
-        "price": "$330/year"
+        "price": "$25/month"
       }
     ],
     "includes": [

@@ -123,7 +123,7 @@
         {
           "ul": [
             "**All-in-one standalone workstation.** Read the weather, inspect any symbol on your watchlists, and manage your sessions from one clean screen without paying for or wiring up a third-party charting platform.",
-            "**Practice first, live when you are ready.** Every new operator package starts in practice mode for the first 30 days so you can learn the workstation calmly before going live.",
+            "**Practice first, live when you are ready.** Every new operator package starts in Demo / Simulated mode for the first 30 days so you can learn the workstation calmly before going live.",
             "**Standard broker lineup.** Our standard operator package connects with **tastytrade** and **OANDA** (and we also support **Schwab** for operators who already hold Schwab accounts).",
             "**Operator in command.** As always, LIME Signalworks LLC provides the information and capabilities, and each operator decides what to use, when, and how much."
           ]
@@ -372,7 +372,7 @@
         "In the video I talk about seed corn: the part of an account you do not put at risk. A protective stop at the broker is one of those rules: if the price falls to this level, close the position. It does not promise an exact exit price, especially in a fast market. I also wanted my hours back. A written plan is something a tool can carry. A mood is not.",
         "Keelwise Trading is the assistant I built to carry those rules. It runs on my own computer, in my own account, and can run on yours in your own Schwab or tastytrade account, with a protective stop at your broker on every buy. You're always at the helm. In the video: 3:14, reading the water; 7:59, why automate; 8:49, Keelwise Trading itself; 10:17, the protections and a month to learn; 12:26, the hours given back. At the Helm is the dashboard tour.",
         "Whether Keelwise Trading follows a rule can be checked in the record. Whether a rule is worth having shows up over many trades, in real markets, in your own records. That part belongs to you.",
-        "The LIME [TradingView indicators](https://www.limesignalworks.com/indicators/) are a separate way to read a chart and do not place trades. Keelwise Trading is for the hours you do not want to spend watching. $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). Read [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/), or [meet Keelwise Trading on your computer](https://www.limesignalworks.com/try-keelwise-trading/). Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact)."
+        "The LIME [TradingView indicators](https://www.limesignalworks.com/indicators/) are a separate way to read a chart and do not place trades. Keelwise Trading is for the hours you do not want to spend watching. $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Read [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/), or [meet Keelwise Trading on your computer](https://www.limesignalworks.com/try-keelwise-trading/). Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact)."
       ]
     },
     {
@@ -682,7 +682,7 @@
         },
         "So the keeping is done for you. You get a clean page to look back on, and your day stays yours.",
         "The Keelwise Trading server carries your written rules for you, on your own computer and in your own Schwab, tastytrade or OANDA account, with a protective stop at your broker on every buy. You're always at the helm.",
-        "If you want the fuller picture, start at [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). You can [meet the Keelwise Trading server on your computer](https://www.limesignalworks.com/try-keelwise-trading/). $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact)."
+        "If you want the fuller picture, start at [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). You can [meet the Keelwise Trading server on your computer](https://www.limesignalworks.com/try-keelwise-trading/). $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact)."
       ]
     },
     {
@@ -703,7 +703,7 @@
         },
         "Each morning Keelwise Trading reads the market and names its lane, up or down. The pick, and the reason for it, show on the dashboard in a line you can read without a translator. Every pick follows the same written rules you can read and check.",
         "Whether a rule is worth having shows up over many trades, in real markets, in your own records. That part is yours.",
-        "If you want the fuller picture of how it works, start at [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). You can [meet Keelwise Trading on your computer](https://www.limesignalworks.com/try-keelwise-trading/). $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact). If you would rather begin with the chart tools, the [LIME TradingView indicators](https://www.limesignalworks.com/indicators/) are a separate pack."
+        "If you want the fuller picture of how it works, start at [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). You can [meet Keelwise Trading on your computer](https://www.limesignalworks.com/try-keelwise-trading/). $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact). If you would rather begin with the chart tools, the [LIME TradingView indicators](https://www.limesignalworks.com/indicators/) are a separate pack."
       ]
     },
     {
@@ -724,7 +724,7 @@
         "Keelwise Trading does not promise a new set of results. It is the assistant he built so he could keep trading, with written rules he can see and a protective stop on every buy, and so his family might have an example worth following.",
         "If you have been reading our notes this week, you have already met the pieces of that example: written rules instead of a hunch, a protective stop on every buy, a program that runs on your computer in your own account, and Harbor Now, the free daily market note \u2014 a dated picture after the close, and nothing more than it claims to be.",
         "That is why Keelwise Trading exists. After about forty years in the markets, and a full year of building, Noal wanted his life back. He wanted to leave a heritage and a legacy for his family. And he intends to keep trading. Keelwise Trading is the helper he built so those things could be true together.",
-        "If you\u2019d like to meet Keelwise Trading yourself, we\u2019ll set it up with you on your computer. $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). Start at [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact). Harbor Now is free, every market day, at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/)."
+        "If you\u2019d like to meet Keelwise Trading yourself, we\u2019ll set it up with you on your computer. $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Start at [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact). Harbor Now is free, every market day, at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/)."
       ]
     },
     {
@@ -749,7 +749,7 @@
         "Remember that a week tells a fuller story than a single evening. One edition is a snapshot. Several in a row, from the archive, show whether calm is settling in or the jitters are building.",
         "Harbor Now sits comfortably beside Keelwise Trading, but you do not need Keelwise Trading to read it. Keelwise Trading, if you use it, carries your written rules on your own computer, in your own Schwab or tastytrade account, with a protective stop at your broker on every buy. The daily note is background. It does not take the wheel.",
         "On a weekend, it can be a gentle way to review the week that just ended, without opening a live chart or making any decision at all. That, to us, is a good use of a lighthouse: enough light to see the harbor, and no one shouting instructions from the pier.",
-        "The latest edition, and the archive, are free at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/). If you\u2019d also like to meet Keelwise Trading: $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). Visit [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact)."
+        "The latest edition, and the archive, are free at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/). If you\u2019d also like to meet Keelwise Trading: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Visit [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact)."
       ]
     },
     {
@@ -773,7 +773,7 @@
         "Am I treating this as information, or as an order to act right now? (The second habit is the one that gets people into trouble.)",
         "Keelwise Trading is a separate tool. It carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every buy. You're always at the helm. The indicators are there for you to read. They are not a hidden switch that runs it.",
         "The calm use of a chart is almost old-fashioned: look, describe, and then decide, if you decide at all. The chart will still be there tomorrow. The market does not require you to answer every wiggle today.",
-        "If you\u2019d like to know more about the LIME TradingView indicators, write to us at harbor@keelwisetrading.com. To see how Keelwise Trading itself works: $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full), starting at [limesignalworks.com](https://www.limesignalworks.com/). And for a dated, plain-language note after the close, [Harbor Now](https://www.limesignalworks.com/harbor-now/) is free."
+        "If you\u2019d like to know more about the LIME TradingView indicators, write to us at harbor@keelwisetrading.com. To see how Keelwise Trading itself works: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance, starting at [limesignalworks.com](https://www.limesignalworks.com/). And for a dated, plain-language note after the close, [Harbor Now](https://www.limesignalworks.com/harbor-now/) is free."
       ]
     },
     {
@@ -796,7 +796,7 @@
         "All of this lives in the written rules you can see. Keelwise Trading carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every position. You're always at the helm. The risk mode is one of the ways those rules stay specific, instead of vague.",
         "A word of care, especially if you are new: Conservative is not a synonym for \u201csafe,\u201d and Aggressive is not a synonym for \u201cbetter.\u201d They are sizes and daily limits. A careful mode can still have a hard day. A quicker mode can feel uncomfortable on a quiet one. The point is that you know, in advance, which pace you asked it to keep.",
         "You supervise. You can change the settings you are allowed to change. And because the limits are written, you can look back later and see whether it stayed inside them. That is a much calmer conversation than trying to remember how you felt at 10:15 in the morning.",
-        "The modes are explained, again in plain words, on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). If you\u2019d like to meet Keelwise Trading with your own account: $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). [Call or write to us](https://www.limesignalworks.com/#contact), or visit [limesignalworks.com](https://www.limesignalworks.com/)."
+        "The modes are explained, again in plain words, on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). If you\u2019d like to meet Keelwise Trading with your own account: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. [Call or write to us](https://www.limesignalworks.com/#contact), or visit [limesignalworks.com](https://www.limesignalworks.com/)."
       ]
     },
     {
@@ -818,7 +818,7 @@
         "This arrangement is meant for people who want help without giving up the house keys. Grandparents who would like a steady set of rules, and younger investors who are just getting started, can both understand it: your computer, your account, your broker, your supervision.",
         "It is also meant to be a sideline you can actually live with, not a second job that follows you into the car and the grocery line. Keelwise Trading does the watching. You keep the authority.",
         "None of that takes the risk out of trading. It only makes the setup honest. You can see what it is doing. You can turn its real-money orders on or off. You can read the written rules. And at the end of the day, the account still has your name on it.",
-        "If this sounds like the way you\u2019d want a helper to work, we\u2019ll set Keelwise Trading up with you on your computer. $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). Start at [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact). For a calm, dated picture of the market after the close, [Harbor Now](https://www.limesignalworks.com/harbor-now/) is free on the site."
+        "If this sounds like the way you\u2019d want a helper to work, we\u2019ll set Keelwise Trading up with you on your computer. $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Start at [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact). For a calm, dated picture of the market after the close, [Harbor Now](https://www.limesignalworks.com/harbor-now/) is free on the site."
       ]
     },
     {
@@ -873,7 +873,7 @@
             }
           ]
         },
-        "You can read more, in the same plain language, on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). If you\u2019d like to meet Keelwise Trading yourself: $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). [Call or write to us](https://www.limesignalworks.com/#contact), or start at [limesignalworks.com](https://www.limesignalworks.com/)."
+        "You can read more, in the same plain language, on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). If you\u2019d like to meet Keelwise Trading yourself: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. [Call or write to us](https://www.limesignalworks.com/#contact), or start at [limesignalworks.com](https://www.limesignalworks.com/)."
       ]
     },
     {
@@ -881,7 +881,7 @@
       "date": "2026-11-30",
       "title": "Two new videos: what Keelwise Trading is, and how to drive it",
       "author": "Noal",
-      "summary": "Two new videos are up. The Steady Hand is what Keelwise Trading is, and why I built it. At the Helm is a tour of the dashboard, panel by panel. Watch them here, then meet Keelwise Trading on your computer. $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full).",
+      "summary": "Two new videos are up. The Steady Hand is what Keelwise Trading is, and why I built it. At the Helm is a tour of the dashboard, panel by panel. Watch them here, then meet Keelwise Trading on your computer. $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance.",
       "url": "/blog/two-new-videos-what-rosie-is/",
       "pinned": false,
       "page": true,
@@ -894,7 +894,7 @@
             "3:14, reading the water: the broader picture, before any single name",
             "4:25, Harbor Now, the daily note: a lighthouse, not a steering wheel",
             "7:59, why automate, and 8:49, Keelwise Trading itself",
-            "10:17, protections, practice mode, and a month to learn",
+            "10:17, protections, Demo / Simulated mode, and a month to learn",
             "12:26, the hours given back"
           ]
         },
@@ -902,14 +902,14 @@
         "A few places worth finding:",
         {
           "ul": [
-            "1:45, practice mode first, before any live order is placed",
+            "1:45, Demo / Simulated mode first, before any live order is placed",
             "2:48, the header and the three gates: POWER, SERVER, and ROUTE",
             "4:14, STOP ALL and FLATTEN ALL, and how they differ",
             "9:24, the Trade Ticket and Propose",
             "11:10, the Trade Record, the Journal, and the Activity Log"
           ]
         },
-        "You can [meet Keelwise Trading on your computer](https://www.limesignalworks.com/try-keelwise-trading/). It starts in practice mode. $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact). And when you have spent some time with it, tell us what you saw. There is a Share your experience link at the bottom of this page."
+        "You can [meet Keelwise Trading on your computer](https://www.limesignalworks.com/try-keelwise-trading/). It starts in Demo / Simulated mode. $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Want a hand getting started? [Call or write to us](https://www.limesignalworks.com/#contact). And when you have spent some time with it, tell us what you saw. There is a Share your experience link at the bottom of this page."
       ]
     },
     {
@@ -931,7 +931,7 @@
         "Keelwise Trading trades by its own written rules, which you can read and check. It is a helper that stays inside those rules, and you're always at the helm.",
         "One thing a written rule cannot do is promise a pleasant outcome. It can only make your behavior steadier. Whether a particular rule is a good fit still shows up over time, in real markets, in your own records. That part belongs to you. (We wrote a short note about that already, if you\u2019d like to read it: \u201cWho judges whether Keelwise Trading's rules work?\u201d)",
         "If you have never written a trading rule before, start small. You do not need a thick manual. You need a few sentences you can actually follow: what you will trade, how much you are willing to put at risk, and how you will get out if the price goes the wrong way. Once those sentences exist, a hard day has something solid to stand on, instead of a hunch that may not be there when you need it.",
-        "If you\u2019d like to see how Keelwise Trading follows a written plan, start here: $1 for the first month (then $183.33 \u00d7 18, or $3,300 paid in full). Read [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/), or [call or write to us](https://www.limesignalworks.com/#contact). Harbor Now, our free daily market note, is always on the site at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/)."
+        "If you\u2019d like to see how Keelwise Trading follows a written plan, start here: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Read [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/), or [call or write to us](https://www.limesignalworks.com/#contact). Harbor Now, our free daily market note, is always on the site at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/)."
       ]
     },
     {
