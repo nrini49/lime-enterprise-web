@@ -71,7 +71,7 @@
         ],
         "ctas": [
           {
-            "label": "Start your first month for $1",
+            "label": "Start the Keelwise Trading server ($150/month)",
             "href": "/try-keelwise-trading/",
             "kind": "primary"
           },
@@ -82,7 +82,7 @@
           }
         ],
         "chips": [
-          "Your first month is $1 — no sneaky auto-billing",
+          "$150/month billed on the 25th, cancel anytime",
           "tastytrade, OANDA, or existing Schwab accounts"
         ]
       }
@@ -107,7 +107,7 @@
           "kind": "primary"
         },
         {
-          "label": "Your first month for $1",
+          "label": "Start for $150/month",
           "href": "/try-keelwise-trading/",
           "kind": "ghost"
         }
@@ -137,7 +137,7 @@
         },
         {
           "label": "Try Keelwise Trading first",
-          "title": "Your first month is $1",
+          "title": "$150/month for 18 months",
           "href": "/#evaluation"
         }
       ]
@@ -355,16 +355,12 @@
     ],
     "rows": [
       {
-        "term": "First month",
-        "price": "$1"
-      },
-      {
-        "term": "Then, from day 30 (18 payments total, $3,300)",
-        "price": "$183.33 a month"
+        "term": "18 monthly payments, $2,700 total (support and maintenance included)",
+        "price": "$150/month"
       },
       {
         "term": "Maintenance after your 18 monthly payments",
-        "price": "$330/year"
+        "price": "$25/month"
       }
     ],
     "includes": [

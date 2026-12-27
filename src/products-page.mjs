@@ -191,29 +191,28 @@ export function renderProductsPage() {
                 <p class="label">Start the Keelwise Trading server</p>
               </div>
               <p class="price-hero">
-                <span class="price-hero__amount">$1</span>
-                <span class="price-hero__term">for your first month, in practice mode</span>
+                <span class="price-hero__amount">$150</span>
+                <span class="price-hero__term">per month, billed on the 25th (starts in Demo / Simulated mode)</span>
               </p>
               <ul>
-                <li>Then $183.33 a month, from day 30.</li>
-                <li>18 payments in all, $3,300 total.</li>
+                <li>18 monthly payments on the 25th, then $25/month support and maintenance (automatic monthly payment strongly recommended; service stops if unpaid).</li>
                 <li>Checkout asks for your broker (Schwab, tastytrade or OANDA). A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.</li>
               </ul>
-              <p class="btn-row">${buy('rosie-start', 'Start the Keelwise Trading server · $1 first month')}</p>
+              <p class="btn-row">${buy('rosie-start', 'Start the Keelwise Trading server · $150/month')}</p>
             </article>
             <article class="panel plan-card" id="server-maintenance" data-plan="rosie-maintenance">
               <div class="panel__head">
                 <p class="label">Keelwise Trading server maintenance</p>
               </div>
               <p class="price-hero">
-                <span class="price-hero__amount">$330</span>
+                <span class="price-hero__amount">$300</span>
                 <span class="price-hero__term">a year, after your 18 monthly payments</span>
               </p>
               <ul>
                 <li>For members of the Keelwise Trading server who have finished their 18 payments.</li>
                 <li>Covers software updates and the daily market report.</li>
               </ul>
-              <p class="btn-row">${buy('rosie-maintenance', 'Keelwise Trading server maintenance · $330 a year')}</p>
+              <p class="btn-row">${buy('rosie-maintenance', 'Keelwise Trading server maintenance · $25/month (billed on the 25th)')}</p>
             </article>
           </div>
           <div class="hover-panel" data-products-panel="rosie">
@@ -231,9 +230,9 @@ export function renderProductsPage() {
             </div>
           </div>
           <div class="section__head" id="rosie-notes">
-            <p>Forex through OANDA is built into every Keelwise Trading server, right alongside Schwab for stocks and ETFs and tastytrade for options and futures. Everything is included from day one. Use what you need, and skip what you don't. Forex and futures use margin; we suggest at least $3,000 for live forex and $5,000 for futures. You decide what to use, when, and how much. OANDA and tastytrade both have free practice accounts.</p>
+            <p>Forex through OANDA is built into every Keelwise Trading server, right alongside Schwab for stocks and ETFs and tastytrade for options and futures. Everything is included from day one. Use what you need, and skip what you don't. Forex and futures use margin; we suggest at least $3,000 for live forex and $5,000 for futures. You decide what to use, when, and how much. OANDA and tastytrade both have free Demo / Simulated accounts.</p>
             <p>The Keelwise Trading server has no capability to withdraw, transfer or send anybody's money.</p>
-            <p>Want to see it first? <a href="/try-keelwise-trading/">Download the Keelwise Trading server</a> and see it in practice mode. Or see <a href="/how-keelwise-trading-works/">how Keelwise Trading works</a>.</p>
+            <p>Want to see it first? <a href="/try-keelwise-trading/">Download the Keelwise Trading server</a> and see it in Demo / Simulated mode. Or see <a href="/how-keelwise-trading-works/">how Keelwise Trading works</a>.</p>
             <p>See <a href="/terms/#refunds">terms and the 7-day refund</a>.</p>
           </div>
         </div>

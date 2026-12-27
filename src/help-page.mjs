@@ -2,7 +2,7 @@ import { renderInstallerButton, renderSetupHelp } from './rosie-installer.mjs';
 
 /**
  * Public help page at /help/.
- * Install steps, practice mode, the PC code, and how to reach us.
+ * Install steps, Demo / Simulated mode, the PC code, and how to reach us.
  * Setup needs the visitor's own Schwab or tastytrade connection;
  * the setup-help link sits next to the download button. No "free month",
  * "free trial", "paper", "beta", or "coming soon".
@@ -31,7 +31,7 @@ export function renderRosieHelp() {
               <li>In the new folder, double-click <strong>START HERE</strong>.</li>
               <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. If it asks “Do you want to run this file?”, click <strong>Run</strong>.</li>
               <li>Click <strong>Continue</strong>. Setup takes about 45 minutes, with long quiet stretches. Keep the window open.</li>
-              <li>Answer the setup questions and set up Schwab or tastytrade. It opens in practice mode.</li>
+              <li>Answer the setup questions and set up Schwab or tastytrade. It opens in Demo / Simulated mode.</li>
             </ol>
             <p>No “Run anyway” button? Stop there, leave your security settings alone, and <a href="/#contact">write to us</a>.</p>
             <p class="panel__note" data-install-service-mention>Prefer we set it up for you? <a href="/products/#installation">Custom professional installation is available for a small fee.</a></p>
@@ -44,7 +44,7 @@ export function renderRosieHelp() {
               <a class="btn btn--ghost" href="/#contact" data-pc-code-mail>Send us your PC code</a>
             </p>
             <ul>
-              <li><strong>Monthly plan:</strong> practice mode for your first month, $1. After your first $183.33 payment, we email a signed license the same day.</li>
+              <li><strong>Monthly plan:</strong> $150/month billed on the 25th, starting in Demo / Simulated mode. After your first payment, we email your signed license the same day.</li>
               <li><strong>Paid in full:</strong> we email your license the same day we have your PC code.</li>
             </ul>
             <p>Real-money orders begin when you turn them on.</p>
@@ -99,9 +99,9 @@ export function renderRosieHelp() {
                 </div>
                 <div class="hover-panel__body">
                   <div class="hover-panel__inner">
-                    <p>Your first month is $1, then $183.33 a month from day 30 (18 payments total, $3,300).</p>
+                    <p>$150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance billed on the 25th.</p>
                     <p class="btn-row">
-                    <a class="btn btn--ghost" href="/try-keelwise-trading/">Your first month for $1</a>
+                    <a class="btn btn--ghost" href="/try-keelwise-trading/">Start for $150/month</a>
                   </p>
                   </div>
                 </div>
