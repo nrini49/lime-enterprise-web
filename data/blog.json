@@ -2,6 +2,48 @@
   "_comment": "Blog posts, newest first (a pinned post stays on top). Never add an invented post. Each post: { \"id\": \"slug\", \"date\": \"YYYY-MM-DD\", \"title\": \"...\", \"author\": \"...\", \"summary\": \"...\", \"url\": \"/blog/#slug\", \"pinned\": true|false, \"body\": [\"paragraph\", ...] }. A post with a body is shown in full on the Blog page. A post with a body ends with a 'Share your experience' link to the contact section and takes reader comments (assets/js/comments.js + comments-api/index.php on the GoDaddy host; the list of posts that take comments is generated into comments-api/posts.json).",
   "posts": [
     {
+      "id": "the-sea-and-the-weather-are-always-right",
+      "date": "2026-12-27",
+      "title": "The Sea and the Weather Are Always Right",
+      "author": "LIME Signalworks LLC",
+      "summary": "Never argue with the sea or the market. Measure actual conditions, follow written rules, and stay in safe harbor until rough water clears.",
+      "url": "/blog/the-sea-and-the-weather-are-always-right/",
+      "pinned": false,
+      "page": true,
+      "body": [
+        "Someone asked us a simple question the other day: \"Would you say that the sea and the weather are always right?\"",
+        "Always. You never argue with the sea or the weather, because the wind and the tide don't care what you hoped for. A good skipper reads what's actually out there, sails when the water is clean, and stays in safe harbor when a squall rolls in.",
+        "The Wind Doesn't Read Your Forecast",
+        "Every sailor has a plan before leaving the dock, with a smooth run across open water in mind. That's a fine way to prepare. But once you are out there, the sea does not check your plan. If the wind turns, it turns. If the tide runs out, it runs out. No amount of wishing changes the water.",
+        "Markets work the same way. We all form opinions, read the news, and quietly hope today will go the way we want. The broader tide of buyers and sellers goes where it goes, and the conditions right in front of you on the screen are what they are.",
+        "So the sea and the weather are always right, and in trading, the market is always right. Not because it is fair or kind, but because it is simply what is happening. The sooner we accept that, the calmer we become.",
+        "What Happens When You Argue",
+        "Arguing with the weather can feel brave for a moment. A skipper who pushes out into a squall because the trip was supposed to be sunny is picking a fight with something far bigger than the boat.",
+        "Picture a familiar morning at the opening bell. You open your screen, spot one bright-green headline pop, and feel that familiar itch to chase it before it gets away. Then you glance at the harbor weather, see rough water pulling back across the broader market, and keep your hands off the wheel.",
+        "Forcing a trade into falling water just because a headline looks exciting, or because sitting still feels wrong, costs people two things that matter a great deal: calm and capital. Wanting the day to match the plan is very human, and there is a steadier way to sail.",
+        "Measuring, Not Predicting: A 30-Second Dock Check",
+        "A disciplined skipper does not ask, \"What do I want the weather to be?\" The question is, \"What is the weather doing right now?\" There is a big difference between measuring and predicting. Our harbor weather indicators never try to forecast tomorrow's storm or guess where the wind should blow. They simply measure the live conditions right in front of you in plain color-coded states, and wait for rough water to actually level off before the written rules take the next step.",
+        "In everyday harbor terms, that turns into a calm 30-second morning dock check before the bell:",
+        "Check the weather before the bell. Look at the broader market tide first and trust the actual conditions on the screen over any opinion or hope.",
+        "Set your share caps while you are calm. Decide your boundaries before the market opens, when your head is clear.",
+        "Count a quiet day in safe harbor as a win. Let the water decide the pace, knowing that clean water invites steady sailing and rough water calls for a slower hand.",
+        "Clean Seas and Written Rules",
+        "When the sea is clean, a good skipper sails, but not carelessly. The sails are set as planned, the course is held, and the boat moves along with the wind instead of fighting it.",
+        "Keelwise Trading is built around that same idea. Your workstation follows written rules. When conditions line up with those rules, Keelwise Trading follows them step by step, and when they do not, it does not force the issue. Those rules were written ahead of time, in calm moments, so they do not have to be invented in the middle of a choppy morning.",
+        "The Keelwise Trading server does not get excited by a loud headline or feel stubborn when the market disagrees. It simply measures the conditions and follows the written rules, without emotion or guesswork. New operators can even watch how Keelwise Trading handles calm and choppy mornings in Demo / Simulated mode, with zero real money on the line.",
+        "Reefing the Sails, Safe Harbor, and Sailing When It Clears",
+        "Every sailor knows how to reef the sails. When the wind picks up, you shorten the sail so the boat stays steady. And when a real squall rolls in, the wisest move of all is to stay in safe harbor and let the weather pass.",
+        "Some of the best days at the helm are the days you check the harbor weather, see rough water, and go live your life with your capital untouched. Waiting is not giving up, and it is not freezing up either. Sitting calmly in safe harbor is what keeps your boat intact and your head clear so you are ready to sail cleanly the moment the rough water levels off and the tide turns back in your favor.",
+        "As we shared in Safe Harbor in Rough Water, when sellers take control across the broader market, a disciplined operator does not force a race into falling stocks. And you stay at the helm the whole time. Clear rules, personal share caps, and Pause and Flatten controls that are always within reach keep you in charge, in fair weather and rough weather alike.",
+        "A Simple Lesson to Carry",
+        "The sea and the weather are always right, and so is the market. Our job is not to win an argument with either one. Our job is to measure the water as it is, sail with written rules when the sea is clean, stay calmly in safe harbor when a squall rolls in, and be ready to leave the dock cleanly when the weather clears.",
+        "Every market carries risk, including the loss of money, and no tool can promise results or foresee every twist. Written rules and a calm process are there to help you stay steady, and your own plan and choices always remain yours.",
+        "Come Aboard and See for Yourself",
+        "If this way of reading the market speaks to you, we would love to show you around. Visit Try Keelwise Trading to see how the written rules, Demo / Simulated mode, and the harbor weather picture work together, or stop by Harbor Now for a calm daily weather note.",
+        "Questions about Keelwise Trading? Write to us at harbor@keelwisetrading.com. We are always glad to hear from you."
+      ]
+    },
+    {
       "id": "safe-harbor-bonds-when-institutional-tides-pull-back",
       "date": "2026-12-26",
       "title": "Safe Harbor in Rough Water: Why Bonds Matter When Institutional Tides Pull Back",
@@ -76,27 +118,27 @@
       "date": "2026-12-25",
       "title": "Harbor Sonar: Seeing Through Opening-Bell Chop to Where the Real Currents Move",
       "author": "LIME Signalworks LLC",
-      "summary": "The opening bell is full of surface chop and noisy headlines. Keelwise Trading uses a calm, harbor-sonar approach across two curated watchlists—focused stock leaders plus high-movement index, sector, and bond pairs—to read the deep current underneath without screen clutter.",
+      "summary": "The opening bell is full of surface chop and noisy headlines. Keelwise Trading uses a calm, harbor-sonar approach across two curated watchlists\u2014focused stock leaders plus high-movement index, sector, and bond pairs\u2014to read the deep current underneath without screen clutter.",
       "url": "/blog/harbor-sonar-seeing-through-opening-bell-chop/",
       "pinned": false,
       "page": true,
       "body": [
         "As Cmdr N puts it: **\"This sonar'll tell us exactly where the fish are at.\"**",
-        "Every trading morning starts the same way. The opening bell rings, headlines flash across financial television, prices jump in two directions at once, and the surface of the market looks like choppy water after a squall. Most people staring at a morning screen feel pulled into guessing—chasing whichever stock happened to make the loudest splash in the first sixty seconds.",
-        "A seasoned harbor pilot knows better. Surface chop tells you almost nothing about the deep current underneath. What matters is reading the water below the waves, where steady institutional money is quietly moving—and where the crowd is getting pulled out of position.",
+        "Every trading morning starts the same way. The opening bell rings, headlines flash across financial television, prices jump in two directions at once, and the surface of the market looks like choppy water after a squall. Most people staring at a morning screen feel pulled into guessing\u2014chasing whichever stock happened to make the loudest splash in the first sixty seconds.",
+        "A seasoned harbor pilot knows better. Surface chop tells you almost nothing about the deep current underneath. What matters is reading the water below the waves, where steady institutional money is quietly moving\u2014and where the crowd is getting pulled out of position.",
         "That is the heart of how Keelwise Trading approaches every morning.",
         {
           "h2": "Two Curated Charts on the Harbor Table"
         },
-        "Instead of drowning an operator in thousands of random symbols, Keelwise Trading organizes the market into two focused, purpose-built watchlists—each doing a distinct job:",
+        "Instead of drowning an operator in thousands of random symbols, Keelwise Trading organizes the market into two focused, purpose-built watchlists\u2014each doing a distinct job:",
         {
           "ul": [
-            "**Watchlist 1 — Our Curated 30-Stock Focus List:** Built by cross-checking independent quantitative stock research and refreshed on a steady cadence, this list narrows the entire stock market down to thirty standout names worth watching closely.",
-            "**Watchlist 2 — Active Index, Sector, and Bond Pairs:** A disciplined lineup of core market benchmarks alongside high-movement sector and bond pairs, leaving sluggish sectors off the board so every symbol on screen earns its keep.",
+            "**Watchlist 1 \u2014 Our Curated 30-Stock Focus List:** Built by cross-checking independent quantitative stock research and refreshed on a steady cadence, this list narrows the entire stock market down to thirty standout names worth watching closely.",
+            "**Watchlist 2 \u2014 Active Index, Sector, and Bond Pairs:** A disciplined lineup of core market benchmarks alongside high-movement sector and bond pairs, leaving sluggish sectors off the board so every symbol on screen earns its keep.",
             "**Dedicated Futures and Forex Lanes:** Kept cleanly in their own lanes for operators who also run the long 23/5 and 24/5 sessions."
           ]
         },
-        "Together, those watchlists let you size up the broad market tide and the day's strongest individual names side by side—without flipping through a hundred tabs.",
+        "Together, those watchlists let you size up the broad market tide and the day's strongest individual names side by side\u2014without flipping through a hundred tabs.",
         {
           "h2": "Tuning Out the Morning Noise"
         },
@@ -114,7 +156,7 @@
           "h2": "Knowing When to Step Into Safe Harbor"
         },
         "Reading the deep current is just as valuable on rough mornings as on sunny ones. When institutional tides pull back across stocks, a disciplined pilot does not force a race into headwinds.",
-        "Having bonds right on the harbor table gives operators a calm safe-harbor lens—watching whether capital is rotating into bonds while equities cool off, and staying patient until the institutional tide levels off again. Every market carries risk, and no tool can promise results or foresee every twist, which is why clear rules, personal share caps, and an always-reachable **Pause** button keep you firmly at the helm.",
+        "Having bonds right on the harbor table gives operators a calm safe-harbor lens\u2014watching whether capital is rotating into bonds while equities cool off, and staying patient until the institutional tide levels off again. Every market carries risk, and no tool can promise results or foresee every twist, which is why clear rules, personal share caps, and an always-reachable **Pause** button keep you firmly at the helm.",
         {
           "h2": "See Both Watchlists in Action"
         },
@@ -122,7 +164,7 @@
         {
           "ul": [
             "**Test-drive risk-free first:** New operators can start on **Demo and Simulated accounts** through our standard **tastytrade and OANDA** operator package (with Schwab support ready if you already have Schwab accounts), getting comfortable with the dashboard and written rules before committing real money.",
-            "**A big step up in life:** Running your own Keelwise Trading setup—backed by [Custom Professional Installation](/blog/prefer-we-set-it-up-for-you/) so setup stays smooth and effortless—replaces morning guesswork with a calm, repeatable routine.",
+            "**A big step up in life:** Running your own Keelwise Trading setup\u2014backed by [Custom Professional Installation](/blog/prefer-we-set-it-up-for-you/) so setup stays smooth and effortless\u2014replaces morning guesswork with a calm, repeatable routine.",
             "**Go deeper at your own pace:** Read our book, [*Harbor Trading*](/book/), watch our [22-minute presentation on YouTube](https://youtu.be/GoQ2makX6KY), or stop by [Harbor Now](/harbor-now/) for a calm daily weather note."
           ]
         },
@@ -256,7 +298,7 @@
       "body": [
         "Pause for a second and ask one simple question: **Where is the smart money moving?**",
         "Around the world, there are desks, funds, and institutions with bigger research budgets and faster analysts than any one person could ever match. Trying to outguess them headline by headline is a losing game.",
-        "You do not have to outthink them. Large money cannot move quietly forever. When serious capital commits to a direction—or begins to step back—it leaves both overt and subtle footprints across the market.",
+        "You do not have to outthink them. Large money cannot move quietly forever. When serious capital commits to a direction\u2014or begins to step back\u2014it leaves both overt and subtle footprints across the market.",
         {
           "h2": "Why footprints matter more than headlines"
         },
@@ -268,16 +310,16 @@
             "**Pace and pressure.** Is buying or selling accelerating steadily, or is it surging into exhaustion where price stalls out?",
             "**Global handoffs.** What did Europe's active morning session already reveal before the U.S. market even opened?",
             "**Multiple time frames.** Does the quick 5-minute ripple agree with the broader current, or is the water in cross-chop?",
-            "**Balance and exhaustion.** When pressure approaches balance and price stops advancing, the footprint tells you the push is spent—not a guess or a fixed rule.",
+            "**Balance and exhaustion.** When pressure approaches balance and price stops advancing, the footprint tells you the push is spent\u2014not a guess or a fixed rule.",
             "**Clean confirmation.** Seeing the same pressure across related gauges turns a hunch into an observable read."
           ]
         },
         {
           "h2": "Turning observation into a steady routine"
         },
-        "Watching one chart by hand makes it easy to miss the larger current. Watching broad market weather, pressure, and exhaustion across several markets and time frames at once—day after day, across global sessions—is more than any person can keep up with manually without screen fatigue.",
+        "Watching one chart by hand makes it easy to miss the larger current. Watching broad market weather, pressure, and exhaustion across several markets and time frames at once\u2014day after day, across global sessions\u2014is more than any person can keep up with manually without screen fatigue.",
         "That is why the Keelwise Trading server exists. It is a big step up in life: built to carry that continuous, multi-market watchfulness for you across futures, forex, and equities so you can act on clear readings instead of crowd noise.",
-        "If you want to go deeper into how market weather, crowd noise, and big money fit together, our new book, [*Harbor Trading*](/book/), walks through the full framework—and you can watch the [22-minute presentation on YouTube](https://youtu.be/GoQ2makX6KY) right now.",
+        "If you want to go deeper into how market weather, crowd noise, and big money fit together, our new book, [*Harbor Trading*](/book/), walks through the full framework\u2014and you can watch the [22-minute presentation on YouTube](https://youtu.be/GoQ2makX6KY) right now.",
         "As always, each operator decides what to use, when, and how much.",
         "If you would like the setup handled cleanly from day one, [Custom Professional Installation](/blog/prefer-we-set-it-up-for-you/) is available so you can get on board quickly and comfortably.",
         "Questions? Write to us at harbor@keelwisetrading.com."
@@ -342,14 +384,14 @@
     {
       "id": "no-more-candles-reading-six-markets-with-panic-velocity",
       "date": "2026-12-20",
-      "title": "No more candles: reading six markets at once with Panic Velocity™",
+      "title": "No more candles: reading six markets at once with Panic Velocity\u2122",
       "author": "LIME Signalworks LLC",
-      "summary": "Why the Keelwise Trading Operator Workstation replaces traditional candlestick charts with side-by-side 360-degree dials, Panic Velocity™, and a single clear read across six markets at once.",
+      "summary": "Why the Keelwise Trading Operator Workstation replaces traditional candlestick charts with side-by-side 360-degree dials, Panic Velocity\u2122, and a single clear read across six markets at once.",
       "url": "/blog/no-more-candles-reading-six-markets-with-panic-velocity/",
       "pinned": false,
       "page": true,
       "body": [
-        "For decades, traders have stared at candlestick charts — one symbol at a time, switching tabs, squinting at wicks, and piecing together what already happened. At **LIME Signalworks LLC**, we built a new way to read symbols of every type inside the **Keelwise Trading** Operator Workstation: no more candles.",
+        "For decades, traders have stared at candlestick charts \u2014 one symbol at a time, switching tabs, squinting at wicks, and piecing together what already happened. At **LIME Signalworks LLC**, we built a new way to read symbols of every type inside the **Keelwise Trading** Operator Workstation: no more candles.",
         "Instead of traditional charting platforms and cluttered indicator overlays, the Operator Workstation translates market pressure into six synchronized 360-degree dials and seven aligned timeline strips. It takes only a short screen read to get oriented, and once your eye locks onto the dials, the guidance is immediate.",
         {
           "img": "/blog/no-more-candles-reading-six-markets-with-panic-velocity/side-by-side-cockpit.png",
@@ -358,12 +400,12 @@
         {
           "h2": "1. Two completely different markets, side by side"
         },
-        "Picture two Operator Workstations open side by side on one screen: the broad stock market on the left and the euro–dollar currency pair on the right. Every dial and every timeline strip speaks the exact same plain language — Strong, Neutral, or Weak — with percentage readings and direction clearly marked.",
+        "Picture two Operator Workstations open side by side on one screen: the broad stock market on the left and the euro\u2013dollar currency pair on the right. Every dial and every timeline strip speaks the exact same plain language \u2014 Strong, Neutral, or Weak \u2014 with percentage readings and direction clearly marked.",
         "You do not have to translate a different chart layout for stocks versus forex. At a single glance, you can see steady strength holding across the stock market on the left while currency pressure rolls over on the right, all in the same visual grammar.",
         {
-          "h2": "2. Built around Panic Velocity™"
+          "h2": "2. Built around Panic Velocity\u2122"
         },
-        "Traditional candles hide how fast fear actually shifts beneath price until a bar has already closed. We created **Panic Velocity™** to measure the rotational speed of market pressure around the 360-degree cycle when selling accelerates.",
+        "Traditional candles hide how fast fear actually shifts beneath price until a bar has already closed. We created **Panic Velocity\u2122** to measure the rotational speed of market pressure around the 360-degree cycle when selling accelerates.",
         "Rather than waiting for lagging chart patterns to confirm a turn after the move is halfway finished, operators read live pressure across six dedicated gauges:",
         {
           "ul": [
@@ -375,8 +417,8 @@
         {
           "h2": "3. Six markets at the same time"
         },
-        "At **keelwisetrading.com**, operators are not boxed into watching one chart or one asset class. The **Keelwise Trading** platform is built to monitor six markets at the same time — stocks, options, ETFs, futures, forex, and major indexes — inside one unified cockpit.",
-        "Stepping up to your own **Keelwise Trading** server is a real upgrade in how you operate, backed by Custom Professional Installation so everything is configured cleanly and ready to run without setup headaches. Every operator decides what to trade, when to run, and how much to commit — the workstation simply gives you clear, continuous sight across every market you follow.",
+        "At **keelwisetrading.com**, operators are not boxed into watching one chart or one asset class. The **Keelwise Trading** platform is built to monitor six markets at the same time \u2014 stocks, options, ETFs, futures, forex, and major indexes \u2014 inside one unified cockpit.",
+        "Stepping up to your own **Keelwise Trading** server is a real upgrade in how you operate, backed by Custom Professional Installation so everything is configured cleanly and ready to run without setup headaches. Every operator decides what to trade, when to run, and how much to commit \u2014 the workstation simply gives you clear, continuous sight across every market you follow.",
         "Ready to see the **Keelwise Trading** Operator Workstation for yourself or ask about Custom Professional Installation? Email us at **sales@keelwisetrading.com**, or for existing operator support reach **harbor@keelwisetrading.com**."
       ]
     },
@@ -412,14 +454,14 @@
         {
           "ul": [
             "**Overnight updates and ISP resets.** Windows defaults to auto-rebooting around 3 AM after updates, and many home routers or internet providers push overnight firmware updates or modem resets between 2 and 4 AM. Move Windows, Chrome, and antivirus auto-reboots strictly to the weekend closed window.",
-            "**Built-in market pauses.** Even on a 23/5 schedule, CME futures pause daily from 5:00 to 6:00 PM ET, and OANDA forex runs its daily rollover around 5:00 PM ET (with the weekend close from Friday 5:00 PM ET to Sunday 5:00–6:00 PM ET).",
+            "**Built-in market pauses.** Even on a 23/5 schedule, CME futures pause daily from 5:00 to 6:00 PM ET, and OANDA forex runs its daily rollover around 5:00 PM ET (with the weekend close from Friday 5:00 PM ET to Sunday 5:00\u20136:00 PM ET).",
             "**Broker login and token rhythms.** With our standard package, **tastytrade** refreshes its access tokens automatically with no weekly manual login, and **OANDA** uses a personal API token with no weekly expiry. For operators who already hold **Schwab** accounts and run the Schwab server, Schwab's refresh token expires every 7 days, so a quick manual browser sign-in every 6 days keeps it running uninterrupted."
           ]
         },
         {
           "h2": "3. Your 5-minute Sunday reset"
         },
-        "Pick one quiet moment on **Sunday afternoon (before 4:30 PM ET)** to run Windows updates and reboot your trading computer clean. That way your station is fresh and settled well before forex and futures reopen at 5:00–6:00 PM ET, and it can run hands-off through the week.",
+        "Pick one quiet moment on **Sunday afternoon (before 4:30 PM ET)** to run Windows updates and reboot your trading computer clean. That way your station is fresh and settled well before forex and futures reopen at 5:00\u20136:00 PM ET, and it can run hands-off through the week.",
         {
           "h2": "4. Checking in smoothly from your phone"
         },
@@ -450,7 +492,7 @@
     {
       "id": "how-keelwise-trading-servers-work-per-broker-login-and-pricing",
       "date": "2026-12-19",
-      "title": "How Keelwise Trading servers work per broker login — and what it costs",
+      "title": "How Keelwise Trading servers work per broker login \u2014 and what it costs",
       "author": "LIME Signalworks LLC",
       "summary": "How Keelwise Trading pairs one dedicated server with each unique broker login, how multi-login household and family pricing works on one combined monthly bill, and how one flat $25/month maintenance fee covers the whole household set starting month 19.",
       "url": "/blog/how-keelwise-trading-servers-work-per-broker-login-and-pricing/",
@@ -466,7 +508,7 @@
         {
           "ul": [
             "**Multiple accounts under one login share one server.** If you hold a cash account and an IRA under the same broker login, all accounts under that single login run together on that same server.",
-            "**Separate logins run on separate servers.** When a household or family has separate broker logins — such as two spouses, or a parent and adult children — each unique login gets its own dedicated server so credentials, permissions, and switches stay cleanly separated.",
+            "**Separate logins run on separate servers.** When a household or family has separate broker logins \u2014 such as two spouses, or a parent and adult children \u2014 each unique login gets its own dedicated server so credentials, permissions, and switches stay cleanly separated.",
             "**30-day practice period first.** Every new operator begins with a 30-day practice period so you can get comfortable with the Operator Workstation before moving to the live Software Service Fee."
           ]
         },
@@ -476,10 +518,10 @@
         "Every monthly payment is rounded to whole dollars for easy bank autopay. When a household runs more than one unique login, all servers combine onto **one single monthly Software Service Fee bill**, with tiered savings on each additional login:",
         {
           "ul": [
-            "**Standard Package (tastytrade + OANDA) — 1st unique login:** **$150/month** for 18 months (**$2,700** total).",
-            "**Standard Package — 2nd unique login:** **$160/month** for 18 months (**$2,880** total).",
-            "**Standard Package — 3rd+ unique login:** **$140/month** for 18 months (**$2,520** total).",
-            "**Schwab (for operators who already hold Schwab accounts) — 1st unique login:** **$200/month** for 18 months (**$3,600** total)."
+            "**Standard Package (tastytrade + OANDA) \u2014 1st unique login:** **$150/month** for 18 months (**$2,700** total).",
+            "**Standard Package \u2014 2nd unique login:** **$160/month** for 18 months (**$2,880** total).",
+            "**Standard Package \u2014 3rd+ unique login:** **$140/month** for 18 months (**$2,520** total).",
+            "**Schwab (for operators who already hold Schwab accounts) \u2014 1st unique login:** **$200/month** for 18 months (**$3,600** total)."
           ]
         },
         "Here is how that looks on one combined monthly bill under our Standard Package (tastytrade + OANDA):",
@@ -493,7 +535,7 @@
         {
           "h2": "3. One flat $25/month maintenance fee starting month 19"
         },
-        "After a server completes its 18-month Software Service Fee schedule, it moves to annual maintenance starting in month 19. To keep things simple and family-friendly, **one single flat $25/month maintenance fee** covers either an individual operator's server or an entire household or family set of servers — you do not pay stacked annual maintenance fees on each login.",
+        "After a server completes its 18-month Software Service Fee schedule, it moves to annual maintenance starting in month 19. To keep things simple and family-friendly, **one single flat $25/month maintenance fee** covers either an individual operator's server or an entire household or family set of servers \u2014 you do not pay stacked annual maintenance fees on each login.",
         "If your household adds another unique broker login later, it simply joins your existing monthly billing day on one combined invoice. Each login tracks its own 18-month clock before rolling into your household's single **$25/month** maintenance fee.",
         {
           "h2": "4. Getting set up cleanly from day one"
@@ -505,19 +547,19 @@
     {
       "id": "panic-velocity-and-the-circular-market-cycle",
       "date": "2026-12-19",
-      "title": "Panic Velocity™: measuring how fast fear turns the market",
+      "title": "Panic Velocity\u2122: measuring how fast fear turns the market",
       "author": "LIME Signalworks LLC",
-      "summary": "Why market conditions move in a continuous 360-degree cycle instead of a flat bar, what Panic Velocity™ measures when fear accelerates a turn, and why continuous automated monitoring catches what human eyes miss.",
+      "summary": "Why market conditions move in a continuous 360-degree cycle instead of a flat bar, what Panic Velocity\u2122 measures when fear accelerates a turn, and why continuous automated monitoring catches what human eyes miss.",
       "url": "/blog/panic-velocity-and-the-circular-market-cycle/",
       "pinned": false,
       "page": true,
       "body": [
-        "Most traders picture market sentiment as a flat bar sliding back and forth between strong and weak. Real markets rarely behave like a flat bar. They move in a continuous 360-degree cycle — building, cresting, rolling over, and rebuilding like a tide or a roller coaster.",
-        "At **LIME Signalworks LLC**, we measure that rotational motion inside the **Keelwise Trading** Operator Workstation. Once you view market pressure as a continuous circle rather than a straight line, two insights jump off the screen: neutral readings mean two completely different things depending on which direction the cycle is turning, and sudden selloffs reveal a measurable force we call **Panic Velocity™**.",
+        "Most traders picture market sentiment as a flat bar sliding back and forth between strong and weak. Real markets rarely behave like a flat bar. They move in a continuous 360-degree cycle \u2014 building, cresting, rolling over, and rebuilding like a tide or a roller coaster.",
+        "At **LIME Signalworks LLC**, we measure that rotational motion inside the **Keelwise Trading** Operator Workstation. Once you view market pressure as a continuous circle rather than a straight line, two insights jump off the screen: neutral readings mean two completely different things depending on which direction the cycle is turning, and sudden selloffs reveal a measurable force we call **Panic Velocity\u2122**.",
         {
           "h2": "1. Why neutral means two different things"
         },
-        "On a flat line, neutral is just the middle. On a 360-degree cycle, the market passes through neutral twice — once while climbing out of a trough, and once while rolling over from a crest:",
+        "On a flat line, neutral is just the middle. On a 360-degree cycle, the market passes through neutral twice \u2014 once while climbing out of a trough, and once while rolling over from a crest:",
         {
           "ul": [
             "**Rising neutral:** Pressure is shifting away from selling and beginning to build into a fresh launch window.",
@@ -526,27 +568,27 @@
           ]
         },
         {
-          "h2": "2. What is Panic Velocity™?"
+          "h2": "2. What is Panic Velocity\u2122?"
         },
         "Every trader has watched a calm, strong session suddenly flip into sharp selling with almost no warning on a standard five-minute chart. It looks as if the market skipped straight from peak optimism to full-blown fear in a single bar. The market did not teleport off the cycle.",
-        "**Panic Velocity™** is the clockwise angular speed of the market cycle during a selloff. In an orderly rollover, conditions step across the top of the cycle gradually, giving operators time to lighten up. When fear hits and participants rush to flatten positions all at once, the cycle still passes through every intermediate stage — it simply whips through them faster than a single five-minute snapshot can display.",
-        "Tracking **Panic Velocity™** turns that sudden flash into a clear, readable signal:",
+        "**Panic Velocity\u2122** is the clockwise angular speed of the market cycle during a selloff. In an orderly rollover, conditions step across the top of the cycle gradually, giving operators time to lighten up. When fear hits and participants rush to flatten positions all at once, the cycle still passes through every intermediate stage \u2014 it simply whips through them faster than a single five-minute snapshot can display.",
+        "Tracking **Panic Velocity\u2122** turns that sudden flash into a clear, readable signal:",
         {
           "ul": [
             "**Low angular speed:** Signals a measured rollover where momentum is tiring cleanly.",
-            "**High Panic Velocity™:** Flags a rapid liquidation sweep in a single bar, separating a routine pause from a sharp flush.",
+            "**High Panic Velocity\u2122:** Flags a rapid liquidation sweep in a single bar, separating a routine pause from a sharp flush.",
             "**Prepared on both sides:** Pairing that reading with matched directional and inverse instruments lets an operator stay ready whichever way the tide breaks."
           ]
         },
         {
           "h2": "3. Watching the speedboat before the wake arrives"
         },
-        "Large institutional capital moves like a speedboat pulling a skier. The rest of the market can only follow in the wake. By tracking institutional capital flows and market-moving news alongside our core operator dials on one synced timeline, operators can see when buying or selling pressure actually starts turning the boat — before the full wake finishes rolling through price.",
+        "Large institutional capital moves like a speedboat pulling a skier. The rest of the market can only follow in the wake. By tracking institutional capital flows and market-moving news alongside our core operator dials on one synced timeline, operators can see when buying or selling pressure actually starts turning the boat \u2014 before the full wake finishes rolling through price.",
         {
           "h2": "4. Why continuous automation matters"
         },
-        "Even when a trader understands the circular cycle and **Panic Velocity™** cold, human eyes cannot reliably catch split-second rollovers and sudden liquidation sweeps across multiple instruments and timeframes all day long. Those turns happen in the exact moments human attention blinks.",
-        "Running your own **Keelwise Trading** server is a big step up in life because it monitors the cycle continuously without fatigue, backed by Custom Professional Installation so you get on board quickly and smoothly. Every operator chooses what to run, when to run it, and how much to commit — the station simply keeps eyes on the sea so you never miss the turn.",
+        "Even when a trader understands the circular cycle and **Panic Velocity\u2122** cold, human eyes cannot reliably catch split-second rollovers and sudden liquidation sweeps across multiple instruments and timeframes all day long. Those turns happen in the exact moments human attention blinks.",
+        "Running your own **Keelwise Trading** server is a big step up in life because it monitors the cycle continuously without fatigue, backed by Custom Professional Installation so you get on board quickly and smoothly. Every operator chooses what to run, when to run it, and how much to commit \u2014 the station simply keeps eyes on the sea so you never miss the turn.",
         "Questions about the **Keelwise Trading** Operator Workstation or Custom Professional Installation? Reach us at **sales@keelwisetrading.com**, or for existing operator support write **harbor@keelwisetrading.com**."
       ]
     },
@@ -555,7 +597,7 @@
       "date": "2026-12-19",
       "title": "Inside the new Keelwise Trading Operator Workstation: one cockpit, no extra charting platform required",
       "author": "LIME Signalworks LLC",
-      "summary": "Meet the new Keelwise Trading Operator Workstation: live market wings, four 360-degree Weather Watch dials across six time frames, five aligned full-day strips, and instant Watchlist I & II symbol inspection—all under one roof with no extra charting platform required.",
+      "summary": "Meet the new Keelwise Trading Operator Workstation: live market wings, four 360-degree Weather Watch dials across six time frames, five aligned full-day strips, and instant Watchlist I & II symbol inspection\u2014all under one roof with no extra charting platform required.",
       "url": "/blog/inside-the-new-keelwise-trading-operator-workstation/",
       "pinned": false,
       "page": true,
@@ -653,7 +695,7 @@
             "**January:** January is the best month for the Nasdaq-100, averaging about +2.5% and rising in about 71% of years since 1986."
           ]
         },
-        "And one season for caution: September has the weakest record of any month for the S&P 500, averaging about −1.1% and finishing higher in only 45% of years since 1928. It is a reason for care, not a sure decline.",
+        "And one season for caution: September has the weakest record of any month for the S&P 500, averaging about \u22121.1% and finishing higher in only 45% of years since 1928. It is a reason for care, not a sure decline.",
         {
           "h2": "The weather reading is the better confirmer"
         },
@@ -1034,12 +1076,12 @@
         {
           "h2": "Professional PC Installation Package, $169 one-time"
         },
-        "“Perfect if you’d rather not deal with the technical side. We get your computer ready for trading, so your first days start smoothly, without the usual setup bumps. You can sit back and watch, or go enjoy a cup of coffee.”",
+        "\u201cPerfect if you\u2019d rather not deal with the technical side. We get your computer ready for trading, so your first days start smoothly, without the usual setup bumps. You can sit back and watch, or go enjoy a cup of coffee.\u201d",
         {
           "h2": "Monthly Maintenance Service"
         },
         "Free for 18 months, then $169 a month.",
-        "Updates and technical service are included free for your first 18 months, then $169 a month to keep receiving them. We’ll send your monthly signup link about a month before your free period ends.",
+        "Updates and technical service are included free for your first 18 months, then $169 a month to keep receiving them. We\u2019ll send your monthly signup link about a month before your free period ends.",
         {
           "h2": "Good to know"
         },
@@ -1052,7 +1094,7 @@
             "Please be on hand during the session: you, or whoever holds the PC admin password."
           ]
         },
-        "See both choices on our [Custom professional installation](https://www.keelwisetrading.com/products/#installation) section of the Products page. Whichever way you begin, we’re glad to help you get comfortable with the Keelwise Trading server.",
+        "See both choices on our [Custom professional installation](https://www.keelwisetrading.com/products/#installation) section of the Products page. Whichever way you begin, we\u2019re glad to help you get comfortable with the Keelwise Trading server.",
         "To order, press a button there or write harbor@keelwisetrading.com."
       ]
     },
@@ -1989,12 +2031,12 @@
         "Noal has spent about forty years in the markets, many of them learning hard lessons the expensive way, until he decided rules had to come first.",
         "He spent years studying how professional traders work. That long study, and the hard lessons that came with it, are why written rules matter so much to him now.",
         "Through all of that, trading stayed in his blood. He intends to trade for the rest of his life. What he wanted was not to walk away from the work. He wanted his life back. Those two aims belong together: to keep trading, and to have a life that trading does not consume.",
-        "Family motivates him as much as his love of trading. He wants to leave a heritage and a legacy, and he hopes his family will follow his example. That hope is about a way of working — written rules, a plan you can check, and a helper that stays inside those rules — not a promise about results.",
+        "Family motivates him as much as his love of trading. He wants to leave a heritage and a legacy, and he hopes his family will follow his example. That hope is about a way of working \u2014 written rules, a plan you can check, and a helper that stays inside those rules \u2014 not a promise about results.",
         "He spent a full year building Keelwise Trading for those reasons. Keelwise Trading carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every buy. You're always at the helm. It watches, and it proposes. Real-money orders begin when you turn them on.",
         "Keelwise Trading does not promise a new set of results. It is the assistant he built so he could keep trading, with written rules he can see and a protective stop on every buy, and so his family might have an example worth following.",
-        "If you have been reading our notes this week, you have already met the pieces of that example: written rules instead of a hunch, a protective stop on every buy, a program that runs on your computer in your own account, and Harbor Now, the free daily market note — a dated picture after the close, and nothing more than it claims to be.",
+        "If you have been reading our notes this week, you have already met the pieces of that example: written rules instead of a hunch, a protective stop on every buy, a program that runs on your computer in your own account, and Harbor Now, the free daily market note \u2014 a dated picture after the close, and nothing more than it claims to be.",
         "That is why Keelwise Trading exists. After about forty years in the markets, and a full year of building, Noal wanted his life back. He wanted to leave a heritage and a legacy for his family. And he intends to keep trading. Keelwise Trading is the helper he built so those things could be true together.",
-        "If you’d like to meet Keelwise Trading yourself, we’ll set it up with you on your computer. $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Start at [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact). Harbor Now is free, every market day, at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/)."
+        "If you\u2019d like to meet Keelwise Trading yourself, we\u2019ll set it up with you on your computer. $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Start at [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact). Harbor Now is free, every market day, at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/)."
       ]
     },
     {
@@ -2002,7 +2044,7 @@
       "date": "2026-12-05",
       "title": "Harbor Now: a free daily note on the market, in plain words",
       "author": "LIME Signalworks",
-      "summary": "Harbor Now is LIME Signalworks’ free, dated market note, three times each weekday. A lighthouse, not a steering wheel: enough light to see the harbor.",
+      "summary": "Harbor Now is LIME Signalworks\u2019 free, dated market note, three times each weekday. A lighthouse, not a steering wheel: enough light to see the harbor.",
       "url": "/blog/harbor-now-free-daily-note/",
       "pinned": false,
       "page": true,
@@ -2013,13 +2055,13 @@
         "We use a few sea pictures because they are easier to hold in the mind than chart jargon. The harbor is the trading plan and the risk rules. The tide is the broad market trend. The weather is how stormy or calm prices felt. Each edition explains an image the first time it appears, so you are never left guessing at a metaphor.",
         "The most important sentence about Harbor Now is also the simplest. It is a lighthouse, not a steering wheel. It describes the day that just closed, so you can see the harbor clearly.",
         "A few habits make the note more useful, especially if you are new or if you only want a few minutes with it.",
-        "Read the date first. Friday’s note is a report on Friday. It is not news on Sunday evening, and it is not a forecast for Monday.",
+        "Read the date first. Friday\u2019s note is a report on Friday. It is not news on Sunday evening, and it is not a forecast for Monday.",
         "Take in the mood before any single figure. The headline will usually tell you whether the day was broadly up, broadly down, mixed, calm, or jumpy.",
         "Look at the four funds together. One green name among three tired ones is a narrow day, and the note will say so.",
         "Remember that a week tells a fuller story than a single evening. One edition is a snapshot. Several in a row, from the archive, show whether calm is settling in or the jitters are building.",
         "Harbor Now sits comfortably beside Keelwise Trading, but you do not need Keelwise Trading to read it. Keelwise Trading, if you use it, carries your written rules on your own computer, in your own Schwab or tastytrade account, with a protective stop at your broker on every buy. The daily note is background. It does not take the wheel.",
         "On a weekend, it can be a gentle way to review the week that just ended, without opening a live chart or making any decision at all. That, to us, is a good use of a lighthouse: enough light to see the harbor, and no one shouting instructions from the pier.",
-        "The latest edition, and the archive, are free at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/). If you’d also like to meet Keelwise Trading: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Visit [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact)."
+        "The latest edition, and the archive, are free at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/). If you\u2019d also like to meet Keelwise Trading: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Visit [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact)."
       ]
     },
     {
@@ -2032,18 +2074,18 @@
       "pinned": false,
       "page": true,
       "body": [
-        "A price chart is simply a picture of what a stock or a fund has already done. Time runs along the bottom. Price runs up and down the side. If you have ever looked at a child’s height marks on a door frame, you already understand the basic idea: it shows the path so far. It does not tell you how tall the child will be next year.",
+        "A price chart is simply a picture of what a stock or a fund has already done. Time runs along the bottom. Price runs up and down the side. If you have ever looked at a child\u2019s height marks on a door frame, you already understand the basic idea: it shows the path so far. It does not tell you how tall the child will be next year.",
         "That last sentence is the one worth keeping. A chart describes the past. It does not owe you the future.",
         "Even so, a bare chart can feel like a jumble, especially if you are new or if you only glance at it after a long day. This is where indicators come in. An indicator is a marking on the chart that helps you notice a condition: whether a move looks fresh or tired, whether several readings agree or disagree. It is a pair of reading glasses, not a crystal ball.",
         "LIME Signalworks makes LIME TradingView indicators for exactly that kind of reading. They sit on your own chart in TradingView, a popular website and app for looking at prices. They work on their own. You do not need Keelwise Trading to use them, and they do not make decisions for you. They support your decisions. They describe conditions. They do not predict the market.",
-        "One part of that work is worth stating exactly, because the wording matters. KW Exhaustion™ FIRE alerts run on weekly and monthly charts across 61 symbols, 264 alerts in all. Weekly and monthly charts are the slower pictures. They look at the week and the month, not every twitch of the afternoon. For many people, especially anyone who does not want to stare at a screen all day, the slower picture is the more useful one. It is easier to live with, and easier to read without getting lost in noise.",
+        "One part of that work is worth stating exactly, because the wording matters. KW Exhaustion\u2122 FIRE alerts run on weekly and monthly charts across 61 symbols, 264 alerts in all. Weekly and monthly charts are the slower pictures. They look at the week and the month, not every twitch of the afternoon. For many people, especially anyone who does not want to stare at a screen all day, the slower picture is the more useful one. It is easier to live with, and easier to read without getting lost in noise.",
         "If you are a grandparent who has never opened TradingView, or a young investor still learning the names of things, you do not have to master a private language. Start with three questions when you look at a chart:",
         "What already happened? (That is the price path.)",
         "Does this move look steady, or stretched and tired? (That is the kind of condition an exhaustion reading is meant to show.)",
         "Am I treating this as information, or as an order to act right now? (The second habit is the one that gets people into trouble.)",
         "Keelwise Trading is a separate tool. It carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every buy. You're always at the helm. The indicators are there for you to read. They are not a hidden switch that runs it.",
         "The calm use of a chart is almost old-fashioned: look, describe, and then decide, if you decide at all. The chart will still be there tomorrow. The market does not require you to answer every wiggle today.",
-        "If you’d like to know more about the LIME TradingView indicators, write to us at harbor@keelwisetrading.com. To see how Keelwise Trading itself works: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance, starting at [limesignalworks.com](https://www.limesignalworks.com/). And for a dated, plain-language note after the close, [Harbor Now](https://www.limesignalworks.com/harbor-now/) is free."
+        "If you\u2019d like to know more about the LIME TradingView indicators, write to us at harbor@keelwisetrading.com. To see how Keelwise Trading itself works: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance, starting at [limesignalworks.com](https://www.limesignalworks.com/). And for a dated, plain-language note after the close, [Harbor Now](https://www.limesignalworks.com/harbor-now/) is free."
       ]
     },
     {
@@ -2061,12 +2103,12 @@
         "You can picture them as walking speeds. Conservative is a careful pace. Normal is a regular one. Aggressive is a quicker one. None of them is a promise that the walk will be smooth. They only change how large a step it is allowed to take, and how soon it is told to sit down for the rest of the day.",
         "Two other limits sit beside the mode, and both are easy to remember.",
         "One buy uses at most a share of the cash on hand, and that share depends on the mode. Conservative uses a smaller share. Aggressive uses a larger one. Keelwise Trading will not try to use money that is not sitting there as cash. Forex and futures use margin; we suggest at least $3,000 for live forex and $5,000 for futures. You decide what to use, when, and how much. Margin, if the word is new, is borrowed money.",
-        "When two limits both apply to the same trade, the tightest limit wins. That means it takes the smaller, stricter cap, not the looser one. It is the opposite of talking yourself into “just a little more.”",
+        "When two limits both apply to the same trade, the tightest limit wins. That means it takes the smaller, stricter cap, not the looser one. It is the opposite of talking yourself into \u201cjust a little more.\u201d",
         "There is also a setting called AUTO. AUTO follows the seasonal calendar, and it shifts to Conservative when markets get rough. If you would rather choose a mode yourself, you can. A hand-picked mode wins. In other words, your deliberate choice is the one Keelwise Trading follows, instead of the automatic calendar.",
         "All of this lives in the written rules you can see. Keelwise Trading carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every position. You're always at the helm. The risk mode is one of the ways those rules stay specific, instead of vague.",
-        "A word of care, especially if you are new: Conservative is not a synonym for “safe,” and Aggressive is not a synonym for “better.” They are sizes and daily limits. A careful mode can still have a hard day. A quicker mode can feel uncomfortable on a quiet one. The point is that you know, in advance, which pace you asked it to keep.",
+        "A word of care, especially if you are new: Conservative is not a synonym for \u201csafe,\u201d and Aggressive is not a synonym for \u201cbetter.\u201d They are sizes and daily limits. A careful mode can still have a hard day. A quicker mode can feel uncomfortable on a quiet one. The point is that you know, in advance, which pace you asked it to keep.",
         "You supervise. You can change the settings you are allowed to change. And because the limits are written, you can look back later and see whether it stayed inside them. That is a much calmer conversation than trying to remember how you felt at 10:15 in the morning.",
-        "The modes are explained, again in plain words, on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). If you’d like to meet Keelwise Trading with your own account: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. [Call or write to us](https://www.limesignalworks.com/#contact), or visit [limesignalworks.com](https://www.limesignalworks.com/)."
+        "The modes are explained, again in plain words, on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). If you\u2019d like to meet Keelwise Trading with your own account: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. [Call or write to us](https://www.limesignalworks.com/#contact), or visit [limesignalworks.com](https://www.limesignalworks.com/)."
       ]
     },
     {
@@ -2088,7 +2130,7 @@
         "This arrangement is meant for people who want help without giving up the house keys. Grandparents who would like a steady set of rules, and younger investors who are just getting started, can both understand it: your computer, your account, your broker, your supervision.",
         "It is also meant to be a sideline you can actually live with, not a second job that follows you into the car and the grocery line. Keelwise Trading does the watching. You keep the authority.",
         "None of that takes the risk out of trading. It only makes the setup honest. You can see what it is doing. You can turn its real-money orders on or off. You can read the written rules. And at the end of the day, the account still has your name on it.",
-        "If this sounds like the way you’d want a helper to work, we’ll set Keelwise Trading up with you on your computer. $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Start at [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact). For a calm, dated picture of the market after the close, [Harbor Now](https://www.limesignalworks.com/harbor-now/) is free on the site."
+        "If this sounds like the way you\u2019d want a helper to work, we\u2019ll set Keelwise Trading up with you on your computer. $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Start at [limesignalworks.com](https://www.limesignalworks.com/), or [call or write to us](https://www.limesignalworks.com/#contact). For a calm, dated picture of the market after the close, [Harbor Now](https://www.limesignalworks.com/harbor-now/) is free on the site."
       ]
     },
     {
@@ -2106,8 +2148,8 @@
         {
           "h2": "What is a protective stop?"
         },
-        "A protective stop is an order at your broker that can close a trade if the price falls to a level you chose. If you have never placed a trade, the word “stop” may sound like a red light. In the market, a protective stop is something kinder and more practical: an instruction you give your broker in advance.",
-        "Here is the idea in one picture. You buy a stock or an ETF, which is a fund that holds a basket of stocks. You also tell your broker, “If the price falls to this level, please close the position.” That second instruction is the protective stop. You chose the level while you were thinking clearly, not in the middle of a surprise.",
+        "A protective stop is an order at your broker that can close a trade if the price falls to a level you chose. If you have never placed a trade, the word \u201cstop\u201d may sound like a red light. In the market, a protective stop is something kinder and more practical: an instruction you give your broker in advance.",
+        "Here is the idea in one picture. You buy a stock or an ETF, which is a fund that holds a basket of stocks. You also tell your broker, \u201cIf the price falls to this level, please close the position.\u201d That second instruction is the protective stop. You chose the level while you were thinking clearly, not in the middle of a surprise.",
         "It is a bit like a seat belt. A seat belt does not keep the road from being wet. It does not promise a perfect trip. It simply limits how far a bump can throw you. A protective stop does the same kind of ordinary work for a trade. It does not make a loss impossible. It is there so a loss does not have to run on and on while you are at lunch, in the car, or asleep.",
         {
           "h2": "How a protective stop works at your broker"
@@ -2129,7 +2171,7 @@
           "faq": [
             {
               "q": "What is a protective stop?",
-              "a": "A protective stop is an instruction you give your broker in advance: “If the price falls to this level, please close the position.” You chose the level while you were thinking clearly, not in the middle of a surprise."
+              "a": "A protective stop is an instruction you give your broker in advance: \u201cIf the price falls to this level, please close the position.\u201d You chose the level while you were thinking clearly, not in the middle of a surprise."
             },
             {
               "q": "Does a protective stop promise the exact price I chose?",
@@ -2145,7 +2187,7 @@
             }
           ]
         },
-        "You can read more, in the same plain language, on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). If you’d like to meet Keelwise Trading yourself: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. [Call or write to us](https://www.limesignalworks.com/#contact), or start at [limesignalworks.com](https://www.limesignalworks.com/)."
+        "You can read more, in the same plain language, on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/). If you\u2019d like to meet Keelwise Trading yourself: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. [Call or write to us](https://www.limesignalworks.com/#contact), or start at [limesignalworks.com](https://www.limesignalworks.com/)."
       ]
     },
     {
@@ -2198,12 +2240,12 @@
         "That feeling is human. It is not foolish. It is also a poor guide, because it changes with the hour. The same person who felt brave at breakfast can feel frightened by lunch, and both moods may be reacting to the same account.",
         "A written rule is different. You wrote it when you were calm. You can read it when the day gets loud. You can check whether you followed it. A gut feeling leaves no trail. A rule leaves a record.",
         "Think of the rest of ordinary life. A household budget is written down so a single shopping trip does not undo the month. A speed limit is posted so we do not invent a new one at every curve. A favorite recipe is on the card so the cake comes out the way you meant, not the way the afternoon felt. None of those tools takes the risk out of life. They simply keep you from deciding everything in the heat of the moment.",
-        "Trading is the same, only the feelings run hotter. Fear says “get out of everything.” Excitement says “double up.” A written plan answers both with the same quiet sentence: here is what we already decided to do.",
+        "Trading is the same, only the feelings run hotter. Fear says \u201cget out of everything.\u201d Excitement says \u201cdouble up.\u201d A written plan answers both with the same quiet sentence: here is what we already decided to do.",
         "Keelwise Trading carries your written rules for you, on your own computer and in your own Schwab or tastytrade account, with a protective stop at your broker on every buy it makes. You're always at the helm. It does not trade on a mood. It does not need to be convinced by a headline. That is the point of writing the rules down.",
         "Keelwise Trading trades by its own written rules, which you can read and check. It is a helper that stays inside those rules, and you're always at the helm.",
-        "One thing a written rule cannot do is promise a pleasant outcome. It can only make your behavior steadier. Whether a particular rule is a good fit still shows up over time, in real markets, in your own records. That part belongs to you. (We wrote a short note about that already, if you’d like to read it: “Who judges whether Keelwise Trading's rules work?”)",
+        "One thing a written rule cannot do is promise a pleasant outcome. It can only make your behavior steadier. Whether a particular rule is a good fit still shows up over time, in real markets, in your own records. That part belongs to you. (We wrote a short note about that already, if you\u2019d like to read it: \u201cWho judges whether Keelwise Trading's rules work?\u201d)",
         "If you have never written a trading rule before, start small. You do not need a thick manual. You need a few sentences you can actually follow: what you will trade, how much you are willing to put at risk, and how you will get out if the price goes the wrong way. Once those sentences exist, a hard day has something solid to stand on, instead of a hunch that may not be there when you need it.",
-        "If you’d like to see how Keelwise Trading follows a written plan, start here: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Read [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/), or [call or write to us](https://www.limesignalworks.com/#contact). Harbor Now, our free daily market note, is always on the site at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/)."
+        "If you\u2019d like to see how Keelwise Trading follows a written plan, start here: $150/month billed on the 25th for 18 months ($2,700 total, support and maintenance included), then $25/month for support and maintenance. Read [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/), or [call or write to us](https://www.limesignalworks.com/#contact). Harbor Now, our free daily market note, is always on the site at [limesignalworks.com/harbor-now](https://www.limesignalworks.com/harbor-now/)."
       ]
     },
     {
@@ -2216,7 +2258,7 @@
       "pinned": false,
       "page": true,
       "body": [
-        "The turning lighthouse in our logo is Keelwise Trading. Its beam sweeps every market — stocks and ETFs, crypto, gold, oil, bonds, and currencies — to read where the strength is right now, and it turns its focus there.",
+        "The turning lighthouse in our logo is Keelwise Trading. Its beam sweeps every market \u2014 stocks and ETFs, crypto, gold, oil, bonds, and currencies \u2014 to read where the strength is right now, and it turns its focus there.",
         "The read lives right on Keelwise Trading's dashboard, so you always see where it's looking.",
         "Current (Nov 30): Cash, on watch. When nothing leads, it waits.",
         "That is why the light turns: look all around, and wait when nothing has earned the beam. You can read the same picture on [How Keelwise Trading Works](https://www.limesignalworks.com/how-keelwise-trading-works/#lighthouse). To try Keelwise Trading on your computer, [call or email LIME Signalworks](https://www.limesignalworks.com/#contact)."
