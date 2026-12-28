@@ -1,0 +1,66 @@
+{
+  "schema": "rosie-daily-v1",
+  "data_level": "words",
+  "title": "Two of three line up: Technology and ORCL, AVGO and AMD rising, the indexes only partly",
+  "tag": "Line-up: two of the Keelwise Trading server's three lights today (lining up: the Keelwise Trading server's signals agree).",
+  "lead": [
+    "Line-up: two of the Keelwise Trading server's three lights today (lining up: the Keelwise Trading server's signals agree)",
+    "Tide (index trend): mixed, only SPY and QQQ above rising trend lines (a smoothed average)",
+    "Hot sector (strongest vs the broad market): Technology, rising with the tide",
+    "Top names inside: ORCL, AVGO and AMD, rising and stronger than SPY"
+  ],
+  "convergence": {
+    "summary": "Today two of the three point the same way. The Harbor rules look for all three together.",
+    "items": [
+      "Partly lined up: the tide. SPY and QQQ closed above rising trend lines, IWM did not.",
+      "Lined up: the hot sector. Technology (XLK) leads the sector funds against SPY, above a rising trend line.",
+      "Lined up: the strongest names. ORCL, AVGO and AMD are rising and stronger than SPY inside Technology."
+    ]
+  },
+  "weather": {
+    "spy": {
+      "read": "Edged lower on the day, above a rising trend line"
+    },
+    "qqq": {
+      "read": "Edged lower on the day, above a rising trend line"
+    },
+    "iwm": {
+      "read": "Edged lower on the day, below the long trend line"
+    },
+    "volatility": "The weather (calm or stormy, per the swell) turned stormy",
+    "tone": "Declines were broad: all three index funds closed lower on the day",
+    "sentiment": {
+      "label": "Firm",
+      "qualifier": "the crew's read of how many names on the operator's Watchlist I and Watchlist II sit above rising trend lines, not a survey or a forecast"
+    }
+  },
+  "cluster": [
+    "Coolest sector: Materials (XLB), weakest of the sector funds against SPY",
+    "Watchlist I, the names the Harbor rules allow the operator to trade: more than half sit above rising trend lines",
+    "Watchlist II, the candidates still being measured: more than half sit above rising trend lines"
+  ],
+  "_sources": {
+    "generator": "scripts/harbor-daily.mjs (fixed templates, src/harbor-compose.mjs)",
+    "data": "Yahoo Finance public chart data (end-of-day closes)",
+    "hot_sector": "XLK",
+    "sector_rank": [
+      "XLK",
+      "SMH",
+      "XLE",
+      "XLC",
+      "XLU",
+      "XLI",
+      "XLRE",
+      "XLF",
+      "XLY",
+      "XLV",
+      "XLP",
+      "XLB"
+    ],
+    "legs": {
+      "tide": "partly",
+      "hot_sector": "yes",
+      "names": "yes"
+    }
+  }
+}
