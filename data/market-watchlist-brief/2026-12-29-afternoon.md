@@ -1,0 +1,10 @@
+## Market & Watchlist Brief: Tuesday, December 29 (afternoon)
+Teaser: Energy and health care brightened a quiet Tuesday, while calm market weather carried into the final days of the year.
+
+**Bright spots across a quiet session:** Major United States stock averages eased only slightly on Tuesday in light holiday trading, as energy and health care companies finished higher. Energy drew buyers for the day, and eight of the eleven major market groups recorded weekly inflows, showing interest spread across much of the market. The market's fear gauge stayed low, and longer-dated volatility remained comfortably above near-term readings, a sign of settled weather in the harbor.
+
+**Encouraging views on chip demand:** Chipmakers rested on Tuesday after their firmer finish on Monday, and several views on Nvidia became more favorable, highlighting the company's strong position in artificial intelligence. Comments on Advanced Micro Devices pointed to growing demand for its data center products, while Micron's customer contracts continue to support visibility into future sales. Space Exploration Technologies shares rose as the company sought approval for a satellite network to bring internet service to the Moon.
+
+**Companies and income in focus:** UnitedHealth received a more favorable outlook as its plans to combine with Surgery Partners drew attention for possible savings. Amazon's growth plans remained a point of interest, and dividend-paying funds attracted attention as a source of regular income heading into the new year. Long-term Treasury bonds moved in step with stocks and recovered a little during the trading day, as investors prepared for the Federal Reserve's meeting notes.
+
+**A calm look toward Wednesday:** Wednesday brings the weekly oil inventory report in the morning, a short-term Treasury bill sale, and the Federal Reserve's notes from its December meeting in the afternoon. The stock market is open through Thursday and rests on Friday for New Year's Day, leaving a quiet and orderly close to the year.
