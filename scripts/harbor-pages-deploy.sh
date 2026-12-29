@@ -27,6 +27,12 @@ fi
 # from the Cloudflare API, not a crawl of this origin.
 : "$ORIGIN"
 
+if [ -z "${HARBOR_PAGES_SPECIAL_DIR:-}" ]; then
+  SPECIAL_ROOT="${RUNNER_TEMP:-$(mktemp -d)}/harbor-special-files"
+  bash "${ROOT}/scripts/unpack-special-files.sh" "$SPECIAL_ROOT"
+  export HARBOR_PAGES_SPECIAL_DIR="${SPECIAL_ROOT}/${PROJECT}"
+fi
+
 args=(--project "$PROJECT" --harbor "$HARBOR_DIR")
 if [ "$DRY_RUN" = "--dry-run" ] || [ "${HARBOR_PAGES_DRY_RUN:-}" = "1" ]; then
   args+=(--dry-run)

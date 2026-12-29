@@ -154,11 +154,13 @@ test('the Pages deploy script rebuilds from the production manifest, overlays ha
   const publish = await readFile(path.join(root, 'scripts', 'harbor-pages-publish.mjs'), 'utf8');
   const code = `${sh}\n${publish}`.replace(/^\s*#.*$/gm, '');
   assert.match(code, /harbor-pages-publish\.mjs/);
+  assert.match(code, /unpack-special-files\.sh/);
   assert.match(code, /deployments\/\$\{deploymentId\}/);
   assert.match(code, /guardPagesTree/);
   assert.match(code, /wrangler@4/);
   assert.match(code, /CLOUDFLARE_API_TOKEN/);
   assert.doesNotMatch(code, /snapshot-live-site\.mjs/);
+  assert.doesNotMatch(code, /PAGES_PUBLISH_1229_KEY/);
   assert.ok(!/echo[^\n]*\$CLOUDFLARE_API_TOKEN/.test(code));
   assert.ok(!code.includes('harbor-now-only'));
 });

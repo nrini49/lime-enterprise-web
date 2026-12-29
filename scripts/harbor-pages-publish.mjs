@@ -7,7 +7,7 @@
  *
  * Static assets come from the Cloudflare deployment manifest, not a site crawl.
  * _worker.js, _routes.json, _headers and _redirects are not in that manifest, so
- * they must be present in pages-special/<project>/ or HARBOR_PAGES_SPECIAL_DIR.
+ * they must be present in HARBOR_PAGES_SPECIAL_DIR after the encrypted bundle is unpacked.
  */
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
@@ -95,8 +95,10 @@ async function mapPool(items, limit, worker) {
 
 function specialDir() {
   const override = process.env.HARBOR_PAGES_SPECIAL_DIR;
-  if (override) return path.resolve(override);
-  return path.join(root, 'pages-special', project);
+  if (!override) {
+    throw new Error('HARBOR_PAGES_SPECIAL_DIR is not set; unpack .harbor/special-files.tgz.enc before publishing');
+  }
+  return path.resolve(override);
 }
 
 function copySpecialFiles(treeDir) {

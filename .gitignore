@@ -15,3 +15,7 @@ inbox-key.txt
 # ntfy topic lives in lime-contact-data on the host, never in the repo.
 ntfy.conf
 _business/
+
+# Decrypted Pages Functions files. Only the encrypted bundle is committed.
+pages-special/
+.harbor/unpacked/
