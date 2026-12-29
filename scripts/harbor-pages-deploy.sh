@@ -36,6 +36,14 @@ mkdir -p "${SNAP}/harbor-now"
 cp -R "${HARBOR_DIR}/." "${SNAP}/harbor-now/"
 test -f "${SNAP}/harbor-now/index.html"
 
+# Direct Upload snapshots cannot download compiled Pages Functions. If this
+# checkout has a functions/ folder, keep it so contact and comment handlers
+# stay on the project.
+if [ -d "${ROOT}/functions" ]; then
+  rm -rf "${SNAP}/functions"
+  cp -R "${ROOT}/functions" "${SNAP}/functions"
+fi
+
 echo "Deploying ${PROJECT} from the live snapshot plus the new harbor-now/ folder."
 npx --yes wrangler@4 pages deploy "$SNAP" \
   --project-name "$PROJECT" \
