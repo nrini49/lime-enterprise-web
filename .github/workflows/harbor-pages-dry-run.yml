@@ -1,0 +1,98 @@
+# Dry-run the Harbor Now Pages publish against current production.
+# This workflow never deploys. It rebuilds each Direct Upload tree from the
+# Cloudflare deployment manifest, overlays harbor-now/, restores Functions files,
+# runs the pre-deploy guard, and prints the file diff.
+name: Harbor Now Pages dry run
+
+on:
+  pull_request:
+    paths:
+      - 'harbor-now/**'
+      - 'scripts/harbor-pages-deploy.sh'
+      - 'scripts/harbor-pages-publish.mjs'
+      - 'scripts/harbor-pages-guard.mjs'
+      - 'pages-special/**'
+      - '.github/workflows/harbor-pages-dry-run.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install hash dependency
+        run: npm install --no-save blake3@2
+
+      - name: Restore Functions files from the Dec 29 production snapshot
+        env:
+          PKG_KEY: ${{ secrets.PAGES_PUBLISH_1229_KEY }}
+        run: |
+          set -euo pipefail
+          SNAP=596ad4e89f6e456a01c6ad5111634751fe020b5d
+          git fetch --depth=1 origin "$SNAP"
+          if [ -z "${PKG_KEY:-}" ]; then
+            echo "::error::PAGES_PUBLISH_1229_KEY is not set, so _worker.js, _headers and _redirects cannot be restored from the Dec 29 snapshot."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/pkg" pages-special/lime-signalworks pages-special/keelwise-trading
+          git show "$SNAP:packages.tgz.enc" > "$RUNNER_TEMP/packages.tgz.enc"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:PKG_KEY -in "$RUNNER_TEMP/packages.tgz.enc" | tar -xz -C "$RUNNER_TEMP/pkg"
+          git show "$SNAP:checksums.txt" > "$RUNNER_TEMP/checksums.txt"
+          (cd "$RUNNER_TEMP/pkg" && sha256sum -c --quiet "$RUNNER_TEMP/checksums.txt")
+          for name in _worker.js _headers _redirects _routes.json; do
+            cp "$RUNNER_TEMP/pkg/lime-site/$name" "pages-special/lime-signalworks/$name"
+            cp "$RUNNER_TEMP/pkg/kw-site/$name" "pages-special/keelwise-trading/$name"
+          done
+          echo "Restored Functions files for both Pages projects."
+
+      - name: Dry-run LIME Signalworks file diff
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          bash scripts/harbor-pages-deploy.sh lime-signalworks https://www.limesignalworks.com harbor-now --dry-run
+
+      - name: Check out the Keelwise Trading branch
+        uses: actions/checkout@v7
+        with:
+          ref: site/keelwise-mirror
+          path: kw
+
+      - name: Install Keelwise Trading
+        working-directory: kw
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      - name: Build Keelwise Trading Harbor Now
+        run: |
+          set -euo pipefail
+          DATE=$(basename "$(ls -1 data/harbor/*.data.json | sort | tail -1)" .data.json)
+          node scripts/harbor-kw-sync.mjs --from . --to kw --date "$DATE"
+          (cd kw && node scripts/build-brand.mjs keelwise "$GITHUB_WORKSPACE/kw-out")
+          node scripts/harbor-rewrite-public.mjs kw-out/harbor-now --data .
+          test -f kw-out/harbor-now/index.html
+
+      - name: Dry-run Keelwise Trading file diff
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          bash scripts/harbor-pages-deploy.sh keelwise-trading https://www.keelwisetrading.com kw-out/harbor-now --dry-run
+
+      - name: Keep restored Functions files for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-special-files
+          path: pages-special
+          if-no-files-found: ignore

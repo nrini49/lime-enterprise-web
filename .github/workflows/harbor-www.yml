@@ -1,8 +1,9 @@
 # On every push to main that touches Harbor Now (including a finished
 # Overnight / Midday / Today-in-the-harbor edition), publish harbor-now/ to
 # Cloudflare Pages project lime-signalworks. Both live sites are Direct Upload
-# Pages projects, so this snapshots the current live site, overlays harbor-now/,
-# and deploys the full tree. A harbor-now-only upload would wipe every other page.
+# Pages projects, so this rebuilds the current production manifest, overlays
+# harbor-now/, restores Functions files, and deploys the full tree. A
+# harbor-now-only upload would wipe every other page.
 #
 # Secrets: CLOUDFLARE_API_TOKEN (required), optional CLOUDFLARE_ACCOUNT_ID.
 name: Harbor Now to www
@@ -19,7 +20,9 @@ on:
       - 'assets/css/harbor-graphics.css'
       - 'assets/img/harbor/**'
       - 'scripts/harbor-pages-deploy.sh'
-      - 'scripts/snapshot-live-site.mjs'
+      - 'scripts/harbor-pages-publish.mjs'
+      - 'scripts/harbor-pages-guard.mjs'
+      - 'pages-special/**'
   workflow_dispatch:
 
 permissions:

@@ -14,9 +14,9 @@
 #   5. commits the copied data files to site/keelwise-mirror so the branch stays current. If the workflow
 #      token cannot push there, that is skipped with a warning in the run summary.
 #   6. publishes the harbor-now/ output to Cloudflare Pages project keelwise-trading by
-#      snapshotting the live Direct Upload site, overlaying harbor-now/, and deploying the
-#      full tree (scripts/harbor-pages-deploy.sh). A harbor-now-only deploy would wipe the
-#      rest of keelwisetrading.com.
+#      rebuilding the current production manifest, overlaying harbor-now/, and deploying
+#      the full tree (scripts/harbor-pages-deploy.sh). A harbor-now-only deploy would wipe
+#      the rest of keelwisetrading.com.
 #
 # Pages: CLOUDFLARE_API_TOKEN is required. CLOUDFLARE_ACCOUNT_ID is optional and defaults to
 # 6a74933e2a519bf8147eba7de421ec98. To pause this job without a code change, set the

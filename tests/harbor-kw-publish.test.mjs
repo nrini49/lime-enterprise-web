@@ -149,12 +149,16 @@ test('the reusable workflow builds KW from its own branch and publishes harbor-n
   assert.ok(!/echo[^\n]*(PASSWORD|LFTP_PASSWORD|CLOUDFLARE_API_TOKEN)/.test(code), 'no secret is echoed');
 });
 
-test('the Pages deploy script snapshots the live site, overlays harbor-now, and never prints the token', async () => {
+test('the Pages deploy script rebuilds from the production manifest, overlays harbor-now, and never prints the token', async () => {
   const sh = await readFile(path.join(root, 'scripts', 'harbor-pages-deploy.sh'), 'utf8');
-  const code = sh.replace(/^\s*#.*$/gm, '');
-  assert.match(code, /snapshot-live-site\.mjs/);
-  assert.match(code, /wrangler@4 pages deploy/);
+  const publish = await readFile(path.join(root, 'scripts', 'harbor-pages-publish.mjs'), 'utf8');
+  const code = `${sh}\n${publish}`.replace(/^\s*#.*$/gm, '');
+  assert.match(code, /harbor-pages-publish\.mjs/);
+  assert.match(code, /deployments\/\$\{deploymentId\}/);
+  assert.match(code, /guardPagesTree/);
+  assert.match(code, /wrangler@4/);
   assert.match(code, /CLOUDFLARE_API_TOKEN/);
+  assert.doesNotMatch(code, /snapshot-live-site\.mjs/);
   assert.ok(!/echo[^\n]*\$CLOUDFLARE_API_TOKEN/.test(code));
   assert.ok(!code.includes('harbor-now-only'));
 });

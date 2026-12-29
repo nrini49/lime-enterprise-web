@@ -7,8 +7,8 @@
 #   4. builds the site and runs the Harbor tests: the voice gates fail the run on any
 #      advice wording, so nothing advice-like can be committed or uploaded
 #   5. commits the edition and the rebuilt harbor-now/ folder
-#   6. publishes Harbor Now to Cloudflare Pages project lime-signalworks by snapshotting the
-#      live Direct Upload site, overlaying harbor-now/, and deploying the full tree
+#   6. publishes Harbor Now to Cloudflare Pages project lime-signalworks by rebuilding the
+#      current production manifest, overlaying harbor-now/, and deploying the full tree
 #   7. then a separate job (harbor-kw-publish.yml) builds keelwisetrading.com's Harbor Now from the same
 #      data and publishes it too; if that job fails the run shows red, but step 6 is already done
 #

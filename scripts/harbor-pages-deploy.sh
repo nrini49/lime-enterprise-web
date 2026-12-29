@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
-# Publish Harbor Now to a Cloudflare Pages Direct Upload project without wiping
-# the rest of the live site.
+# Publish Harbor Now to a Cloudflare Pages Direct Upload project.
 #
-#   scripts/harbor-pages-deploy.sh <pages-project> <live-origin> <harbor-now-dir>
+#   scripts/harbor-pages-deploy.sh <pages-project> <live-origin> <harbor-now-dir> [--dry-run]
 #
-# Both lime-signalworks and keelwise-trading are Direct Upload projects: a
-# wrangler pages deploy replaces the whole deployment. This script snapshots the
-# current live site, overlays only harbor-now/, then deploys that full tree.
+# Direct Upload replaces the whole site. This rebuilds the tree from the current
+# production deployment manifest, overlays harbor-now/, restores the Functions
+# files, and aborts if those files are missing or the file count drops.
 set -euo pipefail
 
-PROJECT="${1:?usage: harbor-pages-deploy.sh <pages-project> <live-origin> <harbor-now-dir>}"
+PROJECT="${1:?usage: harbor-pages-deploy.sh <pages-project> <live-origin> <harbor-now-dir> [--dry-run]}"
 ORIGIN="${2:?missing live origin}"
 HARBOR_DIR="${3:?missing harbor-now directory}"
+DRY_RUN="${4:-}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-6a74933e2a519bf8147eba7de421ec98}"
 
 if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
   echo "::error::CLOUDFLARE_API_TOKEN is not set; Harbor Now was not published to Cloudflare Pages project ${PROJECT}."
@@ -24,30 +23,17 @@ if [ ! -f "${HARBOR_DIR}/index.html" ]; then
   exit 1
 fi
 
-SNAP="$(mktemp -d)"
-trap 'rm -rf "$SNAP"' EXIT
+# ORIGIN is kept for the workflow call signature. Downloads use the deployment URL
+# from the Cloudflare API, not a crawl of this origin.
+: "$ORIGIN"
 
-echo "Snapshotting ${ORIGIN} so the Pages deploy keeps every current page."
-node "${ROOT}/scripts/snapshot-live-site.mjs" "$ORIGIN" "$SNAP"
-test -f "${SNAP}/index.html"
-
-rm -rf "${SNAP}/harbor-now"
-mkdir -p "${SNAP}/harbor-now"
-cp -R "${HARBOR_DIR}/." "${SNAP}/harbor-now/"
-test -f "${SNAP}/harbor-now/index.html"
-
-# Direct Upload snapshots cannot download compiled Pages Functions. If this
-# checkout has a functions/ folder, keep it so contact and comment handlers
-# stay on the project.
-if [ -d "${ROOT}/functions" ]; then
-  rm -rf "${SNAP}/functions"
-  cp -R "${ROOT}/functions" "${SNAP}/functions"
+args=(--project "$PROJECT" --harbor "$HARBOR_DIR")
+if [ "$DRY_RUN" = "--dry-run" ] || [ "${HARBOR_PAGES_DRY_RUN:-}" = "1" ]; then
+  args+=(--dry-run)
 fi
 
-echo "Deploying ${PROJECT} from the live snapshot plus the new harbor-now/ folder."
-npx --yes wrangler@4 pages deploy "$SNAP" \
-  --project-name "$PROJECT" \
-  --branch main \
-  --commit-dirty=true
+if [ ! -d "${ROOT}/node_modules/blake3" ]; then
+  npm install --no-save blake3@2 >/dev/null
+fi
 
-echo "Published Harbor Now to Cloudflare Pages project ${PROJECT}."
+node "${ROOT}/scripts/harbor-pages-publish.mjs" "${args[@]}"
