@@ -23,6 +23,7 @@ on:
       - 'scripts/harbor-pages-publish.mjs'
       - 'scripts/harbor-pages-guard.mjs'
       - 'scripts/unpack-special-files.sh'
+      - 'scripts/unpack-site-files.sh'
       - '.harbor/**'
   workflow_dispatch:
 

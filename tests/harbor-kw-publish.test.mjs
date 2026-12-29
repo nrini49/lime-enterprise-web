@@ -155,7 +155,10 @@ test('the Pages deploy script rebuilds from the production manifest, overlays ha
   const code = `${sh}\n${publish}`.replace(/^\s*#.*$/gm, '');
   assert.match(code, /harbor-pages-publish\.mjs/);
   assert.match(code, /unpack-special-files\.sh/);
+  assert.match(code, /unpack-site-files\.sh/);
+  assert.match(code, /--skip-caching/);
   assert.match(code, /deployments\/\$\{deploymentId\}/);
+  assert.doesNotMatch(code, /downloadAsset|fetch\(url/);
   assert.match(code, /guardPagesTree/);
   assert.match(code, /wrangler@4/);
   assert.match(code, /CLOUDFLARE_API_TOKEN/);

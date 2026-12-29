@@ -5,9 +5,10 @@
  *
  *   node scripts/harbor-pages-publish.mjs --project lime-signalworks --harbor harbor-now --dry-run
  *
- * Static assets come from the Cloudflare deployment manifest, not a site crawl.
- * _worker.js, _routes.json, _headers and _redirects are not in that manifest, so
- * they must be present in HARBOR_PAGES_SPECIAL_DIR after the encrypted bundle is unpacked.
+ * Static assets come from the encrypted site-file bundle and are checked against
+ * the Cloudflare deployment manifest. harbor-now/ is not copied from production,
+ * because the overlay replaces it. _worker.js, _routes.json, _headers and
+ * _redirects come from the encrypted Functions bundle.
  */
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
@@ -61,36 +62,26 @@ async function cf(pathname) {
   return body.result;
 }
 
-async function downloadAsset(baseUrl, assetPath, expectedHash, dest) {
-  const url = new URL(assetPath, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
-  const res = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'harbor-pages-publish' } });
-  if (!res.ok) throw new Error(`download failed ${res.status} ${assetPath}`);
-  const buf = Buffer.from(await res.arrayBuffer());
+function siteDir() {
+  const override = process.env.HARBOR_PAGES_SITE_DIR;
+  if (!override) {
+    throw new Error('HARBOR_PAGES_SITE_DIR is not set; unpack the encrypted site-file bundle before publishing');
+  }
+  return path.resolve(override);
+}
+
+function copyProductionFile(assetPath, expectedHash, dest) {
+  const src = path.join(siteDir(), assetPath.replace(/^\/+/, ''));
+  if (!existsSync(src)) {
+    throw new Error(`site bundle is missing ${assetPath}`);
+  }
+  const buf = readFileSync(src);
   const actual = pagesHash(buf, assetPath);
   if (actual !== expectedHash) {
     throw new Error(`hash mismatch for ${assetPath}: expected ${expectedHash}, got ${actual}`);
   }
   mkdirSync(path.dirname(dest), { recursive: true });
   writeFileSync(dest, buf);
-}
-
-async function mapPool(items, limit, worker) {
-  let next = 0;
-  const errors = [];
-  async function run() {
-    while (next < items.length) {
-      const i = next++;
-      try {
-        await worker(items[i], i);
-      } catch (err) {
-        errors.push(err);
-      }
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, run));
-  if (errors.length) {
-    throw new Error(errors.map((err) => err.message || String(err)).join('\n'));
-  }
 }
 
 function specialDir() {
@@ -150,11 +141,12 @@ if (deployment.uses_functions !== true) {
 const treeDir = await mkdtemp(path.join(tmpdir(), `harbor-pages-${project}-`));
 try {
   console.log(`Production ${project} deployment ${deploymentId}: ${productionPaths.length} static files.`);
-  const baseUrl = deployment.url;
-  await mapPool(productionPaths, 8, async (assetPath) => {
+  const keptPaths = productionPaths.filter((assetPath) => assetPath !== '/harbor-now' && !assetPath.startsWith('/harbor-now/'));
+  console.log(`Copying ${keptPaths.length} production files from the encrypted site bundle; harbor-now/ comes from the overlay.`);
+  for (const assetPath of keptPaths) {
     const rel = assetPath.replace(/^\/+/, '');
-    await downloadAsset(baseUrl, assetPath, productionFiles[assetPath], path.join(treeDir, rel));
-  });
+    copyProductionFile(assetPath, productionFiles[assetPath], path.join(treeDir, rel));
+  }
 
   rmSync(path.join(treeDir, 'harbor-now'), { recursive: true, force: true });
   mkdirSync(path.join(treeDir, 'harbor-now'), { recursive: true });
@@ -185,7 +177,7 @@ try {
   }
 
   const { spawnSync } = await import('node:child_process');
-  const deployed = spawnSync('npx', ['--yes', 'wrangler@4', 'pages', 'deploy', treeDir, '--project-name', project, '--branch', 'main', '--commit-dirty=true'], {
+  const deployed = spawnSync('npx', ['--yes', 'wrangler@4', 'pages', 'deploy', treeDir, '--project-name', project, '--branch', 'main', '--commit-dirty=true', '--skip-caching'], {
     stdio: 'inherit',
     env: process.env,
   });

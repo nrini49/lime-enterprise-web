@@ -23,14 +23,18 @@ if [ ! -f "${HARBOR_DIR}/index.html" ]; then
   exit 1
 fi
 
-# ORIGIN is kept for the workflow call signature. Downloads use the deployment URL
-# from the Cloudflare API, not a crawl of this origin.
+# ORIGIN is kept for the workflow call signature. Site files come from the
+# encrypted bundle, not from HTTP.
 : "$ORIGIN"
 
+UNPACK_ROOT="${RUNNER_TEMP:-$(mktemp -d)}/harbor-pages-unpack"
 if [ -z "${HARBOR_PAGES_SPECIAL_DIR:-}" ]; then
-  SPECIAL_ROOT="${RUNNER_TEMP:-$(mktemp -d)}/harbor-special-files"
-  bash "${ROOT}/scripts/unpack-special-files.sh" "$SPECIAL_ROOT"
-  export HARBOR_PAGES_SPECIAL_DIR="${SPECIAL_ROOT}/${PROJECT}"
+  bash "${ROOT}/scripts/unpack-special-files.sh" "${UNPACK_ROOT}/special"
+  export HARBOR_PAGES_SPECIAL_DIR="${UNPACK_ROOT}/special/${PROJECT}"
+fi
+if [ -z "${HARBOR_PAGES_SITE_DIR:-}" ]; then
+  bash "${ROOT}/scripts/unpack-site-files.sh" "$PROJECT" "${UNPACK_ROOT}/site-${PROJECT}"
+  export HARBOR_PAGES_SITE_DIR="${UNPACK_ROOT}/site-${PROJECT}"
 fi
 
 args=(--project "$PROJECT" --harbor "$HARBOR_DIR")
