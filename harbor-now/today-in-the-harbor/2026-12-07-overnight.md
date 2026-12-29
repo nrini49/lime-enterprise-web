@@ -9,3 +9,5 @@
 **What the Keelwise Trading server did:** It held everything through the weekend, made no buys or sells, and is up and watching for the 9:30 AM ET open.
 
 **What we're watching at the open:** Whether the chip makers can catch their breath, how Tesla trades after the news, and how calmly the market handles a fear reading near 23 ahead of the Fed.
+
+**Surface Noise:** getting started

@@ -20,11 +20,21 @@ Never name the old broker, or the former host and cache services.
 
 Do not add a risk warning, a disclaimer, or a "History, not advice" line. The Harbor Now page already states that once, at the top, and it covers every edition.
 
+Each note ends with one Surface Noise line and nothing else in that section:
+
+```
+**Surface Noise:** getting started
+**Surface Noise:** ending
+**Surface Noise:** quiet
+```
+
+The only allowed states are `getting started`, `ending`, and `quiet`. Do not add mood labels, public or pros scores, percentages, or emotional words. The Harbor Now build rewrites any leftover crowd or public/pros line to this Surface Noise line.
+
 ## How a file goes live
 
 1. Save the finished edition in this folder under the name above.
 2. Run `npm run build` and commit this file plus the rebuilt `harbor-now/`
    folder (the build also copies the markdown to
    `harbor-now/today-in-the-harbor/`).
-3. A push to `main` uploads `harbor-now/` over FTPS, including the panel and
-   these files. Empty slots stay hidden until their file is present.
+3. A push to `main` publishes Harbor Now to Cloudflare Pages, including the
+   panel and these files. Empty slots stay hidden until their file is present.

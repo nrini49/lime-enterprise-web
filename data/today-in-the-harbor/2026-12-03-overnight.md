@@ -9,3 +9,5 @@
 **What the Keelwise Trading server did:** It rested quietly overnight with no buys or sells, and it is set to be back on watch before the 9:30 AM ET opening bell.
 
 **What we're watching at the open:** Whether gold keeps its shine as stocks find their footing, and how big tech takes the Senate hearing.
+
+**Surface Noise:** ending

@@ -6,6 +6,6 @@
 
 **Today's schedule:** A busy 8:30 AM ET data wave sets the tone, led by November's personal spending inflation report—the Federal Reserve's favored price gauge—alongside updated US economic growth figures, durable goods orders, and weekly jobless claims. Keep in mind the holiday calendar too: markets close early tomorrow, Thursday, December 24, for Christmas Eve, and stay closed Friday for Christmas Day.
 
-**The crowd's mood:** The public is Wary (−2), the pros are Leaning negative (−1), with everyday investors debating whether artificial intelligence prices are stretched while fund voices urge patience and careful picking heading into 2027.
+**Surface Noise:** ending
 
 **What we're watching at the open:** How stocks and Treasury yields react to the 8:30 AM ET inflation and growth numbers once the 9:30 AM ET opening bell rings, and whether buyers warm back up to technology before the holiday break.

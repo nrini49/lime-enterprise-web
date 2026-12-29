@@ -125,11 +125,11 @@ test('the after-close and midday workflows start the Keelwise Trading job after 
     assert.match(y, /outputs:\n\s+status: \$\{\{ steps\.gen\.outputs\.status \}\}\n\s+date: \$\{\{ steps\.gen\.outputs\.date \}\}/);
     const edition = y.slice(y.indexOf('\n  edition:'), y.indexOf('\n  keelwise:'));
     assert.ok(!/keelwise|harbor-kw/i.test(edition.replace(/#.*$/gm, '')), 'the edition job does not mention Keelwise Trading steps');
-    assert.ok(edition.includes('mirror --reverse --ignore-time --verbose harbor-now'), 'the limesignalworks.com upload is unchanged');
+    assert.ok(edition.includes('harbor-pages-deploy.sh lime-signalworks https://www.limesignalworks.com harbor-now'), 'the limesignalworks.com publish overlays harbor-now onto Pages');
   }
 });
 
-test('the reusable workflow builds KW from its own branch and uploads only harbor-now, never deleting', async () => {
+test('the reusable workflow builds KW from its own branch and publishes harbor-now onto the live Pages site', async () => {
   const y = await readFile(path.join(wfDir, 'harbor-kw-publish.yml'), 'utf8');
   const code = y.replace(/^\s*#.*$/gm, '');
   assert.match(y, /workflow_call:/);
@@ -137,23 +137,26 @@ test('the reusable workflow builds KW from its own branch and uploads only harbo
   assert.match(y, /node scripts\/build-brand\.mjs keelwise/);
   assert.match(y, /harbor-kw-sync\.mjs/);
   assert.match(y, /harbor-kw-check\.mjs/);
-  assert.match(y, /harbor-kw-upload\.sh kw-out\/harbor-now/);
-  assert.ok(!code.includes('--delete'), 'no --delete');
+  assert.match(y, /harbor-rewrite-public\.mjs kw-out\/harbor-now/);
+  assert.match(y, /harbor-pages-deploy\.sh keelwise-trading https:\/\/www\.keelwisetrading\.com kw-out\/harbor-now/);
+  assert.match(y, /secrets\.CLOUDFLARE_API_TOKEN/);
+  assert.ok(!/HARBOR_FTP_|lftp|FTPS|harbor-kw-upload/.test(code), 'no GoDaddy FTP upload');
   assert.match(y, /git add data\/harbor data\/today-in-the-harbor data\/market-watchlist-brief\n/);
   assert.match(y, /data NOT committed/);
   const gate = y.indexOf('harbor-kw-check.mjs');
-  const upload = y.indexOf('harbor-kw-upload.sh');
-  assert.ok(gate > 0 && upload > gate, 'the gate runs before the upload');
-  assert.ok(!/echo[^\n]*(PASSWORD|LFTP_PASSWORD)/.test(code), 'no password is echoed');
+  const upload = y.indexOf('harbor-pages-deploy.sh');
+  assert.ok(gate > 0 && upload > gate, 'the gate runs before the Pages publish');
+  assert.ok(!/echo[^\n]*(PASSWORD|LFTP_PASSWORD|CLOUDFLARE_API_TOKEN)/.test(code), 'no secret is echoed');
 });
 
-test('the upload script is FTPS-only, ignore-time, never --delete, and prints no password', async () => {
-  const sh = await readFile(path.join(root, 'scripts', 'harbor-kw-upload.sh'), 'utf8');
+test('the Pages deploy script snapshots the live site, overlays harbor-now, and never prints the token', async () => {
+  const sh = await readFile(path.join(root, 'scripts', 'harbor-pages-deploy.sh'), 'utf8');
   const code = sh.replace(/^\s*#.*$/gm, '');
-  assert.ok(code.includes('ftp:ssl-force true'));
-  assert.ok(code.includes('mirror --reverse --ignore-time'));
-  assert.ok(!code.includes('--delete'));
-  assert.ok(!/echo[^\n]*(\$LFTP_PASSWORD|\$KW_FTP_PASSWORD)/.test(code));
+  assert.match(code, /snapshot-live-site\.mjs/);
+  assert.match(code, /wrangler@4 pages deploy/);
+  assert.match(code, /CLOUDFLARE_API_TOKEN/);
+  assert.ok(!/echo[^\n]*\$CLOUDFLARE_API_TOKEN/.test(code));
+  assert.ok(!code.includes('harbor-now-only'));
 });
 
 async function fakeLftp({ visible, size, rootOk = false }) {

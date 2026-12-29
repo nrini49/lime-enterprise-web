@@ -336,7 +336,7 @@ test('publisher: skips weekends and NYSE holidays without touching the network',
   }
 });
 
-test('workflow: weekday 5:30 PM ET crons, manual trigger, dry run by default, FTP secrets optional, only harbor-now/ uploaded', () => {
+test('workflow: weekday 5:30 PM ET crons, manual trigger, dry run by default, Cloudflare Pages publish, only harbor-now/ overlaid', () => {
   const wf = readFileSync(path.join(root, '.github', 'workflows', 'harbor-daily.yml'), 'utf8');
   assert.match(wf, /cron: '30 21 \* \* 1-5'/);
   assert.match(wf, /cron: '30 22 \* \* 1-5'/);
@@ -347,15 +347,12 @@ test('workflow: weekday 5:30 PM ET crons, manual trigger, dry run by default, FT
   assert.match(wf, /actions\/checkout@v7/);
   assert.match(wf, /actions\/setup-node@v7/);
   assert.match(wf, /status == 'written' \|\| steps\.gen\.outputs\.status == 'upload'/);
-  assert.match(wf, /Upload skipped/);
-  for (const s of ['HARBOR_FTP_HOST', 'HARBOR_FTP_USER', 'HARBOR_FTP_PASSWORD', 'HARBOR_FTP_DIR']) assert.match(wf, new RegExp(`secrets\\.${s}\\b`));
-  assert.match(wf, /mirror --reverse --ignore-time --verbose harbor-now /);
+  assert.match(wf, /secrets\.CLOUDFLARE_API_TOKEN/);
+  assert.match(wf, /harbor-pages-deploy\.sh lime-signalworks https:\/\/www\.limesignalworks\.com harbor-now/);
   assert.match(wf, /cron: '40 20 \* \* 1-5'/);
   assert.match(wf, /cron: '40 21 \* \* 1-5'/);
-  assert.doesNotMatch(wf, /--delete/);
-  assert.match(wf, /ftp:ssl-force true/);
-  assert.match(wf, /--env-password/, 'the password goes by environment, never on the command line');
-  assert.doesNotMatch(wf, /echo[^\n]*\$\{?\{?\s*(secrets\.|\w*PASSWORD)/, 'no step prints a secret');
+  assert.doesNotMatch(wf, /HARBOR_FTP_|lftp|FTPS|GoDaddy/);
+  assert.doesNotMatch(wf, /echo[^\n]*\$\{?\{?\s*(secrets\.|\w*PASSWORD|\w*TOKEN)/, 'no step prints a secret');
   assert.match(wf, /node --test tests\/harbor-now\.test\.mjs tests\/harbor-daily\.test\.mjs/);
 });
 
@@ -636,7 +633,7 @@ function existsSyncFile(f) {
   }
 }
 
-test('workflow: weekday 12:30 PM ET crons, midday flag, dry run by default, no mail send, only harbor-now/ uploaded', () => {
+test('workflow: weekday 12:30 PM ET crons, midday flag, dry run by default, no mail send, Cloudflare Pages publish', () => {
   const wf = readFileSync(path.join(root, '.github', 'workflows', 'harbor-midday.yml'), 'utf8');
   assert.match(wf, /cron: '30 16 \* \* 1-5'/);
   assert.match(wf, /cron: '30 17 \* \* 1-5'/);
@@ -645,16 +642,15 @@ test('workflow: weekday 12:30 PM ET crons, midday flag, dry run by default, no m
   assert.match(wf, /vars\.HARBOR_DRY_RUN == 'false' && 'false' \|\| 'true'/);
   assert.match(wf, /--midday/);
   assert.doesNotMatch(wf, /sendmail|nodemailer|\bsmtp\b|mailgun|\bamazon ses\b/i);
-  assert.match(wf, /mirror --reverse --ignore-time --verbose harbor-now /);
-  assert.doesNotMatch(wf, /--delete/);
-  assert.match(wf, /ftp:ssl-force true/);
-  assert.match(wf, /--env-password/);
-  assert.doesNotMatch(wf, /echo[^\n]*\$\{?\{?\s*(secrets\.|\w*PASSWORD)/);
-  for (const s of ['HARBOR_FTP_HOST', 'HARBOR_FTP_USER', 'HARBOR_FTP_PASSWORD']) assert.match(wf, new RegExp(`secrets\\.${s}\\b`));
+  assert.match(wf, /harbor-pages-deploy\.sh lime-signalworks https:\/\/www\.limesignalworks\.com harbor-now/);
+  assert.match(wf, /secrets\.CLOUDFLARE_API_TOKEN/);
+  assert.doesNotMatch(wf, /HARBOR_FTP_|lftp|FTPS|GoDaddy/);
+  assert.doesNotMatch(wf, /echo[^\n]*\$\{?\{?\s*(secrets\.|\w*PASSWORD|\w*TOKEN)/);
 });
 
-test('workflow: Harbor Now to www uploads harbor-now/ with --ignore-time and never deletes', () => {
+test('workflow: Harbor Now to www publishes harbor-now/ to Cloudflare Pages without a harbor-now-only deploy', () => {
   const wf = readFileSync(path.join(root, '.github', 'workflows', 'harbor-www.yml'), 'utf8');
-  assert.match(wf, /mirror --reverse --ignore-time --verbose harbor-now /);
-  assert.doesNotMatch(wf, /--delete/);
+  assert.match(wf, /harbor-pages-deploy\.sh lime-signalworks https:\/\/www\.limesignalworks\.com harbor-now/);
+  assert.match(wf, /secrets\.CLOUDFLARE_API_TOKEN/);
+  assert.doesNotMatch(wf, /HARBOR_FTP_|lftp|FTPS|GoDaddy/);
 });

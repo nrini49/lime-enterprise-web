@@ -8,6 +8,6 @@
 
 **What the Keelwise Trading server did:** It sat still overnight, with no buys or sales, and it is signed in and ready to begin trading at the 9:30 AM ET open.
 
-**The crowd's mood:** The public is Bearish (−3), the pros are Wary (−2), with most talk about shaky tech shares, gloomy year-ahead outlooks and what the G20 brings for tariffs.
+**Surface Noise:** ending
 
 **What we're watching at the open:** Whether the morning's lift survives the wholesale price numbers, and whether gold and stocks can keep climbing side by side.

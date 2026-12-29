@@ -6,6 +6,6 @@
 
 **Today's schedule:** The third-quarter US current account report at 8:30 AM ET, final December consumer sentiment and the leading economic index at 10:00 AM ET, remarks from Federal Reserve Vice Chair Bowman at 11:00 AM ET, and the weekly oil rig count at 1:00 PM ET. It is also triple witching day, when stock options, index options and futures expire together alongside the main US stock index's quarterly rebalance at the close.
 
-**The crowd's mood:** The public is Leaning negative (−1), the pros are Leaning positive (+1), with most talk about whether yesterday's bounce has legs, year-end fund positioning and Japan's rate hike.
+**Surface Noise:** ending
 
 **What we're watching at the open:** How stocks handle the 9:30 AM ET bell as chipmakers catch their breath and triple-witching volume picks up.

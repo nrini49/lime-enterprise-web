@@ -6,6 +6,6 @@
 
 **Today's schedule:** It is a shortened Christmas Eve session with a light calendar after yesterday's wave of economic reports. The government releases weekly natural gas storage figures at 10:30 AM ET, US stock markets close early at 1:00 PM ET, and the bond market wraps up at 2:00 PM ET before closing Friday for Christmas Day.
 
-**The crowd's mood:** The public is Leaning negative (−1), the pros are Wary (−2), with everyday investors split over whether this year-end climb is built to last while analysts stay cautious on rich prices in technology and artificial intelligence.
+**Surface Noise:** ending
 
 **What we're watching at the open:** Whether the trade-truce lift carries through the 9:30 AM ET opening bell on thin holiday volume, and whether big technology names can keep pace before the early 1:00 PM ET close.

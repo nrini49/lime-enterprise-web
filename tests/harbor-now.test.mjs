@@ -230,7 +230,9 @@ test('harbor: each edition page shows its own date and its market table', () => 
     for (const k of ['spy', 'qqq', 'dia', 'iwm']) {
       if (r.weather[k]?.price) assert.ok(text.includes(r.weather[k].price), `${d}: ${k} price`);
     }
-    assert.ok(text.includes(r.weather.sentiment.label), `${d}: sentiment`);
+    assert.ok(text.includes('Surface Noise'), `${d}: surface noise`);
+    assert.ok(!/crowd's mood|the pros are/i.test(text), `${d}: no crowd or public/pros line`);
+    assert.ok(!$.html().includes('<dt>Sentiment</dt>'), `${d}: no Sentiment row`);
     const ed = voiced(d);
     assert.ok(text.includes(ed.volatility), `${d}: VIX line`);
     assert.ok(text.includes(ed.tone), `${d}: tone`);
@@ -506,7 +508,9 @@ test('voice: every voice file entry matches text in its edition (no stale rewrit
 test('voice: rewritten text is what renders, and the stance originals do not', () => {
   for (const d of dates) {
     const text = visible(load(`harbor-now/${d}/index.html`));
+    const hidden = new Set([raw(d).weather?.sentiment?.label, raw(d).weather?.sentiment?.qualifier].filter(Boolean));
     for (const [src, out] of Object.entries(voice(d).rewrites)) {
+      if (hidden.has(src)) continue;
       const rendered = tickerWords(crewWording(out));
       assert.ok(text.includes(rendered), `${d}: rewrite not rendered: ${rendered}`);
       assert.ok(!text.includes(src), `${d}: original still rendered: ${src}`);

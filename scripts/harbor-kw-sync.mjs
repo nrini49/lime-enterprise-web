@@ -17,6 +17,7 @@
 import { readdir, readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { rewriteCrowdMood, surfaceNoiseForDate, loadVolatilityByDate } from '../src/harbor-surface-noise.mjs';
 
 const DATED = /^(\d{4}-\d{2}-\d{2})/;
 const exists = (p) => access(p).then(() => true, () => false);
@@ -24,6 +25,7 @@ const exists = (p) => access(p).then(() => true, () => false);
 export async function syncHarborData({ from, to, date }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) throw new Error('bad --date "' + date + '"');
   const copied = [];
+  const volatilityByDate = await loadVolatilityByDate(from);
   const folders = [
     { dir: path.join('data', 'harbor'), accept: () => true },
     { dir: path.join('data', 'today-in-the-harbor'), accept: (n) => n.endsWith('.md') && n !== 'README.md' },
@@ -44,7 +46,11 @@ export async function syncHarborData({ from, to, date }) {
       const dst = path.join(to, dir, name);
       const present = await exists(dst);
       if (present && m[1] < date) continue;
-      const body = await readFile(src);
+      let body = await readFile(src);
+      if (dir.endsWith('today-in-the-harbor') && name.endsWith('.md')) {
+        const rewritten = rewriteCrowdMood(body.toString('utf8'), surfaceNoiseForDate(m[1], volatilityByDate));
+        body = Buffer.from(rewritten.endsWith('\n') ? rewritten : `${rewritten}\n`);
+      }
       if (present && Buffer.compare(body, await readFile(dst)) === 0) continue;
       await mkdir(path.dirname(dst), { recursive: true });
       await writeFile(dst, body);

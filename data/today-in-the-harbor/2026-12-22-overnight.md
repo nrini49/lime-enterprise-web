@@ -6,6 +6,6 @@
 
 **Today's schedule:** The main event arrives at 10:00 AM ET with the Conference Board's consumer confidence report, a key check on how American households feel about the economy. Weekly private-sector employment figures came out at 8:15 AM ET, and the weekly oil inventory update follows after the close at 4:30 PM ET, with investors already eyeing Wednesday's inflation report ahead of Christmas.
 
-**The crowd's mood:** The public is Wary (−2), the pros are Leaning negative (−1), with most talk centered on semiconductor export rules, artificial intelligence valuations, and whether high interest rates will cool a year-end climb.
+**Surface Noise:** ending
 
 **What we're watching at the open:** Whether buyers step back into chipmakers after the 9:30 AM ET bell or let energy and steadier sectors carry the session into the 10:00 AM ET confidence report.

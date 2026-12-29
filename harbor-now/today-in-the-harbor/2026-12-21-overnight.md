@@ -6,6 +6,6 @@
 
 **Today's schedule:** The US economic calendar is quiet today, with no major government reports on tap. Anthropic joins the tech-heavy index as part of its yearly December reshuffle. It is a shortened holiday week with three full sessions ahead of Thursday's early close and Friday's Christmas holiday, so lighter trading could make moves a bit sharper as everyone looks toward Tuesday's consumer confidence report and Wednesday's inflation data.
 
-**The crowd's mood:** The public is Wary (−2), the pros are Leaning positive (+1), with most talk about artificial intelligence valuations, whether a year-end rally has staying power, and interest-rate worries.
+**Surface Noise:** ending
 
 **What we're watching at the open:** How the 9:30 AM ET bell sets the tone for the holiday week and whether last week's tech strength carries through the morning.

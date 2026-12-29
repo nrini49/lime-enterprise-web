@@ -25,6 +25,7 @@ import {
   renderInHarborArchiveLinks,
   copyInHarborFiles,
 } from './harbor-in-harbor.mjs';
+import { surfaceNoiseFromVolatility } from './harbor-surface-noise.mjs';
 import {
   loadDailyBriefs,
   dailyBriefDates,
@@ -1103,7 +1104,7 @@ function renderEditionBody(ed, headingLevel = 'h1', { fold = true } = {}) {
             </ul>` : `<p class="hn-tag">${esc(ed.tag)}</p>`}${conv}
             ${renderTable(ed)}
             <dl class="hn-wx">
-              <div><dt>Sentiment</dt><dd><strong>${esc(ed.sentiment.label)}</strong> — ${esc(ed.sentiment.qualifier)}</dd></div>
+              <div><dt>Surface Noise</dt><dd>${esc(surfaceNoiseFromVolatility(ed.volatility))}</dd></div>
               <div><dt>The swell</dt><dd>${esc(ed.volatility)}</dd></div>
               <div><dt>Tone</dt><dd>${esc(ed.tone)}</dd></div>
             </dl>`;
@@ -1145,7 +1146,7 @@ function renderSituationReport(ed) {
             teaser: esc(SITUATION_TEASER),
             body: `${renderTable(ed)}
             <dl class="hn-wx">
-              <div><dt>Sentiment</dt><dd><strong>${esc(ed.sentiment.label)}</strong> — ${esc(ed.sentiment.qualifier)}</dd></div>
+              <div><dt>Surface Noise</dt><dd>${esc(surfaceNoiseFromVolatility(ed.volatility))}</dd></div>
               <div><dt>The swell</dt><dd>${esc(ed.volatility)}</dd></div>
               <div><dt>Weather of the day</dt><dd>${esc(ed.tone)}</dd></div>
             </dl>`,

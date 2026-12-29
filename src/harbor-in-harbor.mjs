@@ -14,6 +14,12 @@
  */
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import {
+  loadVolatilityByDate,
+  rewriteCrowdMood,
+  surfaceNoiseForDate,
+  surfaceNoiseLine,
+} from './harbor-surface-noise.mjs';
 
 export const IN_HARBOR_DIR = path.join('data', 'today-in-the-harbor');
 export const IN_HARBOR_PUBLIC_DIR = 'today-in-the-harbor';
@@ -75,7 +81,7 @@ export class InHarborCopyError extends Error {}
  * If a file starts with a `# SAMPLE` or "internal" header, keep from the
  * first `##` heading onward.
  */
-export function publicMarkdown(raw) {
+export function publicMarkdown(raw, { surfaceNoise } = {}) {
   let t = String(raw).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
   const heading = t.search(/^##\s/m);
   if (heading > 0 && /SAMPLE|internal|Gump writes|Rules:/i.test(t.slice(0, heading))) {
@@ -86,6 +92,10 @@ export function publicMarkdown(raw) {
   t = t.replace(/\n+(?:\*[^*\n]*History, not advice\.?\*|History, not advice\.?)\s*$/i, '');
   t = t.replace(/\n+\*?Want the bigger picture\?[\s\S]*$/i, '');
   t = t.replace(/\s*History, not advice\.?/gi, '').trim();
+  const existing = t.match(/^\*\*Surface Noise:\*\*\s*(getting started|ending|quiet)\s*$/m);
+  const state = surfaceNoise || (existing ? existing[1] : 'quiet');
+  t = rewriteCrowdMood(t, state);
+  if (surfaceNoise && !/^\*\*Surface Noise:\*\*/m.test(t)) t = `${t}\n\n${surfaceNoiseLine(state)}`;
   return t;
 }
 
@@ -156,6 +166,7 @@ export async function loadInHarbor(root) {
     if (e.code === 'ENOENT') return {};
     throw e;
   }
+  const volatilityByDate = await loadVolatilityByDate(root);
   const out = {};
   for (const name of names.sort()) {
     const m = name.match(FILE_RE);
@@ -164,7 +175,7 @@ export async function loadInHarbor(root) {
     const slot = SLOT_BY_FILE[m[2]];
     const file = path.join(IN_HARBOR_DIR, name);
     const raw = await readFile(path.join(root, file), 'utf8');
-    const md = publicMarkdown(raw);
+    const md = publicMarkdown(raw, { surfaceNoise: surfaceNoiseForDate(date, volatilityByDate) });
     if (!md) continue;
     checkInHarborCopy(md, file);
     if (!out[date]) out[date] = { date, slots: {} };
@@ -255,14 +266,17 @@ export async function copyInHarborFiles(root, outDir) {
     throw e;
   }
   const dest = path.join(outDir, IN_HARBOR_PUBLIC_DIR);
+  const volatilityByDate = await loadVolatilityByDate(root);
   let wrote = false;
   for (const name of names) {
-    if (!FILE_RE.test(name)) continue;
+    const m = name.match(FILE_RE);
+    if (!m) continue;
     if (!wrote) {
       await mkdir(dest, { recursive: true });
       wrote = true;
     }
     const raw = await readFile(path.join(dir, name), 'utf8');
-    await writeFile(path.join(dest, name), raw);
+    const md = publicMarkdown(raw, { surfaceNoise: surfaceNoiseForDate(m[1], volatilityByDate) });
+    await writeFile(path.join(dest, name), md.endsWith('\n') ? md : `${md}\n`);
   }
 }
