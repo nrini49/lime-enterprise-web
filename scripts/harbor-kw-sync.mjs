@@ -47,7 +47,7 @@ export async function syncHarborData({ from, to, date }) {
       const present = await exists(dst);
       if (present && m[1] < date) continue;
       let body = await readFile(src);
-      if (dir.endsWith('today-in-the-harbor') && name.endsWith('.md')) {
+      if (name.endsWith('.md') && (dir.endsWith('today-in-the-harbor') || dir.endsWith('market-watchlist-brief'))) {
         const rewritten = rewriteCrowdMood(body.toString('utf8'), surfaceNoiseForDate(m[1], volatilityByDate));
         body = Buffer.from(rewritten.endsWith('\n') ? rewritten : `${rewritten}\n`);
       }

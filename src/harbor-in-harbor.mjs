@@ -17,6 +17,7 @@ import path from 'node:path';
 import {
   loadVolatilityByDate,
   rewriteCrowdMood,
+  scrubPublicCopy,
   surfaceNoiseForDate,
   surfaceNoiseLine,
 } from './harbor-surface-noise.mjs';
@@ -96,7 +97,7 @@ export function publicMarkdown(raw, { surfaceNoise } = {}) {
   const state = surfaceNoise || (existing ? existing[1] : 'quiet');
   t = rewriteCrowdMood(t, state);
   if (surfaceNoise && !/^\*\*Surface Noise:\*\*/m.test(t)) t = `${t}\n\n${surfaceNoiseLine(state)}`;
-  return t;
+  return scrubPublicCopy(t);
 }
 
 /** Escape text, then apply **bold** and *italic*. */

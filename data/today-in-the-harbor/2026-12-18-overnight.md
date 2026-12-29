@@ -4,7 +4,7 @@
 
 **Top headlines:** Yesterday's chip surge cooled after Micron beat profit estimates but warned about US export limits and softer demand in China, pulling Micron down about 5% before the bell and nudging Nvidia, Broadcom and Intel lower too, while Nike slipped about 3% on light sales. Overseas, the Bank of Japan raised its key interest rate by a quarter point to 1.5%, its highest level in 31 years, and left the door open for more. Oil stayed on track for a weekly gain of more than 5% after Iran struck at least eight tankers in the Middle East on Thursday.
 
-**Today's schedule:** The third-quarter US current account report at 8:30 AM ET, final December consumer sentiment and the leading economic index at 10:00 AM ET, remarks from Federal Reserve Vice Chair Bowman at 11:00 AM ET, and the weekly oil rig count at 1:00 PM ET. It is also triple witching day, when stock options, index options and futures expire together alongside the main US stock index's quarterly rebalance at the close.
+**Today's schedule:** The third-quarter US current account report at 8:30 AM ET, final December consumer survey and the leading economic index at 10:00 AM ET, remarks from Federal Reserve Vice Chair Bowman at 11:00 AM ET, and the weekly oil rig count at 1:00 PM ET. It is also triple witching day, when stock options, index options and futures expire together alongside the main US stock index's quarterly rebalance at the close.
 
 **Surface Noise:** ending
 

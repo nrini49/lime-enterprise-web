@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Rewrite crowd / public-pros / Sentiment wording in a built Harbor Now folder
- * or a today-in-the-harbor data folder.
+ * Rewrite crowd / mood / sentiment / em-dash wording in a built Harbor Now
+ * folder or a dated Harbor markdown folder. Surface Noise is computed once
+ * per edition date from --data (always the shared main harbor files).
  *
  *   node scripts/harbor-rewrite-public.mjs <dir> [--data <repo-root>]
  */
@@ -11,9 +12,9 @@ import { fileURLToPath } from 'node:url';
 import {
   loadVolatilityByDate,
   rewriteCrowdMood,
-  rewriteHarborHtml,
+  rewriteHarborPage,
+  scrubPublicCopy,
   surfaceNoiseForDate,
-  surfaceNoiseFromVolatility,
   surfaceNoiseLine,
 } from '../src/harbor-surface-noise.mjs';
 
@@ -35,27 +36,27 @@ export async function rewritePublicTree(dir, { dataRoot } = {}) {
   let changed = 0;
   for await (const file of walk(dir)) {
     if (!/\.(html|md)$/.test(file)) continue;
-    if (file.endsWith('.md') && !/\d{4}-\d{2}-\d{2}-(overnight|midday|rollup)\.md$/.test(file)) continue;
+    if (file.endsWith('README.md')) continue;
     const raw = await readFile(file, 'utf8');
     const date = dateFromPath(file);
-    let state = date ? surfaceNoiseForDate(date, volatilityByDate) : 'quiet';
+    let next = raw;
     if (file.endsWith('.html')) {
-      const swell = raw.match(/The weather \(calm or stormy, per the swell\)[^<]*/);
-      if (swell) state = surfaceNoiseFromVolatility(swell[0]);
-      const next = rewriteHarborHtml(raw, state);
-      if (next !== raw) {
-        await writeFile(file, next);
-        changed += 1;
-      }
-    } else {
-      let next = rewriteCrowdMood(raw, state);
-      if (!/^\*\*Surface Noise:\*\*/m.test(next) && /today-in-the-harbor|overnight|midday|rollup/.test(file)) {
+      next = rewriteHarborPage(raw, { date, volatilityByDate });
+    } else if (/\d{4}-\d{2}-\d{2}-(overnight|midday|rollup|morning|afternoon)\.md$/.test(file)) {
+      const state = date ? surfaceNoiseForDate(date, volatilityByDate) : 'quiet';
+      next = rewriteCrowdMood(raw, state);
+      if (
+        /-(overnight|midday|rollup)\.md$/.test(file) &&
+        !/^\*\*Surface Noise:\*\*/m.test(next)
+      ) {
         next = `${next.trim()}\n\n${surfaceNoiseLine(state)}\n`;
       }
-      if (next !== raw) {
-        await writeFile(file, next.endsWith('\n') ? next : `${next}\n`);
-        changed += 1;
-      }
+    } else {
+      next = scrubPublicCopy(raw);
+    }
+    if (next !== raw) {
+      await writeFile(file, next.endsWith('\n') || file.endsWith('.html') ? next : `${next}\n`);
+      changed += 1;
     }
   }
   return changed;

@@ -25,7 +25,8 @@ import {
   renderInHarborArchiveLinks,
   copyInHarborFiles,
 } from './harbor-in-harbor.mjs';
-import { surfaceNoiseFromVolatility } from './harbor-surface-noise.mjs';
+import { scrubPublicCopy, surfaceNoiseFromVolatility } from './harbor-surface-noise.mjs';
+import { rewritePublicTree } from '../scripts/harbor-rewrite-public.mjs';
 import {
   loadDailyBriefs,
   dailyBriefDates,
@@ -448,7 +449,7 @@ function renderColorWeatherBands() {
               <h4 class="hn-cw__h">KW Color Weather&trade;: seven color bars, from gray to red</h4>
               <ol class="hn-cw__list">${items}
               </ol>
-              <p class="hn-cw__note"><a href="${COLOR_WEATHER_URL}" target="_blank" rel="noopener noreferrer">KW Color Weather&trade;</a> shows the market's mood in seven colors, from Strong Bull to Strong Bear, right on your TradingView chart.</p>
+              <p class="hn-cw__note"><a href="${COLOR_WEATHER_URL}" target="_blank" rel="noopener noreferrer">KW Color Weather&trade;</a> shows Harbor Tide and Surface Noise in seven colors, from Strong Bull to Strong Bear, right on your TradingView chart.</p>
               </div>`;
 }
 
@@ -498,7 +499,7 @@ export const HARBOR_GUIDE = {
     ['The date comes first.',
       'Every edition is stamped with the close it describes. Last Tuesday\'s report is history, not ' +
       'news. Start with the newest edition at the top of the page.'],
-    ['Mood before numbers.',
+    ['Weather before numbers.',
       'The headline gives the shape of the day in a breath: broad green, broad red, mixed, calm or ' +
       'jumpy. Take in the weather before any single figure.'],
     ['Three funds, side by side.',
@@ -779,27 +780,27 @@ export function publicEdition(date, raw, voice = EMPTY_VOICE) {
     // Editions written by the daily publisher (scripts/harbor-daily.mjs) carry a schema;
     // the 47 copied July-September editions do not.
     schema: typeof raw.schema === 'string' ? raw.schema : null,
-    title: speak('title', raw.title),
-    tag: speak('tag', raw.tag),
+    title: scrubPublicCopy(speak('title', raw.title)),
+    tag: scrubPublicCopy(speak('tag', raw.tag)),
     // Daily editions open with short bullets; legacy editions keep their one-paragraph tag.
-    lead: Array.isArray(raw.lead) ? raw.lead.map((l, i) => speak(`lead ${i + 1}`, l)) : null,
+    lead: Array.isArray(raw.lead) ? raw.lead.map((l, i) => scrubPublicCopy(speak(`lead ${i + 1}`, l))) : null,
     rows: SYMBOLS.filter(([k]) => wx[k]).map(([k, symbol, name]) => ({
       symbol,
       name,
       price: scrub(wx[k].price ?? ''),
       change: scrub(wx[k].change ?? ''),
       high52: wx[k].high52 ? scrub(wx[k].high52) : '',
-      read: speak(`${symbol} read`, wx[k].read),
+      read: scrubPublicCopy(speak(`${symbol} read`, wx[k].read)),
     })),
     sentiment: { label: speak('sentiment label', wx.sentiment?.label), qualifier: speak('sentiment', wx.sentiment?.qualifier) },
-    volatility: speak('volatility', wx.volatility),
-    tone: speak('tone', wx.tone),
-    cluster: (raw.cluster || []).map((c) => speak('cluster', c, publicClusterLine)).filter(Boolean),
+    volatility: scrubPublicCopy(speak('volatility', wx.volatility)),
+    tone: scrubPublicCopy(speak('tone', wx.tone)),
+    cluster: (raw.cluster || []).map((c) => scrubPublicCopy(speak('cluster', c, publicClusterLine))).filter(Boolean),
     // The daily publisher's three-way line-up (tide, hot sector, strongest names).
     convergence: raw.convergence
       ? {
-          summary: speak('convergence summary', raw.convergence.summary),
-          items: (raw.convergence.items || []).map((c) => speak('convergence', c)),
+          summary: scrubPublicCopy(speak('convergence summary', raw.convergence.summary)),
+          items: (raw.convergence.items || []).map((c) => scrubPublicCopy(speak('convergence', c))),
         }
       : null,
   };
@@ -845,7 +846,7 @@ export function publicBrief(date, raw) {
   if (!items.length) throw new Error(`Harbor brief ${date} has no items`);
   const noteRaw = String(raw.note || '').trim();
   return {
-    heading: raw.heading || `News to Sectors — ${prettyDate(date)}`,
+    heading: raw.heading || `News to Sectors: ${prettyDate(date)}`,
     date,
     items,
     bottom_line: briefWords(raw.bottom_line),
@@ -904,10 +905,10 @@ const CANON = [
   ]],
   ['Performance Rules', [
     'The Keelwise Trading server maintains a journal and performance review trail so rules can be tuned over time.',
-    'Canon and tactics are kept distinct — doctrine governs what the Keelwise Trading server is allowed to do, tactics govern how the Keelwise Trading server interprets setups inside those bounds.',
+    'Canon and tactics are kept distinct: doctrine governs what the Keelwise Trading server is allowed to do, tactics govern how the Keelwise Trading server interprets setups inside those bounds.',
   ]],
   ['Canon vs. Tactics', [
-    'Harbor Now canon defines how the Keelwise Trading server reads the sea state and runs the account — the top-level doctrine that constrains what the Keelwise Trading server is allowed to do.',
+    'Harbor Now canon defines how the Keelwise Trading server reads the sea state and runs the account: the top-level doctrine that constrains what the Keelwise Trading server is allowed to do.',
     'Tactics live underneath and may evolve, as long as they remain inside canon.',
     'Changes to canon are rare, deliberate edits, not session-by-session adjustments.',
   ]],
@@ -931,7 +932,7 @@ export const CANON_DESCRIPTIVE = [
  */
 export const APPROVED_WORDING = [
   "The Keelwise Trading server sorts each symbol into one of three rule states: Enter, Watch, or Avoid. These are its own written rules, and you stay in charge.",
-  "shows the market's mood in seven colors, from Strong Bull to Strong Bear, right on your TradingView chart.",
+  "shows Harbor Tide and Surface Noise in seven colors, from Strong Bull to Strong Bear, right on your TradingView chart.",
 ];
 export const CANON_REWRITTEN = {
   'Rosie prefers entries near a recent low with K line crossing above its signal line, rather than chasing extended price.':
@@ -941,9 +942,9 @@ export const CANON_REWRITTEN = {
   'Near-ATH tape means stops must be respected faster — extended distance to support is lower here.':
     'Near all-time highs, the Keelwise Trading server respects stops sooner; the distance back to support is shorter there.',
   'Canon and tactics stay distinct — doctrine governs what Rosie is allowed to do, tactics govern how Rosie interprets setups inside those bounds.':
-    'Canon and tactics are kept distinct — doctrine governs what the Keelwise Trading server is allowed to do, tactics govern how the Keelwise Trading server interprets setups inside those bounds.',
+    'Canon and tactics are kept distinct: doctrine governs what the Keelwise Trading server is allowed to do, tactics govern how the Keelwise Trading server interprets setups inside those bounds.',
   'Harbor Now canon defines sea-state reading and account posture — the top-level doctrine that constrains what Rosie is allowed to do.':
-    'Harbor Now canon defines how the Keelwise Trading server reads the sea state and runs the account — the top-level doctrine that constrains what the Keelwise Trading server is allowed to do.',
+    'Harbor Now canon defines how the Keelwise Trading server reads the sea state and runs the account: the top-level doctrine that constrains what the Keelwise Trading server is allowed to do.',
 };
 export const canonLines = () => CANON.flatMap(([h, items]) => [h, ...items]);
 
@@ -1095,7 +1096,7 @@ function renderEditionBody(ed, headingLevel = 'h1', { fold = true } = {}) {
     : '';
   const head = `<div class="panel__head${fold ? ' hover-panel__heading' : ''}">
               <p class="label" data-harbor-date>Close of <time datetime="${ed.date}">${esc(longDate(ed.date))}</time></p>
-              <p class="flag">Dated report — not real-time data</p>
+              <p class="flag">Dated report: not real-time data</p>
             </div>`;
   const inner = `
             <${headingLevel} class="hn-title">${esc(ed.title)}</${headingLevel}>
@@ -1367,7 +1368,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   await writeFile(
     path.join(out, 'index.html'),
     page({
-      title: 'Harbor Now — daily market report | LIME Signalworks',
+      title: 'Harbor Now: daily market report | LIME Signalworks',
       description: `Harbor Now, the LIME Signalworks daily market report. Latest edition: ${prettyDate(latest.date)}.`,
       canonicalPath: '/harbor-now/',
       body: indexBody,
@@ -1421,7 +1422,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, ed.date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(ed.date)} | LIME Signalworks`,
+        title: `Harbor Now: ${prettyDate(ed.date)} | LIME Signalworks`,
         description: `Harbor Now for the close of ${longDate(ed.date)}: ${ed.title}`,
         canonicalPath: `/harbor-now/${ed.date}/`,
         body,
@@ -1447,7 +1448,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
+        title: `Harbor Now: ${prettyDate(date)} | LIME Signalworks`,
         description: `Harbor Now midday update for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
@@ -1471,7 +1472,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
+        title: `Harbor Now: ${prettyDate(date)} | LIME Signalworks`,
         description: `News to Sectors brief for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
@@ -1498,7 +1499,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
+        title: `Harbor Now: ${prettyDate(date)} | LIME Signalworks`,
         description: `Today in the harbor for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
@@ -1508,6 +1509,8 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
       'utf8',
     );
   }
+
+  await rewritePublicTree(out, { dataRoot: root });
 
   const now = harborCalendar.nyClock(new Date());
   const late = harborCalendar.tradingDaysLate(

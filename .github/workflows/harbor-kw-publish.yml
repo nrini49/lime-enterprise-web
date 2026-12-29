@@ -83,7 +83,7 @@ jobs:
         run: node scripts/build-brand.mjs keelwise "$GITHUB_WORKSPACE/kw-out"
 
       - name: Rewrite public Harbor Now wording on the Keelwise Trading build
-        run: node lime/scripts/harbor-rewrite-public.mjs kw-out/harbor-now --data kw
+        run: node lime/scripts/harbor-rewrite-public.mjs kw-out/harbor-now --data lime
 
       - name: Gate the Keelwise Trading Harbor Now build
         run: |

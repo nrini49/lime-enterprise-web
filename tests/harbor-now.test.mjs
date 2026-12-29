@@ -78,7 +78,7 @@ const briefsOnIndex = briefDates.filter((d) => d > latestClose);
 const assertDec2Brief = (brief, label) => {
   assert.equal(brief.length, 1, `${label} has one brief`);
   const text = norm(brief.text());
-  assert.match(text, /News to Sectors — Wed, Dec 2/);
+  assert.match(text, /News to Sectors, Wed, Dec 2/);
   assert.match(text, /Typically up: Energy has typically gone up about 2% that day, about 9 out of 10 times/);
   assert.match(text, /Most other sectors and the S&P 500 have typically finished a little higher, about 6 out of 10 times, with Real Estate and airlines about a coin flip/);
   assert.match(text, /Airlines finished higher about 5 out of 10 times/);
@@ -511,7 +511,7 @@ test('voice: rewritten text is what renders, and the stance originals do not', (
     const hidden = new Set([raw(d).weather?.sentiment?.label, raw(d).weather?.sentiment?.qualifier].filter(Boolean));
     for (const [src, out] of Object.entries(voice(d).rewrites)) {
       if (hidden.has(src)) continue;
-      const rendered = tickerWords(crewWording(out));
+      const rendered = tickerWords(crewWording(out)).replace(/\s+—\s+/g, ', ').replace(/—/g, ', ');
       assert.ok(text.includes(rendered), `${d}: rewrite not rendered: ${rendered}`);
       assert.ok(!text.includes(src), `${d}: original still rendered: ${src}`);
     }
@@ -1035,5 +1035,29 @@ test('harbor: Where money goes when the market falls is on the index, word for w
 
   for (const d of dates) {
     assert.equal(load(`harbor-now/${d}/index.html`)('[data-harbor-feature]').length, 0, `${d}: feature only on the index`);
+  }
+});
+
+test('harbor: built pages have no mood, crowd, Sentiment, pros sentiment label, or em-dash', () => {
+  const pages = ['harbor-now/index.html', ...readdirSync(path.join(root, 'harbor-now'))
+    .filter((name) => /^\d{4}-\d{2}-\d{2}$/.test(name))
+    .map((name) => `harbor-now/${name}/index.html`)];
+  const banned = [
+    [/\bmood\b/i, 'mood'],
+    [/\bcrowd\b/i, 'crowd'],
+    [/Sentiment/, 'Sentiment'],
+    [/\bsentiment\b/i, 'sentiment'],
+    [/\bthe pros\b/i, 'pros sentiment label'],
+    [/\bpros are\b/i, 'pros sentiment label'],
+    [/—/, 'em-dash'],
+  ];
+  for (const rel of pages) {
+    const html = readFileSync(path.join(root, rel), 'utf8');
+    const text = html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ');
+    for (const [re, label] of banned) {
+      assert.equal(re.test(text), false, `${rel}: contains ${label}`);
+    }
   }
 });
