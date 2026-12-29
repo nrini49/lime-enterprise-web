@@ -26,7 +26,7 @@
       "id": "weather",
       "image": "the weather",
       "inline": "calm or stormy, per the swell",
-      "meaning": "How calm or stormy price swings are. Calm means the swell, the market's fear gauge, eased. Choppy means it rose. Stormy means it jumped. The weather describes the mood of the day; it predicts nothing.",
+      "meaning": "How calm or stormy price swings are. Calm means the swell, the market's fear gauge, eased. Choppy means it rose. Stormy means it jumped. The weather describes Surface Noise for the day; it predicts nothing.",
       "term": "The swell (volatility)"
     },
     {

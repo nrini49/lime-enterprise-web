@@ -9,3 +9,5 @@
 **What the Keelwise Trading server did:** It stayed with the holdings it already had through the night. It made no trades, and no alerts came in. It is up this morning.
 
 **What we're watching at the open:** How stocks greet the slightly lower futures at the bell, and whether the lift in bitcoin and ether holds into the morning.
+
+**Surface Noise:** ending

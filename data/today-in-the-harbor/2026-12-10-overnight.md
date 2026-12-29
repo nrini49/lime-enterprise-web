@@ -9,3 +9,5 @@
 **What the Keelwise Trading server did:** It is up this morning. Overnight it made no buys or sales, and it kept the holdings it had at Wednesday's close. No alert came in.
 
 **What we're watching at the open:** Whether gold and silver stay lower into the morning, and how bitcoin and ether fare after giving back part of Wednesday's climb.
+
+**Surface Noise:** getting started

@@ -8,4 +8,6 @@
 
 **What the Keelwise Trading server did:** It kept its holdings in place overnight with no buys, sells or alerts, and it's up and ready for the opening bell.
 
-**What we're watching at the open:** Whether the chip rebound holds once regular trading starts, how home builders take the Toll Brothers news, and whether rising bond yields cool the mood a day before the Fed.
+**What we're watching at the open:** Whether the chip rebound holds once regular trading starts, how home builders take the Toll Brothers news, and whether rising bond yields cool the session a day before the Fed.
+
+**Surface Noise:** ending

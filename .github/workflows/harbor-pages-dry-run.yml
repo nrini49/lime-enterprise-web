@@ -1,0 +1,73 @@
+# Dry-run the Harbor Now Pages publish against current production.
+# This workflow never deploys. It rebuilds each Direct Upload tree from the
+# Cloudflare deployment manifest, overlays harbor-now/, restores Functions files
+# from the encrypted bundle, runs the pre-deploy guard, and prints the file diff.
+name: Harbor Now Pages dry run
+
+on:
+  pull_request:
+    paths:
+      - 'harbor-now/**'
+      - 'scripts/harbor-pages-deploy.sh'
+      - 'scripts/harbor-pages-publish.mjs'
+      - 'scripts/harbor-pages-guard.mjs'
+      - 'scripts/unpack-special-files.sh'
+      - 'scripts/unpack-site-files.sh'
+      - 'scripts/pack-special-files.sh'
+      - '.harbor/**'
+      - '.github/workflows/harbor-pages-dry-run.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install hash dependency
+        run: npm install --no-save blake3@2
+
+      - name: Dry-run LIME Signalworks file diff
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_SPECIAL_FILES_KEY: ${{ secrets.PAGES_SPECIAL_FILES_KEY }}
+        run: |
+          bash scripts/harbor-pages-deploy.sh lime-signalworks https://www.limesignalworks.com harbor-now --dry-run
+
+      - name: Check out the Keelwise Trading branch
+        uses: actions/checkout@v7
+        with:
+          ref: site/keelwise-mirror
+          path: kw
+
+      - name: Install Keelwise Trading
+        working-directory: kw
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      - name: Build Keelwise Trading Harbor Now
+        run: |
+          set -euo pipefail
+          DATE=$(basename "$(ls -1 data/harbor/*.data.json | sort | tail -1)" .data.json)
+          node scripts/harbor-kw-sync.mjs --from . --to kw --date "$DATE"
+          (cd kw && node scripts/build-brand.mjs keelwise "$GITHUB_WORKSPACE/kw-out")
+          node scripts/harbor-rewrite-public.mjs kw-out/harbor-now --data .
+          test -f kw-out/harbor-now/index.html
+
+      - name: Dry-run Keelwise Trading file diff
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_SPECIAL_FILES_KEY: ${{ secrets.PAGES_SPECIAL_FILES_KEY }}
+        run: |
+          bash scripts/harbor-pages-deploy.sh keelwise-trading https://www.keelwisetrading.com kw-out/harbor-now --dry-run

@@ -7,19 +7,19 @@
 #   4. builds the site and runs the Harbor tests: the voice gates fail the run on any
 #      advice wording, so nothing advice-like can be committed or uploaded
 #   5. commits the edition and the rebuilt harbor-now/ folder
-#   6. uploads ONLY harbor-now/ over FTPS to the GoDaddy host
+#   6. publishes Harbor Now to Cloudflare Pages project lime-signalworks by rebuilding the
+#      current production manifest, overlaying harbor-now/, and deploying the full tree
 #   7. then a separate job (harbor-kw-publish.yml) builds keelwisetrading.com's Harbor Now from the same
-#      data and uploads it too; if that job fails the run shows red, but step 6 is already done
+#      data and publishes it too; if that job fails the run shows red, but step 6 is already done
 #
 # Safety switch: dry run is the default. Until the repository variable HARBOR_DRY_RUN is set
 # to "false" (Settings > Secrets and variables > Actions > Variables), scheduled runs only
 # preview the edition in the run summary and as an artifact: no commit, no upload.
 # A manual run (Actions > Harbor Now daily edition > Run workflow) also defaults to dry run.
 #
-# Upload secrets (Settings > Secrets and variables > Actions > Secrets):
-#   HARBOR_FTP_HOST, HARBOR_FTP_USER, HARBOR_FTP_PASSWORD, and optional HARBOR_FTP_DIR
-#   (default "/", for an FTP account whose home is public_html/harbor-now).
-#   If any required secret is missing the upload step is skipped cleanly.
+# Publish secrets (Settings > Secrets and variables > Actions > Secrets):
+#   CLOUDFLARE_API_TOKEN (required). CLOUDFLARE_ACCOUNT_ID is optional; the job
+#   defaults to account 6a74933e2a519bf8147eba7de421ec98.
 # Optional: TIINGO_API_TOKEN (official end-of-day data; otherwise Yahoo chart data).
 #
 # Failure alerts: GitHub emails the repository owner when a scheduled run fails.
@@ -142,28 +142,15 @@ jobs:
           git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
-      - name: Upload harbor-now/ to the website (FTPS)
+      - name: Publish Harbor Now to Cloudflare Pages
         if: steps.gen.outputs.status == 'written' || steps.gen.outputs.status == 'upload'
         env:
-          FTP_HOST: ${{ secrets.HARBOR_FTP_HOST }}
-          FTP_USER: ${{ secrets.HARBOR_FTP_USER }}
-          FTP_DIR: ${{ secrets.HARBOR_FTP_DIR }}
-          # Set the repo variable HARBOR_FTP_VERIFY_CERT to "no" only if GoDaddy's shared
-          # certificate does not match the FTP host name (the link is still encrypted).
-          FTP_VERIFY_CERT: ${{ vars.HARBOR_FTP_VERIFY_CERT || 'yes' }}
-          LFTP_PASSWORD: ${{ secrets.HARBOR_FTP_PASSWORD }} # read by lftp --env-password
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_SPECIAL_FILES_KEY: ${{ secrets.PAGES_SPECIAL_FILES_KEY }}
         run: |
-          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
-            echo "::notice::Upload skipped: HARBOR_FTP_HOST, HARBOR_FTP_USER and HARBOR_FTP_PASSWORD are not all set. The edition is committed; the website is unchanged."
-            echo "Upload skipped (FTP secrets not set)." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          # FTPS (TLS) only: the password never crosses the internet in clear text.
-          # Uploads only the harbor-now/ folder and never deletes anything remote. --ignore-time resends every file, so a server clock ahead of the runner cannot make a page look newer and skip it.
-          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_CERT; set net:max-retries 3; set net:timeout 30; mirror --reverse --ignore-time --verbose harbor-now ${FTP_DIR:-/}; bye" \
-            -u "$FTP_USER" --env-password "$FTP_HOST"
-          echo "Uploaded harbor-now/ for ${{ steps.gen.outputs.date }}." >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/harbor-pages-deploy.sh lime-signalworks https://www.limesignalworks.com harbor-now
+          echo "Published Harbor Now for ${{ steps.gen.outputs.date }} to lime-signalworks." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Guard - a scheduled close run must leave its close
         # Turns a silent green skip into a red run (GitHub emails the owner) when the expected

@@ -8,6 +8,6 @@
 
 **What the Keelwise Trading server did:** It stayed put over the weekend, with no buys, no sales and no alerts recorded.
 
-**The crowd's mood:** Wary, with talk centered on rising rates and doubts about pricey AI shares, while tech and the communication companies drew interest and energy and utilities were shunned.
+**Surface Noise:** ending
 
 **What we're watching at the open:** Whether the gains in futures hold once the opening bell rings, and whether oil's rebound has legs.

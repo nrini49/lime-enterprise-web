@@ -9,3 +9,5 @@
 **What the Keelwise Trading server did:** It kept its holdings through the night, made no buys or sells, and is ready for when trading opens at 9:30 AM ET.
 
 **What we're watching at the open:** How stocks greet the hiring news, whether the chip makers can steady themselves, and how the water handles a choppy start as the market's fear reading climbs to 20.
+
+**Surface Noise:** getting started

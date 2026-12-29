@@ -2,7 +2,7 @@
   "name": "lime-enterprise-web",
   "version": "0.1.0",
   "private": true,
-  "description": "LIME Signalworks Enterprise (Site 2) \u2014 content integration preview. Static site generated from reviewed content data.",
+  "description": "LIME Signalworks Enterprise (Site 2) — content integration preview. Static site generated from reviewed content data.",
   "type": "module",
   "scripts": {
     "build": "node src/render.mjs && node scripts/write-htaccess.mjs",
@@ -15,6 +15,7 @@
     "package:godaddy:full": "node scripts/package-godaddy.mjs --full"
   },
   "devDependencies": {
+    "blake3": "^2.1.7",
     "cheerio": "^1.2.0",
     "lucide-static": "^1.26.0",
     "playwright": "^1.59.0"

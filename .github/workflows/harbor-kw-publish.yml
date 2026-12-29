@@ -13,15 +13,13 @@
 #      shows in the Harbor Now words (scripts/harbor-kw-check.mjs); nothing uploads if this fails
 #   5. commits the copied data files to site/keelwise-mirror so the branch stays current. If the workflow
 #      token cannot push there, that is skipped with a warning in the run summary.
-#   6. uploads ONLY the harbor-now/ output (today-in-the-harbor is inside it) over FTPS with
-#      mirror --reverse --ignore-time and no --delete (scripts/harbor-kw-upload.sh)
+#   6. publishes the harbor-now/ output to Cloudflare Pages project keelwise-trading by
+#      rebuilding the current production manifest, overlaying harbor-now/, and deploying
+#      the full tree (scripts/harbor-pages-deploy.sh). A harbor-now-only deploy would wipe
+#      the rest of keelwisetrading.com.
 #
-# FTP: the same secrets as the limesignalworks.com upload (HARBOR_FTP_HOST, HARBOR_FTP_USER,
-# HARBOR_FTP_PASSWORD, repo variable HARBOR_FTP_VERIFY_CERT). The script finds the Keelwise Trading folder
-# at /public_html/keelwise. If that account cannot see it, add the optional secrets HARBOR_KW_FTP_USER and
-# HARBOR_KW_FTP_PASSWORD (an FTP account whose home is /public_html/keelwise), or set the repository
-# variable HARBOR_KW_FTP_DIR to the site root path (or HARBOR_KW_FTP_HARBOR_DIR for an account limited to
-# /public_html/keelwise/harbor-now, for example "/"). To pause this job without a code change, set the
+# Pages: CLOUDFLARE_API_TOKEN is required. CLOUDFLARE_ACCOUNT_ID is optional and defaults to
+# 6a74933e2a519bf8147eba7de421ec98. To pause this job without a code change, set the
 # repository variable HARBOR_KW_PUBLISH to "off" (the daily and midday workflows then skip it).
 name: Harbor Now to Keelwise Trading
 
@@ -84,6 +82,9 @@ jobs:
         working-directory: kw
         run: node scripts/build-brand.mjs keelwise "$GITHUB_WORKSPACE/kw-out"
 
+      - name: Rewrite public Harbor Now wording on the Keelwise Trading build
+        run: node lime/scripts/harbor-rewrite-public.mjs kw-out/harbor-now --data lime
+
       - name: Gate the Keelwise Trading Harbor Now build
         run: |
           args=(--site kw-out --kw kw --date "$HARBOR_DATE")
@@ -112,22 +113,11 @@ jobs:
           echo "::warning::Skipped committing the data to site/keelwise-mirror: the workflow token could not push there. The upload still goes ahead from this run's build."
           echo "Keelwise Trading branch: data NOT committed (the workflow token cannot push to site/keelwise-mirror). The website upload is unaffected." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload harbor-now/ to keelwisetrading.com (FTPS)
+      - name: Publish harbor-now/ to Cloudflare Pages
         env:
-          FTP_HOST: ${{ secrets.HARBOR_FTP_HOST }}
-          FTP_USER: ${{ secrets.HARBOR_FTP_USER }}
-          KW_FTP_USER: ${{ secrets.HARBOR_KW_FTP_USER }}
-          KW_FTP_PASSWORD: ${{ secrets.HARBOR_KW_FTP_PASSWORD }}
-          KW_FTP_DIR: ${{ vars.HARBOR_KW_FTP_DIR }}
-          KW_FTP_HARBOR_DIR: ${{ vars.HARBOR_KW_FTP_HARBOR_DIR }}
-          FTP_VERIFY_CERT: ${{ vars.HARBOR_FTP_VERIFY_CERT || 'yes' }}
-          LFTP_PASSWORD: ${{ secrets.HARBOR_FTP_PASSWORD }} # read by lftp --env-password
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_SPECIAL_FILES_KEY: ${{ secrets.PAGES_SPECIAL_FILES_KEY }}
         run: |
-          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
-            echo "::error::FTP secrets are not set; Keelwise Trading's Harbor Now was not updated."
-            exit 1
-          fi
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
-          lftp --version | head -1
-          bash lime/scripts/harbor-kw-upload.sh kw-out/harbor-now
-          echo "Uploaded Keelwise Trading harbor-now/ for $HARBOR_DATE." >> "$GITHUB_STEP_SUMMARY"
+          bash lime/scripts/harbor-pages-deploy.sh keelwise-trading https://www.keelwisetrading.com kw-out/harbor-now
+          echo "Published Keelwise Trading harbor-now/ for $HARBOR_DATE." >> "$GITHUB_STEP_SUMMARY"

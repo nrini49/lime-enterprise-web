@@ -8,6 +8,6 @@
 
 **The Keelwise Trading server overnight:** It stayed quiet, with no buys and no sales.
 
-**The crowd's mood:** The public is Wary (−2), the pros are Leaning positive (+1), with most talk about bargain hunting after the pullback and the Fed's next move on rates.
+**Surface Noise:** ending
 
 **What we're watching at the open:** Whether the chip rally holds at the 9:30 AM ET bell while bond yields and oil keep climbing.

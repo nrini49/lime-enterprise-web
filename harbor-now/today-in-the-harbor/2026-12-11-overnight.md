@@ -9,3 +9,5 @@
 **What the Keelwise Trading server did:** It is running this morning. Through the night it neither bought nor sold, and it stayed with the holdings it already had. No alert was recorded.
 
 **What we're watching at the open:** Whether stock futures hold steady at the opening bell after the overnight selling in Asia, and whether cheaper oil helps calm nerves.
+
+**Surface Noise:** ending
