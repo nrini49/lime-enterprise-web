@@ -39,7 +39,7 @@ import { readFile, writeFile, readdir, mkdir, rm, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as harborCalendar from './harbor-calendar.mjs';
-import { seoHead, pageGraph, SITE_ORIGIN } from './seo.mjs';
+import { normalizePageTitle, seoHead, pageGraph, SITE_ORIGIN } from './seo.mjs';
 
 /** The one risk note for every Harbor Now page. It covers the whole page; do not repeat it in panels or editions. */
 export const HARBOR_NOTICE =
@@ -1162,7 +1162,7 @@ function page({ title, description, canonicalPath, body, canonical, pages, curre
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${esc(title)}</title>
+    <title>${esc(normalizePageTitle(title))}</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="robots" content="index, follow" />
 ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact: canonical.contact, social: false, extras }) })}

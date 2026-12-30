@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { normalizePageTitle } from '../src/seo.mjs';
 /**
  * Build the GitHub Pages copy of the site for business.limesignalworks.com (2026-12-01).
  *
@@ -34,7 +35,7 @@ export function redirectPage(url, title) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>${esc(title)} | LIME Signalworks</title>
+<title>${esc(normalizePageTitle(title))} | LIME Signalworks</title>
 <link rel="canonical" href="${u}">
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=${u}">

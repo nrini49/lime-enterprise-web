@@ -42,7 +42,7 @@ const TWT_CSS = `
  * base.css, site.css), the lighthouse badge, one big button.
  */
 import { readFileSync } from 'node:fs';
-import { organizationJsonLd, absoluteUrl, SITE_ORIGIN } from './seo.mjs';
+import { normalizePageTitle, organizationJsonLd, absoluteUrl, SITE_ORIGIN } from './seo.mjs';
 
 // The two videos come from the ONE place for video links (data/homepage.json, canonical.videos.library),
 // so the landing page can never show a link the rest of the site does not know.
@@ -59,7 +59,7 @@ export const SUBSIDIARY_LINE = 'Keelwise Trading is a subsidiary of LIME Signalw
 
 /** Exact words on the page, kept in one place so tests can pin them. */
 export const LANDING_COPY = {
-  title: 'LIME Signalworks LLC — Institutional & Trading-Desk Systems',
+  title: 'LIME Signalworks LLC | Institutional & Trading-Desk Systems',
   description: 'One unified, in-house operating workstation built for lean trading desks, family offices, boutique RIAs, and treasury teams. Indicators that double as instructors.',
   welcome: 'Institutional & Trading-Desk Systems',
   headline: 'Institutional-Grade Market Awareness Without Adding Headcount.',
@@ -360,18 +360,18 @@ export function landingHtml() {
 <html lang="en" data-theme="dark">
   <head>
 ${HEAD_COMMON}
-    <title>${esc(c.title)}</title>
+    <title>${esc(normalizePageTitle(c.title))}</title>
     <meta name="description" content="${esc(c.description)}" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${SITE_ORIGIN}/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LIME Signalworks" />
-    <meta property="og:title" content="${esc(c.title)}" />
+    <meta property="og:title" content="${esc(normalizePageTitle(c.title))}" />
     <meta property="og:description" content="${esc(c.description)}" />
     <meta property="og:url" content="${SITE_ORIGIN}/" />
     <meta property="og:image" content="${absoluteUrl('/assets/img/lighthouse-poster.png')}" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="${esc(c.title)}" />
+    <meta name="twitter:title" content="${esc(normalizePageTitle(c.title))}" />
     <meta name="twitter:description" content="${esc(c.description)}" />
     <script type="application/ld+json">${ld}</script>
   </head>
@@ -418,7 +418,7 @@ export function landingNotFoundHtml() {
 <html lang="en" data-theme="dark">
   <head>
 ${HEAD_COMMON}
-    <title>${esc(n.title)}</title>
+    <title>${esc(normalizePageTitle(n.title))}</title>
     <meta name="description" content="${esc(n.description)}" />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="${SITE_ORIGIN}/404.html" />

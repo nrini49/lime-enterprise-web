@@ -9,7 +9,7 @@
 export const PAGE_FILE = 'what-youll-need/index.html';
 export const PAGE_PATH = '/what-youll-need/';
 export const PAGE_H1 = 'What you’ll need';
-export const PAGE_TITLE = 'What you’ll need — LIME Signalworks';
+export const PAGE_TITLE = 'What you’ll need | LIME Signalworks';
 export const PAGE_DESCRIPTION =
   "Getting the Keelwise Trading server ready takes three things: Grok Bot, your Schwab or tastytrade account, and Remote Help. A TradingView account is optional. It's good to have one, and we suggest learning to use it, but the Keelwise Trading server is all you need.";
 export const VIDEO_SRC = '/assets/video/what-youll-need.mp4';

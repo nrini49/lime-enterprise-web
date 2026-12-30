@@ -39,7 +39,7 @@ import { renderOpeningAccountGuide, GUIDE_FILE, GUIDE_PATH, GUIDE_TITLE, GUIDE_D
 import { renderWhatYoullNeed, PAGE_FILE as NEED_FILE, PAGE_PATH as NEED_PATH, PAGE_TITLE as NEED_TITLE, PAGE_DESCRIPTION as NEED_DESCRIPTION, VIDEO_SRC as NEED_VIDEO, VIDEO_POSTER as NEED_POSTER } from './what-youll-need.mjs';
 import { renderMeetTheKwAlerts, PAGE_FILE as ALERTS_FILE, PAGE_PATH as ALERTS_PATH, PAGE_TITLE as ALERTS_TITLE, PAGE_DESCRIPTION as ALERTS_DESCRIPTION, VIDEO_SRC as ALERTS_VIDEO, VIDEO_POSTER as ALERTS_POSTER } from './meet-the-kw-alerts.mjs';
 import { renderHarborCrewPage, PAGE_FILE as CREW_FILE, PAGE_PATH as CREW_PATH, PAGE_TITLE as CREW_TITLE, PAGE_DESCRIPTION as CREW_DESCRIPTION, PATCH_IMG as CREW_IMG } from './harbor-crew-page.mjs';
-import { fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
+import { normalizePageTitle, fillSeoHead, pageGraph, rosieApplicationJsonLd, indicatorsApplicationJsonLd, blogJsonLd, blogPostingJsonLd, SITE_ORIGIN } from './seo.mjs';
 import { writeRobotsAndSitemap } from '../scripts/sitemap.mjs';
 import { renderContactForm } from './contact-form.mjs';
 
@@ -732,7 +732,7 @@ async function main() {
     }
     const out = withSeo(
       (shellBefore + body + '\n    ' + after)
-        .replaceAll('{{PAGE_TITLE}}', esc(pg.title))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(pg.title)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(pg.description))
         .replaceAll('{{BRAND_LINK}}', brandLink(pg.id))
         .replaceAll('{{NAV}}', siteNav(pages, pg.id)),
@@ -775,11 +775,11 @@ async function main() {
         </div>
       </section>
 `;
-  const modTitle = 'Comment moderation — LIME Signalworks';
+  const modTitle = 'Comment moderation | LIME Signalworks';
   const modDescription = 'Moderator page for blog comments.';
   const modOut = withSeo(
     (shellBefore + modBody + '\n    ' + withCommentsScript(shellAfter))
-      .replaceAll('{{PAGE_TITLE}}', modTitle)
+      .replaceAll('{{PAGE_TITLE}}',normalizePageTitle(modTitle))
       .replaceAll('{{PAGE_DESCRIPTION}}', modDescription)
       .replaceAll('{{BRAND_LINK}}', brandLink('moderate'))
       .replaceAll('{{NAV}}', siteNav(pages, null))
@@ -800,11 +800,11 @@ async function main() {
     if (p.url !== `/blog/${p.id}/`) throw new Error(`blog post ${p.id} must have url /blog/${p.id}/`);
     const body = linkAcross(renderPostPage(p, canonical.videos.library), 'blog');
     const file = `blog/${p.id}/index.html`;
-    const postTitle = `${p.title} — LIME Signalworks Blog`;
+    const postTitle = `${p.title} | LIME Signalworks Blog`;
     const postVideos = (canonical.videos.library || []).filter((v) => v.pages.includes('blog-top') || v.pages.includes('blog-bottom'));
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
-        .replaceAll('{{PAGE_TITLE}}', esc(postTitle))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(postTitle)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(p.summary))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null).replace(`href="${blogPage.path}" data-page-link="blog"`, `href="${blogPage.path}" data-page-link="blog" data-section-current`)),
@@ -846,11 +846,11 @@ async function main() {
   );
 
   const notFoundBody = renderNotFound(pages);
-  const notFoundTitle = 'Page not found — LIME Signalworks';
+  const notFoundTitle = 'Page not found | LIME Signalworks';
   const notFoundDescription = 'This address is not a page on LIME Signalworks. The link may be old, or it may have been typed incorrectly.';
   let notFound = withSeo(
     (shellBefore + notFoundBody + '\n    ' + shellAfter)
-      .replaceAll('{{PAGE_TITLE}}', notFoundTitle)
+      .replaceAll('{{PAGE_TITLE}}',normalizePageTitle(notFoundTitle))
       .replaceAll('{{PAGE_DESCRIPTION}}', notFoundDescription)
       .replaceAll('{{BRAND_LINK}}', 'href="/"')
       .replaceAll('{{NAV}}', siteNav(pages, null))
@@ -868,7 +868,7 @@ async function main() {
     const body = renderLegal(page, legal.updated);
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
-        .replaceAll('{{PAGE_TITLE}}', esc(page.title))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(page.title)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
         .replaceAll('{{BRAND_LINK}}', 'href="/"')
         .replaceAll('{{NAV}}', siteNav(pages, null)),
@@ -886,13 +886,13 @@ async function main() {
   const confirmPages = [
     {
       file: 'indicators/thanks/index.html',
-      title: 'You’re in — LIME Signalworks',
+      title: 'You’re in | LIME Signalworks',
       description: 'Thank you. Your LIME indicator access is being added today.',
       copy: offer.confirmation.member,
     },
     {
       file: 'indicators/gift-thanks/index.html',
-      title: 'Your gift is ready — LIME Signalworks',
+      title: 'Your gift is ready | LIME Signalworks',
       description: 'Thank you. Your LIME indicator gift is ready to be claimed.',
       copy: offer.confirmation.gift,
     },
@@ -902,7 +902,7 @@ async function main() {
     const confirmPath = `/${page.file.replace(/index\.html$/, '')}`;
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
-        .replaceAll('{{PAGE_TITLE}}', esc(page.title))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(page.title)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null))
@@ -922,11 +922,11 @@ async function main() {
   {
     const file = 'buy-keelwise-trading/thank-you/index.html';
     const body = linkAcross(renderRosieThankYou(), 'buy-rosie-thank-you');
-    const thanksTitle = 'You’re in — next steps for the Keelwise Trading server — LIME Signalworks';
+    const thanksTitle = 'You’re in | next steps for the Keelwise Trading server | LIME Signalworks';
     const thanksDescription = 'Thank you. Download the Keelwise Trading server installer and send your PC code so we can prepare your license.';
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
-        .replaceAll('{{PAGE_TITLE}}', esc(thanksTitle))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(thanksTitle)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(thanksDescription))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null))
@@ -947,14 +947,14 @@ async function main() {
   const rosieSupportPages = [
     {
       file: 'try-keelwise-trading/index.html',
-      title: 'Try the Keelwise Trading server on your computer — LIME Signalworks',
+      title: 'Try the Keelwise Trading server on your computer | LIME Signalworks',
       description: 'Download the Keelwise Trading server and run it in practice mode on your Windows PC. Setup needs your own Schwab or tastytrade connection; we will help you set it up.',
       body: renderTryRosie(),
       marker: 'try-rosie',
     },
     {
       file: 'help/index.html',
-      title: 'Help with the Keelwise Trading server — LIME Signalworks',
+      title: 'Help with the Keelwise Trading server | LIME Signalworks',
       description: 'Install the Keelwise Trading server, send your PC code, and get help setting up your Schwab or tastytrade connection.',
       body: renderRosieHelp(),
       marker: 'rosie-help',
@@ -966,7 +966,7 @@ async function main() {
     const extras = [rosieApplicationJsonLd({ url: `${SITE_ORIGIN}${supportPath}`, description: page.description })];
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
-        .replaceAll('{{PAGE_TITLE}}', esc(page.title))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(page.title)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(page.description))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null)),
@@ -985,7 +985,7 @@ async function main() {
     const body = linkAcross(renderOpeningAccountGuide(root), 'opening-account-guide');
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
-        .replaceAll('{{PAGE_TITLE}}', esc(GUIDE_TITLE))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(GUIDE_TITLE)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(GUIDE_DESCRIPTION))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null)),
@@ -1016,7 +1016,7 @@ async function main() {
     ];
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
-        .replaceAll('{{PAGE_TITLE}}', esc(NEED_TITLE))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(NEED_TITLE)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(NEED_DESCRIPTION))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null)),
@@ -1042,7 +1042,7 @@ async function main() {
     const body = linkAcross(renderHarborCrewPage(), 'harbor-crew');
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
-        .replaceAll('{{PAGE_TITLE}}', esc(CREW_TITLE))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(CREW_TITLE)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(CREW_DESCRIPTION))
         .replaceAll('{{BRAND_LINK}}', brandLink('harbor-crew'))
         .replaceAll('{{NAV}}', siteNav(pages, 'harbor-crew')),
@@ -1079,7 +1079,7 @@ async function main() {
     ];
     const out = withSeo(
       (shellBefore + body + '\n    ' + shellAfter)
-        .replaceAll('{{PAGE_TITLE}}', esc(ALERTS_TITLE))
+        .replaceAll('{{PAGE_TITLE}}',esc(normalizePageTitle(ALERTS_TITLE)))
         .replaceAll('{{PAGE_DESCRIPTION}}', esc(ALERTS_DESCRIPTION))
         .replaceAll('{{BRAND_LINK}}', brandLink(null))
         .replaceAll('{{NAV}}', siteNav(pages, null)),

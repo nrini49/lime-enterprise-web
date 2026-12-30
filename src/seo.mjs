@@ -158,6 +158,15 @@ export function pageGraph({ contact, videos, extras = [], social = true } = {}) 
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
+// Only page titles and title metadata use this separator; body copy is unchanged.
+export function normalizePageTitle(value) {
+  if (value == null) return value;
+  return String(value).replace(/[ \t]*(?:—|–|&mdash;|&ndash;|&#8212;|&#8211;|&#x201[34];)[ \t]*/gi, (match, offset, full) => {
+    if (match === '–' && /\d/.test(full[offset - 1] || '') && /\d/.test(full[offset + 1] || '')) return match;
+    return ' | ';
+  });
+}
+
 export function seoHead({ path, title, description, ogType = 'website', ogImage, jsonLd }) {
   const url = absoluteUrl(path);
   const image = ogImage ? absoluteUrl(ogImage) : defaultOgImage();
@@ -165,13 +174,13 @@ export function seoHead({ path, title, description, ogType = 'website', ogImage,
   const ld = JSON.stringify(graph).replace(/</g, '\\u003c');
   return `    <link rel="canonical" href="${esc(url)}" />
     <meta property="og:type" content="${esc(ogType)}" />
-    <meta property="og:site_name" content="${esc(SITE_NAME)}" />
-    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:site_name" content="${esc(normalizePageTitle(SITE_NAME))}" />
+    <meta property="og:title" content="${esc(normalizePageTitle(title))}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${esc(url)}" />
     <meta property="og:image" content="${esc(image)}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:title" content="${esc(normalizePageTitle(title))}" />
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${esc(image)}" />
     <script type="application/ld+json">${ld}</script>`;
