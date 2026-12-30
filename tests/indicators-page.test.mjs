@@ -300,3 +300,20 @@ test('indicators: question panels start open until hover-panel.js runs', () => {
   const js = readFileSync(new URL('../assets/js/hover-panel.js', import.meta.url), 'utf8');
   assert.match(js, /classList\.add\('hover-panel-ready'\)/);
 });
+
+
+test('indicators: gift confirmation source matches the saved page so Harbor Now can publish', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const gift = cheerio.load(readFileSync(path.join(root, 'indicators/gift-thanks/index.html'), 'utf8'));
+  const paragraphs = gift('main p, main li').toArray().map(el => norm(gift(el).text()));
+  const source = offer.confirmation.gift.body.map(line => norm(line.replace(/^- /, '')));
+  for (const line of source) assert.ok(paragraphs.includes(line), 'Gift confirmation page differs from its source: ' + line);
+
+  // The publishing workflow rebuilds first; compare with the saved commit too,
+  // because a rebuild would otherwise hide a stale committed page.
+  if (existsSync(path.join(root, '.git'))) {
+    const saved = cheerio.load(execFileSync('git', ['show', 'HEAD:indicators/gift-thanks/index.html'], { cwd: root, encoding: 'utf8' }));
+    const savedText = norm(saved('main').text());
+    for (const line of source) assert.ok(savedText.includes(line), 'Committed gift confirmation page differs from its source: ' + line);
+  }
+});
