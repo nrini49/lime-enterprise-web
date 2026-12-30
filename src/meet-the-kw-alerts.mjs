@@ -70,8 +70,8 @@ export function renderMeetTheKwAlerts() {
           <div class="section__head alerts-copy" id="two-packs">
             <h2>Two packs</h2>
             <ul>
-              <li><strong>Harbor Light:</strong> KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™.</li>
-              <li><strong>Harbor Heavy</strong> is all six scripts: Harbor Light plus KW Notify™, KW ScalpAlert+™, and KW Swing+™.</li>
+              <li><strong>LIME Harbor Master (three scripts):</strong> KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™.</li>
+              <li><strong>LIME Harbor Master (six scripts)</strong> is all six scripts: LIME Harbor Master (three scripts) plus KW Notify™, KW ScalpAlert+™, and KW Swing+™.</li>
               <li>Both packs include Harbor Now.</li>
               <li>Choose monthly or yearly on the <a href="/indicators/">indicators page</a>.</li>
             </ul>

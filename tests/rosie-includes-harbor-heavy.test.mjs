@@ -29,7 +29,7 @@ function walk(dir, acc = []) {
   return acc;
 }
 
-test('Rosie copy says Harbor Heavy and never that Rosie includes Harbor Light', () => {
+test('Rosie copy names LIME Harbor Master and no retired indicator packs', () => {
   const hits = [];
   for (const file of walk(root)) {
     const text = readFileSync(file, 'utf8');
@@ -43,11 +43,11 @@ test('Rosie copy says Harbor Heavy and never that Rosie includes Harbor Light', 
   const help = readFileSync(path.join(root, 'help/index.html'), 'utf8');
   const thanks = readFileSync(path.join(root, 'buy-keelwise-trading/thank-you/index.html'), 'utf8');
   const offer = readFileSync(path.join(root, 'data/indicators-offer.json'), 'utf8');
-  assert.match(indicators, /The Keelwise Trading server includes Harbor Heavy/);
-  assert.match(indicators, /The Keelwise Trading server then includes Harbor Heavy/);
-  assert.match(help, /Harbor Heavy comes with the Keelwise Trading server/);
-  assert.match(thanks, /Harbor Heavy is included/);
-  assert.match(offer, /Harbor Heavy is included with it/);
+  assert.match(indicators, /The Keelwise Trading server includes LIME Harbor Master/);
+  assert.match(indicators, /The Keelwise Trading server then includes LIME Harbor Master/);
+  assert.match(help, /LIME Harbor Master comes with the Keelwise Trading server/);
+  assert.match(thanks, /LIME Harbor Master is included/);
+  assert.match(offer, /LIME Harbor Master is included with it/);
   assert.doesNotMatch(indicators, /Rosie includes Harbor Light/);
   assert.doesNotMatch(help, /Harbor Light comes with Rosie/);
   assert.doesNotMatch(thanks, /Harbor Light is included/);

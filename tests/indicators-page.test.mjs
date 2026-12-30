@@ -78,7 +78,7 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
 
 test('indicators: What you get says the indicators do not trade, and invites Rosie', () => {
   const bundle = $('#bundle .section__head');
-  assert.match(norm(bundle.text()), /Choose Harbor Light or Harbor Heavy/);
+  assert.match(norm(bundle.text()), /Choose LIME Harbor Master with three or six scripts/);
   const invite = $('[data-opening-invite]');
   assert.equal(invite.length, 1);
   assert.equal(
@@ -121,7 +121,7 @@ test('indicators: the gift section is in source but not rendered', () => {
   assert.doesNotMatch(text, /\bgift\b/i);
   assert.ok(offer.gift.body.join(' ').includes("They don't need a TradingView username yet"));
   const email = readFileSync(path.join(root, 'docs/indicator-gift-claim-email.md'), 'utf8');
-  assert.match(email, /Someone gave you a year of Harbor Light/);
+  assert.match(email, /Someone gave you a year of LIME Harbor Master/);
   assert.ok(email.includes(PLAN_LIMITS.replace('Works best', 'Works best') ) || email.toLowerCase().includes('works best on tradingview essential'));
   assert.ok(!text.includes('Someone gave you a year'), 'claim email is not on the page');
 });
@@ -138,14 +138,14 @@ test('indicators: checkout buttons use the configurable URLs, and there is no ch
   assert.equal(heavyYearly.length, 1);
   assert.equal(lightMonthly.attr('href'), checkoutHref(INDICATOR_CHECKOUT['light-monthly'], 'light-monthly'));
   assert.equal(lightYearly.attr('href'), checkoutHref(INDICATOR_CHECKOUT['light-yearly'], 'light-yearly'));
-  assert.equal(lightMonthly.attr('href'), '/?pack=light&plan=monthly#contact');
-  assert.equal(lightYearly.attr('href'), '/?pack=light&plan=yearly#contact');
-  assert.equal(heavyMonthly.attr('href'), '/?pack=heavy&plan=monthly#contact');
-  assert.equal(heavyYearly.attr('href'), '/?pack=heavy&plan=yearly#contact');
+  assert.equal(lightMonthly.attr('href'), '/?pack=lime-harbor-master&plan=monthly#contact');
+  assert.equal(lightYearly.attr('href'), '/?pack=lime-harbor-master&plan=yearly#contact');
+  assert.equal(heavyMonthly.attr('href'), '/?pack=lime-harbor-master&plan=monthly#contact');
+  assert.equal(heavyYearly.attr('href'), '/?pack=lime-harbor-master&plan=yearly#contact');
   assert.equal(INDICATOR_CONTACT_HREF, '/#contact');
   assert.equal(checkoutHref('', 'gift'), '/#contact');
-  assert.equal(checkoutHref('', 'light-monthly'), '/?pack=light&plan=monthly#contact');
-  assert.equal(checkoutHref('', 'heavy-yearly'), '/?pack=heavy&plan=yearly#contact');
+  assert.equal(checkoutHref('', 'light-monthly'), '/?pack=lime-harbor-master&plan=monthly#contact');
+  assert.equal(checkoutHref('', 'heavy-yearly'), '/?pack=lime-harbor-master&plan=yearly#contact');
   assert.equal($('[data-checkout="gift"]').length, 0);
   assert.doesNotMatch(norm(lightMonthly.text() + ' ' + lightYearly.text()), /buy now/i);
   for (const btn of [lightMonthly, lightYearly, heavyMonthly, heavyYearly]) {
@@ -182,7 +182,7 @@ test('indicators: confirmation pages exist, and gift-thanks is not linked from t
   assert.equal(thanks('meta[name="robots"]').attr('content'), 'noindex, nofollow');
   const emails = readFileSync(path.join(root, 'docs/indicator-emails.md'), 'utf8');
   assert.match(emails, /Your LIME indicator access is being added today/);
-  assert.match(emails, /Someone gave you a year of Harbor Light/);
+  assert.match(emails, /Someone gave you a year of LIME Harbor Master/);
   assert.match(emails, /Your LIME gift is still unclaimed/);
   assert.ok(emails.includes('use TradingView Plus or higher'));
 });
@@ -257,10 +257,10 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
   assert.equal(rosieLink.attr('target') || null, null);
 });
 
-test('indicators: Harbor Light and Harbor Heavy are offered, and the page never says seven', () => {
+test('indicators: LIME Harbor Master is offered, and the page never says seven', () => {
   const text = visible();
-  assert.match(text, /Harbor Light/);
-  assert.match(text, /Harbor Heavy/);
+  assert.match(text, /LIME Harbor Master \(three scripts\)/);
+  assert.match(text, /LIME Harbor Master \(six scripts\)/);
   assert.doesNotMatch(text, /Sniper Pack/);
   assert.doesNotMatch(text, /Weather Pack/);
   assert.doesNotMatch(text, /The Harbor Set/);

@@ -92,7 +92,7 @@ test('meet-the-kw-alerts: approved copy, six scripts, and no forbidden public te
   ]);
   const text = visible(PAGE_FILE);
   assert.match(text, /The charts are always fresh and alive\. These invite-only TradingView tools mark conditions on your chart, so you can see the water clearly\./);
-  assert.match(text, /Harbor Heavy is all six scripts/);
+  assert.match(text, /LIME Harbor Master \(six scripts\) is all six scripts/);
   assert.match(text, /See the Keelwise Trading server and let it take the helm\./);
   assert.doesNotMatch(text, /carry the same pages|flagship behind them/i);
   assert.equal(norm($('[data-risk-note]').text()), 'Trading has risk. This is for learning and education.');

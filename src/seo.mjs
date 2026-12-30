@@ -113,13 +113,13 @@ const monthYear = (month, year) => [
 export function indicatorsApplicationJsonLd() {
   return [
     indicatorApp(
-      'Harbor Light',
-      'Harbor Light for TradingView: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™.',
+      'LIME Harbor Master (three scripts)',
+      'LIME Harbor Master (three scripts) for TradingView: KW Color Weather™, KW Sniper™, and KW Exhaustion™ + KW Rubber Band™.',
       monthYear('69.00', '559.00'),
     ),
     indicatorApp(
-      'Harbor Heavy',
-      'Harbor Heavy is all six scripts: Harbor Light plus KW Notify™, KW ScalpAlert+™, and KW Swing+™.',
+      'LIME Harbor Master (six scripts)',
+      'LIME Harbor Master (six scripts) is all six scripts: the three-script set plus KW Notify™, KW ScalpAlert+™, and KW Swing+™.',
       monthYear('99.00', '799.00'),
     ),
   ];

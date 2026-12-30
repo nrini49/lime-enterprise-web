@@ -26,7 +26,7 @@ export const INDICATOR_CHECKOUT = {
   'heavy-monthly': '',
   'heavy-yearly': '',
   gift: '',
-  // Aliases for older checkout keys, mapped to Harbor Light / Harbor Heavy below.
+  // Aliases for older checkout keys, mapped to LIME Harbor Master below.
   monthly: '',
   yearly: '',
   'weather-monthly': '',
@@ -39,16 +39,16 @@ export const INDICATOR_CONTACT_HREF = '/#contact';
 
 /** Pack and plan used to pre-fill the footer contact form for a checkout key. */
 export const CONTACT_PREFILL = {
-  'light-monthly': { pack: 'light', plan: 'monthly' },
-  'light-yearly': { pack: 'light', plan: 'yearly' },
-  'heavy-monthly': { pack: 'heavy', plan: 'monthly' },
-  'heavy-yearly': { pack: 'heavy', plan: 'yearly' },
-  monthly: { pack: 'light', plan: 'monthly' },
-  yearly: { pack: 'light', plan: 'yearly' },
-  'weather-monthly': { pack: 'light', plan: 'monthly' },
-  'weather-yearly': { pack: 'light', plan: 'yearly' },
-  'harbor-monthly': { pack: 'heavy', plan: 'monthly' },
-  'harbor-yearly': { pack: 'heavy', plan: 'yearly' },
+  'light-monthly': { pack: 'lime-harbor-master', plan: 'monthly' },
+  'light-yearly': { pack: 'lime-harbor-master', plan: 'yearly' },
+  'heavy-monthly': { pack: 'lime-harbor-master', plan: 'monthly' },
+  'heavy-yearly': { pack: 'lime-harbor-master', plan: 'yearly' },
+  monthly: { pack: 'lime-harbor-master', plan: 'monthly' },
+  yearly: { pack: 'lime-harbor-master', plan: 'yearly' },
+  'weather-monthly': { pack: 'lime-harbor-master', plan: 'monthly' },
+  'weather-yearly': { pack: 'lime-harbor-master', plan: 'yearly' },
+  'harbor-monthly': { pack: 'lime-harbor-master', plan: 'monthly' },
+  'harbor-yearly': { pack: 'lime-harbor-master', plan: 'yearly' },
 };
 
 /** A /?pack=&plan=#contact link, or /#contact when the key has no pack/plan. */

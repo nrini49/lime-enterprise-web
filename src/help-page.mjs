@@ -111,7 +111,7 @@ export function renderRosieHelp() {
                 </div>
                 <div class="hover-panel__body">
                   <div class="hover-panel__inner">
-                  <p>Harbor Heavy comes with the Keelwise Trading server. Send us your TradingView username, or see the <a href="/indicators/">indicators page</a>.</p>
+                  <p>LIME Harbor Master comes with the Keelwise Trading server. Send us your TradingView username, or see the <a href="/indicators/">indicators page</a>.</p>
                   </div>
                 </div>
               </div>
