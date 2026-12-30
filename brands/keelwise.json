@@ -3,6 +3,7 @@
   "id": "keelwise",
   "name": "Keelwise Trading",
   "domain": "keelwisetrading.com",
+  "productLine": "Keelwise Trading, a product of LIME Signalworks Enterprise",
   "ownedLine": "Keelwise Trading is a subsidiary of LIME Signalworks LLC.",
   "legalPages": [
     "privacy/index.html",
@@ -13,6 +14,7 @@
     "trading software from LIME Signalworks LLC that runs on your own Windows PC"
   ],
   "protect": [
+    "Keelwise Trading, a product of LIME Signalworks Enterprise",
     "harbor@keelwisetrading.com",
     "The Keelwise Trading server is the flagship product of LIME Signalworks, LLC.",
     "The Keelwise Trading server is the flagship product of <a href=\"https://limesignalworks.com\" target=\"_blank\" rel=\"noopener noreferrer\">LIME Signalworks, LLC</a>.",
@@ -75,11 +77,11 @@
     ],
     [
       "LIME Signalworks LLC · LIME Enterprise",
-      "Keelwise Trading"
+      "{{PRODUCT_LINE}}"
     ],
     [
       "<span class=\"brand__unit\"[^>]*>LIME Enterprise</span>",
-      ""
+      "<span class=\"brand__unit\" data-site-unit>{{PRODUCT_LINE}}</span>"
     ],
     [
       "LIME&nbsp;<b>Signalworks</b> LLC",
@@ -127,7 +129,7 @@
     ],
     [
       "LIME Enterprise",
-      "Keelwise Trading"
+      "{{PRODUCT_LINE}}"
     ],
     [
       "LIME Indicators",

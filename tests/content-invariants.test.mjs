@@ -1042,14 +1042,14 @@ test('dom: start cards are working in-page anchors, one per destination', () => 
 
 /* ---------- identity ---------- */
 
-test('dom: the masthead names this unit "LIME Enterprise" and keeps the wordmark', () => {
+test('dom: the masthead names this unit "Keelwise Trading, a product of LIME Signalworks Enterprise" and keeps the wordmark', () => {
   const brand = norm($('.brand').text());
   assert.ok(brand.includes('LIME Signalworks'), 'the LIME Signalworks wordmark must remain');
   const unit = $('[data-site-unit]');
   assert.equal(unit.length, 1, 'exactly one unit label');
   assert.ok(
-    norm(unit.text()).includes('LIME Enterprise'),
-    `unit label must read "LIME Enterprise", got: ${norm(unit.text())}`,
+    norm(unit.text()).includes('Keelwise Trading, a product of LIME Signalworks Enterprise'),
+    `unit label must read "Keelwise Trading, a product of LIME Signalworks Enterprise", got: ${norm(unit.text())}`,
   );
   assert.ok(
     $('title').text().includes('Keelwise Trading'),

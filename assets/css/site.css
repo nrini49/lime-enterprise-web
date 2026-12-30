@@ -3994,3 +3994,25 @@ main .btn {
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* Keelwise Trading product line */
+.brand .brand__unit,
+.foot .foot__grid > div > .label:first-child {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.brand .brand__unit {
+  margin-top: 0.2rem;
+}
+@media (max-width: 61.99rem) {
+  html[data-nav-ready] .masthead__inner > .brand:has(.brand__unit) {
+    min-width: 0;
+    flex: 1 1 8rem;
+  }
+}

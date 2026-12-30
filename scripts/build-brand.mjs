@@ -67,7 +67,7 @@ for await (const file of walk(out)) {
     for (const s of brand.legalInsertBefore) t = t.replace(s.replace(/^<p>/, '<p>'), (m) => `<p>${hold(brand.ownedLine)}</p>\n            ${m}`);
     for (const s of brand.legalKeep) t = t.split(s).join(hold(s));
   }
-  for (const [re, to] of rules) t = t.replace(re, to.replace('{{OWNED}}', () => hold(brand.ownedLine)));
+  for (const [re, to] of rules) t = t.replace(re, to.replace('{{OWNED}}', () => hold(brand.ownedLine)).replace(/\{\{PRODUCT_LINE\}\}/g, () => hold(brand.productLine)));
   t = t.replace(/\uE000(\d+)\uE001/g, (_, i) => keep[+i]);
   if (t !== before) { await writeFile(file, t, 'utf8'); changed++; }
 }

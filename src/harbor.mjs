@@ -1180,7 +1180,7 @@ ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact
       <div class="shell masthead__inner">
         <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer"><video class="masthead__logo masthead__lighthouse" src="/assets/img/lighthouse-loop.mp4" poster="/assets/img/lighthouse-poster.png" width="92" height="92" muted loop playsinline preload="metadata" role="img" aria-label="LIME Signalworks logo: a lighthouse shining over the sea" data-header-logo="lighthouse"></video></a>
         <a class="brand" ${brandLink('harbor')}>
-          <span class="brand__name">LIME Signalworks<span class="brand__unit">LIME Enterprise</span></span>
+          <span class="brand__name">LIME Signalworks<span class="brand__unit">Keelwise Trading, a product of LIME Signalworks Enterprise</span></span>
         </a>
         <nav class="masthead__nav" aria-label="Site pages">${siteNav(pages, current ? 'harbor' : null)}</nav>
         <a class="masthead__logo-link" href="https://www.limesignalworks.com/" target="_blank" rel="noopener noreferrer"><img class="masthead__logo masthead__rosie" src="/assets/img/rosie-portrait.png?v=20261212a" width="92" height="92" alt="The Keelwise Trading server: a line-art portrait of a woman beside a small multicolored bar chart" data-header-logo="rosie" /></a>
@@ -1198,7 +1198,7 @@ ${after}
     <footer class="foot">
       <div class="shell foot__grid">
         <div>
-          <p class="label">LIME Signalworks LLC · LIME Enterprise</p>
+          <p class="label">Keelwise Trading, a product of LIME Signalworks Enterprise</p>
           <p class="foot__note">
             The Keelwise Trading server is the flagship product of <a href="https://limesignalworks.com" target="_blank" rel="noopener noreferrer">LIME Signalworks, LLC</a>. LIME Signalworks also offers the
             <a href="/indicators/">LIME indicators</a> for TradingView. The daily market report, Harbor Now, is published on this
