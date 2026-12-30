@@ -16,7 +16,7 @@
  *   crew/index.html           Meet the Crew (first names and public ranks only)
  *   what-youll-need/index.html What you'll need (setup video and the five items)
  *   harbor-crew/index.html    The Harbor Crew (patch story and shirts; linked from the footer)
- *   products/index.html        Products (Harbor Light/Heavy and Rosie, Stripe checkout buttons)
+ *   products/index.html        Products (LIME Harbor Master and Rosie, Stripe checkout buttons)
  *   meet-the-kw-alerts/index.html Meet the KW alerts (indicator video and the six scripts)
  *   harbor-now/                Harbor Now (via src/harbor.mjs, with the market-report section)
  *   blog/index.html            Blog (from data/blog.json)

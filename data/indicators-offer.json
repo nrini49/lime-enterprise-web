@@ -2,11 +2,11 @@
   "_comment": "Public copy for /indicators/, from section 3 of the offer package, corrected with Chocolate's TradingView fact-check (tv-listing-factcheck.md). showGift must stay false until gift checkout actually works; gift fields stay in this file and are not rendered while it is false.",
   "showGift": false,
   "title": "LIME Indicators | LIME Signalworks",
-  "description": "Harbor Light and Harbor Heavy: Keelwise Trading chart tools for TradingView that mark trends, stretched moves and alerts, so you can study your charts calmly.",
+  "description": "LIME Harbor Master: Keelwise Trading chart tools for TradingView that mark trends, stretched moves and alerts, so you can study your charts calmly.",
   "eyebrow": "LIME Signalworks \u00b7 Indicators",
   "heading": "Keelwise Trading chart tools: the charts are always fresh and alive.",
-  "lede": "Harbor Light and Harbor Heavy are LIME Signalworks chart tools for TradingView. They are sold separately from Rosie.",
-  "opening": "Choose Harbor Light or Harbor Heavy.",
+  "lede": "LIME Harbor Master is a LIME Signalworks chart tool for TradingView. It is sold separately from Rosie.",
+  "opening": "Choose LIME Harbor Master with three or six scripts.",
   "openingInvite": {
     "text": "See the Keelwise Trading server, which follows written rules while you stay at the helm.",
     "href": "/try-keelwise-trading/",
@@ -26,8 +26,8 @@
   ],
   "bundleIntro": [
     "The two packs:",
-    "- **Harbor Light:** KW Color Weather\u2122, KW Sniper\u2122, and KW Exhaustion\u2122 + KW Rubber Band\u2122.",
-    "- **Harbor Heavy:** all six scripts \u2014 Harbor Light plus KW Notify\u2122, KW ScalpAlert+\u2122, and KW Swing+\u2122."
+    "- **LIME Harbor Master (three scripts):** KW Color Weather\u2122, KW Sniper\u2122, and KW Exhaustion\u2122 + KW Rubber Band\u2122.",
+    "- **LIME Harbor Master (six scripts):** all six scripts \u2014 the three-script set plus KW Notify\u2122, KW ScalpAlert+\u2122, and KW Swing+\u2122."
   ],
   "tools": [
     {
@@ -60,8 +60,8 @@
       "label": "Monthly",
       "price": "$69",
       "period": "a month",
-      "note": "Harbor Light, billed monthly. Cancel any time. You keep access until the end of the period you have already paid. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
-      "button": "Get Harbor Light \u00b7 $69 a month",
+      "note": "LIME Harbor Master (three scripts), billed monthly. Cancel any time. You keep access until the end of the period you have already paid. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
+      "button": "Get LIME Harbor Master (three scripts) \u00b7 $69 a month",
       "checkoutKey": "monthly"
     },
     {
@@ -69,17 +69,17 @@
       "label": "Yearly",
       "price": "$559",
       "period": "a year",
-      "note": "The same Harbor Light for twelve months. That is 32% off versus paying month to month \u2014 you pay for eight months and get twelve. Your year starts the day we add your access. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
-      "button": "Get Harbor Light \u00b7 $559 a year",
+      "note": "The same LIME Harbor Master (three scripts) for twelve months. That is 32% off versus paying month to month \u2014 you pay for eight months and get twelve. Your year starts the day we add your access. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
+      "button": "Get LIME Harbor Master (three scripts) \u00b7 $559 a year",
       "checkoutKey": "yearly"
     }
   ],
-  "rosieIncluded": "If you later become a Rosie member, Harbor Heavy is included with Rosie, and you are not asked to keep paying for the chart tools on top of Rosie.",
+  "rosieIncluded": "If you later become a Rosie member, LIME Harbor Master is included with Rosie, and you are not asked to keep paying for the chart tools on top of Rosie.",
   "gift": {
     "heading": "Gift a year",
     "body": [
-      "Give a year of Harbor Light. Send us a note with your recipient's name and email, and a gift note if you like. They don't need a TradingView username yet. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
-      "This gift is Harbor Light for one year, at the same $559 yearly price. It does not include the Keelwise Trading server."
+      "Give a year of LIME Harbor Master (three scripts). Send us a note with your recipient's name and email, and a gift note if you like. They don't need a TradingView username yet. To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts. We'll email them how to claim it, and their 12 months start the day they claim, so no holiday weeks are lost. Gifts can be claimed for six months from purchase.",
+      "This gift is LIME Harbor Master (three scripts) for one year, at the same $559 yearly price. It does not include the Keelwise Trading server."
     ],
     "button": "Give a year for $559",
     "price": "$559"
@@ -112,13 +112,13 @@
   "rosieBody": [
     "If you start the Keelwise Trading server within 12 months:",
     "- we apply up to three months of what you have already paid for the indicators (at most $207) toward the $3,300 for the Keelwise Trading server",
-    "- The Keelwise Trading server includes Harbor Heavy",
+    "- The Keelwise Trading server includes LIME Harbor Master",
     "The Keelwise Trading server: first month $1, then $183.33 a month from day 30 (18 payments total, $3,300), then $330 a year for updates and the daily market report."
   ],
   "close": [
     "- Questions? Write harbor@keelwisetrading.com."
   ],
-  "closeWithGift": "If you want these chart tools on your own charts, choose a pack above, or give a year of Harbor Light as a gift. If you have a question first, write us and we will answer it plainly.",
+  "closeWithGift": "If you want these chart tools on your own charts, choose a pack above, or give a year of LIME Harbor Master (three scripts) as a gift. If you have a question first, write us and we will answer it plainly.",
   "risk": "These tools help you read a chart, and every decision stays yours. Trading carries risk, so use them with care.",
   "faq": [
     {
@@ -141,7 +141,7 @@
       "heading": "You\u2019re in. We\u2019re adding your access today.",
       "body": [
         "Thank you. Your payment is in.",
-        "You now have membership access to the Harbor Light or Harbor Heavy scripts you chose.",
+        "You now have membership access to the LIME Harbor Master scripts you chose.",
         "Next:",
         "- We add your TradingView username by hand the same day, then email you.",
         "- In TradingView, open a chart, choose Indicators, and look under Invite-only Scripts.",
@@ -154,12 +154,12 @@
     "gift": {
       "heading": "Your gift is ready to be claimed.",
       "body": [
-        "Thank you. Your payment for a year of Harbor Light is in.",
+        "Thank you. Your payment for a year of LIME Harbor Master (three scripts) is in.",
         "- We email the recipient how to claim it, with your note.",
         "- They don\u2019t need a TradingView username yet.",
         "- Their 12 months start the day they claim. Gifts can be claimed for six months from purchase.",
         "- Unclaimed after six months? We\u2019ll email you once to offer a new recipient.",
-        "This gift is Harbor Light for one year. It does not include the Keelwise Trading server.",
+        "This gift is LIME Harbor Master (three scripts) for one year. It does not include the Keelwise Trading server.",
         "To run all six of our indicators on one chart, use TradingView Plus or higher. Essential shows up to 5, and a free account shows up to 2, without alerts.",
         "A receipt is on its way to your email."
       ]
@@ -182,7 +182,7 @@
   "packs": [
     {
       "id": "light",
-      "name": "Harbor Light",
+      "name": "LIME Harbor Master (three scripts)",
       "intro": [],
       "tools": [
         {
@@ -222,8 +222,8 @@
           "label": "Monthly",
           "price": "$69",
           "period": "a month",
-          "note": "Harbor Light, billed monthly.",
-          "button": "Get Harbor Light \u00b7 $69 a month",
+          "note": "LIME Harbor Master (three scripts), billed monthly.",
+          "button": "Get LIME Harbor Master (three scripts) \u00b7 $69 a month",
           "checkoutKey": "light-monthly"
         },
         {
@@ -234,7 +234,7 @@
           "note": [
             "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
-          "button": "Get Harbor Light \u00b7 $559 a year",
+          "button": "Get LIME Harbor Master (three scripts) \u00b7 $559 a year",
           "checkoutKey": "light-yearly"
         }
       ],
@@ -244,7 +244,7 @@
     },
     {
       "id": "heavy",
-      "name": "Harbor Heavy",
+      "name": "LIME Harbor Master (six scripts)",
       "intro": [],
       "tools": [
         {
@@ -282,8 +282,8 @@
           "label": "Monthly",
           "price": "$99",
           "period": "a month",
-          "note": "Harbor Heavy, all six scripts.",
-          "button": "Get Harbor Heavy \u00b7 $99 a month",
+          "note": "LIME Harbor Master (six scripts), all six scripts.",
+          "button": "Get LIME Harbor Master (six scripts) \u00b7 $99 a month",
           "checkoutKey": "heavy-monthly"
         },
         {
@@ -294,7 +294,7 @@
           "note": [
             "- 32% off: pay for eight months, get twelve. Your year starts the day we add your access."
           ],
-          "button": "Get Harbor Heavy \u00b7 $799 a year",
+          "button": "Get LIME Harbor Master (six scripts) \u00b7 $799 a year",
           "checkoutKey": "heavy-yearly"
         }
       ],

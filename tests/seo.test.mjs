@@ -111,10 +111,10 @@ test('seo: Rosie and indicator pages carry SoftwareApplication; Home includes th
 
   const ind = JSON.parse(load('indicators/index.html')('script[type="application/ld+json"]').text());
   const apps = ind['@graph'].filter((n) => n['@type'] === 'SoftwareApplication');
-  assert.deepEqual(apps.map((a) => a.name), ['Harbor Light', 'Harbor Heavy']);
+  assert.deepEqual(apps.map((a) => a.name), ['LIME Harbor Master (three scripts)', 'LIME Harbor Master (six scripts)']);
   const byName = Object.fromEntries(apps.map((a) => [a.name, a]));
-  assert.deepEqual(byName['Harbor Light'].offers.map((o) => o.price).sort(), ['559.00', '69.00']);
-  assert.deepEqual(byName['Harbor Heavy'].offers.map((o) => o.price).sort(), ['799.00', '99.00']);
+  assert.deepEqual(byName['LIME Harbor Master (three scripts)'].offers.map((o) => o.price).sort(), ['559.00', '69.00']);
+  assert.deepEqual(byName['LIME Harbor Master (six scripts)'].offers.map((o) => o.price).sort(), ['799.00', '99.00']);
 });
 
 test('seo: VideoObject appears where the videos are embedded, with self-hosted thumbnails', () => {

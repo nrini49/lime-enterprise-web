@@ -6,12 +6,8 @@
       "label": "Please choose"
     },
     {
-      "value": "light",
-      "label": "Harbor Light"
-    },
-    {
-      "value": "heavy",
-      "label": "Harbor Heavy"
+      "value": "lime-harbor-master",
+      "label": "LIME Harbor Master"
     },
     {
       "value": "rosie",

@@ -14,6 +14,8 @@
   var started = Date.now();
   var params = new URLSearchParams(window.location.search);
   var pack = params.get('pack') || '';
+  // Previous contact topic links still select the current indicator.
+  if (['light', 'heavy', 'master-pair', 'weather', 'sniper', 'master'].indexOf(pack) !== -1) pack = 'lime-harbor-master';
   var plan = params.get('plan') || '';
   var packField = form.querySelector('[name="pack"]');
   var planField = form.querySelector('[name="plan"]');

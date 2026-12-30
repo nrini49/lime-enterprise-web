@@ -77,7 +77,7 @@ test('indicators: three published scripts, exact titles, and the plan-limits lin
 
 test('indicators: What you get says the indicators do not trade, and invites Rosie', () => {
   const bundle = $('#bundle .section__head');
-  assert.match(norm(bundle.text()), /Choose Harbor Light or Harbor Heavy/);
+  assert.match(norm(bundle.text()), /Choose LIME Harbor Master with three or six scripts/);
   const invite = $('[data-opening-invite]');
   assert.equal(invite.length, 1);
   assert.equal(
@@ -120,7 +120,7 @@ test('indicators: the gift section is in source but not rendered', () => {
   assert.doesNotMatch(text, /\bgift\b/i);
   assert.ok(offer.gift.body.join(' ').includes("They don't need a TradingView username yet"));
   const email = readFileSync(path.join(root, 'docs/indicator-gift-claim-email.md'), 'utf8');
-  assert.match(email, /Someone gave you a year of Harbor Light/);
+  assert.match(email, /Someone gave you a year of LIME Harbor Master/);
   assert.ok(email.includes(PLAN_LIMITS.replace('Works best', 'Works best') ) || email.toLowerCase().includes('works best on tradingview essential'));
   assert.ok(!text.includes('Someone gave you a year'), 'claim email is not on the page');
 });
@@ -143,22 +143,22 @@ test('indicators: checkout buttons use the configurable URLs, and there is no ch
   assert.equal(heavyYearly.attr('href'), 'https://buy.stripe.com/fZu8wQ4p98OQ6Usbut6Ri07');
   assert.equal(INDICATOR_CONTACT_HREF, '/#contact');
   assert.equal(checkoutHref('', 'gift'), '/#contact');
-  assert.equal(checkoutHref('', 'light-monthly'), '/?pack=light&plan=monthly#contact');
-  assert.equal(checkoutHref('', 'heavy-yearly'), '/?pack=heavy&plan=yearly#contact');
+  assert.equal(checkoutHref('', 'light-monthly'), '/?pack=lime-harbor-master&plan=monthly#contact');
+  assert.equal(checkoutHref('', 'heavy-yearly'), '/?pack=lime-harbor-master&plan=yearly#contact');
   assert.equal($('[data-checkout="gift"]').length, 0);
   assert.doesNotMatch(norm(lightMonthly.text() + ' ' + lightYearly.text()), /buy now/i);
   for (const btn of [lightMonthly, lightYearly, heavyMonthly, heavyYearly]) {
     assert.equal(btn.attr('target'), '_blank');
   }
-  assert.equal(norm(lightMonthly.text()), 'Get Harbor Light · $69 a month');
-  assert.equal(norm(lightYearly.text()), 'Get Harbor Light · $559 a year');
-  assert.equal(norm(heavyMonthly.text()), 'Get Harbor Heavy · $99 a month');
-  assert.equal(norm(heavyYearly.text()), 'Get Harbor Heavy · $799 a year');
+  assert.equal(norm(lightMonthly.text()), 'Get LIME Harbor Master (three scripts) · $69 a month');
+  assert.equal(norm(lightYearly.text()), 'Get LIME Harbor Master (three scripts) · $559 a year');
+  assert.equal(norm(heavyMonthly.text()), 'Get LIME Harbor Master (six scripts) · $99 a month');
+  assert.equal(norm(heavyYearly.text()), 'Get LIME Harbor Master (six scripts) · $799 a year');
 });
 
 test('indicators: plan picker copy, terms link, and no on-site checkout form', () => {
-  assert.equal(norm($('[data-checkout="light-monthly"]').text()), 'Get Harbor Light · $69 a month');
-  assert.equal(norm($('[data-checkout="light-yearly"]').text()), 'Get Harbor Light · $559 a year');
+  assert.equal(norm($('[data-checkout="light-monthly"]').text()), 'Get LIME Harbor Master (three scripts) · $69 a month');
+  assert.equal(norm($('[data-checkout="light-yearly"]').text()), 'Get LIME Harbor Master (three scripts) · $559 a year');
   const terms = $('#plans .plan-terms a[href="/terms/#indicators"]');
   assert.equal(terms.length, 1);
   assert.equal(norm(terms.text()), 'terms and the 7-day refund');
@@ -181,7 +181,7 @@ test('indicators: confirmation pages exist, and gift-thanks is not linked from t
   assert.equal(thanks('meta[name="robots"]').attr('content'), 'noindex, nofollow');
   const emails = readFileSync(path.join(root, 'docs/indicator-emails.md'), 'utf8');
   assert.match(emails, /Your LIME indicator access is being added today/);
-  assert.match(emails, /Someone gave you a year of Harbor Light/);
+  assert.match(emails, /Someone gave you a year of LIME Harbor Master/);
   assert.match(emails, /Your LIME gift is still unclaimed/);
   assert.ok(emails.includes('use TradingView Plus or higher'));
 });
@@ -256,10 +256,10 @@ test('indicators: Notify step-away line, Harbor Now pack benefit, and Rosie poin
   assert.equal(rosieLink.attr('target') || null, null);
 });
 
-test('indicators: Harbor Light and Harbor Heavy are offered, and the page never says seven', () => {
+test('indicators: LIME Harbor Master is offered, and the page never says seven', () => {
   const text = visible();
-  assert.match(text, /Harbor Light/);
-  assert.match(text, /Harbor Heavy/);
+  assert.match(text, /LIME Harbor Master \(three scripts\)/);
+  assert.match(text, /LIME Harbor Master \(six scripts\)/);
   assert.doesNotMatch(text, /Sniper Pack/);
   assert.doesNotMatch(text, /Weather Pack/);
   assert.doesNotMatch(text, /The Harbor Set/);

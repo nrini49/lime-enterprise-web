@@ -67,7 +67,7 @@ export function renderRosieThankYou() {
               <li><strong>Monthly plan:</strong> after your first $183.33 payment, we will email a signed license the same day.</li>
               <li>If you paid in full, we will email that license the same day we have your PC code.</li>
               <li>In the Keelwise Trading server, paste the license line or choose the file, then press <strong>Install license</strong>.</li>
-              <li>Harbor Heavy is included. Checkout on Stripe asked for your TradingView username.</li>
+              <li>LIME Harbor Master is included. Checkout on Stripe asked for your TradingView username.</li>
             </ul>
             <p class="plan-terms">Cancel, refund, and related rules are in the <a href="/terms/">terms</a>.</p>
           </div>

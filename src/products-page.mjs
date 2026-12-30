@@ -16,7 +16,7 @@ export const PAGE_PATH = '/products/';
 export const PAGE_H1 = 'Keelwise Trading Products and Plans';
 export const PAGE_TITLE = 'Keelwise Trading Products and Plans | LIME Signalworks';
 export const PAGE_DESCRIPTION =
-  'Choose Harbor Light, Harbor Heavy, or the Keelwise Trading server. Pick monthly or yearly, then check out on Stripe.';
+  'Choose LIME Harbor Master or the Keelwise Trading server. Pick monthly or yearly, then check out on Stripe.';
 export const HARBOR_CREW_EMAIL = 'harbor@keelwisetrading.com';
 
 const esc = (s) =>
@@ -79,9 +79,9 @@ function harborPack({ id, name, intro, panelHeading, items, plans }) {
 export function renderProductsPage() {
   const light = harborPack({
     id: 'light',
-    name: 'Harbor Light',
+    name: 'LIME Harbor Master (three scripts)',
     intro: 'Three chart tools for TradingView, with the Harbor Now daily market note.',
-    panelHeading: 'What’s in Harbor Light',
+    panelHeading: 'What’s in LIME Harbor Master (three scripts)',
     items: [
       '<strong>KW Color Weather™:</strong> a regime panel for a stock or ETF chart, with a short table of the current weather reading.',
       '<strong>KW Sniper™:</strong> checks the daily trend and the major indexes first, then marks the spots on the 5-minute chart where its rules line up, with a stop area and a target level marked by its rules.',
@@ -95,7 +95,7 @@ export function renderProductsPage() {
         price: '$69',
         period: 'a month',
         lines: 'Cancel any time. You keep access until the end of the period you have paid for.',
-        button: 'Get Harbor Light · $69 a month',
+        button: 'Get LIME Harbor Master (three scripts) · $69 a month',
       },
       {
         key: 'light-yearly',
@@ -103,17 +103,17 @@ export function renderProductsPage() {
         price: '$559',
         period: 'a year',
         lines: '32% off. Pay for eight months, get twelve.',
-        button: 'Get Harbor Light · $559 a year',
+        button: 'Get LIME Harbor Master (three scripts) · $559 a year',
       },
     ],
   });
   const heavy = harborPack({
     id: 'heavy',
-    name: 'Harbor Heavy',
+    name: 'LIME Harbor Master (six scripts)',
     intro: 'All six chart tools for TradingView, with the Harbor Now daily market note.',
-    panelHeading: 'What’s in Harbor Heavy',
+    panelHeading: 'What’s in LIME Harbor Master (six scripts)',
     items: [
-      'Everything in Harbor Light.',
+      'Everything in the three-script set.',
       '<strong>KW Notify™:</strong> alert conditions named BUY, EXIT and TRIM, which mark study points on your chart. Each alert is a lesson prompt to look and learn.',
       '<strong>KW ScalpAlert+™:</strong> an overlay table of up to ten symbols at a glance, with a short-term reading for each (rising, falling or neutral), like a watch list you can scan.',
       '<strong>KW Swing+™:</strong> an overlay that marks places where several swing conditions meet, with a small status table showing which conditions are on.',
@@ -126,7 +126,7 @@ export function renderProductsPage() {
         price: '$99',
         period: 'a month',
         lines: 'Cancel any time. You keep access until the end of the period you have paid for.',
-        button: 'Get Harbor Heavy · $99 a month',
+        button: 'Get LIME Harbor Master (six scripts) · $99 a month',
       },
       {
         key: 'heavy-yearly',
@@ -134,7 +134,7 @@ export function renderProductsPage() {
         price: '$799',
         period: 'a year',
         lines: '32% off. Pay for eight months, get twelve.',
-        button: 'Get Harbor Heavy · $799 a year',
+        button: 'Get LIME Harbor Master (six scripts) · $799 a year',
       },
     ],
   });
@@ -148,7 +148,7 @@ export function renderProductsPage() {
             <p>Welcome aboard. Choose what fits you, then press the button.</p>
             <p>Checkout opens on Stripe’s own page.</p>
             <ul data-products-list>
-              <li><a href="#harbor">Harbor Light and Harbor Heavy, Keelwise Trading chart tools for TradingView. Choose which ones you want. Save $$ on three or more.</a></li>
+              <li><a href="#harbor">LIME Harbor Master, Keelwise Trading chart tools for TradingView. Choose which ones you want. Save $$ on three or more.</a></li>
               <li><a href="#rosie">The Keelwise Trading server</a></li>
               <li><a href="#server-maintenance">Keelwise Trading server maintenance</a></li>
               <li><a href="#installation">Custom professional installation</a></li>
@@ -163,7 +163,7 @@ export function renderProductsPage() {
         <div class="shell">
           <div class="section__head">
             <p class="label rule-after">Chart tools</p>
-            <h2 id="harbor-title">Harbor Light and Harbor Heavy</h2>
+            <h2 id="harbor-title">LIME Harbor Master</h2>
             <p>Chart tools for TradingView. Pick monthly or yearly.</p>
           </div>${light}${heavy}
           <div class="section__head" id="harbor-next">
@@ -223,7 +223,7 @@ export function renderProductsPage() {
             <div class="hover-panel__body">
               <div>
                 <ul>
-                  <li>Harbor Heavy is included at no extra charge.</li>
+                  <li>LIME Harbor Master is included at no extra charge.</li>
                   <li>The Keelwise Trading server on your computer, for a personal account you care about.</li>
                   <li>The daily market report, and setup help by email.</li>
                 </ul>

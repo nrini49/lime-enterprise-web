@@ -112,7 +112,7 @@ export function renderRosieHelp() {
                 </div>
                 <div class="hover-panel__body">
                   <div class="hover-panel__inner">
-                  <p>Harbor Heavy comes with the Keelwise Trading server. Check out on Stripe. It asks for your TradingView username. Or see the <a href="/indicators/">indicators page</a>.</p>
+                  <p>LIME Harbor Master comes with the Keelwise Trading server. Check out on Stripe. It asks for your TradingView username. Or see the <a href="/indicators/">indicators page</a>.</p>
                   </div>
                 </div>
               </div>
