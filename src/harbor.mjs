@@ -37,7 +37,7 @@ import { readFile, writeFile, readdir, mkdir, rm, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as harborCalendar from './harbor-calendar.mjs';
-import { seoHead, pageGraph, SITE_ORIGIN } from './seo.mjs';
+import { normalizePageTitle, seoHead, pageGraph, SITE_ORIGIN } from './seo.mjs';
 
 export const HARBOR_NOTICE =
   'General market education from LIME Signalworks, shared for learning. Your own plan and choices are always yours.';
@@ -1158,7 +1158,7 @@ function page({ title, description, canonicalPath, body, canonical, pages, curre
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${esc(title)}</title>
+    <title>${esc(normalizePageTitle(title))}</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="robots" content="index, follow" />
 ${seoHead({ path: canonicalPath, title, description, jsonLd: pageGraph({ contact: canonical.contact, social: false, extras }) })}
@@ -1368,7 +1368,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   await writeFile(
     path.join(out, 'index.html'),
     page({
-      title: 'Harbor Now — daily market report | LIME Signalworks',
+      title: 'Harbor Now | daily market report | LIME Signalworks',
       description: 'Harbor Now: a free daily market report from Keelwise Trading, in plain words. Read market updates three times a day: the open, midday, and after the close.',
       canonicalPath: '/harbor-now/',
       body: indexBody,
@@ -1423,7 +1423,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, ed.date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(ed.date)} | LIME Signalworks`,
+        title: `Harbor Now | ${prettyDate(ed.date)} | LIME Signalworks`,
         description: `Harbor Now for the close of ${longDate(ed.date)}: ${ed.title}`,
         canonicalPath: `/harbor-now/${ed.date}/`,
         body,
@@ -1449,7 +1449,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
+        title: `Harbor Now | ${prettyDate(date)} | LIME Signalworks`,
         description: `Harbor Now midday update for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
@@ -1473,7 +1473,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
+        title: `Harbor Now | ${prettyDate(date)} | LIME Signalworks`,
         description: `News to Sectors brief for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
@@ -1500,7 +1500,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now — ${prettyDate(date)} | LIME Signalworks`,
+        title: `Harbor Now | ${prettyDate(date)} | LIME Signalworks`,
         description: `Today in the harbor for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,

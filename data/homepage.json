@@ -63,7 +63,7 @@
       "nav": "Home",
       "path": "/",
       "file": "index.html",
-      "title": "LIME Enterprise — Learn Written Trading Rules",
+      "title": "Keelwise Trading | Learn Written Trading Rules",
       "description": "The Keelwise Trading server follows your written trading rules and keeps a protective stop at your broker on every buy it makes, while you supervise.",
       "hero": {
         "display": [
@@ -92,7 +92,7 @@
       "nav": "How Keelwise Trading Works",
       "path": "/how-keelwise-trading-works/",
       "file": "how-keelwise-trading-works/index.html",
-      "title": "How Keelwise Trading Works — LIME Signalworks",
+      "title": "How Keelwise Trading Works | LIME Signalworks",
       "description": "How Keelwise Trading Works: the three steps, a protective stop at your broker on every buy it makes, the risk limits it keeps, the markets it handles, and the three LIME Signalworks TradingView indicators: KW Sniper™, KW Exhaustion™ + KW Rubber Band™, and KW Notify™.",
       "eyebrow": "LIME Signalworks · How Keelwise Trading Works",
       "heading": "How Keelwise Trading Works",
@@ -147,7 +147,7 @@
       "nav": "Indicators",
       "path": "/indicators/",
       "file": "indicators/index.html",
-      "title": "LIME Indicators — LIME Signalworks",
+      "title": "LIME Indicators | LIME Signalworks",
       "description": "Harbor Light and Harbor Heavy: Keelwise Trading chart tools for TradingView that mark trends, stretched moves and alerts, so you can study your charts calmly.",
       "eyebrow": "LIME Signalworks · Indicators",
       "heading": "Keelwise Trading chart tools: the charts are always fresh and alive.",
@@ -170,7 +170,7 @@
       "nav": "Products",
       "path": "/products/",
       "file": "products/index.html",
-      "title": "Products — LIME Signalworks",
+      "title": "Products | LIME Signalworks",
       "description": "Choose Harbor Light, Harbor Heavy, or Rosie Keelwise Trading. Pick monthly or yearly, then check out on Stripe."
     },
     {
@@ -178,7 +178,7 @@
       "nav": "Trusted Tools",
       "path": "/tools-we-trust/",
       "file": "tools-we-trust/index.html",
-      "title": "Tools We Trust — LIME Signalworks"
+      "title": "Tools We Trust | LIME Signalworks"
     },
     {
       "id": "harbor",
@@ -192,7 +192,7 @@
       "nav": "Blog",
       "path": "/blog/",
       "file": "blog/index.html",
-      "title": "Blog — LIME Signalworks",
+      "title": "Blog | LIME Signalworks",
       "description": "The LIME Signalworks blog: experiences with Keelwise Trading, Tech Tips, and comments from readers.",
       "eyebrow": "LIME Signalworks · Blog",
       "heading": "Blog",
@@ -203,7 +203,7 @@
       "nav": "Crew",
       "path": "/crew/",
       "file": "crew/index.html",
-      "title": "Meet the Crew — LIME Signalworks",
+      "title": "Meet the Crew | LIME Signalworks",
       "description": "Meet the crew behind LIME Signalworks. Noal leads a crew of AI assistants, each with one job, so you always get a quick, friendly answer.",
       "eyebrow": "LIME Signalworks · Crew",
       "heading": "Meet the Crew"

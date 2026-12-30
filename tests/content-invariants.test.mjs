@@ -765,7 +765,7 @@ const ROSIE_INTRO = "Places rules-based trades automatically for you, in any acc
 
 test('naming: her public name is Rosie; the welcome pill says Rosie Keelwise', () => {
   // 2026-12-13: the home title was shortened for search (Search Console audit).
-  assert.equal($('title').text(), 'LIME Enterprise — Learn Written Trading Rules');
+  assert.equal($('title').text(), 'Keelwise Trading | Learn Written Trading Rules');
   assert.doesNotMatch($('title').text(), /Rosie Keelwise/);
   assert.match($('meta[name="description"]').attr('content'), /^The Keelwise Trading server /);
   assert.doesNotMatch($('meta[name="description"]').attr('content'), /Rosie Keelwise/);
@@ -1052,8 +1052,8 @@ test('dom: the masthead names this unit "LIME Enterprise" and keeps the wordmark
     `unit label must read "LIME Enterprise", got: ${norm(unit.text())}`,
   );
   assert.ok(
-    $('title').text().includes('LIME Enterprise'),
-    'the document title must identify LIME Enterprise',
+    $('title').text().includes('Keelwise Trading'),
+    'the document title must identify Keelwise Trading',
   );
 });
 

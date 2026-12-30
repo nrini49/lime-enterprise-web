@@ -9,7 +9,7 @@
 export const PAGE_FILE = 'meet-the-kw-alerts/index.html';
 export const PAGE_PATH = '/meet-the-kw-alerts/';
 export const PAGE_H1 = 'Meet the KW alerts';
-export const PAGE_TITLE = 'Meet the KW alerts — LIME Signalworks';
+export const PAGE_TITLE = 'Meet the KW alerts | LIME Signalworks';
 export const PAGE_DESCRIPTION =
   'The charts are always fresh and alive. These invite-only TradingView tools mark conditions on your chart, so you can see the water clearly.';
 export const VIDEO_SRC = '/assets/video/meet-the-kw-alerts.mp4';

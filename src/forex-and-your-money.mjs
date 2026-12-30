@@ -7,7 +7,7 @@
 
 export const FOREX_GUIDE_FILE = 'guides/forex-and-your-money/index.html';
 export const FOREX_GUIDE_PATH = '/guides/forex-and-your-money/';
-export const FOREX_GUIDE_TITLE = 'Forex and Your Money — LIME Signalworks';
+export const FOREX_GUIDE_TITLE = 'Forex and Your Money | LIME Signalworks';
 export const FOREX_GUIDE_H1 = 'Forex and Your Money';
 export const FOREX_GUIDE_DESCRIPTION =
   'A plain guide to currency trading: what forex is, when markets are open around the clock, what moves currencies, seasons and timing, what it costs, and why a separate OANDA account sits next to your stock account.';

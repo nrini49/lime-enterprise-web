@@ -10,7 +10,7 @@
 export const PAGE_FILE = 'harbor-crew/index.html';
 export const PAGE_PATH = '/harbor-crew/';
 export const PAGE_H1 = 'The Harbor Crew';
-export const PAGE_TITLE = 'The Harbor Crew — LIME Signalworks';
+export const PAGE_TITLE = 'The Harbor Crew | LIME Signalworks';
 export const PAGE_DESCRIPTION =
   'The story of the Harbor Crew patch, and the crew who rally around it. Harbor Crew shirts with the patch are about $25.';
 export const HARBOR_CREW_EMAIL = 'harbor@keelwisetrading.com';

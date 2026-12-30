@@ -104,7 +104,7 @@ test('keelwise build: copyright line is © 2026 LIME Signalworks LLC.', () => {
 
 test('keelwise build: brand, domain and no never-words in public copy', () => {
   const home = readFileSync(path.join(out, 'index.html'), 'utf8');
-  assert.match(home, /<title>Keelwise Trading — /);
+  assert.match(home, /<title>Keelwise Trading \| /);
   assert.match(home, /og:site_name" content="Keelwise Trading"/);
   assert.match(home, /rel="canonical" href="https:\/\/www\.keelwisetrading\.com\/"/);
   for (const f of textFiles) {
@@ -168,7 +168,7 @@ test('keelwise build: crew page keeps harbor@keelwisetrading.com', () => {
 
 test('keelwise build: What you\'ll need page uses Keelwise Trading and keeps the LIME inbox', () => {
   const html = readFileSync(path.join(out, 'what-youll-need/index.html'), 'utf8');
-  assert.match(html, /<title>What you’ll need — Keelwise Trading/);
+  assert.match(html, /<title>What you’ll need \| Keelwise Trading/);
   assert.match(html, /<p class="label rule-after">Keelwise Trading<\/p>/);
   assert.match(html, /canonical" href="https:\/\/www\.keelwisetrading\.com\/what-youll-need\//);
   assert.equal((html.match(/mailto:harbor@keelwisetrading\.com/g) || []).length, 1);
@@ -179,7 +179,7 @@ test('keelwise build: What you\'ll need page uses Keelwise Trading and keeps the
 
 test('keelwise build: Meet the KW alerts page uses Keelwise Trading™ and keeps the LIME inbox', () => {
   const html = readFileSync(path.join(out, 'meet-the-kw-alerts/index.html'), 'utf8');
-  assert.match(html, /<title>Meet the KW alerts — Keelwise Trading/);
+  assert.match(html, /<title>Meet the KW alerts \| Keelwise Trading/);
   assert.match(html, /<p class="label rule-after" data-kw-alerts-eyebrow>Keelwise Trading™<\/p>/);
   assert.match(html, /canonical" href="https:\/\/www\.keelwisetrading\.com\/meet-the-kw-alerts\//);
   assert.equal((html.match(/mailto:harbor@keelwisetrading\.com/g) || []).length, 0);

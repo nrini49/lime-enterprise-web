@@ -9,7 +9,7 @@
 export const PAGE_FILE = 'what-youll-need/index.html';
 export const PAGE_PATH = '/what-youll-need/';
 export const PAGE_H1 = 'What you’ll need';
-export const PAGE_TITLE = 'What you’ll need — LIME Signalworks';
+export const PAGE_TITLE = 'What you’ll need | LIME Signalworks';
 export const PAGE_DESCRIPTION =
   "Getting ready takes three things: Grok Bot, your own Schwab or tastytrade account, and Remote Help. A TradingView account is optional but nice to have.";
 export const VIDEO_SRC = '/assets/video/what-youll-need.mp4';

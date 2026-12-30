@@ -10,7 +10,7 @@ import { NEW_WINDOW } from './site.mjs';
 
 export const PAGE_FILE = 'tools-we-trust/index.html';
 export const PAGE_PATH = '/tools-we-trust/';
-export const PAGE_TITLE = 'Tools We Trust — LIME Signalworks';
+export const PAGE_TITLE = 'Tools We Trust | LIME Signalworks';
 export const PAGE_DESCRIPTION =
   'The tools our crew trusts. Now with rewards. TradingView, OANDA, Grok Bot and Charles Schwab, through our own links.';
 
