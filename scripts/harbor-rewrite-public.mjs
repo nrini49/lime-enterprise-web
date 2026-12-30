@@ -18,6 +18,36 @@ import {
   surfaceNoiseLine,
 } from '../src/harbor-surface-noise.mjs';
 
+// Blog titles renamed on keelwisetrading.com; the Harbor Now blog strip still builds from older data.
+export const BLOG_TITLE_RENAMES = [
+  [
+    "The Wisdom of Crowds, Part 1: The Ox at the County Fair",
+    "Tide vs. Noise, Part 1: The Tide Underneath and the Chop on Top"
+  ],
+  [
+    "The Wisdom of Crowds, Part 2: Thinking for Yourself, in Good Company",
+    "Tide vs. Noise, Part 2: Steady Water and a Wide Harbor"
+  ],
+  [
+    "The Wisdom of Crowds, Part 3: Buyers or Sellers in Charge",
+    "Tide vs. Noise, Part 3: Buyers or Sellers in Charge"
+  ],
+  [
+    "Safe Harbor in Rough Water: Why Bonds Matter When Institutional Tides Pull Back",
+    "Safe Harbor in Rough Water: Why Bonds Matter When the Tide Pulls Back"
+  ],
+  [
+    "Where is the smart money moving? Reading the footprints before the crowd catches on",
+    "Where is the tide moving? Reading the current underneath the chop on top"
+  ]
+];
+
+export function renameBlogTitles(html) {
+  let out = html;
+  for (const [from, to] of BLOG_TITLE_RENAMES) out = out.split(`<span>${from}</span>`).join(`<span>${to}</span>`);
+  return out;
+}
+
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -41,7 +71,7 @@ export async function rewritePublicTree(dir, { dataRoot } = {}) {
     const date = dateFromPath(file);
     let next = raw;
     if (file.endsWith('.html')) {
-      next = rewriteHarborPage(raw, { date, volatilityByDate });
+      next = renameBlogTitles(rewriteHarborPage(raw, { date, volatilityByDate }));
     } else if (/\d{4}-\d{2}-\d{2}-(overnight|midday|rollup|morning|afternoon)\.md$/.test(file)) {
       const state = date ? surfaceNoiseForDate(date, volatilityByDate) : 'quiet';
       next = rewriteCrowdMood(raw, state);
