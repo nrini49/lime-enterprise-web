@@ -924,7 +924,7 @@ test('harbor: Today in the harbor sits under today\'s brief, with only filled sl
 
 test('harbor: the motto sits under the Harbor Now title in eyebrow style', async () => {
   const { HARBOR_MOTTO } = await import('../src/harbor-feature.mjs');
-  assert.equal(HARBOR_MOTTO, 'The sea never lies.');
+  assert.equal(HARBOR_MOTTO, 'The sea and sky always tell the truth. They never lie.');
   const $ = load('harbor-now/index.html');
   const title = $('h1.hn-h1');
   assert.equal(norm(title.text()), 'Harbor Now');
