@@ -24,6 +24,8 @@ export const SHIRTS = [
   { id: 'black', label: 'Black', src: '/assets/img/harbor-crew/shirt-black.jpg', alt: 'A black polo shirt with the Harbor Crew flag and shield patch on the sleeve, and small ribbon patches on the chest' },
   { id: 'white', label: 'White', src: '/assets/img/harbor-crew/shirt-white.jpg', alt: 'A white polo shirt with the Harbor Crew flag and shield patch on the sleeve, and small ribbon patches on the chest' },
   { id: 'khaki', label: 'Khaki', src: '/assets/img/harbor-crew/shirt-khaki.jpg', alt: 'A khaki polo shirt with the Harbor Crew flag and shield patch on the sleeve, and small ribbon patches on the chest' },
+  { id: 'red', label: 'Red', src: '/assets/img/harbor-crew/shirt-red.jpg', alt: 'A red polo shirt with the Harbor Crew flag and shield patch on the sleeve, and small ribbon patches on the chest' },
+  { id: 'pink', label: 'Pink', src: '/assets/img/harbor-crew/shirt-pink.jpg', alt: 'A pink polo shirt with the Harbor Crew flag and shield patch on the sleeve, and small ribbon patches on the chest' },
 ];
 
 export const CREW = [
