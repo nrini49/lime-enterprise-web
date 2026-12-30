@@ -43,7 +43,7 @@ test('harbor-crew: the badge, with alt text, and the images all exist', () => {
     assert.ok(existsSync(path.join(root, $(el).attr('src'))), `${$(el).attr('src')} exists`);
   });
   assert.equal($('[data-harbor-crew-gallery] figure').length, SHIRTS.length);
-  assert.equal(SHIRTS.length, 6);
+  assert.equal(SHIRTS.length, 8);
 });
 
 test('harbor-crew: the story walks the patch and says we rally around it', () => {
@@ -61,7 +61,7 @@ test('harbor-crew: shirts are about $25, by note with size and color; no checkou
   assert.doesNotMatch(text, /\$25 or less/);
   assert.deepEqual(SIZES, ['Small', 'Medium', 'Large', 'XL', '2XL', '3XL']);
   assert.match(text, /Sizes: Small, Medium, Large, XL, 2XL, 3XL\./);
-  assert.match(text, /Colors: Green, Blue, Gray, Black, White, Khaki\./);
+  assert.match(text, /Colors: Green, Blue, Gray, Black, White, Khaki, Red, Pink\./);
   assert.match(text, /Include your name in a note for a matching name tag\./);
   assert.equal($('[data-harbor-crew] a[href^="mailto:"]').length, 0, 'no mailto until the mailbox is confirmed');
   const note = $('[data-harbor-crew] [data-harbor-crew-note]');
