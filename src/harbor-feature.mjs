@@ -21,7 +21,7 @@ const esc = (s) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-export const HARBOR_MOTTO = 'The sea never lies.';
+export const HARBOR_MOTTO = 'The sea and sky always tell the truth. They never lie.';
 
 export const FEATURE_TITLE = 'Where money goes when the market falls';
 
