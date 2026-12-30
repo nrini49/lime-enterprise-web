@@ -55,6 +55,9 @@ export function renderContactForm(config = loadContactForm()) {
                 <label for="contact-website">Website</label>
                 <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
               </p>
+              <div class="contact-form__check">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAHJjZKfTmLgRHVx5" data-action="contact" data-theme="dark" data-size="flexible"></div>
+              </div>
               <p class="contact-form__buttons">
                 <button type="submit" class="btn btn--primary">Send message</button>
               </p>
