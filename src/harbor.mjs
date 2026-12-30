@@ -1368,7 +1368,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
   await writeFile(
     path.join(out, 'index.html'),
     page({
-      title: 'Harbor Now | daily market report | LIME Signalworks',
+      title: 'Harbor Now, daily market report | LIME Signalworks',
       description: 'Harbor Now: a free daily market report from Keelwise Trading, in plain words. Read market updates three times a day: the open, midday, and after the close.',
       canonicalPath: '/harbor-now/',
       body: indexBody,
@@ -1423,7 +1423,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, ed.date, 'index.html'),
       page({
-        title: `Harbor Now | ${prettyDate(ed.date)} | LIME Signalworks`,
+        title: `Harbor Now, ${prettyDate(ed.date)} | LIME Signalworks`,
         description: `Harbor Now for the close of ${longDate(ed.date)}: ${ed.title}`,
         canonicalPath: `/harbor-now/${ed.date}/`,
         body,
@@ -1449,7 +1449,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now | ${prettyDate(date)} | LIME Signalworks`,
+        title: `Harbor Now, ${prettyDate(date)} | LIME Signalworks`,
         description: `Harbor Now midday update for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
@@ -1473,7 +1473,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now | ${prettyDate(date)} | LIME Signalworks`,
+        title: `Harbor Now, ${prettyDate(date)} | LIME Signalworks`,
         description: `News to Sectors brief for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
@@ -1500,7 +1500,7 @@ export async function buildHarbor(root, canonical, { pages, harborSections = '',
     await writeFile(
       path.join(out, date, 'index.html'),
       page({
-        title: `Harbor Now | ${prettyDate(date)} | LIME Signalworks`,
+        title: `Harbor Now, ${prettyDate(date)} | LIME Signalworks`,
         description: `Today in the harbor for ${longDate(date)}.`,
         canonicalPath: `/harbor-now/${date}/`,
         body,
