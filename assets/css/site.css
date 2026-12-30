@@ -1553,6 +1553,7 @@ main :is(ul, ol):not(.list-tight):not(.hooks):not(.video-cards):not(.vgrid):not(
   clip: rect(0, 0, 0, 0);
   border: 0;
 }
+.contact-form__check { margin: 0; min-height: 65px; }
 .contact-form__buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
 .contact-form__status { margin: 0; font-size: var(--text-sm); min-height: 1.2em; }
 .contact-form__status--error { color: var(--color-down); }

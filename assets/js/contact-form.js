@@ -57,6 +57,7 @@
       message: String(fd.get('message') || '').trim(),
       website: String(fd.get('website') || ''),
       elapsed: Date.now() - started,
+      'cf-turnstile-response': String(fd.get('cf-turnstile-response') || ''),
     };
     var btn = form.querySelector('[type="submit"]');
     if (btn) btn.disabled = true;
@@ -92,6 +93,15 @@
       })
       .then(function () {
         if (btn) btn.disabled = false;
+        // A check token works only once, so get a fresh one for the next try.
+        var widget = form.querySelector('.cf-turnstile');
+        if (widget && window.turnstile && typeof window.turnstile.reset === 'function') {
+          try {
+            window.turnstile.reset(widget);
+          } catch (e) {
+            /* the widget is not ready yet */
+          }
+        }
       });
   });
 })();

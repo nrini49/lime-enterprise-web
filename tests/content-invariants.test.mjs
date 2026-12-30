@@ -1120,6 +1120,8 @@ test('dom: the page makes no external requests of its own', () => {
     for (const attr of assetAttrs) {
       const value = $(el).attr(attr);
       if (value) {
+        // The contact form's "are you human" check loads from Cloudflare Turnstile (approved Dec 30, 2026).
+        if (attr === 'src' && value.trim() === 'https://challenges.cloudflare.com/turnstile/v0/api.js') continue;
         assert.ok(
           !/^(https?:)?\/\//i.test(value.trim()),
           `off-origin asset reference in @${attr}: ${value}`,
