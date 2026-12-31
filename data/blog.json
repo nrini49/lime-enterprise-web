@@ -440,17 +440,17 @@
       ]
     },
     {
-      "id": "don-singletary-options-covered-calls-time-farming",
+      "id": "options-covered-calls-time-farming",
       "date": "2026-12-09",
-      "title": "Don A. Singletary's books on options, covered calls and \"Time Farming\"",
+      "title": "Options, covered calls and \"Time Farming\", in plain words",
       "author": "LIME Signalworks",
-      "summary": "Don A. Singletary wrote several books on selling options for income, including covered calls and his commodity method called Time Farming. Here's a plain look at his ideas, and the risks that come with them.",
-      "url": "/blog/don-singletary-options-covered-calls-time-farming/",
+      "summary": "Selling options for income, including covered calls and the commodity method called Time Farming, in plain words, with the risks that come with them.",
+      "url": "/blog/options-covered-calls-time-farming/",
       "pinned": false,
       "page": true,
       "body": [
-        "Don A. Singletary is a writer and educator who says he spent more than 25 years as a commodity risk-management consultant. He wrote several books about options.",
-        "Four of his titles are:",
+        "Selling options for income has long been taught in books and lessons, including covered calls and selling options on commodity futures.",
+        "Four well-known titles on the subject are:",
         {
           "ul": [
             "*The Amazing Covered Call: Triple Income Made Easy* (2017)",
@@ -473,33 +473,33 @@
         {
           "h2": "\"Time Farming\""
         },
-        "Singletary's commodity method is called Time Farming. The idea is to sell options on commodity futures, like corn, wheat, crude oil or gold, at prices far from where the market trades now.",
+        "One commodity method is called Time Farming. The idea is to sell options on commodity futures, like corn, wheat, crude oil or gold, at prices far from where the market trades now.",
         {
           "ul": [
             "Most of the time, those far-away options expire unused, and the seller keeps the premium.",
-            "He uses seasonal patterns, like harvest time for crops, to help pick which side to sell.",
-            "His own chart book says these patterns can also warn you when prices move against the season."
+            "Seasonal patterns, like harvest time for crops, can help pick which side to sell.",
+            "Seasonal chart studies note that these patterns can also warn you when prices move against the season."
           ]
         },
         {
-          "h2": "His rules for managing risk"
+          "h2": "Rules for managing risk"
         },
-        "From his free blog, here are some rules he shares:",
+        "Here are some common rules for managing this risk:",
         {
           "ul": [
             "Keep the margin in use to about 25% to 50% of the account.",
             "Consider closing a trade once about half of the possible profit is there.",
-            "If the price of the option you sold doubles, get out. He calls this the \"200% rule.\"",
+            "If the price of the option you sold doubles, get out. This is called the \"200% rule.\"",
             "A vertical credit spread can limit the worst loss, though it also lowers the premium."
           ]
         },
         {
           "h2": "The honest risks"
         },
-        "Selling an option without protection can lose much more than the premium you collected. His own blog says the risk of selling naked options is \"theoretically unlimited.\"",
+        "Selling an option without protection can lose much more than the premium you collected. The risk of selling naked options is often described as \"theoretically unlimited.\"",
         "In November 2018, a firm called OptionSellers.com lost about $150 million of client money in a few days. It had sold far out-of-the-money natural gas options, and gas prices spiked.",
         "Forex and futures use margin. Suggested amounts are about $3,000 for forex and $5,000 for futures. You decide what to use, when, and how much. Margin can grow when the market moves against you.",
-        "Options carry risk, and no method promises a profit. Practice accounts, like those at tastytrade and OANDA, let you learn a method with no real money at stake.",
+        "Options carry risk, and no method promises a profit. Demo / Simulated accounts, like those at tastytrade and OANDA, let you learn a method with no real money at stake.",
         "For a calm look at the market each day, visit Harbor Now, our free daily market note, at [limesignalworks.com](https://www.limesignalworks.com/harbor-now/)."
       ]
     },
